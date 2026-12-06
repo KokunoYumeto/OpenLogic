@@ -127,35 +127,35 @@ First, we consider the possible inferences that do not result in a split branch.
 
 \iftag{FOL}{%
 \item The branch is expanded by applying $\TRule{\True}{\lforall}$ to
-  $\sFmla{\True}{\lforall[x][!A(x)]} \in \Gamma$: This results in a
-  new !!{signed formula}~$\sFmla{\True}{!A(t)}$ on the branch.
+  $\sFmla{\True}{\lforall[x][!B(x)]} \in \Gamma$: This results in a
+  new !!{signed formula}~$\sFmla{\True}{!B(t)}$ on the branch.
   Suppose $\Sat{M}{\Gamma}$, in particular,
-  $\Sat{M}{\lforall[x][!A(x)]}$.  By
-  \olref[syn][sem]{prop:quant-terms}, $\Sat{M}{!A(t)}$.  Consequently,
-  $\Struct{M}$ satisfies $\sFmla{\True}{!A(t)}$.
+  $\Sat{M}{\lforall[x][!B(x)]}$.  By
+  \olref[syn][sem]{prop:quant-terms}, $\Sat{M}{!B(t)}$.  Consequently,
+  $\Struct{M}$ satisfies $\sFmla{\True}{!B(t)}$.
 
 \item The branch is expanded by applying $\TRule{\False}{\lforall}$ to
-  $\sFmla{\False}{\lforall[x][!A(x)]} \in \Gamma$: This results in a
-  new !!{signed formula}~$\sFmla{\False}{!A(a)}$ where $a$ is
+  $\sFmla{\False}{\lforall[x][!B(x)]} \in \Gamma$: This results in a
+  new !!{signed formula}~$\sFmla{\False}{!B(a)}$ where $a$ is
   !!a{constant} not occurring in~$\Gamma$. Since $\Gamma$ is
   satisfiable, there is a $\Struct{M}$ such that $\Sat{M}{\Gamma}$, in
-  particular $\Sat/{M}{\lforall[x][!A(x)]}$. We have to show that
-  $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ is satisfiable. To do this,
+  particular $\Sat/{M}{\lforall[x][!B(x)]}$. We have to show that
+  $\Gamma \cup \{\sFmla{\False}{!B(a)}\}$ is satisfiable. To do this,
   we define a suitable~$\Struct{M'}$ as follows.
 
-  By \olref[syn][ass]{prop:sat-quant}, $\Sat/{M}{\lforall[x][!A(x)]}$
-  iff for some $s$, $\Sat/{M}{!A(x)}[s]$. Now let $\Struct{M'}$ be
+  By \olref[syn][ass]{prop:sat-quant}, $\Sat/{M}{\lforall[x][!B(x)]}$
+  iff for some $s$, $\Sat/{M}{!B(x)}[s]$. Now let $\Struct{M'}$ be
   just like $\Struct{M}$, except $\Assign{a}{M'} = s(x)$.  By
   \olref[syn][ext]{cor:extensionality-sent}, for any
   $\sFmla{\True}{!C} \in \Gamma$, $\Sat{M'}{!C}$, and for any
   $\sFmla{\False}{!C} \in \Gamma$, $\Sat/{M'}{!C}$, since $a$ does not
   occur in~$\Gamma$.
 
-  By \olref[syn][ext]{prop:extensionality}, $\Sat/{M'}{!A(x)}[s]$.  By
-  \olref[syn][ext]{prop:ext-formulas}, $\Sat/{M'}{!A(a)}[s]$.  Since
-  $!A(a)$ is !!a{sentence}, by
-  \olref[syn][ass]{prop:sentence-sat-true}, $\Sat/{M'}{!A(a)}$, i.e.,
-  $\Struct{M'}$ satisfies $\sFmla{\False}{!A(a)}$.
+  By \olref[syn][ext]{prop:extensionality}, $\Sat/{M'}{!B(x)}[s]$.  By
+  \olref[syn][ext]{prop:ext-formulas}, $\Sat/{M'}{!B(a)}[s]$.  Since
+  $!B(a)$ is !!a{sentence}, by
+  \olref[syn][ass]{prop:sentence-sat-true}, $\Sat/{M'}{!B(a)}$, i.e.,
+  $\Struct{M'}$ satisfies $\sFmla{\False}{!B(a)}$.
 \item The branch is expanded by applying $\TRule{\True}{\lexists}$ to
   $\sFmla{\True}{\lexists[x][!B(x)]} \in \Gamma$: Exercise.
 \item The branch is expanded by applying $\TRule{\False}{\lexists}$ to
