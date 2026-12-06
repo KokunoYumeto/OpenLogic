@@ -76,7 +76,7 @@ as follows:
     \RightLabel{\RightR{\lif}}
     \UnaryInf$\fCenter (!A \land !B) \lif !A$
   \end{prooftree}
-  The G\"odel number of the one-node !!{derivation} would be $p_0 = \tuple{0,
+  The G\"odel number of the initial sequent would be $p_0 = \tuple{0,
     \Gn{!A \Sequent !A}}$.  The G\"odel number of the !!{derivation}
     ending in the conclusion of~$\LeftR{\land}$ would be $p_1 =
     \tuple{1, p_0, \Gn{!A \land !B \Sequent !A}, 9}$ ($1$ since
@@ -99,8 +99,7 @@ operations are simple: e.g., given a G\"odel number~$p$ of
 number of its end-sequent and $\fn{LastRule}(p) = (p)_{(p)_0+2}$ the
 code of its last rule.  The property $\fn{Sequent}(s)$ defined by
 \[
-  \fn{Seq}(s) \land \len{s} = 2 \land
-  \fn{SentSeq}((s)_0) \land \fn{SentSeq}((s)_1)
+  \len{s} = 2 \land \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)}
 \]
 holds of $s$ iff $s$ is the G\"odel number of a sequent consisting of
 !!{sentence}s. Some are much harder.  We'll at least sketch how to do
@@ -108,18 +107,6 @@ this.  The goal is to show that the relation ``$\pi$ is
 !!a{derivation} of~$!A$ from~$\Gamma$'' is a primitive recursive
 relation of the G\"odel numbers of $\pi$ and~$!A$.
 \end{explain}
-Here $\fn{SentSeq}(u)$ abbreviates
-$\fn{Seq}(u)\land\bforall{i<\len{u}}{\fn{Sent}((u)_i)}$.
-We will also use the primitive recursive predicate $\fn{Node}(p)$:
-\begin{multline*}
-\fn{Seq}(p)\land\fn{Sequent}(\fn{EndSequent}(p))\land{}\\
-[((p)_0=0\land\len{p}=2)\lor
- ((p)_0=1\land\len{p}=4)\lor{}\\
- ((p)_0=2\land\len{p}=5)].
-\end{multline*}
-It checks the prescribed tuple shape and end-sequent; correctness of
-an inference and of its subderivations is checked separately.
-
 
 \begin{prop}\ollabel{prop:followsby}
   The property $\fn{Correct}(p)$ which holds iff the last inference in
@@ -128,25 +115,18 @@ an inference and of its subderivations is checked separately.
 \end{prop}
 
 \begin{proof}
-  $\Gamma \Sequent \Delta$ is an initial sequent if there
+  $\Gamma \Sequent \Delta$ is an initial sequent if either there
   is !!a{sentence}~$!A$ such that $\Gamma \Sequent \Delta$ is $!A
-  \Sequent !A$, or there is a closed term~$t$ such that $\Gamma \Sequent
+  \Sequent !A$, or there is a term~$t$ such that $\Gamma \Sequent
   \Delta$ is $\emptyset \Sequent \eq[t][t]$.  In terms of G\"odel
   numbers, $\fn{InitSeq}(s)$ holds iff
   \begin{align*}
   \bexists{x < s}{} (\fn{Sent}(x) & \land
   s = \tuple{\tuple{x},\tuple{x}})
   \lor {}\\
-  \bexists{t<s}{} (\fn{ClTerm}(t) & \land
-  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}})
-  \iftag{prvTrue}{\\
-  {}\lor s &= \tuple{0,\tuple{\Gn{\ltrue}}}}{}
-  \iftag{prvFalse}{\\
-  {}\lor s &= \tuple{\tuple{\Gn{\lfalse}},0}}{}.
+  \bexists{t<s}{} (\fn{Term}(t) & \land
+  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}}).
   \end{align*}
-
-  \iftag{prvTrue}{The truth initial sequent is also included.}{}
-  \iftag{prvFalse}{The falsity initial sequent is also included.}{}
 
   We also have to show that for each rule of inference~$R$ the
   relation $\fn{FollowsBy}_R(p)$ is primitive recursive, where
@@ -181,10 +161,7 @@ an inference and of its subderivations is checked separately.
   \Gn{\Gamma}$ and $(s)_1 = \Gn{\Delta}$.  So,
   $\fn{FollowsBy}_{\RightR{\land}}(p)$ holds iff
 \begin{align*}
-& \fn{Node}(p)\land\fn{Node}((p)_1)\land\fn{Node}((p)_2)\land{}\\
 & \bexists{g < p}{\bexists{d < p}{\bexists{a < p}{\bexists{b < p}{\quad}}}} \\
-& \qquad \fn{SentSeq}(g)\land\fn{SentSeq}(d)\land
-  \fn{Sent}(a)\land\fn{Sent}(b)\land{}\\
 & \qquad \fn{EndSequent}(p) = 
   \tuple{g, d \concat 
     \tuple{\Gn{(} \concat a \concat \Gn{\land} \concat b \concat \Gn{)}}} \land {} \\
@@ -204,17 +181,14 @@ rule is $\RightR\land$ (with number~$10$).''
 
 The last inference in~$\pi$ is a correct application of
 $\RightR\lexists$ iff there are sequences $\Gamma$ and $\Delta$,
-!!a{formula}~$!A$, a variable~$x$, and a closed term~$t$, such that
+!!a{formula}~$!A$, a variable~$x$, and a term~$t$, such that
 the end-sequent of $\pi$ is $\Gamma \Sequent \Delta, \lexists[x][!A]$
 and the end-sequent of $\pi_1$ is $\Gamma \Sequent \Delta,
 \Subst{!A}{t}{x}$. So in terms of G\"odel numbers, we have
 $\fn{FollowsBy}_{\RightR\lexists}(p)$
 iff
 \begin{align*}
-  & \fn{Node}(p)\land\fn{Node}((p)_1)\land{}\\
   & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\
-  & \qquad \fn{SentSeq}(g)\land\fn{SentSeq}(d)\land
-  \fn{Frm}(a)\land\fn{Var}(x)\land\fn{ClTerm}(t)\land{}\\
   & \qquad \fn{EndSequent}(p) = 
   \tuple{
     g,
@@ -229,7 +203,7 @@ iff
 \end{align*}
 We then define $\fn{Correct}(p)$ as
 \begin{multline*}
-  \fn{Node}(p) \land {}\\ 
+  \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\ 
   [(\fn{LastRule}(p) = 1 \land 
   \fn{FollowsBy}_{\LeftR\Weakening}(p)) \lor \dots \lor {}\\
   (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
@@ -259,8 +233,8 @@ where $p$ is just an initial sequent.
 
 \begin{prop}
   \ollabel{prop:deriv}
-  The relation $\fn{Deriv}(p)$ which holds iff $p$ is the G\"odel
-  number of a correct !!{derivation}~$\pi$ is primitive recursive.
+  The relation $\fn{Deriv}(p)$ which holds if $p$ is the G\"odel
+  number of a correct !!{derivation}~$\pi$, is primitive recursive.
 \end{prop}
 
 \begin{proof}
