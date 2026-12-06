@@ -118,14 +118,11 @@ are primitive recursive.
   \end{enumerate}
   All of these can be tested primitive recursively, since the G\"odel
   numbers of $!B$, $!A(x)$, and $x$ are less than the G\"odel number of the
-  formula on line~$i$. If $x$ occurs freely in $!A(x)$, the constant
-  code~$c$ is less than the code of the premise on line~$j$. Otherwise
-  we may choose the fresh constant $\Obj c_d$, since all symbol indices
-  in the proof are less than~$d$. Thus $c<1+\Gn{\Obj c_d}$ suffices
-  in both cases:
+  formula on line~$i$, and that of $c$ less than the G\"odel number of the
+  formula on line~$j$:
   \begin{multline*}
     \fn{QR}_1(d, i) \defiff \bexists{j<i}{}\bexists{b < (d)_i}{}\bexists{x <
-        (d)_i}{}\\ \bexists{a < (d)_i}{}\bexists{c < 1+\Gn{\Obj c_d}}{(}
+        (d)_i}{}\\ \bexists{a < (d)_i}{}\bexists{c < (d)_j}{(}
     \fn{Var}(x) \land \fn{Const}(c) \land {} \\
     (d)_i = \Gn{(} \concat
     b \concat \Gn{\lif} \concat \Gn{\lforall} \concat x \concat a
