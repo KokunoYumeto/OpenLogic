@@ -73,7 +73,9 @@ environment variable~$y$. To do this properly, we would first have to
   \item $M$ is of the form $\lambd[y][P]$, and since
     $\Subst{\lambd[y][P]}{N}{x}$ is defined, it has to be
     $\lambd[y][\Subst{P}{N}{x}]$. Then $\Subst{P}{N}{x}$ has to be
-    defined; also, $x \neq y$ and $x \notin \FV{P}$. Then:
+    defined; also, $x \neq y$ and $y \notin \FV{N}$. Since $x \notin
+    \FV{\lambd[y][P]}$ and $x \neq y$, also $x \notin \FV{P}$, so the
+    inductive hypothesis applies to~$P$. Then:
     \begin{multline*}
       \FV{\Subst{\lambd[y][P]}{N}{x}} = \\
     \begin{aligned}
