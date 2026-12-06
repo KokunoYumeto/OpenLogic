@@ -176,9 +176,8 @@ have as many as possible.
   Consider the following model $\mModel{M} = \tuple{W, R, V}$ where $W
   = \Setabs{0\sigma}{\sigma \in \Bin^*}$, the set of sequences of $0$s
   and~$1$s starting with~$0$, with $R\sigma\sigma'$ iff $\sigma' =
-  \sigma 0$ or $\sigma' = \sigma 1$, and $V(p) = W \cap \Setabs{\sigma
-    0}{\sigma \in \Bin^*}$ and $V(q) = W \cap \Setabs{\sigma 1}{\sigma \in
-    \Bin^* \setminus \{1\}}$. Here's a picture:
+  \sigma 0$ or $\sigma' = \sigma 1$, and $V(p) = \Setabs{\sigma 0}{\sigma 0 \in W}$ and
+    $V(q) = \Setabs{\sigma 1}{\sigma 1 \in W}$. Here's a picture:
   \begin{center}
     \begin{tikzpicture}[modal,
         node distance=2cm
