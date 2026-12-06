@@ -14,20 +14,22 @@ work. We first prove the direct construction for total component
 functions; the general partial case follows at the end of
 \olref[min]{sec}. We will proceed in stages. As before, on the assumption
 that we already have terms $G'$ and $H'$ that !!{lambda define} functions
-$g$ and~$h$, respectively, we want a term $F'$ that !!{lambda define}s the
+$g$ and~$h$, respectively, we want a term $F$ that !!{lambda define}s the
 function~$f$ defined by
 \begin{align*}
 f(0, \vec z) & = g(\vec z) \\
 f(x+1, \vec z) & = h(x, f(x,\vec z), \vec z).
 \end{align*}
-Given these lambda terms $G'$ and~$H'$, we seek a term~$F'$ such that
+So, in general, given lambda terms $G'$ and~$H'$, it suffices to find
+a term~$F$ such that
 \begin{align*}
-F'(\num{0}, \vec z) & \equiv G'(\vec z) \\
-F'(\overline{n+1}, \vec z) & \equiv H'(\num{n}, F'(\num{n}, \vec z), \vec z).
+F(\num{0}, \vec z) & \equiv G'(\vec z) \\
+F(\overline{n+1}, \vec z) & \equiv H'(\num{n}, F(\num{n}, \vec z), \vec z)
 \end{align*}
-For total $g$ and $h$, induction on $n$ then shows that substituting
-numerals $\num{\vec m}$ for $\vec z$ makes
-$F'(\num{n},\num{\vec m})$ normalize to the right answer.
+for every natural number~$n$; the fact that $G'$ and~$H'$ !!{lambda define}
+$g$ and~$h$ means that whenever we plug in numerals $\num{\vec m}$
+for $\vec z$, $F(\num{n+1}, \num{\vec m})$ will normalize to the
+right answer.
 
 But for this, it suffices to find a term~$F$ satisfying
 \begin{align*}
@@ -37,7 +39,7 @@ F(\overline {n+1}) & \equiv H(\num{n},F(\num{n}))
 G & = \lambd[\vec z][G'(\vec z)] \text{ and}\\
 H(u,v) & = \lambd[\vec z][H'(u,v(\vec z),\vec z)].
 \end{align*}
-Set $F'(u,\vec z)=F(u)(\vec z)$. In other words, with lambda trickery, we can avoid having to worry
+In other words, with lambda trickery, we can avoid having to worry
 about the extra parameters $\vec z$---they just get absorbed in the
 lambda notation.
 
