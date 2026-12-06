@@ -182,7 +182,7 @@ we prove the converse.
 Suppose $!A$ has a formation sequence $\tuple{!A_0,\dotsc,!A_n}$.
 We prove that $!A \in \Frm[L]$ by strong induction on~$n$.
 Our induction hypothesis is that every string of symbols with a
-formation sequence $\tuple{!B_0,\dotsc,!B_m}$ with $m < n$ is in $\Frm[L]$.
+formation sequence of length $m \leq n$ is in $\Frm[L]$.
 By the definition of a formation sequence, either $!A \ident !A_n$ is
 atomic or there must exist $j,k < n$ such that one of the
 following is the case:
@@ -202,7 +202,7 @@ $!A \ident (!A_j \land !A_k)$. By
 $\tuple{!A_0,\dotsc,!A_j}$ and $\tuple{!A_0,\dotsc,!A_k}$ are
 formation sequences for $!A_j$ and~$!A_k$, respectively. Since
 these are proper initial subsequences of the formation sequence
-for~$!A$, they both end at an index less than~$n$. Therefore by
+for~$!A$, they both have length at most~$n$. Therefore by
 the induction hypothesis, $!A_j$ and~$!A_k$ are in~$\Frm[L]$,
 and by the definition of !!a{formula}, so is
 $(!A_j \land !A_k)$. The other cases follow by parallel
