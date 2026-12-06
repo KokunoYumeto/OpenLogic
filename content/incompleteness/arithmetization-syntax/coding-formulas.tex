@@ -22,7 +22,7 @@ of an atomic !!{formula}, is primitive recursive.
 The number $x$ is the G\"odel number of an atomic !!{formula} iff
 one of the following holds:
 \begin{enumerate}
-\item There are $n$, $j < x$, and $z \le p_{k-1}^{k(x+1)}$, where
+\item There are $n$, $j < x$, and $z \le \fn{sequenceBound}(x,k)$, where
   $k = \len{x}$, such that $\len{z} = n$, for each $i < n$,
   $\fn{Term}((z)_i)$, and $x = $
 \[
@@ -45,14 +45,14 @@ of !!a{formula} is primitive recursive.
 \end{prop}
 
 \begin{proof}
-A sequence of symbols~$s$ is !!a{formula} iff there is formation
-sequence~$s_0$, \dots, $s_{k-1} = s$ of !!{formula} which records
+A sequence of symbols~$s$ is !!a{formula} iff there is a formation
+sequence~$s_0$, \dots, $s_{k-1} = s$ of !!{formula}s which records
 how~$s$ was formed from atomic !!{formula}s according to the
-formation rules. Choose such a sequence consisting only of subformulas
-of~$s$. If $x$ is the code of~$s$ and $k=\len{x}$, this sequence has
-some length $m\leq k$, each code $\Gn{s_i}$ is at most~$x$, and the
-sequence code $\tuple{\Gn{s_0}, \dots, \Gn{s_{m-1}}}$ is at most
-$p_{k-1}^{k(x+1)}$.
+formation rules. A minimal formation sequence of~$s$ is such a
+sequence, and it consists only of subformulas of~$s$. If $x$ is the
+code of~$s$ and $k=\len{x}$, it has some length $m\leq k$, each code
+$\Gn{s_i}$ is at most~$x$, and its code $\tuple{\Gn{s_0}, \dots,
+\Gn{s_{m-1}}}$ is at most $\fn{sequenceBound}(x,k)$.
 \end{proof}
 
 \begin{prob}

@@ -81,14 +81,13 @@ G\"odel number~$x$'' in a way that shows that this relation is
 primitive recursive.
 
 We now just have to convince ourselves that there is a primitive
-recursive bound on~$y$.  But if $x$ is the G\"odel number of a term,
-choose a formation sequence consisting of subterms of~$s$, ordered
-so that each term follows its immediate subterms. This sequence has
-at most $\len{x}$ entries, since each subterm occurrence starts at a
-different place in~$s$.  The G\"odel
+recursive bound on~$y$.  But if $x$ is the G\"odel number of a term~$s$,
+then $s$ has a minimal formation sequence. Its entries are distinct subterms
+of~$s$, and no two distinct subterms of~$s$ start at the same place
+in~$s$, so it has at most $\len{x}$ entries.  The G\"odel
 number of each subterm of~$s$ is of course $\le x$.  Hence, there
-always is a formation sequence with code $\le p_{k-1}^{k(x+1)}$, where
-$k=\len{x}$.
+always is a formation sequence with code $\le \fn{sequenceBound}(x,k)$,
+where $k=\len{x}$.
 
 For $\fn{ClTerm}$, simply leave out the clause for !!{variable}s.
 \end{proof}
