@@ -1,0 +1,177 @@
+% Open Logic agreement extension. SPDX-License-Identifier: MIT
+% AI-produced by GPT-6 Astra Pro, ChatGPT; 2026-12-01.
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesPackage{open-logic-agreement}[2026/12/01 Named token forms and agreement]
+\RequirePackage{expl3}
+\makeatletter
+
+% Existing TOK@s, TOK@p, TOK@S and TOK@P definitions remain authoritative.
+% Do not expand a supplied value at definition time: it can contain a tag
+% selector or a math command, and must follow the context of its use.
+\newcommand*\olsetform[3]{\expandafter\def\csname TOK@#2@#1\endcsname{#3}}
+\newcommand*\olsetfeature[3]{\expandafter\def\csname OLG@#2@#1\endcsname{#3}}
+\newcommand*\olsetformfeature[4]{%
+  \expandafter\def\csname OLGform@#3@#2@#1\endcsname{#4}}
+% A finite source compatibility profile freezes an attested form and its
+% grammatical features. Its form uses the same edef as legacy definetoken;
+% the expected features remain explicit values, never a captured live token.
+% The accompanying source ledger identifies the exact legacy construction.
+\newcommand*\olsetlegacyprofile[7]{%
+  \expandafter\def\csname OLGlegacytoken@#1\endcsname{#2}%
+  \expandafter\def\csname OLGlegacyselector@#1\endcsname{#3}%
+  \expandafter\edef\csname OLGlegacyform@#1\endcsname{#4}%
+  \expandafter\def\csname OLGlegacygender@#1\endcsname{#5}%
+  \expandafter\def\csname OLGlegacyonset@#1\endcsname{#6}%
+  \expandafter\def\csname OLGlegacynumber@#1\endcsname{#7}}
+\def\olfeature#1#2{%
+  \ifcsname OLG@#2@#1\endcsname
+    \csname OLG@#2@#1\endcsname
+  \else unset\fi}
+\def\olfeaturefor#1#2#3{%
+  \ifcsname OLGform@#3@#2@#1\endcsname
+    \csname OLGform@#3@#2@#1\endcsname
+  \else\olfeature{#1}{#3}\fi}
+\def\olform#1#2{%
+  \ifcsname TOK@#2@#1\endcsname
+    \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+  {\tokenformat{\csname TOK@#2@#1\endcsname}}%
+  {\OLGmissing{form #2 of token #1}}}
+\def\OLGmissing#1{\PackageError{open-logic-agreement}{Undefined #1}%
+  {Declare this form, feature, or agreement rule in the localization.}}
+
+% A form can have a language-defined name and a grammatical number.
+\newcommand*\oldeclarenumber[2]{%
+  \expandafter\gdef\csname OLGnum@#1\endcsname{#2}}
+\def\olnumber#1{\ifcsname OLGnum@#1\endcsname
+  \csname OLGnum@#1\endcsname\else#1\fi}
+\oldeclarenumber{s}{s}\oldeclarenumber{S}{s}
+\oldeclarenumber{p}{p}\oldeclarenumber{P}{p}
+\def\olnumberfor#1#2{%
+  \ifcsname OLGform@number@#2@#1\endcsname
+    \csname OLGform@number@#2@#1\endcsname
+  \else\olnumber{#2}\fi}
+
+% A prefix row contains its own join instruction.  The caller's whitespace
+% is retained for an ordinary join; an elision or affix has join=none.
+% Language/construction/number/gender/onset are arbitrary identifiers.
+\newcommand*\olsetprefix[7]{%
+  \expandafter\gdef\csname OLGpre@#1@#2@#3@#4@#5\endcsname{#6}%
+  \expandafter\gdef\csname OLGjoin@#1@#2@#3@#4@#5\endcsname{#7}}
+\def\OLGkey#1#2#3#4#5{#1@#2@\olnumberfor{#4}{#3}@\olfeaturefor{#4}{#3}{gender}@#5}
+\def\olprefixfor#1#2#3#4#5{%
+  \ifcsname OLGpre@\OLGkey{#1}{#2}{#3}{#4}{#5}\endcsname
+    \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+  {\csname OLGpre@\OLGkey{#1}{#2}{#3}{#4}{#5}\endcsname}%
+  {\OLGmissing{prefix #1/#2/\olnumber{#3}/\olfeature{#4}{gender}/#5}}}
+\def\olprefix#1#2#3#4{%
+  \olprefixfor{#1}{#2}{#3}{#4}{\olfeaturefor{#4}{#3}{onset}}}
+\def\OLGspace#1#2#3#4#5#6{%
+  \ifcsname OLGjoin@\OLGkey{#1}{#2}{#3}{#4}{#5}\endcsname
+    \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+  {\csname OLGspace@\csname OLGjoin@\OLGkey{#1}{#2}{#3}{#4}{#5}\endcsname\endcsname{#6}}%
+  {\OLGmissing{join for #1/#2}}}
+\def\OLGspace@space#1{#1}
+\def\OLGspace@none#1{}
+% A prefix can precede a separately formatted head or a compound prefix.
+% The explicit onset controls the immediately following pronounced word.
+\def\olprefixforwith#1#2#3#4#5#6{%
+  \olprefixfor{#1}{#2}{#3}{#4}{#6}%
+  \OLGspace{#1}{#2}{#3}{#4}{#6}{#5}}
+\def\olprefixwith#1#2#3#4#5{%
+  \olprefixforwith{#1}{#2}{#3}{#4}{#5}{\olfeaturefor{#4}{#3}{onset}}}
+\def\olphrasewith#1#2#3#4#5{%
+  \olprefix{#1}{#2}{#3}{#4}%
+  \OLGspace{#1}{#2}{#3}{#4}{\olfeaturefor{#4}{#3}{onset}}{#5}%
+  \olform{#4}{#3}}
+\def\olphrase#1#2#3#4{\olphrasewith{#1}{#2}{#3}{#4}{\space}}
+
+% Modifiers are complete attested forms, not guessed suffixes. A row is
+% selected by the head noun's gender, number and onset. This accommodates
+% such forms as French beau/bel/belle without changing token text.
+\newcommand*\olsetword[6]{%
+  \expandafter\gdef\csname OLGword@#1@#2@#3@#4@#5\endcsname{#6}}
+\newcommand*\olsetwordonset[3]{%
+  \expandafter\gdef\csname OLGwordonset@#1@#2\endcsname{#3}}
+\newcommand*\olsetwordonsetform[6]{%
+  \expandafter\gdef\csname OLGwordonsetform@#1@#2@#3@#4@#5\endcsname{#6}}
+\def\olwordonsetfor#1#2#3#4{%
+  \ifcsname OLGwordonsetform@#1@#2@\olfeaturefor{#4}{#3}{gender}@\olnumberfor{#4}{#3}@\olfeaturefor{#4}{#3}{onset}\endcsname
+    \csname OLGwordonsetform@#1@#2@\olfeaturefor{#4}{#3}{gender}@\olnumberfor{#4}{#3}@\olfeaturefor{#4}{#3}{onset}\endcsname
+  \else\olwordonset{#1}{#2}\fi}
+\def\olword#1#2#3#4{%
+  \ifcsname OLGword@#1@#2@\olfeaturefor{#4}{#3}{gender}@\olnumberfor{#4}{#3}@\olfeaturefor{#4}{#3}{onset}\endcsname
+    \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+  {\csname OLGword@#1@#2@\olfeaturefor{#4}{#3}{gender}@\olnumberfor{#4}{#3}@\olfeaturefor{#4}{#3}{onset}\endcsname}%
+  {\OLGmissing{modifier #1/#2 for token #4 in form #3}}}
+\def\olwordonset#1#2{%
+  \ifcsname OLGwordonset@#1@#2\endcsname
+    \csname OLGwordonset@#1@#2\endcsname
+  \else\OLGmissing{onset of modifier #1/#2}\fi}
+\def\oladjphrase#1#2#3#4#5{%
+  \olprefixfor{#1}{#2}{#4}{#5}{\olwordonsetfor{#1}{#3}{#4}{#5}}%
+  \OLGspace{#1}{#2}{#4}{#5}{\olwordonsetfor{#1}{#3}{#4}{#5}}{\space}%
+  \olword{#1}{#3}{#4}{#5}\space\olform{#5}{#4}}
+
+% Explicit affixes/postpositions: the localization selects the required
+% named case/construct form and supplies its orthographic join.
+\def\olaffix#1#2#3#4{\olform{#1}{#2}#3#4}
+
+% A label's identity does not depend on its translation. This expands to
+% the stable token identifier, not the currently printed form.
+\def\oltokenid#1{#1}
+\makeatother
+
+\ExplSyntaxOn
+% This selector is expandable in headings, PDF strings and math text.
+% It preserves the first argument only for an exact declared baseline form,
+% gender, onset and number. Any changed component selects the second argument.
+% The finite corpus ledger supplies both renderings; no grammar is guessed.
+\cs_new:Npn \ollegacycontext #1#2#3
+  {
+    \cs_if_exist:cTF { OLGlegacytoken@#1 }
+      {
+        \cs_if_eq:ccTF { OLGlegacyform@#1 }
+          { TOK@\use:c { OLGlegacyselector@#1 }@\use:c { OLGlegacytoken@#1 } }
+          { \ol_agreement_legacy_features:nnn {#1}{#2}{#3} }
+          {#3}
+      }
+      { \OLGmissing{legacy~profile~#1} }
+  }
+\cs_new:Npn \ol_agreement_legacy_features:nnn #1#2#3
+  {
+    \str_if_eq:eeTF
+      { \olfeaturefor{\use:c{OLGlegacytoken@#1}}{\use:c{OLGlegacyselector@#1}}{gender} }
+      { \use:c{OLGlegacygender@#1} }
+      {
+        \str_if_eq:eeTF
+          { \olfeaturefor{\use:c{OLGlegacytoken@#1}}{\use:c{OLGlegacyselector@#1}}{onset} }
+          { \use:c{OLGlegacyonset@#1} }
+          {
+            \str_if_eq:eeTF
+              { \olnumberfor{\use:c{OLGlegacytoken@#1}}{\use:c{OLGlegacyselector@#1}} }
+              { \use:c{OLGlegacynumber@#1} }
+              {#2}{#3}
+          }
+          {#3}
+      }
+      {#3}
+  }
+% The token name has to be bound while parsing the key/value list.
+\NewDocumentCommand \olsetfeatures { m m }
+  {
+    \cs_set_protected:Npn \ol_agreement_feature_pair:nn ##1##2
+      { \olsetfeature{#1}{##1}{##2} }
+    \keyval_parse:NNn \ol_agreement_feature_bare:n
+      \ol_agreement_feature_pair:nn {#2}
+  }
+\cs_new_protected:Npn \ol_agreement_feature_bare:n #1
+  { \PackageError{open-logic-agreement}{Feature~#1~needs~a~value}
+      {Use~key=value~in~olsetfeatures.} }
+\ExplSyntaxOff
+% Public declaration interface shares the active zref-clever language metadata.
+\ifdefined\olpath
+  \input{\olpath/sty/open-logic-agreement-zref.sty}
+\else
+  \RequirePackage{open-logic-agreement-zref}
+\fi
+\endinput

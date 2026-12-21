@@ -6,6 +6,9 @@
 
 \RequirePackage{mfirstuc}
 \RequirePackage{xparse}
+% Parse zref's Boolean syntax before Babel makes ! an active token shorthand.
+% On the zref branch open-logic.sty has already loaded this package.
+\RequirePackage{zref-clever}[2024/11/28]
 
 % Tokens 
 % ====== 
@@ -47,7 +50,13 @@
         { \definetoken{S}{#1}{#5} }
     \IfNoValueTF {#6} 
         { \definetokenuc{P}{#1}{#4}}
-        { \definetoken{P}{#1}{#6}}}
+        { \definetoken{P}{#1}{#6}}%
+    % Default features mirror exactly the legacy star's a/an choice.
+    % Localizations supply gender and onset after their token definition.
+    \olsetfeature{#1}{gender}{common}%
+    \IfBooleanTF{#2}
+      {\olsetfeature{#1}{onset}{vowel}}%
+      {\olsetfeature{#1}{onset}{consonant}}}
 
 % `\@printtoken` - non-expandable wrapper macro for tokens, essentially
 % what `!!` does: if first arg is `^`, we want uppercase, if next arg
@@ -115,3 +124,14 @@
 
 \useshorthands{!}
 \defineshorthand{!!}{\@printtoken}
+
+% Additive agreement API. Legacy definitions and shorthand parsing above
+% retain their original definitions. The language tables are opt-in.
+\ifdefined\olpath
+  \input{\olpath/sty/open-logic-agreement.sty}
+  \input{\olpath/sty/open-logic-agreement-en.sty}
+\else
+  \RequirePackage{open-logic-agreement}
+  \RequirePackage{open-logic-agreement-en}
+\fi
+\makeatletter

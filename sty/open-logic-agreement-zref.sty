@@ -1,0 +1,217 @@
+% Open Logic token declarations on the zref-clever language interface.
+% SPDX-License-Identifier: MIT
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesPackage{open-logic-agreement-zref}[2026/12/04 Shared language token keys]
+\RequirePackage{zref-clever}[2024/11/28]
+\ExplSyntaxOn
+
+\msg_new:nnn { ol-agreement } { language }
+  { Language~'#1'~must~be~declared~with~zcDeclareLanguage~or~olDeclareLanguage. }
+\msg_new:nnn { ol-agreement } { metadata-api }
+  { The~installed~zref-clever~does~not~provide~the~0.5.1~metadata~adapter~'#1'. }
+\msg_new:nnn { ol-agreement } { type }
+  { Set~type=TOKEN~before~token~forms~or~features. }
+\msg_new:nnn { ol-agreement } { gender }
+  { Gender~'#1'~is~absent~from~the~shared~language~declaration. }
+\msg_new:nnn { ol-agreement } { variant }
+  { Variant~'#1'~is~absent~from~the~shared~language~declaration. }
+\msg_new:nnn { ol-agreement } { number }
+  { Number~'#1'~is~absent~from~the~token~number~declaration. }
+\msg_new:nnn { ol-agreement } { missing }
+  { Undeclared~token~form~'#1'. }
+
+% zref-clever exposes the language predicate and alias resolver. Version
+% 0.5.1 stores its declared gender/variant sequences through one internal
+% name constructor. Keep the entire version-specific read adapter here.
+\cs_if_exist:NF \zrefclever_language_if_declared:nTF
+  { \msg_fatal:nnn { ol-agreement } { metadata-api } { language-predicate } }
+\cs_if_exist:NF \__zrefclever_opt_varname_language:nnn
+  { \msg_fatal:nnn { ol-agreement } { metadata-api } { language-sequence-name } }
+\cs_new_protected:Npn \ol_ag_metadata_get:nnN #1#2#3
+  {
+    \seq_if_exist:cTF { \__zrefclever_opt_varname_language:nnn {#1}{#2}{seq} }
+      { \seq_set_eq:Nc #3 { \__zrefclever_opt_varname_language:nnn {#1}{#2}{seq} } }
+      { \seq_clear:N #3 }
+  }
+\cs_generate_variant:Nn \ol_ag_metadata_get:nnN { VnN }
+
+\tl_new:N \l_ol_ag_language_tl
+\tl_new:N \l_ol_ag_type_tl
+\tl_new:N \l_ol_ag_variant_tl
+\tl_new:N \l_ol_ag_default_variant_tl
+\tl_new:N \l_ol_ag_number_tl
+\tl_new:N \l_ol_ag_selector_tl
+\tl_new:N \l_ol_ag_declaration_tl
+\seq_new:N \l_ol_ag_gender_seq
+\seq_new:N \l_ol_ag_variant_seq
+\clist_new:N \l_ol_ag_numbers_clist
+
+% All ordinary declaration keys pass to zref-clever unchanged. `numbers`
+% adds named token numbers; zref-clever itself supplies sg/pl reference keys.
+\keys_define:nn { ol-agreement/declare }
+  {
+    numbers .clist_set:N = \l_ol_ag_numbers_clist,
+    gender .code:n = \tl_put_right:Nn \l_ol_ag_declaration_tl {gender={#1},},
+    variants .code:n = \tl_put_right:Nn \l_ol_ag_declaration_tl {variants={#1},},
+    declension .meta:n = {variants={#1}},
+    allcaps .choice:,
+    allcaps / true .code:n = \tl_put_right:Nn \l_ol_ag_declaration_tl {allcaps=true,},
+    allcaps / false .code:n = \tl_put_right:Nn \l_ol_ag_declaration_tl {allcaps=false,},
+    allcaps .default:n = true,
+  }
+\NewDocumentCommand \olDeclareLanguage { O{} m }
+  {
+    \group_begin:
+      \tl_clear:N \l_ol_ag_declaration_tl
+      \clist_set:Nn \l_ol_ag_numbers_clist { sg,pl }
+      \keys_set:nn { ol-agreement/declare } {#1}
+      \use:x { \exp_not:N \zcDeclareLanguage
+        [ \exp_not:V \l_ol_ag_declaration_tl ] { \exp_not:n {#2} } }
+      \clist_gset:cx { g_ol_ag_numbers_#2_clist }
+        { \clist_use:Nn \l_ol_ag_numbers_clist {,} }
+    \group_end:
+  }
+\NewDocumentCommand \olDeclareNumbers { m m }
+  {
+    \zrefclever_language_if_declared:nTF {#1}
+      { \clist_gset:cn { g_ol_ag_numbers_#1_clist } { sg,pl,#2 } }
+      { \msg_error:nnn { ol-agreement } { language } {#1} }
+  }
+
+\prg_new_conditional:Npnn \ol_ag_has_type: { TF }
+  {
+    \tl_if_empty:NTF \l_ol_ag_type_tl
+      { \msg_error:nn { ol-agreement } { type } \prg_return_false: }
+      { \prg_return_true: }
+  }
+\cs_new_protected:Npn \ol_ag_type:n #1
+  {
+    \tl_set:Nn \l_ol_ag_type_tl {#1}
+    \tl_set:Nn \l_ol_ag_number_tl {sg}
+    \cs_gset_nopar:cpx { OLG@language@#1 } { \l_ol_ag_language_tl }
+    \cs_if_exist:cF { OLG@gender@#1 }
+      { \cs_gset_nopar:cpn { OLG@gender@#1 } {common} }
+    \cs_if_exist:cF { OLG@onset@#1 }
+      { \cs_gset_nopar:cpn { OLG@onset@#1 } {consonant} }
+  }
+\cs_new_protected:Npn \ol_ag_variant:n #1
+  {
+    \seq_if_in:NnTF \l_ol_ag_variant_seq {#1}
+      { \tl_set:Nn \l_ol_ag_variant_tl {#1} }
+      { \tl_if_empty:nTF {#1}
+          { \seq_if_empty:NTF \l_ol_ag_variant_seq
+              { \tl_clear:N \l_ol_ag_variant_tl }
+              { \msg_error:nnn { ol-agreement } { variant } {#1} } }
+          { \msg_error:nnn { ol-agreement } { variant } {#1} } }
+  }
+\cs_new_protected:Npn \ol_ag_feature:nn #1#2
+  {
+    \ol_ag_has_type:TF
+      {
+        \tl_if_eq:NNTF \l_ol_ag_variant_tl \l_ol_ag_default_variant_tl
+          { \cs_gset_nopar:cpn { OLG@#1@\l_ol_ag_type_tl } {#2} }
+          { \clist_map_inline:nn {s,p,S,P}
+              { \cs_gset_nopar:cpn
+                  { OLGform@#1@\l_ol_ag_variant_tl-##1@\l_ol_ag_type_tl } {#2} } }
+      } { }
+  }
+\cs_new_protected:Npn \ol_ag_gender:n #1
+  {
+    % `common` is the established low-level value for an unspecified gender.
+    % The empty spelling selects that same sentinel; no reference inventory
+    % is extended and every grammatical gender still comes from zref-clever.
+    \str_if_eq:nnTF {#1}{common}
+      { \ol_ag_feature:nn {gender}{common} }
+      { \tl_if_empty:nTF {#1}
+          { \ol_ag_feature:nn {gender}{common} }
+          { \seq_if_in:NnTF \l_ol_ag_gender_seq {#1}
+              { \ol_ag_feature:nn {gender}{#1} }
+              { \msg_error:nnn { ol-agreement } { gender } {#1} } } }
+  }
+\cs_new_protected:Npn \ol_ag_form:nnn #1#2#3
+  {
+    \ol_ag_has_type:TF
+      {
+        % The x expansion matches definetoken's edef exactly; protected
+        % source selectors survive it just as in the original configuration.
+        \cs_gset_nopar:cpx
+          { OLT@\l_ol_ag_language_tl @\l_ol_ag_variant_tl @#1@\l_ol_ag_type_tl }
+          {#3}
+        \tl_if_eq:NNTF \l_ol_ag_variant_tl \l_ol_ag_default_variant_tl
+          { \tl_set:Nn \l_ol_ag_selector_tl {#2} }
+          { \tl_set:Nx \l_ol_ag_selector_tl {\l_ol_ag_variant_tl-#2} }
+        \cs_gset_nopar:cpx {TOK@\l_ol_ag_selector_tl @\l_ol_ag_type_tl} {#3}
+        \str_case:nn {#2}
+          {
+            {s}{\cs_gset_nopar:cpn {OLGnum@\l_ol_ag_selector_tl}{s}}
+            {S}{\cs_gset_nopar:cpn {OLGnum@\l_ol_ag_selector_tl}{s}}
+            {p}{\cs_gset_nopar:cpn {OLGnum@\l_ol_ag_selector_tl}{p}}
+            {P}{\cs_gset_nopar:cpn {OLGnum@\l_ol_ag_selector_tl}{p}}
+          }
+      } { }
+  }
+\cs_new_protected:Npn \ol_ag_number:n #1
+  {
+    \clist_if_in:NnTF \l_ol_ag_numbers_clist {#1}
+      { \tl_set:Nn \l_ol_ag_number_tl {#1} }
+      { \msg_error:nnn { ol-agreement } { number } {#1} }
+  }
+\cs_new_protected:Npn \ol_ag_named_form:nn #1#2
+  {
+    \tl_set:Nx \l_ol_ag_selector_tl { \l_ol_ag_number_tl-#1 }
+    \use:x { \exp_not:N \ol_ag_form:nnn
+      {#1-\l_ol_ag_number_tl} {\l_ol_ag_selector_tl} {\exp_not:n {#2}} }
+    \cs_gset_nopar:cpx {OLGnum@\l_ol_ag_selector_tl}{\l_ol_ag_number_tl}
+  }
+\keys_define:nn { ol-agreement/setup }
+  {
+    type .code:n = \ol_ag_type:n {#1},
+    token .meta:n = { type={#1} },
+    variant .code:n = \ol_ag_variant:n {#1},
+    case .meta:n = { variant={#1} },
+    gender .code:n = \ol_ag_gender:n {#1},
+    name-sg .code:n = \ol_ag_form:nnn {name-sg}{s}{#1},
+    name-pl .code:n = \ol_ag_form:nnn {name-pl}{p}{#1},
+    Name-sg .code:n = \ol_ag_form:nnn {Name-sg}{S}{#1},
+    Name-pl .code:n = \ol_ag_form:nnn {Name-pl}{P}{#1},
+    onset .code:n = \ol_ag_feature:nn {onset}{#1},
+    class .code:n = \ol_ag_feature:nn {class}{#1},
+    article .code:n = \ol_ag_form:nnn {article}{a}{#1},
+    Article .code:n = \ol_ag_form:nnn {Article}{A}{#1},
+    number .code:n = \ol_ag_number:n {#1},
+    name .code:n = \ol_ag_named_form:nn {name}{#1},
+    Name .code:n = \ol_ag_named_form:nn {Name}{#1},
+  }
+\NewDocumentCommand \olLanguageSetup { m m }
+  {
+    \group_begin:
+    \zrefclever_language_if_declared:nTF {#1}
+      {
+        \tl_set:Nn \l_ol_ag_language_tl {#1}
+        \tl_clear:N \l_ol_ag_type_tl
+        \ol_ag_metadata_get:nnN {#1}{gender}\l_ol_ag_gender_seq
+        \ol_ag_metadata_get:nnN {#1}{variants}\l_ol_ag_variant_seq
+        \seq_if_empty:NTF \l_ol_ag_variant_seq
+          { \tl_clear:N \l_ol_ag_variant_tl }
+          { \seq_get_left:NN \l_ol_ag_variant_seq \l_ol_ag_variant_tl }
+        \tl_set_eq:NN \l_ol_ag_default_variant_tl \l_ol_ag_variant_tl
+        \clist_if_exist:cTF {g_ol_ag_numbers_#1_clist}
+          {\clist_set_eq:Nc \l_ol_ag_numbers_clist {g_ol_ag_numbers_#1_clist}}
+          {\clist_set:Nn \l_ol_ag_numbers_clist {sg,pl}}
+        \keys_set:nn {ol-agreement/setup}{#2}
+      }
+      { \msg_error:nnn { ol-agreement } { language } {#1} }
+    \group_end:
+  }
+
+% Four explicit arguments keep retrieval expandable in headings, bookmarks,
+% MakeUppercase, stable-label wrappers and mathematical text. Empty variant
+% names are used by languages whose declaration has no variants.
+\NewExpandableDocumentCommand \olToken { m m m m }
+  {
+    \cs_if_exist:cTF {OLT@#1@#2@#3@#4}
+      {\tokenformat{\use:c {OLT@#1@#2@#3@#4}}}
+      {\msg_expandable_error:nnn {ol-agreement}{missing}{#1/#2/#3/#4}}
+  }
+\ExplSyntaxOff
+\endinput
