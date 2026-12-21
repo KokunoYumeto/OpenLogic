@@ -14,9 +14,14 @@
 ALLTEXFILES = open-logic-debug.tex open-logic-complete.tex \
 	$(shell grep 'INPUT content/.*/.*\.tex' open-logic-debug.fls | uniq | sed 's/INPUT //g' )
 
-ALLPDFFILES = $(ALLTEXFILES:.tex=.pdf)
+# Optional language suffix for localized builds, e.g. `make LANGID=fr`
+LANGID ?=
+LANGSUFFIX := $(if $(LANGID),-$(LANGID),)
+LATEXMK_JOBOPT := $(if $(LANGID),-jobname=%A$(LANGSUFFIX),)
 
-all: open-logic-debug.pdf open-logic-complete.pdf
+ALLPDFFILES = $(ALLTEXFILES:.tex=$(LANGSUFFIX).pdf)
+
+all: open-logic-debug$(LANGSUFFIX).pdf open-logic-complete$(LANGSUFFIX).pdf
 
 content/open-logic.pdf:
 
@@ -29,14 +34,14 @@ courses: FORCE_MAKE
 
 textbooks: FORCE_MAKE
 	for text in textbooks/* ; do \
-		make -C $$text all index.html;\
+		make -C $$text LANGID=$(LANGID) all index.html;\
 	done
 
 open-logic-config.pdf: open-logic-config.sty
 	grep -e "^%" -e "^$$" open-logic-config.sty | cut --bytes=3-|pandoc -f markdown -M date="`git log --format=format:"%ad %h" --date=short -1 open-logic-config.sty`" -o open-logic-config.pdf
 
-%.pdf : %.tex FORCE_MAKE
-	latexmk -pdf -dvi- -ps- -cd $<
+%$(LANGSUFFIX).pdf : %.tex FORCE_MAKE
+	latexmk -pdf -dvi- -ps- -cd $(LATEXMK_JOBOPT) $<
 
 clean:
 	latexmk -c $(ALLTEXFILES)

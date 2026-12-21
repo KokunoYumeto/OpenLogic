@@ -1,13 +1,17 @@
+LANGID ?=
+LANGSUFFIX := $(if $(LANGID),-$(LANGID),)
+LATEXMK_JOBOPT := $(if $(LANGID),-jobname=%A$(LANGSUFFIX),)
+
 .PHONY: FORCE_MAKE
 
-all: bd-screen.pdf bd-print.pdf bd-print-cover.pdf index.html
+all: bd-screen$(LANGSUFFIX).pdf bd-print$(LANGSUFFIX).pdf bd-print-cover$(LANGSUFFIX).pdf index.html
 
-print: bd-print.pdf
+print: bd-print$(LANGSUFFIX).pdf
 
-%.pdf: %.tex FORCE_MAKE
-	latexmk -dvi- -ps- -pdf $<
+%$(LANGSUFFIX).pdf: %.tex FORCE_MAKE
+	latexmk -dvi- -ps- -pdf $(LATEXMK_JOBOPT) $<
 
-index.html: README.md ../../misc/index-template.html bd-screen.pdf
-	convert bd-screen.pdf[0] bd.png
+index.html: README.md ../../misc/index-template.html bd-screen$(LANGSUFFIX).pdf
+	convert bd-screen$(LANGSUFFIX).pdf[0] bd.png
 	pandoc --template ../../misc/index-template.html -f markdown -t html -o index.html README.md
 

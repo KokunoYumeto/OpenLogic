@@ -180,8 +180,11 @@
 % ``nosection'' to supress sectioning, ``subsection'' to make it a
 % subsection instead of a section, etc..
 
+\RequirePackage[realmainfile]{currfile}
 \def\olfilebase{}
-\edef\olfilename{\jobname.tex}
+% Resolve the real source base name even when compiled with -jobname=*-LANGID
+% (e.g. open-logic-debug-fr or standalone content/<file>-fr.pdf).
+\def\olfilename{\currfilebase}
 
 % test if we're using subfiles.sty > v1.3
 \makeatletter

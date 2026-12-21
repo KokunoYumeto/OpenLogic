@@ -17,6 +17,10 @@
 % \newcommand*{\ollangid}{<langid>}
 % \newcommand*{\ollanguage}{<language>}
 
+% Ensure that open-logic-debug-config.sty is loaded, even when
+% compiling with -jobname=open-logic-debug-LANGID
+\def\oljobname{open-logic-debug}
+
 \usepackage{gitinfo2}
 
 \input{\olpath/sty/open-logic.sty}

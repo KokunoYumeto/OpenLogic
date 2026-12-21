@@ -9,15 +9,19 @@
 # The PDF of the open-logic-config documentation also requires
 # pandoc http://pandoc.org/
 
+LANGID ?=
+LANGSUFFIX := $(if $(LANGID),-$(LANGID),)
+LATEXMK_JOBOPT := $(if $(LANGID),-jobname=%A$(LANGSUFFIX),)
+
 .PHONY : FORCE_MAKE
 
-all: slc-screen.pdf slc-print.pdf slc-print-cover.pdf index.html
+all: slc-screen$(LANGSUFFIX).pdf slc-print$(LANGSUFFIX).pdf slc-print-cover$(LANGSUFFIX).pdf index.html
 
-%.pdf: %.tex FORCE_MAKE
-	latexmk -pdf -dvi- -ps- $<
+%$(LANGSUFFIX).pdf: %.tex FORCE_MAKE
+	latexmk -pdf -dvi- -ps- $(LATEXMK_JOBOPT) $<
 
-index.html: README.md ../../misc/index-template.html slc-screen.pdf
-	convert slc-screen.pdf[0] slc.png
+index.html: README.md ../../misc/index-template.html slc-screen$(LANGSUFFIX).pdf
+	convert slc-screen$(LANGSUFFIX).pdf[0] slc.png
 	pandoc --template ../../misc/index-template.html -f markdown -t html -o index.html README.md
 
 clean:
