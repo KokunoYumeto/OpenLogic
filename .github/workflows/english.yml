@@ -1,0 +1,47 @@
+name: English textbooks from a fresh clone, TeX Live on Linux
+on:
+  push:
+    branches: [test-english-books]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { dir: sets-logic-computation, id: slc, pictures: no }
+          - { dir: sets-logic-computation, id: slc, pictures: yes }
+          - { dir: set-theory, id: settheory, pictures: no }
+          - { dir: incompleteness-computability, id: ic, pictures: no }
+          - { dir: intermediate-logic, id: il, pictures: no }
+          - { dir: boxes-and-diamonds, id: bd, pictures: no }
+          - { dir: sequents-proofs-types, id: spt, pictures: no }
+          - { dir: what-if, id: wi, pictures: no }
+    steps:
+      - name: Get Open Logic, the photographs and the portraits
+        run: |
+          (command -v git && command -v make) || (apt-get update -qq && apt-get install -y -qq git make)
+          git clone -q --depth 1 https://github.com/OpenLogicProject/OpenLogic ol
+          git clone -q --depth 1 https://github.com/OpenLogicProject/photos ol/assets/photos
+          git clone -q --depth 1 https://github.com/OpenLogicProject/portraits ol/assets/portraits
+      - name: The five chapter pictures from the Portuguese repository, and one line in .gitignore
+        if: matrix.pictures == 'yes'
+        run: |
+          git clone -q --depth 1 https://github.com/OpenLogicProject/OpenLogic-pt pt
+          mkdir -p ol/textbooks/sets-logic-computation/illustrations
+          cp pt/textbooks/sets-logic-computation/illustrations/*.png ol/textbooks/sets-logic-computation/illustrations/
+          cd ol && echo "::notice title=without the line::$(git status --porcelain --untracked-files=all textbooks | wc -l) files seen by git"
+          sed -i 's|^\*\.png$|*.png\n!/textbooks/sets-logic-computation/illustrations/*.png|' .gitignore
+          echo "::notice title=with the line::$(git status --porcelain --untracked-files=all textbooks | wc -l) files seen by git"
+      - name: Build the book as its Makefile does
+        shell: bash
+        env: { max_print_line: '10000' }
+        run: |
+          cd ol/textbooks/${{ matrix.dir }}; bad=0
+          one() { s=$(date +%s); latexmk -interaction=nonstopmode -pdf -dvi- -ps- $1.tex > /tmp/out.txt 2>&1; e=$?; f=$1.log
+            r="exit $e, $(grep -o 'Output written.*pages\?' $f | grep -o '[0-9]* pages\?' | tail -1), errors $(grep -c '^!\|^[^ ]*:[0-9]*: ' $f), undefined $(grep -c 'undefined' $f), $(( $(date +%s)-s )) s"
+            echo "::notice title=$1 pictures:${{ matrix.pictures }}::$r"; [ $e = 0 ] || { bad=1; echo "::notice title=$1 first error::$(grep -m1 '^!\|^[^ ]*:[0-9]*: ' $f)"; tail -15 /tmp/out.txt; }; }
+          one ${{ matrix.id }}-screen; one ${{ matrix.id }}-print; one ${{ matrix.id }}-print-cover
+          exit $bad
