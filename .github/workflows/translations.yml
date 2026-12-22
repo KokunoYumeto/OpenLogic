@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [zh, pnb]
+        id: [ar-classical]
     steps:
       - name: Get Open Logic and the translation
         run: |
