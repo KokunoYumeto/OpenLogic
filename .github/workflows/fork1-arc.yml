@@ -1,0 +1,46 @@
+name: fork 1 - ar-classical diagrams on TeX Live
+# ar-classical with babel's graphics layout and the boxed "initial text" of pnb (1c33d006), alone and together: one LuaLaTeX
+# run of Sets, Logic, Computation each, counting luaotfload-harf-plug.lua's assertions. Fork 1, 22 Dec 2026.
+on:
+  push:
+    branches: [test-fork1-arc]
+jobs:
+  arc:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [base, graphics, hbox, both]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tests }
+      - name: Get Open Logic and ar-classical
+        run: |
+          (command -v git && command -v make) || (apt-get update -qq && apt-get install -y -qq git make)
+          git clone -q --depth 1 https://github.com/OpenLogicProject/OpenLogic ol
+          git clone -q --depth 1 https://github.com/OpenLogicProject/photos ol/assets/photos
+          git clone -q --depth 1 https://github.com/OpenLogicProject/portraits ol/assets/portraits
+          cd ol && bash misc/locales get ar-classical && git -C locale/ar-classical log -1 --format='::notice title=commit::%h %s'
+      - name: Variant and one LuaLaTeX run of Sets, Logic, Computation
+        shell: bash
+        env: { max_print_line: '10000' }
+        run: |
+          set +e
+          bash tests/.github/fork1/arc_variant.sh ${{ matrix.variant }} | while IFS= read -r l; do echo "::notice title=variant ${{ matrix.variant }}::$l"; done
+          cd ol/locale/ar-classical/textbooks/sets-logic-computation
+          lualatex --jobname=x -interaction=nonstopmode slc-screen > /tmp/out.txt 2>&1; e=$?
+          a=$(grep -a -c 'assertion failed' /tmp/out.txt); m=$(grep -a -c 'Missing character' x.log); r=$(grep -a -c '^!' /tmp/out.txt)
+          o=$(grep -a 'Output written' /tmp/out.txt | tail -1 | cut -c1-90)
+          echo "::notice title=result ${{ matrix.variant }}::exit $e; assertions $a; TeX errors $r; missing characters $m; $o"
+          grep -a -B4 'assertion failed' /tmp/out.txt | grep -a -o '[a-z-]*\.tex' | sort | uniq -c | tr '\n' ' ' | cut -c1-400 | sed 's/^/::notice title=files ${{ matrix.variant }}::/'
+          cp /tmp/out.txt x.out; exit 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arc-${{ matrix.variant }}
+          path: |
+            ol/locale/ar-classical/textbooks/sets-logic-computation/x.pdf
+            ol/locale/ar-classical/textbooks/sets-logic-computation/x.log
+            ol/locale/ar-classical/textbooks/sets-logic-computation/x.out
+          retention-days: 5
