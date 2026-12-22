@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [zh, pnb, ar-classical, tr]
+        id: [zh, pnb, ar-classical]
     steps:
       - name: Get Open Logic and the translation
         run: |
@@ -24,8 +24,15 @@ jobs:
         env: { max_print_line: '10000' }
         run: |
           set +e; cd ol/locale/${{ matrix.id }}/textbooks/sets-logic-computation
-          latexmk -interaction=nonstopmode -r ../../latexmkrc slc-screen > /tmp/out.txt 2>&1; e=$?
-          f=$(ls -t *.log | head -1); echo "::notice title=exit::$e $(ls *.log | tr '\n' ' ')"
-          grep -a -m4 '^!\|cannot be found\|not found\|Fatal' $f | while read l; do echo "::notice title=log::$l"; done
-          grep -a -m3 'undefined' $f | while read l; do echo "::notice title=undefined::$l"; done
-          tail -12 /tmp/out.txt | tr '\n' '~' | cut -c1-700 | sed 's/^/::notice title=latexmk::/'; echo; tail -60 $f; exit 0
+          say() { cut -c1-330 | while IFS= read -r l; do echo "::notice title=$1::$l"; done; }
+          if [ ${{ matrix.id }} = zh ]; then
+            kpsewhich FandolSong-Regular.otf FandolSong-Bold.otf FandolKai-Regular.otf FandolHei-Regular.otf FandolHei-Bold.otf | tr '\n' ' ' | say files; mkdir -p /tmp/t; cd /tmp/t
+            T() { printf '%s\n' '\documentclass{article}\usepackage[no-math]{fontspec}\usepackage{luatexja-fontspec}' "$2" '\begin{document}中文 \textbf{中文} \textit{中文} \textsf{中文} \texttt{中文}\end{document}' > $1.tex; lualatex -interaction=nonstopmode $1 > $1.out 2>&1; echo "$1 exit $? missing $(grep -c 'Missing character' $1.log) $(grep -a -m2 'cannot be found\|^!' $1.log | tr '\n' ' ')" | say test; }
+            T now '\setmainjfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]'
+            T ext '\setmainjfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold,ItalicFont=FandolKai-Regular]'
+            T iff '\IfFontExistsTF{Noto Serif CJK SC}{}{\setmainjfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}'
+            T name '\setmainjfont{FandolSong}[BoldFont={FandolSong Bold},ItalicFont=FandolKai]'
+          else
+            latexmk -interaction=nonstopmode -r ../../latexmkrc slc-screen > /tmp/out.txt 2>&1; f=$(ls -t *.log | head -1)
+            grep -a -n -A3 '^! \|^[^ ()]*:[0-9][0-9]*: \|LuaTeX error\|^error' $f | grep -v 'Info\|Warning' | head -9 | say err
+            grep -a -n -i 'error' /tmp/out.txt | grep -v -i 'file-line\|infwarerr\|errors, so\|error summary' | head -5 | say out; fi; exit 0
