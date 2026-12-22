@@ -1,0 +1,66 @@
+name: fork 1 - zh and pnb on TeX Live
+# The Chinese translation with its bundled fonts (branch test-texlive-fonts of open-logic-zh-hans-cn) and the Punjabi
+# translation (main, with the boxed "initial text" of the state diagrams), each built on TeX Live: the complete text and
+# the screen versions of the seven textbooks, with the commands of our release builds. Fork 1, 22 Dec 2026.
+on:
+  push:
+    branches: [test-fork1-texlive]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [zh, pnb]
+        book: [complete, slc, ic, bd, spt, settheory, wi, il]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tests }
+      - name: Get Open Logic and the translation
+        shell: bash
+        run: |
+          (command -v git && command -v make && command -v pdffonts) || (apt-get update -qq && apt-get install -y -qq git make poppler-utils)
+          git clone -q --depth 1 https://github.com/OpenLogicProject/OpenLogic ol
+          git clone -q --depth 1 https://github.com/OpenLogicProject/photos ol/assets/photos
+          git clone -q --depth 1 https://github.com/OpenLogicProject/portraits ol/assets/portraits
+          (cd ol && bash misc/locales get ${{ matrix.lang }})
+          if [ ${{ matrix.lang }} = zh ]; then git -C ol/locale/zh fetch -q --depth 1 origin test-texlive-fonts && git -C ol/locale/zh checkout -q FETCH_HEAD; fi
+          echo "::notice title=versions ${{ matrix.lang }} ${{ matrix.book }}::$(git -C ol/locale/${{ matrix.lang }} log -1 --format='%h %s' | cut -c1-70); OpenLogic $(git -C ol log -1 --format=%h); $(lualatex --version | head -1); babel $(kpsewhich babel.sty | xargs grep -m1 -o 'ProvidesPackage{babel}\[[^]]*\]')"
+      - name: Build
+        shell: bash
+        env: { max_print_line: '10000' }
+        run: |
+          set +e
+          L=${{ matrix.lang }}; B=${{ matrix.book }}; T=ol/locale/$L/textbooks
+          case $B in
+            complete) D=ol/locale/$L; J=open-logic-complete; R= ;;
+            slc) D=$T/sets-logic-computation; J=slc-screen; R="-r ../../latexmkrc" ;;
+            ic) D=$T/incompleteness-computability; J=ic-screen; R="-r ../../latexmkrc" ;;
+            bd) D=$T/boxes-and-diamonds; J=bd-screen; R="-r ../../latexmkrc" ;;
+            spt) D=$T/sequents-proofs-types; J=spt-screen; R="-r ../../latexmkrc" ;;
+            settheory) D=$T/set-theory; J=settheory-screen; R="-r ../../latexmkrc" ;;
+            wi) D=$T/what-if; J=wi-screen; R="-r ../../latexmkrc" ;;
+            il) D=$T/intermediate-logic; J=il-screen; R="-r ../../latexmkrc" ;;
+          esac
+          cd $D; s=$(date +%s)
+          timeout 17000 latexmk $R -interaction=nonstopmode -halt-on-error -file-line-error $J.tex > out.txt 2>&1; e=$?
+          P=$J-$L.pdf; G=$J-$L.log
+          pages=$(pdfinfo $P 2>/dev/null | awk '/^Pages/{print $2}')
+          m=$(grep -a -c 'Missing character' $G); u=$(grep -a -c 'Reference .* undefined\|Citation .* undefined' $G)
+          a=$(grep -a -c 'assertion failed' out.txt); err=$(grep -a -m1 -E '^.{0,200}:[0-9]+: ' $G | cut -c1-200)
+          echo "::notice title=result $L $B::exit $e; $(( $(date +%s)-s ))s; pages $pages; missing characters $m; undefined $u; assertions $a; first file-line message: $err"
+          grep -a 'Missing character' $G | sed 's/.*There is no //' | sort | uniq -c | sort -rn | head -20 | tr '\n' ' ' | cut -c1-900 | sed "s/^/::notice title=missing $L $B::/"
+          pdffonts $P 2>/dev/null | awk 'NR>2{print $1}' | sed 's/^[A-Z]\{6\}+//' | sort | uniq -c | sort -rn | tr '\n' ' ' | cut -c1-900 | sed "s/^/::notice title=fonts $L $B::/"
+          [ $e = 0 ] || tail -40 $G | grep -a -v '^ *$' | tail -25 | tr '\n' '|' | cut -c1-1500 | sed "s/^/::notice title=log tail $L $B::/"
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.lang }}-${{ matrix.book }}
+          path: |
+            ol/locale/${{ matrix.lang }}/**/*-${{ matrix.lang }}.pdf
+            ol/locale/${{ matrix.lang }}/**/*-${{ matrix.lang }}.log
+            ol/locale/${{ matrix.lang }}/**/out.txt
+          retention-days: 5
