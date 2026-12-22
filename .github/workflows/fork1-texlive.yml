@@ -1,7 +1,8 @@
 name: fork 1 - zh and pnb on TeX Live
-# The Chinese translation with its bundled fonts (branch test-texlive-fonts of open-logic-zh-hans-cn) and the Punjabi
-# translation (main, with the boxed "initial text" of the state diagrams), each built on TeX Live: the complete text and
-# the screen versions of the seven textbooks, with the commands of our release builds. Fork 1, 22 Dec 2026.
+# Built on TeX Live with the commands of our release builds: the complete text and the screen versions of the seven
+# textbooks. Run 1 (51144901410): zh with its bundled fonts, pnb with the boxed "initial text". Run 2: zh with the filter
+# against spaces between Chinese characters (branch test-cjk-space of open-logic-zh-hans-cn), and its unit test.
+# Fork 1, 22 Dec 2026.
 on:
   push:
     branches: [test-fork1-texlive]
@@ -13,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lang: [zh, pnb]
+        lang: [zh]
         book: [complete, slc, ic, bd, spt, settheory, wi, il]
     steps:
       - uses: actions/checkout@v4
@@ -26,8 +27,18 @@ jobs:
           git clone -q --depth 1 https://github.com/OpenLogicProject/photos ol/assets/photos
           git clone -q --depth 1 https://github.com/OpenLogicProject/portraits ol/assets/portraits
           (cd ol && bash misc/locales get ${{ matrix.lang }})
-          if [ ${{ matrix.lang }} = zh ]; then git -C ol/locale/zh fetch -q --depth 1 origin test-texlive-fonts && git -C ol/locale/zh checkout -q FETCH_HEAD; fi
+          if [ ${{ matrix.lang }} = zh ]; then git -C ol/locale/zh fetch -q --depth 1 origin test-cjk-space && git -C ol/locale/zh checkout -q FETCH_HEAD; fi
           echo "::notice title=versions ${{ matrix.lang }} ${{ matrix.book }}::$(git -C ol/locale/${{ matrix.lang }} log -1 --format='%h %s' | cut -c1-70); OpenLogic $(git -C ol log -1 --format=%h); $(lualatex --version | head -1); babel $(kpsewhich babel.sty | xargs grep -m1 -o 'ProvidesPackage{babel}\[[^]]*\]')"
+      - name: Unit test of the space filter
+        if: matrix.book == 'complete'
+        shell: bash
+        run: |
+          set +e
+          cd tests/.github/fork1/zhspace
+          printf '%s\n' "\\def\\FONTPATH{$GITHUB_WORKSPACE/ol/locale/zh/fonts/}\\def\\LUAFILE{$GITHUB_WORKSPACE/ol/locale/zh/open-logic-cjk-space.lua}\\def\\SHOWFILE{space_show.lua}" '\input{space_test}' > space_run.tex
+          lualatex -interaction=nonstopmode space_run.tex > /dev/null 2>&1; e=$?
+          echo "::notice title=unit test exit::$e $(grep -a -m1 '^!' space_run.log)"
+          i=0; while IFS= read -r l; do i=$((i+1)); echo "::notice title=unit $i::$l"; done < space_run.nodes.txt
       - name: Build
         shell: bash
         env: { max_print_line: '10000' }

@@ -1,0 +1,29 @@
+% Unit test of locale/zh/open-logic-cjk-space.lua (fork 1, 22 Dec 2026): sets nine lines with the Chinese fonts of the
+% translation and writes each paragraph's node list, as seen right after the filter, to <jobname>.nodes.txt
+\documentclass{article}
+\usepackage[no-math]{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\usepackage{luatexja-fontspec}
+\setmainjfont{OLPSerifCJKsc-Regular.otf}[Path=\FONTPATH,BoldFont=OLPSerifCJKsc-Bold.otf]
+\usepackage{hyperref}
+\newcommand\term[1]{#1}
+\AtBeginDocument{\directlua{dofile("\LUAFILE")}\directlua{dofile("\SHOWFILE")}}
+\begin{document}
+\section{测试}\label{a}
+一、的每个 \term{成员} 也都是集合。
+
+二、完成 \hyperref[a]{定理 6.9} 的证明。
+
+三、由 \emph{强} 的结论，以及 \textbf{粗体} 的例子。
+
+四、这里把模型限制到该\term{公式}
+为真的世界。
+
+五、虽然~\hyperref[a]{图 3.1} 中的模型。
+
+六、比“杯子　笔筒　桌子”这一无意义的字串。
+
+七、在 20 世纪 30 年代，Łukasiewicz 逻辑（infinite-valued Łukasiewicz logic） 由下列矩阵定义。
+
+八、设 $x$ 为集合，则 \term{c.e.} 的集合。
+\end{document}
