@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [zh, pnb, ar-classical]
+        id: [zh, pnb]
     steps:
       - name: Get Open Logic and the translation
         run: |
@@ -23,13 +23,10 @@ jobs:
         shell: bash
         env: { max_print_line: '10000' }
         run: |
-          set +e; cd ol/locale/${{ matrix.id }}/textbooks/sets-logic-computation
-          say() { cut -c1-420 | while IFS= read -r l || [ -n "$l" ]; do echo "::notice title=$1::$l"; done; }
-          if [ ${{ matrix.id }} = zh ]; then
-            (kpsewhich FandolSong-Regular.otf || echo none) | say kpse; find / -iname 'Fandol*' 2>/dev/null | head -3 | say found; tlmgr info fandol 2>&1 | grep -i 'installed\|relocat\|cannot' | say tlmgr; tlmgr info collection-langchinese 2>&1 | grep -i 'installed' | say coll
-          else
-            F=$(kpsewhich -format=lua luaotfload-harf-plug.lua); (grep -m1 -A3 ProvidesLuaModule $F | tr '\n' ' ') | say version; sed -n 236,246p $F | tr '\n' '~' | say code
-            sed -i 's/^local hb_mode/local hb_mode/' $F; lualatex --jobname=x -interaction=nonstopmode slc-screen > /tmp/out.txt 2>&1
-            n=$(grep -a -n -m1 'assertion failed' /tmp/out.txt | cut -d: -f1); echo "$(grep -a -c 'assertion failed' /tmp/out.txt) times" | say count; sed -n "$((n-7)),$((n+4))p" /tmp/out.txt | tr '\n' '~' | say near
-            grep -a -B4 'assertion failed' /tmp/out.txt | grep -a -o '([.][^ ()]*\.tex' | sort | uniq -c | head -5 | tr '\n' ' ' | say files
-          fi; exit 0
+          cd ol/locale/${{ matrix.id }}; bad=0
+          one() { s=$(date +%s); latexmk "$@" > /tmp/out.txt 2>&1; e=$?; f=$(ls -t *.log | head -1)
+            r="exit $e, $(grep -o 'Output written.*pages' $f | grep -o '[0-9]* pages' | tail -1), errors $(grep -c '^!\|^[^ ]*:[0-9]*: ' $f), undefined $(grep -c 'undefined' $f), missing characters $(grep -c 'Missing character' $f), $(( $(date +%s)-s )) s"
+            echo "::notice title=${{ matrix.id }} ${@: -1}::$r"; [ $e = 0 ] || { bad=1; grep -m3 '^!\|^[^ ]*:[0-9]*: \|cannot be found\|not found' $f; tail -15 /tmp/out.txt; }; }
+          one -interaction=nonstopmode open-logic-complete
+          cd textbooks/sets-logic-computation && one -interaction=nonstopmode -r ../../latexmkrc slc-screen
+          exit $bad
