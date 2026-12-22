@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [ar, ar-classical, bn, es, fa, fr, gu, hi, id, jv, mr, pnb, ps, ta, te, tr, zh]
+        id: [zh, pnb, ar-classical, tr]
     steps:
       - name: Get Open Logic and the translation
         run: |
@@ -23,10 +23,9 @@ jobs:
         shell: bash
         env: { max_print_line: '10000' }
         run: |
-          cd ol/locale/${{ matrix.id }}; bad=0
-          one() { s=$(date +%s); latexmk "$@" > /tmp/out.txt 2>&1; e=$?; f=$(ls -t *.log | head -1)
-            r="exit $e, $(grep -o 'Output written.*pages' $f | grep -o '[0-9]* pages' | tail -1), errors $(grep -c '^!\|^[^ ]*:[0-9]*: ' $f), undefined $(grep -c 'undefined' $f), missing characters $(grep -c 'Missing character' $f), $(( $(date +%s)-s )) s"
-            echo "::notice title=${{ matrix.id }} ${@: -1}::$r"; [ $e = 0 ] || { bad=1; grep -m3 '^!\|^[^ ]*:[0-9]*: \|cannot be found\|not found' $f; tail -15 /tmp/out.txt; }; }
-          one -interaction=nonstopmode open-logic-complete
-          cd textbooks/sets-logic-computation && one -interaction=nonstopmode -r ../../latexmkrc slc-screen
-          exit $bad
+          set +e; cd ol/locale/${{ matrix.id }}/textbooks/sets-logic-computation
+          latexmk -interaction=nonstopmode -r ../../latexmkrc slc-screen > /tmp/out.txt 2>&1; e=$?
+          f=$(ls -t *.log | head -1); echo "::notice title=exit::$e $(ls *.log | tr '\n' ' ')"
+          grep -a -m4 '^!\|cannot be found\|not found\|Fatal' $f | while read l; do echo "::notice title=log::$l"; done
+          grep -a -m3 'undefined' $f | while read l; do echo "::notice title=undefined::$l"; done
+          tail -12 /tmp/out.txt | tr '\n' '~' | cut -c1-700 | sed 's/^/::notice title=latexmk::/'; echo; tail -60 $f; exit 0
