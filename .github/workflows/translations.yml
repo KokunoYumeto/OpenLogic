@@ -6,27 +6,34 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container: texlive/texlive:latest
-    timeout-minutes: 300
+    timeout-minutes: 350
     strategy:
       fail-fast: false
+      max-parallel: 16
       matrix:
-        id: [ar-classical]
+        id: [fr, ar, ar-classical, fa, gu, mr, nl, nl-gewoon, hi-bolchal, ur, bn, jv, es, id, tr, zh, hi, te, ta, ps, pnb]
     steps:
-      - name: Get Open Logic and the translation
+      - name: Get Open Logic and the translation, as misc/locales does
         run: |
-          (command -v git && command -v make) || (apt-get update -qq && apt-get install -y -qq git make)
+          apt-get update -qq && apt-get install -y -qq git make pandoc imagemagick ghostscript poppler-utils perl > /dev/null
+          sed -i 's/rights="none" pattern="PDF"/rights="read|write" pattern="PDF"/' /etc/ImageMagick-*/policy.xml || true
+          command -v convert || ln -s $(command -v magick) /usr/local/bin/convert
           git clone -q --depth 1 https://github.com/OpenLogicProject/OpenLogic ol
           git clone -q --depth 1 https://github.com/OpenLogicProject/photos ol/assets/photos
           git clone -q --depth 1 https://github.com/OpenLogicProject/portraits ol/assets/portraits
-          cd ol && bash misc/locales get ${{ matrix.id }}
-      - name: Build the complete text and Sets, Logic, Computation
+          cd ol && G=https://github.com/KokunoYumeto
+          printf 'nl\t%s/OpenLogic-nl\tnl\tDutch\nnl-gewoon\t%s/OpenLogic-nl\tmain\tDutch (everyday)\nhi-bolchal\t%s/OpenLogic-hi-bolchal\tmain\tHindi (everyday)\nur\t%s/OpenLogic-ur\tmain\tUrdu\n' $G $G $G $G >> locale/repositories.tsv
+          git log -1 --format='Open Logic %h'; bash misc/locales get ${{ matrix.id }} && git -C locale/${{ matrix.id }} log -1 --format='${{ matrix.id }} %h %ci'
+      - name: Build it, as misc/locales does
         shell: bash
         env: { max_print_line: '10000' }
         run: |
-          cd ol/locale/${{ matrix.id }}; bad=0
-          one() { s=$(date +%s); latexmk "$@" > /tmp/out.txt 2>&1; e=$?; f=$(ls -t *.log | head -1)
-            r="exit $e, $(grep -o 'Output written.*pages' $f | grep -o '[0-9]* pages' | tail -1), errors $(grep -c '^!\|^[^ ]*:[0-9]*: ' $f), undefined $(grep -c 'undefined' $f), missing characters $(grep -c 'Missing character' $f), $(( $(date +%s)-s )) s"
-            echo "::notice title=${{ matrix.id }} ${@: -1}::$r"; [ $e = 0 ] || { bad=1; grep -m3 '^!\|^[^ ]*:[0-9]*: \|cannot be found\|not found' $f; tail -15 /tmp/out.txt; }; }
-          one -interaction=nonstopmode open-logic-complete
-          cd textbooks/sets-logic-computation && one -interaction=nonstopmode -r ../../latexmkrc slc-screen
-          exit $bad
+          cd ol; s=$(date +%s); bash misc/locales build ${{ matrix.id }} > /tmp/build.txt 2>&1; e=$?; id=${{ matrix.id }}; cd locale/$id; bad=0
+          line() { f=$1; l=${f%.pdf}.log; [ -f $f ] || { echo "::error title=$id::no $f"; bad=1; return; }
+            echo "$f: $(pdfinfo $f | awk '/^Pages/{print $2}') pages, errors $(grep -a -c '^!\|^[^ ]*\.\(tex\|sty\|bib\):[0-9]*: ' $l), undefined $(grep -a -c 'Reference .* undefined\|Citation .* undefined' $l), missing characters $(grep -a -c 'Missing character' $l)"; }
+          { line open-logic-complete-$id.pdf; line open-logic-debug-$id.pdf
+          for x in sets-logic-computation:slc incompleteness-computability:ic boxes-and-diamonds:bd set-theory:settheory intermediate-logic:il what-if:wi sequents-proofs-types:spt; do for k in screen print print-cover; do line textbooks/${x%%:*}/${x##*:}-$k-$id.pdf; done; [ -s textbooks/${x%%:*}/index.html ] || { echo "::error title=$id::no index.html of ${x##*:}"; bad=1; }; done
+          [ -s index.html ] || { echo "::error title=$id::no index.html"; bad=1; }; } | tee /tmp/lines.txt
+          grep -q '::error' /tmp/lines.txt && bad=1
+          echo "::notice title=$id::exit $e, $(( ($(date +%s)-s)/60 )) min, PDFs $(grep -c ' pages, ' /tmp/lines.txt) of 23, with errors $(grep ' pages, ' /tmp/lines.txt | grep -v 'errors 0' | wc -l), with undefined $(grep ' pages, ' /tmp/lines.txt | grep -v 'undefined 0' | wc -l), with missing characters $(grep ' pages, ' /tmp/lines.txt | grep -v 'characters 0' | wc -l); $(head -1 /tmp/lines.txt)"
+          grep -a 'errors$\|Error [0-9]\|\*\*\*' /tmp/build.txt | sort | uniq -c | head -20; [ $bad = 0 ] || tail -40 /tmp/build.txt; exit $bad
