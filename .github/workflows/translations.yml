@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       max-parallel: 16
       matrix:
-        id: [hi-bolchal, ur, ar, fa]
+        id: [ur, ar, fa]
     steps:
       - name: Get Open Logic and the translation, as misc/locales does
         run: |
