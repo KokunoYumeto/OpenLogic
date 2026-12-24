@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       max-parallel: 16
       matrix:
-        id: [pa, uk]
+        id: [ar, ar-classical, fa, ur]
     steps:
       - name: Get Open Logic and the translation, as misc/locales does
         run: |
@@ -38,3 +38,19 @@ jobs:
           grep -q '::error' /tmp/lines.txt && bad=1
           echo "::notice title=$id::exit $e, $(( ($(date +%s)-s)/60 )) min, PDFs $(grep -c ' pages, ' /tmp/lines.txt) of 23, with errors $(grep ' pages, ' /tmp/lines.txt | grep -v 'errors 0' | wc -l), with undefined $(grep ' pages, ' /tmp/lines.txt | grep -v 'undefined 0' | wc -l), with missing characters $(grep ' pages, ' /tmp/lines.txt | grep -v 'characters 0' | wc -l); $(head -1 /tmp/lines.txt)"
           grep -a 'errors$\|Error [0-9]\|\*\*\*' /tmp/build.txt | sort | uniq -c | head -20; [ $bad = 0 ] || tail -40 /tmp/build.txt; exit $bad
+      - name: Nothing stands outside the page
+        if: always()
+        shell: bash
+        run: |
+          apt-get install -y -qq python3-pip > /dev/null; pip install -q --break-system-packages pymupdf
+          cd ol/locale/${{ matrix.id }}; cat > /tmp/off.py <<'PY'
+          import fitz,sys,glob
+          bad=0; n=0; turned=[]
+          for f in sorted(glob.glob('open-logic-complete-*.pdf')+glob.glob('textbooks/*/*-screen-*.pdf')+glob.glob('textbooks/*/*-print*-*.pdf')):
+              d=fitz.open(f); n+=1
+              for i,p in enumerate(d):
+                  c=p.cropbox; w=[x for x in p.get_text('words',clip=fitz.INFINITE_RECT(),flags=0) if x[0]<c.x0-2 or x[2]>c.x1+2 or x[1]<c.y0-2 or x[3]>c.y1+2]
+                  if w: bad+=1; print(f,'page',i+1,len(w),'words outside')
+          print('::notice title=${{ matrix.id }} page check::',n,'PDFs,',bad,'pages with words outside the page')
+          PY
+          python3 /tmp/off.py
