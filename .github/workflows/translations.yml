@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       max-parallel: 16
       matrix:
-        id: [ar, ar-classical, fa, ur]
+        id: [ar, ar-classical, bn, es, fa, fr, gu, hi, hi-bolchal, id, jv, mr, nl, nl-gewoon, pa, pnb, ps, ta, te, tr, uk, ur, zh]
     steps:
       - name: Get Open Logic and the translation, as misc/locales does
         run: |
@@ -22,8 +22,6 @@ jobs:
           git clone -q --depth 1 https://github.com/OpenLogicProject/photos ol/assets/photos
           git clone -q --depth 1 https://github.com/OpenLogicProject/portraits ol/assets/portraits
           cd ol && G=https://github.com/KokunoYumeto
-          # the two newest editions are not in the table yet: their lines as they are proposed
-          printf 'pa\thttps://github.com/KokunoYumeto/OpenLogic-pa-Guru-IN\tmain\tPunjabi (Gurmukhi)\nuk\thttps://github.com/KokunoYumeto/OpenLogic-uk\tmain\tUkrainian\n' >> locale/repositories.tsv
           git log -1 --format='Open Logic %h'; bash misc/locales get ${{ matrix.id }} && git -C locale/${{ matrix.id }} log -1 --format='${{ matrix.id }} %h %ci'
       - name: Build it, as misc/locales does
         shell: bash
