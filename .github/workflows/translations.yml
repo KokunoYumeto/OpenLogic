@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       max-parallel: 16
       matrix:
-        id: [ar, bn, es, fa, gu, hi, id, jv, mr, nl, nl-gewoon, tr, uk]
+        id: [hi-bolchal, ta, te, ur]
         # all: ar, ar-classical, bn, es, fa, fr, gu, hi, hi-bolchal, id, jv, mr, nl, nl-gewoon, pa, pnb, ps, ta, te, tr, uk, ur, zh
     env:
       OLREF: master   # the state of Open Logic to build with: master, or the tag of a release
