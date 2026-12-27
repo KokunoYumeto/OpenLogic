@@ -11,18 +11,26 @@ jobs:
       fail-fast: false
       max-parallel: 16
       matrix:
-        id: [ar, ar-classical, bn, es, fa, fr, gu, hi, hi-bolchal, id, jv, mr, nl, nl-gewoon, pa, pnb, ps, ta, te, tr, uk, ur, zh]
+        id: [tr]
+        # all: ar, ar-classical, bn, es, fa, fr, gu, hi, hi-bolchal, id, jv, mr, nl, nl-gewoon, pa, pnb, ps, ta, te, tr, uk, ur, zh
+    env:
+      OLREF: master   # the state of Open Logic to build with: master, or the tag of a release
     steps:
       - name: Get Open Logic and the translation, as misc/locales does
         run: |
           apt-get update -qq && apt-get install -y -qq git make pandoc imagemagick ghostscript poppler-utils perl > /dev/null
           sed -i 's/rights="none" pattern="PDF"/rights="read|write" pattern="PDF"/' /etc/ImageMagick-*/policy.xml || true
           command -v convert || ln -s $(command -v magick) /usr/local/bin/convert
-          git clone -q --depth 1 https://github.com/OpenLogicProject/OpenLogic ol
+          git clone -q --depth 1 --branch $OLREF https://github.com/OpenLogicProject/OpenLogic ol
           git clone -q --depth 1 https://github.com/OpenLogicProject/photos ol/assets/photos
           git clone -q --depth 1 https://github.com/OpenLogicProject/portraits ol/assets/portraits
           cd ol && G=https://github.com/KokunoYumeto
           git log -1 --format='Open Logic %h'; bash misc/locales get ${{ matrix.id }} && git -C locale/${{ matrix.id }} log -1 --format='${{ matrix.id }} %h %ci'
+      - name: The version line that the PDFs print (gitinfo2)
+        shell: bash
+        run: |
+          cd ol/locale/${{ matrix.id }}; H=$(git rev-parse HEAD); D=$(git log -1 --format=%cs); B=$(git branch --show-current)
+          printf '\\usepackage[%%%%\n    shash={%s},\n    lhash={%s},\n    authname={KokunoYumeto},\n    authemail={noreply},\n    authsdate={%s},\n    authidate={%s},\n    commname={KokunoYumeto},\n    commemail={noreply},\n    commsdate={%s},\n    commidate={%s},\n    refnames={ (HEAD -> %s)},\n    firsttagdescribe={},\n    reltag={}\n]{gitexinfo}\n' "${H:0:9}" "$H" "$D" "$D" "$D" "$D" "$B" > .git/gitHeadInfo.gin; cat .git/gitHeadInfo.gin
       - name: Build it, as misc/locales does
         shell: bash
         env: { max_print_line: '10000' }
@@ -52,3 +60,19 @@ jobs:
           print('::notice title=${{ matrix.id }} page check::',n,'PDFs,',bad,'pages with words outside the page')
           PY
           python3 /tmp/off.py
+      - name: The files of a release (the extra versions of ar and pnb too)
+        shell: bash
+        env: { max_print_line: '10000' }
+        run: |
+          id=${{ matrix.id }}; cd ol/locale/$id; mkdir -p /tmp/out
+          for t in $(ls *-machrek.tex *-naskh.tex textbooks/*/*-machrek.tex textbooks/*/*-naskh.tex 2>/dev/null); do latexmk -r latexmkrc -cd $t > /tmp/extra.txt 2>&1 || { echo "::error title=$id::$t"; tail -20 /tmp/extra.txt; }; done
+          cp open-logic-complete*-$id.pdf /tmp/out/; for b in slc ic bd settheory il wi spt; do cp textbooks/*/$b-screen*-$id.pdf textbooks/*/$b-print*-$id.pdf /tmp/out/; pdftoppm -f 1 -l 1 -r 90 -singlefile -png textbooks/*/$b-screen-$id.pdf /tmp/out/$b-$id; done
+          { git rev-parse HEAD; git -C ../.. rev-parse HEAD; } > /tmp/out/COMMITS.txt; cp /tmp/lines.txt /tmp/out/; ls -la /tmp/out
+          echo "::notice title=$id files::$(ls /tmp/out/*.pdf | wc -l) PDFs, $(ls /tmp/out/*.png | wc -l) covers, $(du -sm /tmp/out | cut -f1) MB"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-${{ matrix.id }}
+          path: /tmp/out
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
