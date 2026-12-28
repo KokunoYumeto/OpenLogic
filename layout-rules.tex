@@ -1,0 +1,269 @@
+% Layout rules for the Open Logic Text, its textbooks and its translations.
+% A proposal of 28 December 2026: neither the original nor any translation uses this file.
+% The rules come from the page check of the French edition with the protocol of Pedro Sá de Lima. Parts 2 and 3 repeat
+% Pedro's pull requests #506, #507, #510 and #519 (OpenLogicProject/OpenLogic); what repeats one of them is used only as long as the
+% style files do not have it. To try the rules, put this file at the end of open-logic-config.sty.
+% Tried with the English slc, ic, il and the complete text of revision b7816c38, and in test builds of the translations kept
+% by KokunoYumeto. Written by Claude Opus 5.6 (Anthropic) at effort max for KokunoYumeto. CC0.
+\edef\OLPloclayrestoreat{\catcode`\noexpand\@=\the\catcode`\@\relax}\makeatletter
+\ifdefined\OLP@locfitbox\else\newsavebox{\OLP@locfitbox}\newlength{\OLP@locfitwd}\fi
+% 1. Links (pdfTeX, XeTeX): a link that runs from one page to the next also covers the foot of the one page and the head
+% of the next. So the name in a cross-reference ("Definition 3.4") is not hyphenated, the entries of the bibliography of
+% the complete text and the photo credits are not broken across pages, and the number of the commit is not hyphenated.
+% (On LuaTeX the books set from right to left close every link at the end of its line instead.)
+\ifdefined\directlua\else
+  \newlanguage\OLP@locnohyphlang
+  \AddToHook{begindocument/before}{\zcsetup{namefont=\language\OLP@locnohyphlang}}
+  \AddToHook{env/thebibliography/begin}{\interlinepenalty=10000\relax}
+  \AtBeginDocument{\addtocontents{pcr}{\protect\interlinepenalty=10000\protect\relax}}
+  \AtBeginDocument{\ifdefined\gitAbbrevHash\edef\gitAbbrevHash{\noexpand\mbox{\gitAbbrevHash}}\fi}
+\fi
+% 2. Portraits of the biographies (wrapfig): one may be taller than the text beside it. The further reading, the next
+% portrait and the next section start below it and not across it, and no lines are kept narrow where no portrait stands.
+\newcommand*{\OLP@locwfclear}{\par
+  \ifnum\c@WF@wrappedlines>\@ne
+    \vspace{\dimexpr\numexpr\c@WF@wrappedlines-\@ne\relax\baselineskip\relax}%
+  \fi
+  \WFclear}
+\AddToHook{env/reading/begin}{\OLP@locwfclear}
+\AddToHook{cmd/section/before}{\ifnum\c@WF@wrappedlines>\z@\OLP@locwfclear\else\ifvoid\WF@box\else\OLP@locwfclear\fi\fi}
+\AddToHook{begindocument/before}{\expandafter\pretocmd\csname\string\olphoto\endcsname{\OLP@locwfclear}{}%
+  {\PackageWarning{OpenLogic}{photos: the space below a portrait is left as it is}}}
+% A portrait that comes directly after a heading: wrapfig allows a page break between them, and forces one when the page is
+% nearly full. The heading moves with the text instead.
+\newcommand*{\OLP@locwfmove}{%
+  \begingroup
+    \dimen@\pagegoal \advance\dimen@-\pagetotal
+    \advance\dimen@\pageshrink \advance\dimen@ 2\baselineskip
+    \vskip\dimen@ \hbox{}\vskip-\dimen@ \penalty\@M
+  \endgroup}
+\newcommand*{\OLP@locwfbreak}{\if@nobreak\OLP@locwfmove\else\pagebreak\fi}
+\AddToHook{begindocument/before}{\ifdefined\WF@putfigmaybe
+  \patchcmd{\WF@putfigmaybe}{\penalty\interlinepenalty}{\penalty\if@nobreak\@M\else\interlinepenalty\fi}{%
+    \patchcmd{\WF@putfigmaybe}{\pagebreak}{\OLP@locwfbreak}{%
+      \patchcmd{\WF@putfigmaybe}{\pagebreak}{\OLP@locwfbreak}{}{}}{}}%
+  {\PackageWarning{OpenLogic}{photos: the heading above a portrait is left as it is}}\fi}
+% A table or figure placed in the text keeps the space of the class above and below it (OpenLogicProject/OpenLogic#510, by
+% Pedro Sá de Lima). The original sets \intextsep to 0pt for the portraits; the head of a table then touched the text.
+\AddToHook{begindocument/before}{\ifdefined\olintextsep\else
+    \newlength{\olintextsep}\setlength{\olintextsep}{\floatsep}%
+    \edef\OLP@loctmp{\noexpand\in@{\string\intextsep}{\meaning\@addtocurcol}}\OLP@loctmp
+    \ifin@\let\ol@addtocurcol\@addtocurcol \def\@addtocurcol{\intextsep\olintextsep \ol@addtocurcol}\fi
+  \fi}
+% 3. No heading alone at the foot of a page. These are corrections proposed to the Open Logic Project; each is used only
+% as long as its style files do not have it.
+% A statement after a heading (OpenLogicProject/OpenLogic#507): no page break at the entry for the list of statements.
+\ExplSyntaxOn
+\cs_new_protected:Npn \OLP@locheadstatement
+  {
+    \cs_if_exist:NF \__ol_keythms_addcontentsdata_expected:nnnn
+      {
+        \cs_if_exist:NT \__keythms_thm_addcontentsdata:nnnn
+          {
+            \cs_new_eq:NN \__olploc_addcontentsdata:nnnn \__keythms_thm_addcontentsdata:nnnn
+            \cs_gset_protected:Npn \__keythms_thm_addcontentsdata:nnnn ##1##2##3##4
+              { \__olploc_addcontentsdata:nnnn {##1} {##2} {##3} {##4} \if@nobreak \ifvmode \nobreak \fi \fi }
+          }
+      }
+  }
+\ExplSyntaxOff
+% A coloured frame after a heading in the textbooks (OpenLogicProject/OpenLogic#506, by Pedro Sá de Lima): tcolorbox
+% decides with an exact measure whether the frame fits below the heading, begins there, or moves to the next page with the
+% heading. Where tcolorbox does not have the code that this replaces, a block of rules is not broken after a heading.
+\newif\ifOLP@loctcb@firstpart
+\def\OLP@loctcb@handle@nobreak{%
+  \tcb@enlbreak@init
+  \tcb@breakat@init
+  \ifvmode\nobreak\fi
+  \tcb@comp@h@page
+  \ifdim\pagegoal<\maxdimen
+    \tcbdimto\tcb@h@page{\tcb@h@page-\parskip-\lineskip}%
+  \fi
+  \tcb@comp@h@total@standalone
+  \tcb@check@for@final@box
+  \iftcb@final@box
+  \else
+    \@tempdimb\dimexpr\tcb@h@upper-\tcb@h@total+\tcb@h@page\relax
+    \ifdim\@tempdimb>\z@
+      \begingroup
+        \vfuzz\maxdimen \vbadness\@M
+        \setbox\z@\vbox to\dimexpr\@tempdimb-\dp\tcb@upperbox\relax{%
+          \unvcopy\tcb@upperbox}%
+        \ifnum\badness<101 \aftergroup\tcb@final@boxtrue \fi
+      \endgroup
+    \fi
+    \iftcb@final@box
+      \tcb@setbox@upper{\@tempdimb}{\tcb@upperbox}%
+      \tcb@comp@h@total@standalone
+    \fi
+  \fi
+  \iftcb@final@box
+    \ifdim\tcb@h@total>\dimexpr\tcb@h@page-\lineskip\relax
+      \ifvmode \prevdepth-\@m\p@ \fi
+    \fi
+  \else
+    \OLP@loctcb@firstpartfalse
+    \@tempdima\dimexpr\tcb@h@page-\tcb@h@padding-\tcb@h@padtitle\relax
+    \ifdim\@tempdima>\z@
+      \begingroup
+        \vfuzz\maxdimen \vbadness\@M \splittopskip\z@ \splitmaxdepth\z@
+        \setbox\@tempboxa\copy\tcb@upperbox
+        \setbox\z@\vsplit\@tempboxa to\@tempdima
+        \ifnum\badness<1000000
+          \setbox\z@\vbox{\unvbox\z@}%
+          \ifdim\dimexpr\ht\z@+\dp\z@\relax>\z@
+            \ifvoid\@tempboxa
+            \else
+              \ifdim\wd\@tempboxa>\z@ \aftergroup\OLP@loctcb@firstparttrue \fi
+            \fi
+          \fi
+        \fi
+      \endgroup
+    \fi
+    \ifOLP@loctcb@firstpart
+      \ifdim\@tempdima<\kvtcb@breakminlines\baselineskip
+        \def\kvtcb@breakminlines{0}%
+      \fi
+    \else
+      \ifdim\tcb@h@page<\z@ \let\tcb@h@page\tcb@zpt \fi
+      \tcbdimto\tcb@h@page{%
+        \tcb@h@page+2\baselineskip+\parskip+\lineskip+\pageshrink}%
+      \vspace{\tcb@h@page}%
+      {\parskip\z@\nointerlineskip\noindent}%
+      \vspace{-\tcb@h@page}%
+      \par
+    \fi
+  \fi}
+\def\OLP@loctcb@expected{%
+  \tcb@enlbreak@init
+  \tcb@breakat@init
+  \tcb@comp@h@page
+  \tcbdimto\tcb@h@page{\tcb@h@page-1.5\baselineskip-\parskip-\lineskip}%
+  \tcb@comp@h@total@standalone
+  \tcb@check@for@final@box
+  \iftcb@final@box
+  \else
+    \ifdim\dimexpr\tcb@h@page-\tcb@h@padding-\tcb@h@padtitle<\kvtcb@breakminlines\baselineskip\relax
+      \tcbdimto\tcb@h@page{\tcb@h@page+3.5\baselineskip+\parskip+\lineskip}%
+      \vspace{\tcb@h@page}%
+      {\parskip\z@\nointerlineskip\noindent}%
+      \vspace{-\tcb@h@page}%
+      \par
+    \fi
+  \fi}
+\def\OLP@locheadbox{\ifdefined\ol@tcb@handle@nobreak\else
+  \@tempswatrue
+  \ifx\tcb@handle@nobreak\OLP@loctcb@expected\else\@tempswafalse\fi
+  \@for\OLP@loctmp:=tcb@setbox@upper,tcb@upperbox,tcb@zpt,tcbdimto\do{\@ifundefined{\OLP@loctmp}{\@tempswafalse}{}}%
+  \if@tempswa\let\tcb@handle@nobreak\OLP@loctcb@handle@nobreak\else
+    \AddToHook{env/defish/begin}{\if@nobreak\ifdefined\tcbset\tcbset{defstyle/.append style={breakable=false}}\fi\fi}\fi\fi}
+% A block of rules (#519) or an editorial remark after a heading in the complete text (framed.sty): when no part of the
+% frame fits below the heading, the heading moves to the next page with it.
+\def\OLP@locfr@MakeFramed#1{\par
+  \let\MakeFramed\OLP@locfr@origMakeFramed
+  \ifdim\OuterFrameSep=\maxdimen \OuterFrameSep\topsep \fi
+  \fb@sizeofframe\FrameCommand
+  \let\width\fb@frw \let\height\fb@frh
+  \addvspace{\OuterFrameSep}%
+  \fb@adjheight
+  \setbox\@tempboxa\vbox\bgroup
+    \let\fb@put@frame\OLP@locfr@origput
+    #1%
+    \textwidth\hsize \columnwidth\hsize}
+\def\OLP@locfr@put{%
+  \let\fb@put@frame\OLP@locfr@origput
+  \ifinner\else
+    \setbox\tw@\hbox{}%
+    \let\OLP@locfr@eject\eject
+    \def\eject{\let\eject\OLP@locfr@eject
+      \ifvoid\tw@ \eject \else \OLP@locfr@move \fi}%
+  \fi
+  \fb@put@frame}
+\def\OLP@locfr@move{%
+  \begingroup
+    \dimen@\pagegoal \advance\dimen@-\pagetotal
+    \advance\dimen@\pageshrink \advance\dimen@ 2\baselineskip
+    \vskip\dimen@ \hbox{}\vskip-\dimen@ \penalty\@M
+  \endgroup
+  \prevdepth-\@m\p@}
+\def\OLP@locfr@heading{\let\MakeFramed\OLP@locfr@MakeFramed \let\fb@put@frame\OLP@locfr@put}
+\def\OLP@locheadframe{\@ifpackagelater{framed}{2011/10/22}{\@ifpackagelater{framed}{2011/10/23}{}{%
+  \let\OLP@locfr@origMakeFramed\MakeFramed
+  \let\OLP@locfr@origput\fb@put@frame
+  \ifdefined\ol@defish@heading\else\AddToHook{env/defish/begin}{\if@nobreak\OLP@locfr@heading\fi}\fi
+  \ifdefined\ol@debug@place\else\AddToHook{env/editorial/begin}{\if@nobreak\OLP@locfr@heading\fi}\fi}}{}}
+% The first line of a paragraph after a heading is not left alone at the foot of a page. LaTeX forbids it, but the ban ends
+% with the group in which the paragraph begins: a reference or a token with its article (!!^a{...}) in front, or an environment
+% that ends before the paragraph does (explain, intro, digress). So it is put in force again after each group that ends
+% within the paragraph.
+\def\OLP@locclub{\ifhmode\clubpenalty\@M\aftergroup\OLP@locclub\fi}
+\AddToHook{para/begin}{\if@nobreak\OLP@locclub\fi}
+\AddToHook{begindocument/before}{\OLP@locheadstatement\OLP@locheadbox\OLP@locheadframe}
+% 4. No negative stretch on a page: memoir puts \vskip-\parskip after a heading, and LaTeX after a figure placed in the
+% text, to cancel the \parskip of the paragraph that follows. \parskip is 0pt plus 1pt, so this glue only takes away
+% stretch; where no paragraph follows (two figures in a row) the stretch of the page could become negative, and a page
+% short of material pulled its text up over its heading. Only the natural size of \parskip is taken away.
+\def\OLP@locnostretch#1{\patchcmd{#1}{\vskip-\parskip}{\vskip-\dimexpr\parskip\relax}{}%
+  {\PackageWarning{OpenLogic}{\string#1\space is left as it is}}}
+\AddToHook{begindocument/before}{\OLP@locnostretch\@xsect
+  \ifdefined\ol@addtocurcol\OLP@locnostretch\ol@addtocurcol\else\OLP@locnostretch\@addtocurcol\fi}
+% 5. The textbooks allow a page break in displayed formulas (\allowdisplaybreaks). One formula over several lines (multline)
+% stays on one page all the same: its first line is often no more than "X =".
+\AddToHook{env/multline/begin}{\interdisplaylinepenalty=10000\relax}
+\AddToHook{env/multline*/begin}{\interdisplaylinepenalty=10000\relax}
+% In the complete text all pages are equally high, and it does not allow such breaks: a derivation of many lines (align)
+% that no longer fits moves to the next page as a whole, and the page before it is pulled apart (up to 33 lines of white).
+% At this penalty a display is divided only where the page would otherwise get about six lines of white too much.
+\AtBeginDocument{\ifdefined\barwidth\else\ifnum\interdisplaylinepenalty=\@M\interdisplaylinepenalty=1000\relax\fi\fi}
+% 6. The complete text (gitinfo2's giheadings): a running head wider than the line is scaled down to the line (memoir
+% would set it on two lines, and the page would run a line too long); the page numbers of the contents get a box as wide
+% as four digits.
+\newcommand*{\OLPloclinehead}[1]{\sbox\OLP@locfitbox{#1}%
+  \ifdim\wd\OLP@locfitbox>\linewidth\wlog{OLPlocfit: running head scaled}%
+    \resizebox{\linewidth}{!}{\usebox\OLP@locfitbox}\else\usebox\OLP@locfitbox\fi}
+\AtBeginDocument{\ifcsname ps@giheadings\endcsname\ifdefined\barwidth\else
+    \makeevenhead{giheadings}{}{}{\OLPloclinehead{\slshape\leftmark}}%
+    \makeoddhead{giheadings}{\OLPloclinehead{\slshape\rightmark}}{}{}%
+    \settowidth{\OLP@locfitwd}{\normalfont\bfseries 0000}%
+    \ifdim\OLP@locfitwd>\@pnumwidth\relax
+      \edef\OLP@loctmp{\the\OLP@locfitwd}\expandafter\setpnumwidth\expandafter{\OLP@loctmp}%
+      \edef\OLP@loctmp{\the\dimexpr\OLP@locfitwd+1em\relax}\expandafter\setrmarg\expandafter{\OLP@loctmp}%
+    \fi
+  \fi\fi}
+% Contents: a title and its page number keep a distance of half an em; of a title on two lines the first is not stretched,
+% and no word is divided there.
+\AtBeginDocument{\ifdefined\cftdotfill\ifdefined\@tocrmarg
+    \let\OLP@locdotfill\cftdotfill
+    \renewcommand*{\cftdotfill}[1]{\nobreak\hskip.5em\relax\OLP@locdotfill{#1}}%
+    \expandafter\setrmarg\expandafter{\@tocrmarg plus 1fil}%
+  \fi\fi}
+% Section numbers with four digits, and the number of part XVIII in the complete text, keep .4em from their titles. The box is
+% measured with the command that sets the number, with all that a language adds to it.
+\def\OLP@locnumwidth#1#2#3{\setbox\z@\hbox{\@tempdima\z@\def\hb@xt@##1##{\hbox}#2{#3}\hskip.4em}%
+  \ifdim#1<\wd\z@ \setlength#1{\wd\z@}\fi}
+\AddToHook{begindocument/end}{\ifdefined\cftdotfill
+    \OLP@locnumwidth\cftsectionnumwidth{\cftsectionfont\numberline}{88.88}%
+    \ifdefined\barwidth\else\OLP@locnumwidth\cftpartnumwidth{\cftpartfont\partnumberline}{XVIII}\fi
+  \fi}
+% 7. PDF bookmarks: a formula in a heading is written out instead of dropped ("β-reduction" and "βη-reduction" both read
+% "-reduction"), and a term token gives the translated term: !!{x}, !!^{x} (capitalized), !!a{x}, !!^a{x} (with the
+% article).
+\ExplSyntaxOn
+\cs_new:Npn \OLP@locpdftok #1
+  { \str_if_eq:nnTF {#1} {^} { \OLP@locpdftok@cap } { \str_if_eq:nnTF {#1} {a} { \OLP@locpdftok@art } { \usetoken {s} {#1} } } }
+\cs_new:Npn \OLP@locpdftok@cap #1 { \str_if_eq:nnTF {#1} {a} { \OLP@locpdftok@Art } { \usetoken {S} {#1} } }
+\cs_new:Npn \OLP@locpdftok@art #1 { \usetoken {a} {#1} ~ \usetoken {s} {#1} }
+\cs_new:Npn \OLP@locpdftok@Art #1 { \usetoken {A} {#1} ~ \usetoken {s} {#1} }
+\ExplSyntaxOff
+\def\OLP@locbookmarks{\pdfstringdefDisableCommands{%
+  \def\alpha{α}\def\beta{β}\def\gamma{γ}\def\delta{δ}\def\epsilon{ε}\def\varepsilon{ε}\def\eta{η}\def\theta{θ}%
+  \def\lambda{λ}\def\mu{μ}\def\pi{π}\def\sigma{σ}\def\tau{τ}\def\phi{φ}\def\varphi{φ}\def\psi{ψ}\def\omega{ω}%
+  \def\Gamma{Γ}\def\Delta{Δ}\def\Lambda{Λ}\def\Pi{Π}\def\Sigma{Σ}\def\Phi{Φ}\def\Psi{Ψ}\def\Omega{Ω}\def\aleph{ℵ}%
+  \def\land{∧}\def\lor{∨}\def\lnot{¬}\def\lif{→}\def\liff{↔}\def\lfalse{⊥}\def\ltrue{⊤}\def\lforall{∀}\def\lexists{∃}%
+  \def\forall{∀}\def\exists{∃}\def\neg{¬}\def\wedge{∧}\def\vee{∨}%
+  \def\Nat{ℕ}\def\Int{ℤ}\def\Rat{ℚ}\def\Real{ℝ}\def\True{T}\def\False{F}\def\ZFminus{ZF⁻}%
+  \def\lambd{λ}\def\Ax##1{##1}%
+  \def\Th##1{##1}\def\Log##1{##1}\def\mathbf##1{##1}\def\mathrm##1{##1}\def\mathsf##1{##1}\def\mathbb##1{##1}%
+  \let\@printtoken\OLP@locpdftok}}
+\AddToHook{begindocument/before}{\OLP@locbookmarks}
+\OLPloclayrestoreat
