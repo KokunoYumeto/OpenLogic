@@ -1,0 +1,393 @@
+diff --git a/content/computability/computability-theory/complement-ce.tex b/content/computability/computability-theory/complement-ce.tex
+index db9600c..3c50691 100644
+--- a/content/computability/computability-theory/complement-ce.tex
++++ b/content/computability/computability-theory/complement-ce.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[fa]{cmp}{thy}{cmp}
+-\olsection{مجموعه‌های محاسبه‌پذیرِ برشمردنی نسبت به متمم‌گیری بسته نیستند}
++\olsection[متممِ مجموعه‌های م.ب.]{مجموعه‌های محاسبه‌پذیرِ برشمردنی نسبت به متمم‌گیری بسته نیستند}
+ 
+ فرض کنید $A$ محاسبه‌پذیرِ برشمردنی باشد. آیا متمم~$A$، یعنی
+ $\Complement{A}=\Nat\setminus A$، نیز همواره محاسبه‌پذیرِ برشمردنی
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index 71ae9a9..89e4c7a 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -10,7 +10,7 @@
+       {\olfileid[fa]{fol}{axd}{prp}}
+       {\olfileid[fa]{pl}{axd}{prp}}
+ 
+-\olsection{اصول موضوع و قواعد رابط‌های گزاره‌ای}
++\olsection[اصول موضوع و قواعد رابط‌ها]{اصول موضوع و قواعد رابط‌های گزاره‌ای}
+ 
+ \begin{defn}[اصول موضوع]
+ مجموعه‌ی $\PAx$ از \emph{اصول موضوع} رابط‌های گزاره‌ای، از همه‌ی فرمول‌هایی
+diff --git a/content/history/set-theory/cantor-plane.tex b/content/history/set-theory/cantor-plane.tex
+index 4ad4b49..bd87a06 100644
+--- a/content/history/set-theory/cantor-plane.tex
++++ b/content/history/set-theory/cantor-plane.tex
+@@ -35,21 +35,21 @@ $n \in \Nat$ داریم $a_n = c_n$ و $b_n = d_n$؛ به‌طوری‌که $a =
+ \end{proof}
+ 
+ متأسفانه، همان‌طور که ددکیند به کانتور تذکر داد، این استدلال به پرسش
+-اصلی پاسخ نمی‌دهد. عدد $0.\dot{1}\dot{0} = 0.1010101010\ldots$ را در
+-نظر بگیرید. نیاز داریم که $f(a,b) = 0.\dot{1}\dot{0}$ باشد، که در آن:
++اصلی پاسخ نمی‌دهد. عدد $0.00\dot{1}\dot{0} = 0.0010101010\ldots$ را در
++نظر بگیرید. نیاز داریم که $f(a,b) = 0.00\dot{1}\dot{0}$ باشد، که در آن:
+ \begin{align*}
+-a&= 0.\dot{1}\dot{1} = 0.111111\ldots\\
++a&= 0.0\dot{1} = 0.011111\ldots\\
+ b&= 0
+ \end{align*}
+-اما $a = 0.\dot{1}\dot{1} = 1$ است. پس وقتی می‌گوییم «$a$ و $b$
++اما $a = 0.0\dot{1} = \nicefrac{1}{2}$ است. پس وقتی می‌گوییم «$a$ و $b$
+ را در نمایش دودویی بنویسید»، باید مشخص کنیم از \emph{کدام} نمایش
+ استفاده می‌کنیم؛ چون $f$ باید یک \emph{تابع} باشد، فقط می‌توانیم
+ \emph{یکی} از دو نمایش ممکن را انتخاب کنیم. اما اگر، برای مثال، از
+-نمایش ساده استفاده کنیم و $a$ را به صورت «$1.000\ldots$» بنویسیم،
+-آنگاه هیچ زوجی مانند $\tuple{a, b}$ نداریم که $f(a, b) = 0.\dot{1}\dot{0}$ باشد.
++نمایش ساده استفاده کنیم و $a$ را به صورت «$0.1000\ldots$» بنویسیم،
++آنگاه هیچ زوجی مانند $\tuple{a, b}$ نداریم که $f(a, b) = 0.00\dot{1}\dot{0}$ باشد.
+ 
+ به‌طور خلاصه: ددکیند اشاره کرد که با توجه به امکان وجود برخی بسط‌های
+-اعشاریِ دوره‌ای، تابع کانتور $f$ یک‌به‌یک است، اما
++دودوییِ دوره‌ای، تابع کانتور $f$ یک‌به‌یک است، اما
+ \emph{پوشا} نیست. پس
+ کانتور تنها $\cardle{\unitsquare}{\unitline}$ را نشان داده است، نه
+ $\cardeq{\unitsquare}{\unitline}$ را.
+@@ -69,7 +69,7 @@ $\cardeq{\unitline}{\unitsquare}$.
+ 
+ البته کانتور نمی‌توانست سطر آخر را با این اصطلاحات کامل کند، زیرا قضیه‌ی
+ شرودر--برنشتاین هنوز اثبات نشده بود. در واقع، گرچه کانتور بعداً آن را به صورت حدسی
+-کلی مطرح کرد، تا سال ۱۸۹۷ برهان رضایت‌بخشی برای آن ارائه نشد. (ازاین‌رو
++کلی مطرح کرد، تا سال ۱۸۹۷ برهان رضایت‌بخشی برای آن شناخته نشد. ددکیند در سال ۱۸۸۷ چنین برهانی یافته بود، اما آن را منتشر نکرد. (ازاین‌رو
+ کانتور کمی بعد، در همان سال ۱۸۷۷، برهان دیگری برای
+ \olref{thm:cantorplane} ارائه کرد که از شرودر--برنشتاین استفاده نمی‌کرد.)
+ 
+diff --git a/content/history/set-theory/hilbert-curve.tex b/content/history/set-theory/hilbert-curve.tex
+index 4f3679f..c3306d4 100644
+--- a/content/history/set-theory/hilbert-curve.tex
++++ b/content/history/set-theory/hilbert-curve.tex
+@@ -60,13 +60,13 @@ $h_1$، چنین است:
+ رنگ‌های متفاوت چگونگی ساخت $h_2$ را روشن می‌کنند. ابتدا نسخه‌های
+ کوچک‌شده‌ی بخشی از $h_1$ که قرمز نیست را در ربع‌های پایین چپ، بالا چپ،
+ بالا راست و پایین راست مربع قرار می‌دهیم (بخش‌های سیاه). سپس این چهار شکل
+-را با خط‌های آبی به هم وصل می‌کنیم. سرانجام شکل را با خط‌های
++را با خط‌های سبز به هم وصل می‌کنیم. سرانجام شکل را با خط‌های
+ قرمز به مرز مربع متصل می‌کنیم.
+ 
+ اکنون به $h_3$ می‌رسیم. همان‌گونه که $h_2$ از چهار نسخه‌ی کوچک‌شده و
+ به‌هم‌پیوسته‌ی بخش غیرقرمز $h_1$ ساخته شد، $h_3$ نیز از چهار نسخه‌ی
+ کوچک‌شده‌ی بخش غیرقرمز $h_2$ تشکیل می‌شود (به رنگ سیاه)؛ این نسخه‌ها با
+-خط‌های آبی به هم و در پایان با خط‌های قرمز به مرز مربع متصل
++خط‌های سبز به هم و در پایان با خط‌های قرمز به مرز مربع متصل
+ می‌شوند.
+ \begin{center}
+ 	\begin{tikzpicture}
+@@ -93,7 +93,7 @@ $h_1$، چنین است:
+ \end{center}
+ اکنون الگوی کلی تعریف $h_{n+1}$ از روی $h_n$ آشکار است. سرانجام \emph{خود} منحنی
+ $h$ را با در نظر گرفتن حد نقطه‌به‌نقطه‌ی این تابع‌های پیاپی $h_1$، $h_2$،
+-\dots\@ تعریف می‌کنیم. یعنی برای هر $x \in \unitsquare$:
++\dots\@ تعریف می‌کنیم. یعنی برای هر $x \in \unitline$:
+ \begin{align*}
+ 	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+ \end{align*}
+@@ -111,8 +111,7 @@ $2^n \times 2^n$ بر $\unitsquare$ قرار می‌دهیم. بنا بر قضی
+ \[
+ \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+ \]
+-یعنی هر نقطه در $\unitsquare$ به فاصله‌ی $0$ از~$h$ قرار دارد. به بیان
+-دیگر، هر نقطه‌ی $\unitsquare$ \emph{روی} منحنی قرار دارد. پس $h$
++یعنی هر نقطه در $\unitsquare$ به فاصله‌ی $0$ از~$h$ قرار دارد. از آنجا که $h$ پیوسته است (چنان‌که به‌زودی نشان خواهیم داد)، نتیجه می‌گیریم که هر نقطه‌ی $\unitsquare$ \emph{روی} منحنی قرار دارد.\footnote{برد یک تابع پیوسته روی $\unitline$ مجموعه‌ای بسته است و هر نقطه‌ای که به فاصله‌ی~$0$ از یک مجموعه‌ی بسته باشد، به آن مجموعه تعلق دارد.} پس $h$
+ فضا را پُر می‌کند!{}
+ 
+ باقی می‌ماند نشان دهیم که $h$ واقعاً یک \emph{منحنی} است. برای نشان‌دادن این امر،
+@@ -124,30 +123,30 @@ $2^n \times 2^n$ بر $\unitsquare$ قرار می‌دهیم. بنا بر قضی
+ منحنی نگاشتی پیوسته از $\unitline$ به $\Real^2$ است.
+ \end{defn}
+ 
+-این تعریف کاملاً شهودی است: منحنی، به‌طور شهودی، نگاشتی «هموار» است
+-که یک پاره‌خط متعارف را بر صفحه‌ی $\Real^2$ می‌نگارد. تابع ما،
++این تعریف کاملاً شهودی است: منحنی، به‌طور شهودی، نگاشتی «بی‌گسست» است
++که یک پاره‌خط متعارف را به صفحه‌ی $\Real^2$ می‌نگارد. تابع ما،
+ $h$، به‌راستی نگاشتی از $\unitline$ به $\Real^2$ است. پس کافی است
+ نشان دهیم که $h$ پیوسته است. پیوستگی را در
+ \olref[limits]{sec} با نمادگذاری $\epsilon$/$\delta$ تعریف کردیم. به زبان
+-ساده، می‌خواهیم حکم زیر را اثبات کنیم: \emph{اگر نقطه‌ای $p$ در
+-$\unitsquare$ را همراه با هر سطح دلخواهی از دقت $\epsilon$ مشخص کنید،
+-می‌توانیم بخش بازی از $\unitline$ پیدا کنیم به‌طوری‌که برای هر $x$ در آن
+-بخش باز، $h(x)$ در فاصله‌ی $\epsilon$ از $p$ باشد.}
++ساده، می‌خواهیم حکم زیر را اثبات کنیم: \emph{اگر نقطه‌ای $x_0$ در
++$\unitline$ را همراه با هر سطح دلخواهی از دقت $\epsilon$ مشخص کنید،
++می‌توانیم بخش بازی از $\unitline$ پیرامون~$x_0$ پیدا کنیم به‌طوری‌که برای هر $x$ در آن
++بخش باز، فاصله‌ی $h(x)$ از $h(x_0)$ کمتر از $\epsilon$ باشد.}
+ 
+-پس فرض کنید $p$ و $\epsilon$ را مشخص کرده‌اید. این کار در عمل به معنای
++پس فرض کنید $x_0$ و $\epsilon$ را مشخص کرده‌اید. قرار می‌دهیم $p = h(x_0)$. این کار در عمل به معنای
+ کشیدن دایره‌ای به مرکز $p$ و شعاع $\epsilon$ روی $\unitsquare$ است.
+ (این دایره ممکن است از لبه‌ی $\unitsquare$ بیرون بزند، اما اهمیتی ندارد.)
+ اکنون به یاد آورید که هنگام توصیف تابع $h_n$، شبکه‌ای $2^n \times 2^n$
+ روی $\unitsquare$ کشیدیم. آشکار است که هرچقدر $\epsilon$ کوچک باشد،
+-عددی مانند $n$ وجود دارد به‌طوری‌که یک خانه‌ی منفرد از شبکه‌ی $2^n \times 2^n$
+-روی $\unitsquare$ به‌طور کامل درون دایره‌ای به مرکز $p$ و شعاع $\epsilon$
++عددی مانند $n$ وجود دارد به‌طوری‌که هر خانه از شبکه‌ی $2^n \times 2^n$
++روی $\unitsquare$ که $p$ در آن قرار دارد، به‌طور کامل درون دایره‌ای به مرکز $p$ و شعاع $\epsilon$
+ قرار می‌گیرد.
+ 
+-پس آن $n$ را بردارید و $I$ را بزرگ‌ترین بخش باز $\unitline$ بگیرید
+-که $h_n$ آن را به‌طور کامل به خانه‌ی شبکه‌ی مورد نظر می‌نگارد. (آشکار است
+-که $(a,b)$ وجود دارد، زیرا پیش‌تر اشاره کردیم که $h_n$ از هر خانه‌ی شبکه
+-در شبکه‌ی $2^n\times 2^n$ می‌گذرد.) اکنون کافی است نشان دهیم که هرگاه
+-$x \in I$ باشد، نقطه‌ی $h(x)$ در همان خانه‌ی شبکه قرار می‌گیرد. و برای
++پس آن $n$ را بردارید و $I$ را بخشی باز از $\unitline$ پیرامون~$x_0$ بگیرید
++که $h_n$ آن را به‌طور کامل به یک خانه‌ی شبکه می‌نگارد یا اگر $h_n$ درست
++در~$x_0$ از خانه‌ای به خانه‌ی بعدی می‌گذرد، آن را به‌طور کامل به اجتماع آن دو خانه می‌نگارد. اکنون کافی است نشان دهیم که هرگاه
++$x \in I$ باشد، نقطه‌ی $h(x)$ در همان خانه‌ی شبکه‌ای قرار می‌گیرد که $h_n(x)$ در آن است.
++(برای $x = x_0$، این نشان می‌دهد که آن یک یا دو خانه‌ی شبکه شامل~$p$ هستند و بنابراین درون دایره قرار دارند.) و برای
+ انجام \emph{این} کار، کافی است نشان دهیم که $h_m(x)$ برای هر $m > n$ در همان
+ خانه‌ی شبکه قرار می‌گیرد. اما این آشکار است. اگر در نظر بگیریم که برای
+ $h_m$ با $m > n$ چه رخ می‌دهد، می‌بینیم که دقیقاً «همان بخش» از بازه‌ی واحد
+diff --git a/content/history/set-theory/infinitesimals.tex b/content/history/set-theory/infinitesimals.tex
+index 35ea55f..5dcc1a1 100644
+--- a/content/history/set-theory/infinitesimals.tex
++++ b/content/history/set-theory/infinitesimals.tex
+@@ -66,7 +66,7 @@ $c = \nicefrac{1}{2}$ به دست می‌دهد. به این ترتیب، فرم
+ نتیجه در نمادگذاری آغازین $c + \beta$، ممکن بود $\beta$ بر افزایشی دلالت
+ کند یا بر هیچ‌چیز. اما هرکدام را که معنای آن قرار دهید، باید سازگار با
+ همان معنا استدلال کنید و با دو معنای متفاوت استدلال را پیش نبرید؛ زیرا چنین کاری
+-مغالطه‌ای آشکار است. (\citealt[\S{}XIII]{Berkeley1734}، متغیرها برای
++مغالطه‌ای آشکار است. (\citealt[\S{}XV]{Berkeley1734}، متغیرها برای
+ هماهنگی با متن پیشین تغییر یافته‌اند)
+ \end{quote}
+ برای دفاع از حساب بی‌نهایت‌کوچک‌ها در برابر برکلی، ممکن است پاسخ دهیم که
+diff --git a/content/history/set-theory/limits.tex b/content/history/set-theory/limits.tex
+index 6de77cb..d39e895 100644
+--- a/content/history/set-theory/limits.tex
++++ b/content/history/set-theory/limits.tex
+@@ -14,9 +14,9 @@
+ روشش این است.
+ 
+ دیدیم که هرچه $\beta$ کوچک‌تر شود، تقریب بهتری از شیب به دست می‌آید. در
+-واقع، هرچه $\beta$ به‌دلخواه به $0$ نزدیک شود، مقدار $f'(c)$
++واقع، هرچه $\beta$ به‌دلخواه به $0$ نزدیک شود، مقدار خارج‌قسمتِ $(f(c+\beta)-f(c))/\beta$
+ به شیب مورد نظر «بی‌حد نزدیک می‌شود». بنابراین به‌جای بررسی آنچه
+-\emph{در} $\beta = 0$ رخ می‌دهد، کافی است \emph{روند} $f'(c)$ را
++\emph{در} $\beta = 0$ رخ می‌دهد، کافی است \emph{روند} این خارج‌قسمت را
+ هنگامی که $\beta$ به $0$ نزدیک می‌شود بررسی کنیم.
+ 
+ با این بیان، مسئله‌ی کلی این است که معنای گزاره‌هایی به صورت زیر را روشن کنیم:
+@@ -32,8 +32,7 @@
+ می‌توانیم $g(x)$ را هرقدر بخواهیم به~$\ell$ نزدیک کنیم. دقیق‌تر بگوییم،
+ تعریف می‌کنیم که $\lim_{x \rightarrow c} g(x) = \ell$ یعنی:
+ \[
+-(\forall\epsilon > 0)(\exists \delta > 0)\forall x
+-\left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
++(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(0 < |x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+ \]
+ خط‌های عمودی در اینجا قدر مطلق را نشان می‌دهند. یعنی اگر $x \geq 0$
+ باشد، $|x| = x$ است و اگر $x < 0$ باشد، $|x| = -x$ است. نمودار
+@@ -44,7 +43,7 @@
+ 	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
+ 	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
+ 
+-	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
++		\foreach \x/\xtext in {-2/-2, -1/-1, 1/1, 2/2}
+ 	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
+ 
+ 	\foreach \y/\ytext in {1/1, 2/2}
+@@ -54,8 +53,8 @@
+ 	\end{tikzpicture}%
+ \endgroup
+ \end{center}
+-پس تعریف به‌طور تقریبی چنین می‌گوید: با انتخاب ورودی‌هایی
+-که فاصله‌شان از~$c$ بیش از $\delta$ نیست (یعنی $|x-c|<\delta$)،
++پس تعریف به‌طور تقریبی چنین می‌گوید: با انتخاب ورودی‌هایی غیر از $c$
++که فاصله‌شان از~$c$ کمتر از $\delta$ است (یعنی $0<|x-c|<\delta$)،
+ می‌توانید «خطا» را کمتر از $\epsilon$ کنید (یعنی $|g(x)-\ell|<\epsilon$).
+ 
+ پس از تعریف مفهوم حد، می‌توانیم بی‌نهایت‌کوچک‌ها را به‌کلی کنار بگذاریم و
+diff --git a/content/history/set-theory/pathologies.tex b/content/history/set-theory/pathologies.tex
+index 536a2c3..af48840 100644
+--- a/content/history/set-theory/pathologies.tex
++++ b/content/history/set-theory/pathologies.tex
+@@ -44,7 +44,7 @@
+ ارائه می‌شود.)
+ 
+ پئانو (Peano) با الهام از نتیجه‌ی کانتور بررسی کرد که آیا می‌توان خطی را
+-\emph{به‌طور هموار} بر صفحه نگاشت. حاصل چنین نگاشتی یک \emph{منحنی پُرکننده‌ی فضا}
++\emph{به‌طور پیوسته} بر صفحه نگاشت. حاصل چنین نگاشتی یک \emph{منحنی پُرکننده‌ی فضا}
+ خواهد بود. پئانو در \citeyear{Peano1890} دقیقاً چنین منحنی‌ای ساخت. این نتیجه
+ واقعاً خلاف شهود است: اقلیدس (Euclid) خط را «طولی بی‌عرض» تعریف کرده بود (کتاب
+ اول، تعریف ۲)، اما پئانو نشان داد که با پیچاندن مناسب خط می‌توان طول آن را
+diff --git a/content/incompleteness/theories-computability/first-incompleteness.tex b/content/incompleteness/theories-computability/first-incompleteness.tex
+index 5636881..bbf560b 100644
+--- a/content/incompleteness/theories-computability/first-incompleteness.tex
++++ b/content/incompleteness/theories-computability/first-incompleteness.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[fa]{inc}{tcp}{inc}
+ 
+-\olsection{$\Th{Q}$ هیچ گسترش کامل و سازگاری ندارد که اصل‌موضوعی‌پذیر باشد}
++\olsection[گسترش‌های کاملِ $\Th{Q}$]{$\Th{Q}$ هیچ گسترش کامل و سازگاری ندارد که اصل‌موضوعی‌پذیر باشد}
+ 
+ \begin{thm}
+ \ollabel{thm:first-incompleteness}
+diff --git a/content/incompleteness/theories-computability/inseparability.tex b/content/incompleteness/theories-computability/inseparability.tex
+index 477b39b..33da5cf 100644
+--- a/content/incompleteness/theories-computability/inseparability.tex
++++ b/content/incompleteness/theories-computability/inseparability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[fa]{inc}{tcp}{ins}
+ 
+-\olsection{جمله‌های اثبات‌پذیر و ابطال‌پذیر در~$\Th{Q}$ به‌طور محاسبه‌پذیر
++\olsection[جمله‌های اثبات‌پذیر و جمله‌های ابطال‌پذیر در~$\Th{Q}$]{جمله‌های اثبات‌پذیر و ابطال‌پذیر در~$\Th{Q}$ به‌طور محاسبه‌پذیر
+   جدایی‌ناپذیرند}
+ 
+ 
+diff --git a/content/incompleteness/theories-computability/interpretability.tex b/content/incompleteness/theories-computability/interpretability.tex
+index 4849c04..8f9c5c9 100644
+--- a/content/incompleteness/theories-computability/interpretability.tex
++++ b/content/incompleteness/theories-computability/interpretability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[fa]{inc}{tcp}{itp}
+ 
+-\olsection{نظریه‌هایی که~$\Th{Q}$ در آن‌ها تفسیرپذیر است تصمیم‌ناپذیرند}
++\olsection[نظریه‌هایی که~$\Th{Q}$ در آن‌ها تفسیرپذیر است]{نظریه‌هایی که~$\Th{Q}$ در آن‌ها تفسیرپذیر است تصمیم‌ناپذیرند}
+ 
+ می‌توانیم این نتایج را باز هم تقویت کنیم. به‌طور غیرصوری، تفسیر یک
+ زبان~$\Lang{L_1}$ در زبان دیگری مانند~$\Lang{L_2}$ مستلزم تعریف جهان،
+diff --git a/content/intuitionistic-logic/introduction/bhk-interpretation.tex b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+index afec0f8..69c7491 100644
+--- a/content/intuitionistic-logic/introduction/bhk-interpretation.tex
++++ b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[fa]{int}{int}{bhk}
+ 
+-\olsection{تفسیر براور--هایتینگ--کولموگروف}
++\olsection[تفسیر BHK]{تفسیر براور--هایتینگ--کولموگروف}
+ 
+ \begin{editorial}
+   برهان‌های اعتبار گزاره‌های شهودگرایانه با تفسیر BHK گیج‌کننده‌اند؛
+diff --git a/content/lambda-calculus/introduction/basic-pr-lambda.tex b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+index 460f687..b28807f 100644
+--- a/content/lambda-calculus/introduction/basic-pr-lambda.tex
++++ b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[fa]{lam}{int}{bas}
+-\olsection{توابع بازگشتی اولیه‌ی پایه تعریف‌پذیر با لامبدا هستند}
++\olsection[توابع پایه تعریف‌پذیر با لامبدا هستند]{توابع بازگشتی اولیه‌ی پایه تعریف‌پذیر با لامبدا هستند}
+ 
+ \begin{lem}
+ توابع~$\Zero$، $\Succ$ و~$\Proj{n}{i}$ تعریف‌پذیر با لامبدا هستند.
+diff --git a/content/lambda-calculus/introduction/composition.tex b/content/lambda-calculus/introduction/composition.tex
+index e31e0d8..0baa35a 100644
+--- a/content/lambda-calculus/introduction/composition.tex
++++ b/content/lambda-calculus/introduction/composition.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[fa]{lam}{int}{com}
+-\olsection{تابع‌های تعریف‌پذیر با لامبدا نسبت به ترکیب بسته‌اند}
++\olsection[ترکیب تابع‌های تعریف‌پذیر با لامبدا]{تابع‌های تعریف‌پذیر با لامبدا نسبت به ترکیب بسته‌اند}
+ 
+ \begin{lem}
+ تابع‌های تعریف‌پذیر با لامبدا نسبت به ترکیب بسته‌اند.
+diff --git a/content/lambda-calculus/introduction/minimization.tex b/content/lambda-calculus/introduction/minimization.tex
+index 69a2af7..3c3db9e 100644
+--- a/content/lambda-calculus/introduction/minimization.tex
++++ b/content/lambda-calculus/introduction/minimization.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[fa]{lam}{int}{min}
+-\olsection{تابع‌های تعریف‌پذیر با لامبدا نسبت به کمینه‌سازی بسته‌اند}
++\olsection[کمینه‌سازی تابع‌های تعریف‌پذیر با لامبدا]{تابع‌های تعریف‌پذیر با لامبدا نسبت به کمینه‌سازی بسته‌اند}
+ 
+ \begin{lem}
+ فرض کنید~$f(x,y)$ تعریف‌پذیر با لامبدا باشد. $g$ را با
+diff --git a/content/lambda-calculus/introduction/primitive-recursion.tex b/content/lambda-calculus/introduction/primitive-recursion.tex
+index da8472a..7484ef0 100644
+--- a/content/lambda-calculus/introduction/primitive-recursion.tex
++++ b/content/lambda-calculus/introduction/primitive-recursion.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[fa]{lam}{int}{pr}
+-\olsection{تابع‌های تعریف‌پذیر با لامبدا نسبت به بازگشت اولیه بسته‌اند}
++\olsection[بازگشت اولیه‌ی تابع‌های تعریف‌پذیر با لامبدا]{تابع‌های تعریف‌پذیر با لامبدا نسبت به بازگشت اولیه بسته‌اند}
+ 
+ برای بازگشت اولیه سرانجام باید کار بیشتری انجام دهیم و مرحله‌به‌مرحله پیش
+ برویم. مانند پیش، با فرض اینکه از پیش ترم‌های~$G$ و~$H$ را داریم که
+diff --git a/content/proof-theory/cut-elimination/interpolation.tex b/content/proof-theory/cut-elimination/interpolation.tex
+index 0805735..d101bda 100644
+--- a/content/proof-theory/cut-elimination/interpolation.tex
++++ b/content/proof-theory/cut-elimination/interpolation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[fa]{pt}{cut}{itp}
+ 
+-\olsection{لم مائهارا و قضیه‌ی درون‌یابی کریگ}
++\olsection[لم مائهارا و درون‌یابی]{لم مائهارا و قضیه‌ی درون‌یابی کریگ}
+ 
+ قضیه‌ی درون‌یابی، از ویلیام کریگ (William Craig)، می‌گوید اگر $!A\Entails !B$، آنگاه
+ جمله‌ای مانند~$!C$، موسوم به \emph{درون‌یاب}، وجود دارد که
+diff --git a/content/proof-theory/normalization/translations.tex b/content/proof-theory/normalization/translations.tex
+index 5c05e28..658e5e0 100644
+--- a/content/proof-theory/normalization/translations.tex
++++ b/content/proof-theory/normalization/translations.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[fa]{pt}{nor}{tr}
+ 
+-\olsection{ترجمه میان برهان‌های نرمال \Log{N2i} و برهان‌های \Log{G2i}}
++\olsection[برهان‌های نرمال \Log{N2i} و برهان‌های \Log{G2i}]{ترجمه میان برهان‌های نرمال \Log{N2i} و برهان‌های \Log{G2i}}
+ 
+ می‌توان برهان‌های \Log{N2i} را به برهان‌های \Log{G2i} ترجمه
+ کرد و برعکس. نخست، ترجمه‌ی برهان‌های بدون برش \Log{2i}،
+diff --git a/content/second-order-logic/metatheory/loewenheim-skolem.tex b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+index 4be447e..5eca589 100644
+--- a/content/second-order-logic/metatheory/loewenheim-skolem.tex
++++ b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[fa]{sol}{met}{lst}
+ 
+-\olsection{شکست قضیه‌ی لوونهایم--اسکولم در منطق مرتبه‌ی دوم}
++\olsection[شکست قضیه‌ی لوونهایم--اسکولم]{شکست قضیه‌ی لوونهایم--اسکولم در منطق مرتبه‌ی دوم}
+ 
+ \begin{explain}
+ قضیه‌ی (نزولیِ) لوونهایم--اسکولم می‌گوید هر مجموعه از جمله‌ها که
+diff --git a/content/set-theory/z/arbintersections.tex b/content/set-theory/z/arbintersections.tex
+index 791251d..0ab3f44 100644
+--- a/content/set-theory/z/arbintersections.tex
++++ b/content/set-theory/z/arbintersections.tex
+@@ -3,7 +3,7 @@
+ \begin{document}
+ 
+ \olfileid[fa]{sth}{z}{arbintersections}
+-\olsection{پیوست: بستار، ادراک و اشتراک}
++\olsection[پیوست: بستار و اشتراک]{پیوست: بستار، ادراک و اشتراک}
+ 
+ در~\olref[sth][z][milestone]{sec} پیشنهاد کردیم به کار ساده‌انگارانه‌ی
+ \olref[sfr][][]{part} بازگردید و بررسی کنید که می‌توان آن را
+diff --git a/textbooks/incompleteness-computability/include/ce-theories.tex b/textbooks/incompleteness-computability/include/ce-theories.tex
+index 50ed354..066de28 100644
+--- a/textbooks/incompleteness-computability/include/ce-theories.tex
++++ b/textbooks/incompleteness-computability/include/ce-theories.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[fa]{inc}{cpi}{int}
+-\olsection{برشمردنی‌بودنِ محاسبه‌پذیر و نظریه‌های اصل‌موضوعی‌پذیر}
++\olsection[م.ب. و نظریه‌های اصل‌موضوعی‌پذیر]{برشمردنی‌بودنِ محاسبه‌پذیر و نظریه‌های اصل‌موضوعی‌پذیر}
+ 
+ پیوند نزدیکی میان قضیه‌های ناتمامیت و
+ محاسبه‌پذیری وجود دارد. این امر باید از این واقعیت آشکار باشد که برای

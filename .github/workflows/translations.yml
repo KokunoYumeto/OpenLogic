@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       max-parallel: 16
       matrix:
-        id: [ar-classical, fr, pa, pnb, ps, zh]
+        id: [ar, ar-classical, bn, es, fa, fr, gu, hi, hi-bolchal, id, jv, mr, nl, nl-gewoon, pa, pnb, ps, ta, te, tr, uk, ur, zh]
         # all: ar, ar-classical, bn, es, fa, fr, gu, hi, hi-bolchal, id, jv, mr, nl, nl-gewoon, pa, pnb, ps, ta, te, tr, uk, ur, zh
     env:
       OLREF: master   # the state of Open Logic to build with: master, or the tag of a release
@@ -26,6 +26,12 @@ jobs:
           git clone -q --depth 1 https://github.com/OpenLogicProject/portraits ol/assets/portraits
           cd ol && G=https://github.com/KokunoYumeto
           git log -1 --format='Open Logic %h'; bash misc/locales get ${{ matrix.id }} && git -C locale/${{ matrix.id }} log -1 --format='${{ matrix.id }} %h %ci'
+      - name: Changes that are tested before they are committed (patches/<id>.patch on this branch, if there is one)
+        shell: bash
+        run: |
+          if curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/patches/${{ matrix.id }}.patch" -o /tmp/p.patch && [ -s /tmp/p.patch ]; then
+            git -C ol/locale/${{ matrix.id }} apply --whitespace=nowarn --stat --apply /tmp/p.patch && echo "::notice title=${{ matrix.id }} patch::$(git -C ol/locale/${{ matrix.id }} status --short | wc -l) files changed"
+          else echo "no patch"; fi
       - name: The version line that the PDFs print (gitinfo2)
         shell: bash
         run: |

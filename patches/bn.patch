@@ -1,0 +1,366 @@
+diff --git a/content/computability/computability-theory/complement-ce.tex b/content/computability/computability-theory/complement-ce.tex
+index 0b19146..43f505e 100644
+--- a/content/computability/computability-theory/complement-ce.tex
++++ b/content/computability/computability-theory/complement-ce.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[bn]{cmp}{thy}{cmp}
+-\olsection{গণনাযোগ্যভাবে তালিকায়নযোগ্য সেট পূরকের অধীনে বদ্ধ নয়}
++\olsection[গণনাযোগ্যভাবে তালিকায়নযোগ্য সেটের পূরক]{গণনাযোগ্যভাবে তালিকায়নযোগ্য সেট পূরকের অধীনে বদ্ধ নয়}
+ 
+ ধরা যাক, $A$ গণনাযোগ্যভাবে তালিকায়নযোগ্য। $A$-এর পূরক
+ $\Complement{A} = \Nat \setminus A$-ও কি সর্বদা গণনাযোগ্যভাবে
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index 04e920b..9abb4e8 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -10,7 +10,7 @@
+       {\olfileid[bn]{fol}{axd}{prp}}
+       {\olfileid[bn]{pl}{axd}{prp}}
+ 
+-\olsection{বচনসংযোজকগুলির স্বতঃসিদ্ধ ও বিধি}
++\olsection[সংযোজকগুলির স্বতঃসিদ্ধ ও বিধি]{বচনসংযোজকগুলির স্বতঃসিদ্ধ ও বিধি}
+ 
+ \begin{defn}[স্বতঃসিদ্ধ]
+ বচনসংযোজকগুলির জন্য \emph{স্বতঃসিদ্ধগুলির সেট}~$\PAx$ নিচের রূপগুলির
+diff --git a/content/history/set-theory/cantor-plane.tex b/content/history/set-theory/cantor-plane.tex
+index f3f04de..aa6c643 100644
+--- a/content/history/set-theory/cantor-plane.tex
++++ b/content/history/set-theory/cantor-plane.tex
+@@ -42,22 +42,22 @@ f(a, b) & = 0.a_1b_1a_2b_2a_3b_3a_4b_4\dots
+ \end{proof}
+ 
+ দুর্ভাগ্যবশত, ডেডেকিন্ড যেমন কান্টরকে দেখিয়েছিলেন, এতটুকুতে
+-মূল প্রশ্নের উত্তর মেলে না। $0.\dot{1}\dot{0} =
+-0.1010101010\ldots$ বিবেচনা করো। আমাদের দরকার
+-$f(a,b) = 0.\dot{1}\dot{0}$, যেখানে:
++মূল প্রশ্নের উত্তর মেলে না। $0.00\dot{1}\dot{0} =
++0.0010101010\ldots$ বিবেচনা করো। আমাদের দরকার
++$f(a,b) = 0.00\dot{1}\dot{0}$, যেখানে:
+ \begin{align*}
+-a&= 0.\dot{1}\dot{1} = 0.111111\ldots\\
++a&= 0.0\dot{1} = 0.011111\ldots\\
+ b&= 0
+ \end{align*}
+-কিন্তু $a = 0.\dot{1}\dot{1} = 1$। তাই যখন বলি ``$a$ ও $b$-কে
++কিন্তু $a = 0.0\dot{1} = \nicefrac{1}{2}$। তাই যখন বলি ``$a$ ও $b$-কে
+ দ্বিমিক পদ্ধতিতে লেখো'', তখন \emph{কোন} লিখনপদ্ধতি ব্যবহার করব তা
+ বেছে নিতে হয়; আর যেহেতু $f$-কে একটি \emph{অপেক্ষক} হতে হবে, তাই
+ সম্ভাব্য দুটি লিখনপদ্ধতির মধ্যে আমরা কেবল \emph{একটিই} ব্যবহার করতে
+ পারি। কিন্তু, উদাহরণস্বরূপ, আমরা যদি সরল লিখনপদ্ধতি ব্যবহার করি এবং
+-$a$-কে ``$1.000\ldots$'' হিসেবে লিখি, তবে এমন কোনো জোড়া
+-$\tuple{a, b}$ নেই যেন $f(a, b) = 0.\dot{1}\dot{0}$।
++$a$-কে ``$0.1000\ldots$'' হিসেবে লিখি, তবে এমন কোনো জোড়া
++$\tuple{a, b}$ নেই যেন $f(a, b) = 0.00\dot{1}\dot{0}$।
+ 
+-সারকথা: ডেডেকিন্ড দেখিয়েছিলেন যে কিছু পৌনঃপুনিক দশমিক বিস্তারের
++সারকথা: ডেডেকিন্ড দেখিয়েছিলেন যে কিছু পৌনঃপুনিক দ্বিমিক বিস্তারের
+ সম্ভাবনার কারণে কান্টরের $f$ অপেক্ষকটি !!a{injection}, কিন্তু
+ !!a{surjection} \emph{নয়}। সুতরাং কান্টর কেবল
+ $\cardle{\unitsquare}{\unitline}$ দেখিয়েছেন,
+@@ -85,8 +85,7 @@ $\cardle{\unitsquare}{\unitline}$।
+ লিখে প্রমাণ শেষ করতে পারতেন না: তখনও
+ শ্র্যোডার--বার্নস্টাইন উপপাদ্য প্রমাণিত হয়নি।
+ বস্তুত, পরে কান্টর এই বক্তব্যকে
+-সাধারণ অনুমান হিসেবে প্রকাশ করলেও 1897 সালের আগে
+-তার সন্তোষজনক প্রমাণ পাওয়া যায়নি।
++সাধারণ অনুমান হিসেবে প্রকাশ করলেও 1897 সালের আগে তার কোনো সন্তোষজনক প্রমাণের কথা জানা যায়নি। ডেডেকিন্ড 1887 সালে এমন একটি প্রমাণ খুঁজে পেয়েছিলেন, কিন্তু তা প্রকাশ করেননি।
+ (তাই 1877 সালের পরের দিকে কান্টর
+ \olref{thm:cantorplane}-এর অন্য একটি
+ প্রমাণ দিয়েছিলেন, যাতে শ্র্যোডার--বার্নস্টাইন
+diff --git a/content/history/set-theory/hilbert-curve.tex b/content/history/set-theory/hilbert-curve.tex
+index ed0cd40..88de6ab 100644
+--- a/content/history/set-theory/hilbert-curve.tex
++++ b/content/history/set-theory/hilbert-curve.tex
+@@ -103,7 +103,7 @@ $2 \times 2$ ছকে ভাগ করেছি। মনে করতে প
+ দেখা যাচ্ছে। সব শেষে $h_1$, $h_2$, \dots\@
+ অপেক্ষকদের বিন্দুতে বিন্দুতে সীমা নিয়ে
+ \emph{খোদ} বক্ররেখা $h$-কে সংজ্ঞায়িত করি। অর্থাৎ,
+-প্রতিটি $x \in \unitsquare$-এর জন্য:
++প্রতিটি $x \in \unitline$-এর জন্য:
+ \begin{align*}
+ 	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+ \end{align*}
+@@ -125,8 +125,7 @@ $h_1$, $h_2$, $h_3$, \dots\@
+ \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+ \]
+ অর্থাৎ: $\unitsquare$-এর প্রতিটি বিন্দু থেকে~$h$-এর দূরত্ব
+-$0$। অন্য কথায়, $\unitsquare$-এর প্রতিটি বিন্দুই বক্ররেখাটির
+-\emph{উপর} আছে। সুতরাং $h$ স্থানপূরণ করে!{}
++$0$। $h$ অবিচ্ছিন্ন (একটু পরেই তা দেখাব), তাই $\unitsquare$-এর প্রতিটি বিন্দুই বক্ররেখাটির \emph{উপর} আছে।\footnote{$\unitline$-এ সংজ্ঞায়িত কোনো অবিচ্ছিন্ন অপেক্ষকের বিস্তৃতি একটি বদ্ধ সেট। বদ্ধ সেট থেকে কোনো বিন্দুর দূরত্ব~$0$ হলে বিন্দুটি ওই সেটের অন্তর্গত।} সুতরাং $h$ স্থানপূরণ করে!{}
+ 
+ এখন দেখাতে হবে, $h$ সত্যিই একটি \emph{বক্ররেখা}।
+ তার জন্য আগে ধারণাটির সংজ্ঞা দরকার। আধুনিক
+@@ -139,33 +138,24 @@ $0$। অন্য কথায়, $\unitsquare$-এর প্রতিটি
+ একটি অবিচ্ছিন্ন চিত্রণ।
+ \end{defn}
+ 
+-এটি বেশ স্বজ্ঞাসম্মত: স্বজ্ঞাগতভাবে, বক্ররেখা হলো একটি ``মসৃণ'' চিত্রণ
+-যা একটি মানক রেখাকে $\Real^2$ তলের উপর চিত্রিত করে।
++এটি বেশ স্বজ্ঞাসম্মত: স্বজ্ঞাগতভাবে, বক্ররেখা হলো একটি ``নিরবচ্ছিন্ন'' চিত্রণ
++যা একটি মানক রেখাকে $\Real^2$ তলে চিত্রিত করে।
+ আমাদের অপেক্ষক $h$ সত্যিই $\unitline$ থেকে $\Real^2$-এ
+ একটি চিত্রণ। সুতরাং শুধু দেখাতে হবে যে $h$ অবিচ্ছিন্ন। \olref[limits]{sec}-এ
+ $\epsilon$/$\delta$ সংকেতলিপি ব্যবহার করে অবিচ্ছিন্নতা
+ সংজ্ঞায়িত করেছি। চলতি ভাষায়, আমরা নিচের কথাটি প্রতিষ্ঠা করতে চাই:
+-\emph{তুমি যদি $\unitsquare$-এ কোনো বিন্দু $p$ এবং যেকোনো কাঙ্ক্ষিত
+-নির্ভুলতার মাত্রা $\epsilon$ নির্দিষ্ট করে দাও, তবে আমরা $\unitline$-এর
+-এমন একটি উন্মুক্ত অংশ খুঁজে পাব যাতে ওই উন্মুক্ত অংশের যেকোনো $x$-এর
+-জন্য $h(x)$ বিন্দুটি $p$-এর $\epsilon$ দূরত্বের মধ্যে থাকে।}
++\emph{তুমি যদি $\unitline$-এ কোনো বিন্দু $x_0$ এবং যেকোনো কাঙ্ক্ষিত নির্ভুলতার মাত্রা $\epsilon$ নির্দিষ্ট করে দাও, তবে আমরা $x_0$-এর চারপাশে $\unitline$-এর এমন একটি উন্মুক্ত অংশ খুঁজে পাব, যাতে ওই অংশের যেকোনো $x$-এর জন্য $h(x)$ থেকে $h(x_0)$-এর দূরত্ব $\epsilon$-এর চেয়ে কম হয়।}
+ 
+-তাহলে: ধরে নাও তুমি $p$ ও $\epsilon$ নির্দিষ্ট করেছ। এটি কার্যত
++তাহলে: ধরে নাও তুমি $x_0$ ও $\epsilon$ নির্দিষ্ট করেছ। ধরি, $p = h(x_0)$। এটি কার্যত
+ $\unitsquare$-এর উপর $p$ কেন্দ্র ও $\epsilon$ ব্যাসার্ধবিশিষ্ট একটি
+ বৃত্ত আঁকার সমতুল্য। (বৃত্তটি $\unitsquare$-এর কিনারা ছাড়িয়ে বাইরে
+ যেতে পারে, তবে তাতে কিছু যায় আসে না।) এখন স্মরণ করো, $h_n$ অপেক্ষকটি
+ বর্ণনা করার সময় আমরা $\unitsquare$-এর উপর একটি $2^n \times 2^n$ ছক
+ এঁকেছিলাম। স্পষ্টতই, $\epsilon$ যত ছোটই হোক না কেন, এমন কোনো $n$
+-আছে যাতে $\unitsquare$-এর উপর $2^n \times 2^n$ ছকের কোনো একটি একক
+-কোষ সম্পূর্ণভাবে $p$ কেন্দ্র ও $\epsilon$ ব্যাসার্ধবিশিষ্ট বৃত্তটির
++আছে যাতে $\unitsquare$-এর উপর $2^n \times 2^n$ ছকের যেসব কোষে $p$ আছে, সেগুলির প্রতিটি সম্পূর্ণভাবে $p$ কেন্দ্র ও $\epsilon$ ব্যাসার্ধবিশিষ্ট বৃত্তটির
+ ভিতরে থাকে।
+ 
+-সুতরাং সেই $n$ নাও, এবং ধরি $I$ হলো $\unitline$-এর বৃহত্তম উন্মুক্ত
+-অংশ যাকে $h_n$ সম্পূর্ণভাবে সংশ্লিষ্ট কোষটির ভিতরে চিত্রিত করে।
+-(এটা স্পষ্ট যে $(a,b)$ বিদ্যমান, কারণ আমরা আগেই লক্ষ করেছি যে $h_n$
+-$2^n\times 2^n$ ছকের প্রতিটি কোষের মধ্য দিয়ে যায়।) এখন শুধু এটুকু
+-দেখালেই চলবে যে, যখনই $x \in I$ তখন $h(x)$ বিন্দুটি ওই একই কোষে
+-থাকে। আর \emph{এটি} দেখানোর জন্য যেকোনো $m > n$-এর জন্য $h_m(x)$ ওই
++সুতরাং সেই $n$ নাও, এবং ধরি $I$ হলো $x_0$-এর চারপাশে $\unitline$-এর এমন একটি উন্মুক্ত অংশ, যাকে $h_n$ সম্পূর্ণভাবে ছকের একটি কোষে চিত্রিত করে অথবা, ঠিক~$x_0$-তে $h_n$ একটি কোষ থেকে পরের কোষে গেলে, ওই দুই কোষ মিলে যে অঞ্চল হয় তার মধ্যে সম্পূর্ণভাবে চিত্রিত করে। এখন শুধু এটুকু দেখালেই চলবে যে, যখনই $x \in I$ তখন $h(x)$ বিন্দুটি $h_n(x)$-এর সঙ্গে একই কোষে থাকে। ($x = x_0$ নিলে বোঝা যায়, সংশ্লিষ্ট কোষ একটি হোক বা দুটি, প্রত্যেকটিতেই~$p$ আছে, তাই সব কটিই বৃত্তের ভিতরে।) আর \emph{এটি} দেখানোর জন্য যেকোনো $m > n$-এর জন্য $h_m(x)$ ওই
+ একই কোষে থাকে---এটুকু দেখালেই চলবে। কিন্তু এটি স্পষ্ট। $m > n$-এর জন্য
+ $h_m$-এ কী ঘটে তা বিবেচনা করলে দেখি, একক রেখাখণ্ডের ঠিক ``একই অংশ''
+ একই কোষে চিত্রিত হয়; আমরা কেবল সেই অংশটিকে ওই অঞ্চলের ভিতরে ক্রমশ
+diff --git a/content/history/set-theory/infinitesimals.tex b/content/history/set-theory/infinitesimals.tex
+index 5b6968e..45eab02 100644
+--- a/content/history/set-theory/infinitesimals.tex
++++ b/content/history/set-theory/infinitesimals.tex
+@@ -105,7 +105,7 @@ $c + \beta$-তে $\beta$
+ দুটি অর্থ একসঙ্গে ধরে
+ এগোনো চলবে না। তা
+ করলে স্পষ্ট কুযুক্তি হয়।
+-(\citealt[\S{}XIII]{Berkeley1734};
++(\citealt[\S{}XV]{Berkeley1734};
+ চলরাশিগুলি আগের আলোচনার
+ সঙ্গে মিলিয়ে বদলানো হয়েছে)
+ \end{quote}
+diff --git a/content/history/set-theory/limits.tex b/content/history/set-theory/limits.tex
+index b656e08..8ffd250 100644
+--- a/content/history/set-theory/limits.tex
++++ b/content/history/set-theory/limits.tex
+@@ -17,12 +17,11 @@
+ $\beta$ যত ছোট হতে থাকে, আমরা ঢালের
+ তত ভালো আসন্নমান পাই---এটি দেখেছি।
+ বস্তুত, $\beta$ যত ইচ্ছা $0$-এর কাছে
+-এলে $f'(c)$-এর মান আমাদের কাঙ্ক্ষিত
++এলে ভাগফল $(f(c+\beta)-f(c))/\beta$-এর মান আমাদের কাঙ্ক্ষিত
+ ঢালের দিকে ``সীমাহীনভাবে এগোয়''।
+ তাই $\beta = 0$ \emph{হলে} কী ঘটে
+ তা না ভেবে, $\beta$ যখন $0$-এর
+-দিকে যায় তখন $f'(c)$-এর
+-\emph{প্রবণতা} দেখলেই চলে।
++দিকে যায় তখন এই ভাগফলের \emph{প্রবণতা} দেখলেই চলে।
+ 
+ এইভাবে বললে সাধারণ সমস্যাটি
+ হলো, নিচের আকারের দাবির
+@@ -46,7 +45,7 @@ $x$-কে~$c$-এর যথাযথ কাছাকাছি
+ $\lim_{x \rightarrow c} g(x) = \ell$
+ মানে:
+ \[
+-(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
++(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(0 < |x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+ \]
+ এখানে উল্লম্ব দাগগুলি পরম
+ মান বোঝায়। অর্থাৎ, $x \geq 0$
+@@ -59,7 +58,7 @@ $\lim_{x \rightarrow c} g(x) = \ell$
+ 	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
+ 	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
+ 
+-	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
++		\foreach \x/\xtext in {-2/-2, -1/-1, 1/1, 2/2}
+ 	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
+ 
+ 	\foreach \y/\ytext in {1/1, 2/2}
+@@ -69,10 +68,8 @@ $\lim_{x \rightarrow c} g(x) = \ell$
+ 	\end{tikzpicture}
+ \end{center}
+ তাই সংজ্ঞাটির মোটামুটি অর্থ:
+-আর্গুমেন্টের মান~$c$ থেকে
+-$\delta$-র বেশি দূরে নয়
+-এভাবে বেছে নিলে (অর্থাৎ,
+-$|x - c| < \delta$)
++আর্গুমেন্টের মান এমনভাবে বেছে নিলে যাতে তা $c$-এর সমান না হয় এবং~$c$ থেকে তার দূরত্ব $\delta$-র চেয়ে কম হয় (অর্থাৎ,
++$0<|x - c| < \delta$),
+ তোমার ``ভুল'' $\epsilon$-এর
+ চেয়ে ছোট করা যায়
+ (অর্থাৎ,
+diff --git a/content/history/set-theory/pathologies.tex b/content/history/set-theory/pathologies.tex
+index 578e8f7..5ff5cfc 100644
+--- a/content/history/set-theory/pathologies.tex
++++ b/content/history/set-theory/pathologies.tex
+@@ -137,7 +137,7 @@ crois pas}'';
+ ভাবতে শুরু
+ করেন, একটি
+ রেখাকে
+-\emph{মসৃণভাবে}
++\emph{অবিচ্ছিন্নভাবে}
+ পুরো তলের
+ উপর চিত্রিত
+ করা যায়
+diff --git a/content/incompleteness/theories-computability/first-incompleteness.tex b/content/incompleteness/theories-computability/first-incompleteness.tex
+index f628d1b..6d99e81 100644
+--- a/content/incompleteness/theories-computability/first-incompleteness.tex
++++ b/content/incompleteness/theories-computability/first-incompleteness.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[bn]{inc}{tcp}{inc}
+ 
+-\olsection{$\Th{Q}$-এর কোনো পূর্ণ, সঙ্গত,
++\olsection[$\Th{Q}$-এর পূর্ণ প্রসারণ]{$\Th{Q}$-এর কোনো পূর্ণ, সঙ্গত,
+   \printtoken{S}{axiomatizable} প্রসারণ নেই}
+ 
+ \begin{thm}
+diff --git a/content/incompleteness/theories-computability/inseparability.tex b/content/incompleteness/theories-computability/inseparability.tex
+index 9c5eaab..f382862 100644
+--- a/content/incompleteness/theories-computability/inseparability.tex
++++ b/content/incompleteness/theories-computability/inseparability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[bn]{inc}{tcp}{ins}
+ 
+-\olsection{$\Th{Q}$-তে প্রমাণযোগ্য ও খণ্ডনযোগ্য বাক্যগুলি গণনাযোগ্যভাবে
++\olsection[$\Th{Q}$-তে প্রমাণযোগ্য বাক্য ও খণ্ডনযোগ্য বাক্য]{$\Th{Q}$-তে প্রমাণযোগ্য ও খণ্ডনযোগ্য বাক্যগুলি গণনাযোগ্যভাবে
+   অপৃথকযোগ্য}
+ 
+ 
+diff --git a/content/incompleteness/theories-computability/interpretability.tex b/content/incompleteness/theories-computability/interpretability.tex
+index 07b609f..4202710 100644
+--- a/content/incompleteness/theories-computability/interpretability.tex
++++ b/content/incompleteness/theories-computability/interpretability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[bn]{inc}{tcp}{itp}
+ 
+-\olsection{যেসব তত্ত্বে $\Th{Q}$ ব্যাখ্যাযোগ্য, সেগুলি অনির্ণেয়}
++\olsection[যেসব তত্ত্বে $\Th{Q}$ ব্যাখ্যাযোগ্য]{যেসব তত্ত্বে $\Th{Q}$ ব্যাখ্যাযোগ্য, সেগুলি অনির্ণেয়}
+ 
+ এই ফলগুলিকে আরও শক্তিশালী করা যায়। অনানুষ্ঠানিকভাবে, কোনো ভাষা
+ $\Lang{L_1}$-এর অন্য ভাষা~$\Lang{L_2}$-তে একটি ব্যাখ্যা বলতে
+diff --git a/content/intuitionistic-logic/introduction/bhk-interpretation.tex b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+index 8f72d95..a87c85e 100644
+--- a/content/intuitionistic-logic/introduction/bhk-interpretation.tex
++++ b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[bn]{int}{int}{bhk}
+ 
+-\olsection{ব্রাউয়ার--হেইটিং--কলমোগোরভ ব্যাখ্যা}
++\olsection[BHK ব্যাখ্যা]{ব্রাউয়ার--হেইটিং--কলমোগোরভ ব্যাখ্যা}
+ 
+ \begin{editorial}
+   BHK ব্যাখ্যা দিয়ে স্বজ্ঞাবাদী বচনের বৈধতার প্রমাণগুলি বিভ্রান্তিকর;
+diff --git a/content/lambda-calculus/introduction/basic-pr-lambda.tex b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+index 3b87ac3..6dd82c0 100644
+--- a/content/lambda-calculus/introduction/basic-pr-lambda.tex
++++ b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[bn]{lam}{int}{bas}
+-\olsection{মৌলিক আদিম পুনরাবৃত্ত অপেক্ষকগুলি \usetoken{S}{lambda definable}}
++\olsection[মৌলিক অপেক্ষকগুলি \usetoken{S}{lambda definable}]{মৌলিক আদিম পুনরাবৃত্ত অপেক্ষকগুলি \usetoken{S}{lambda definable}}
+ 
+ \begin{lem}
+ $\Zero$, $\Succ$, এবং $\Proj{n}{i}$ অপেক্ষকগুলি !!{lambda definable}।
+diff --git a/content/lambda-calculus/introduction/composition.tex b/content/lambda-calculus/introduction/composition.tex
+index 77a3b0e..dd6761b 100644
+--- a/content/lambda-calculus/introduction/composition.tex
++++ b/content/lambda-calculus/introduction/composition.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[bn]{lam}{int}{com}
+-\olsection{\usetoken{S}{lambda definable} অপেক্ষকগুলি মিশ্রণের অধীনে বদ্ধ}
++\olsection[\usetoken{S}{lambda definable} অপেক্ষকগুলির মিশ্রণ]{\usetoken{S}{lambda definable} অপেক্ষকগুলি মিশ্রণের অধীনে বদ্ধ}
+ 
+ \begin{lem}
+ !!{lambda definable} অপেক্ষকগুলি মিশ্রণের অধীনে বদ্ধ।
+diff --git a/content/lambda-calculus/introduction/minimization.tex b/content/lambda-calculus/introduction/minimization.tex
+index 9e76d94..1a0c77f 100644
+--- a/content/lambda-calculus/introduction/minimization.tex
++++ b/content/lambda-calculus/introduction/minimization.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[bn]{lam}{int}{min}
+-\olsection{\usetoken{S}{lambda definable} অপেক্ষকগুলি ন্যূনীকরণের অধীনে বদ্ধ}
++\olsection[\usetoken{S}{lambda definable} অপেক্ষকগুলির ন্যূনীকরণ]{\usetoken{S}{lambda definable} অপেক্ষকগুলি ন্যূনীকরণের অধীনে বদ্ধ}
+ 
+ \begin{lem}
+ ধরা যাক, $f(x,y)$ !!{lambda definable}। $g$-কে সংজ্ঞায়িত করা হলো
+diff --git a/content/lambda-calculus/introduction/primitive-recursion.tex b/content/lambda-calculus/introduction/primitive-recursion.tex
+index bf930db..559b64c 100644
+--- a/content/lambda-calculus/introduction/primitive-recursion.tex
++++ b/content/lambda-calculus/introduction/primitive-recursion.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[bn]{lam}{int}{pr}
+-\olsection{\usetoken{S}{lambda definable} অপেক্ষকগুলি আদিম পুনরাবৃত্তির অধীনে বদ্ধ}
++\olsection[\usetoken{S}{lambda definable} অপেক্ষকগুলির আদিম পুনরাবৃত্তি]{\usetoken{S}{lambda definable} অপেক্ষকগুলি আদিম পুনরাবৃত্তির অধীনে বদ্ধ}
+ 
+ আদিম পুনরাবৃত্তির ক্ষেত্রে শেষ পর্যন্ত কিছুটা কাজ করতে হবে। ধাপে
+ ধাপে এগোতে হবে। আগের মতোই ধরি, আমাদের কাছে ইতিমধ্যে এমন $G$ ও~$H$
+diff --git a/content/proof-theory/cut-elimination/interpolation.tex b/content/proof-theory/cut-elimination/interpolation.tex
+index 73d9e90..9d0fb35 100644
+--- a/content/proof-theory/cut-elimination/interpolation.tex
++++ b/content/proof-theory/cut-elimination/interpolation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[bn]{pt}{cut}{itp}
+ 
+-\olsection{মায়েহারার সহায়ক উপপাদ্য ও ক্রেগের ইন্টারপোলেশন উপপাদ্য}
++\olsection[মায়েহারার সহায়ক উপপাদ্য ও ইন্টারপোলেশন]{মায়েহারার সহায়ক উপপাদ্য ও ক্রেগের ইন্টারপোলেশন উপপাদ্য}
+ 
+ উইলিয়াম ক্রেগের ইন্টারপোলেশন উপপাদ্য বলে: $!A
+ \Entails !B$ হলে এমন !!a{sentence}~$!C$ (\emph{ইন্টারপোল্যান্ট})
+diff --git a/content/proof-theory/normalization/translations.tex b/content/proof-theory/normalization/translations.tex
+index 0f46de6..a33b8f0 100644
+--- a/content/proof-theory/normalization/translations.tex
++++ b/content/proof-theory/normalization/translations.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[bn]{pt}{nor}{tr}
+ 
+-\olsection{স্বাভাবিক \Log{N2i}-\usetoken{P}{proof} ও \Log{G2i}-এর মধ্যে অনুবাদ}
++\olsection[স্বাভাবিক \Log{N2i}-\usetoken{P}{proof} ও \Log{G2i}]{স্বাভাবিক \Log{N2i}-\usetoken{P}{proof} ও \Log{G2i}-এর মধ্যে অনুবাদ}
+ 
+ \Log{N2i}-র !!^{proof}sকে \Log{G2i}-র
+ !!{proof}sে অনুবাদ করা যায়, এবং উল্টোটিও যায়।
+diff --git a/content/second-order-logic/metatheory/loewenheim-skolem.tex b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+index 478b9b0..3f1e792 100644
+--- a/content/second-order-logic/metatheory/loewenheim-skolem.tex
++++ b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[bn]{sol}{met}{lst}
+ 
+-\olsection{দ্বিতীয়-ক্রমের যুক্তিবিদ্যায় লোয়েনহাইম--স্কোলেম উপপাদ্য ব্যর্থ}
++\olsection[লোয়েনহাইম--স্কোলেম উপপাদ্য ব্যর্থ]{দ্বিতীয়-ক্রমের যুক্তিবিদ্যায় লোয়েনহাইম--স্কোলেম উপপাদ্য ব্যর্থ}
+ 
+ \begin{explain}
+ (নিম্নমুখী) লোয়েনহাইম--স্কোলেম উপপাদ্য বলে,
+diff --git a/content/set-theory/z/arbintersections.tex b/content/set-theory/z/arbintersections.tex
+index 09c30ff..994cbda 100644
+--- a/content/set-theory/z/arbintersections.tex
++++ b/content/set-theory/z/arbintersections.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[bn]{sth}{z}{arbintersections}
+-\olsection{পরিশিষ্ট: আবরণ, ধর্মনির্দেশে সেট গঠন ও ছেদ}
++\olsection[পরিশিষ্ট: আবরণ ও ছেদ]{পরিশিষ্ট: আবরণ, ধর্মনির্দেশে সেট গঠন ও ছেদ}
+ 
+ \olref[sth][z][milestone]{sec}-এ আমরা বলেছিলাম,
+ \olref[sfr][][]{part}-এর সরল আলোচনায় ফিরে

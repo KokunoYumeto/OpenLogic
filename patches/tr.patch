@@ -1,0 +1,369 @@
+diff --git a/content/computability/computability-theory/complement-ce.tex b/content/computability/computability-theory/complement-ce.tex
+index 4ecc04e..25b13b0 100644
+--- a/content/computability/computability-theory/complement-ce.tex
++++ b/content/computability/computability-theory/complement-ce.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[tr]{cmp}{thy}{cmp}
+-\olsection{Hesaplanabilir Biçimde Sayılabilir Kümeler Tümleyen
++\olsection[H.B.S. Kümelerin Tümleyeni]{Hesaplanabilir Biçimde Sayılabilir Kümeler Tümleyen
+ Altında Kapalı Değildir}
+ 
+ $A$ hesaplanabilir biçimde sayılabilir olsun. $A$'nın tümleyeni
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index 2d0d089..3e61a3b 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -10,7 +10,7 @@
+       {\olfileid[tr]{fol}{axd}{prp}}
+       {\olfileid[tr]{pl}{axd}{prp}}
+ 
+-\olsection{Önerme Bağlaçları için Aksiyomlar ve Kurallar}
++\olsection[Bağlaçlar için Aksiyomlar ve Kurallar]{Önerme Bağlaçları için Aksiyomlar ve Kurallar}
+ 
+ \begin{defn}[Aksiyomlar]
+ Önerme bağlaçlarına ilişkin $\PAx$ \emph{aksiyomları} kümesi, aşağıdaki
+diff --git a/content/history/set-theory/cantor-plane.tex b/content/history/set-theory/cantor-plane.tex
+index 195ecb5..ff7c828 100644
+--- a/content/history/set-theory/cantor-plane.tex
++++ b/content/history/set-theory/cantor-plane.tex
+@@ -37,20 +37,20 @@ ve $b = d$'dir.
+ \end{proof}
+ 
+ Ne yazık ki Dedekind'in Cantor'a belirttiği gibi bu, özgün soruyu yanıtlamaz.
+-$0.\dot{1}\dot{0} = 0.1010101010\ldots$ sayısını ele alın.
+-$f(a,b) = 0.\dot{1}\dot{0}$ olmasına ihtiyacımız vardır; burada:
++$0.00\dot{1}\dot{0} = 0.0010101010\ldots$ sayısını ele alın.
++$f(a,b) = 0.00\dot{1}\dot{0}$ olmasına ihtiyacımız vardır; burada:
+ \begin{align*}
+-a&= 0.\dot{1}\dot{1} = 0.111111\ldots\\
++a&= 0.0\dot{1} = 0.011111\ldots\\
+ b&= 0
+ \end{align*}
+-Fakat $a = 0.\dot{1}\dot{1} = 1$'dir. Öyleyse ``$a$ ile $b$'yi ikili
++Fakat $a = 0.0\dot{1} = \nicefrac{1}{2}$'dir. Öyleyse ``$a$ ile $b$'yi ikili
+ gösterimle yazın'' dediğimizde \emph{hangi} gösterimi kullanacağımızı
+ seçmeliyiz; $f$ bir \emph{fonksiyon} olacağı için olası iki gösterimden
+ yalnızca \emph{birini} kullanabiliriz. Ama örneğin sonlu gösterimi kullanıp
+-$a$'yı ``$1.000\ldots$'' diye yazarsak hiçbir $\tuple{a, b}$ ikilisi için
+-$f(a, b) = 0.\dot{1}\dot{0}$ olmaz.
++$a$'yı ``$0.1000\ldots$'' diye yazarsak hiçbir $\tuple{a, b}$ ikilisi için
++$f(a, b) = 0.00\dot{1}\dot{0}$ olmaz.
+ 
+-Özetlersek Dedekind, belirli yinelenen ondalık açılımların mümkün olması
++Özetlersek Dedekind, belirli yinelenen ikili açılımların mümkün olması
+ nedeniyle Cantor'un $f$ fonksiyonunun bir !!a{injection} olduğunu, fakat bir
+ !!a{surjection} \emph{olmadığını} belirtti. Dolayısıyla Cantor yalnızca
+ $\cardle{\unitsquare}{\unitline}$ olduğunu göstermiştir;
+@@ -71,8 +71,7 @@ $\cardeq{\unitline}{\unitsquare}$.
+ 
+ Ama Cantor elbette son satırı bu terimlerle tamamlayamazdı; çünkü
+ Schr\"{o}der--Bernstein Teoremi henüz ispatlanmamıştı. Gerçekten de Cantor
+-daha sonra bunu genel bir varsayım olarak formüle edecek olsa da doyurucu bir
+-ispat ancak 1897'de verildi. (Dolayısıyla Cantor 1877'nin ilerleyen
++daha sonra bunu genel bir varsayım olarak formüle edecek olsa da doyurucu bir ispat ancak 1897'de bilinir hâle geldi. Dedekind 1887'de böyle bir ispat bulmuştu, ama onu yayımlamadı. (Dolayısıyla Cantor 1877'nin ilerleyen
+ aylarında, Schr\"{o}der--Bernstein üzerinden gitmeyen farklı bir
+ \olref{thm:cantorplane} ispatı sundu.)
+ 
+diff --git a/content/history/set-theory/hilbert-curve.tex b/content/history/set-theory/hilbert-curve.tex
+index dac45a9..f99fbef 100644
+--- a/content/history/set-theory/hilbert-curve.tex
++++ b/content/history/set-theory/hilbert-curve.tex
+@@ -98,7 +98,7 @@ son olarak karenin sınırına bağlanır (!!{colorC} çizgilerle).
+ Böylece $h_{n+1}$'i $h_n$'den tanımlamanın genel örüntüsünü görürüz.
+ Nihayet $h$ eğrisinin \emph{kendisini}, birbirini izleyen $h_1$, $h_2$,
+ \dots\@ fonksiyonlarının noktasal limitini ele alarak tanımlarız. Yani her
+-$x \in \unitsquare$ için:
++$x \in \unitline$ için:
+ \begin{align*}
+ 	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+ \end{align*} 
+@@ -116,8 +116,7 @@ noktanın $h$'ye en büyük uzaklığı şöyledir:
+ \[
+ \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+ \]
+-Yani $\unitsquare$ içindeki her noktanın~$h$'ye uzaklığı $0$'dır. Başka bir
+-deyişle $\unitsquare$'in her noktası eğrinin \emph{üzerindedir}. Demek ki $h$
++Yani $\unitsquare$ içindeki her noktanın~$h$'ye uzaklığı $0$'dır. $h$ sürekli olduğundan (bunu az sonra göstereceğiz), $\unitsquare$'in her noktası eğrinin \emph{üzerindedir}.\footnote{$\unitline$ üzerinde sürekli bir fonksiyonun görüntü kümesi kapalı bir kümedir. Kapalı bir kümeye uzaklığı~$0$ olan bir nokta o kümeye aittir.} Demek ki $h$
+ uzayı doldurur!{}
+ 
+ Geriye $h$'nin gerçekten bir \emph{eğri} olduğunu göstermek kalır. Bunu
+@@ -130,31 +129,22 @@ Bir eğri, $\unitline$'dan $\Real^2$'ye sürekli bir eşlemedir.
+ \end{defn}
+ 
+ Bu oldukça sezgiseldir: bir eğri, sezgisel olarak, standart bir doğru
+-parçasını $\Real^2$ düzlemine götüren ``pürüzsüz'' bir eşlemedir. $h$
++parçasını $\Real^2$ düzlemine götüren ``kesintisiz'' bir eşlemedir. $h$
+ fonksiyonumuz gerçekten $\unitline$'dan $\Real^2$'ye bir eşlemedir. Öyleyse
+ yalnızca $h$'nin sürekli olduğunu göstermemiz gerekir. Sürekliliği
+ \olref[limits]{sec}'de $\epsilon$/$\delta$ gösterimini kullanarak tanımladık.
+-Gündelik dille şunu ortaya koymak istiyoruz: \emph{Bir $p$ noktasını
+-$\unitsquare$ içinde, istenen herhangi bir $\epsilon$ kesinlik düzeyiyle
+-belirtirseniz $\unitline$'ın öyle bir açık parçasını bulabiliriz ki bu açık
+-parçadaki herhangi bir $x$ verildiğinde $h(x)$, $\epsilon$'dan daha kısa bir
+-uzaklıkla $p$'ye yakın olsun.
++Gündelik dille şunu ortaya koymak istiyoruz: \emph{$\unitline$ üzerinde bir $x_0$ noktası ve dilediğiniz bir $\epsilon$ kesinlik düzeyi belirtirseniz, $\unitline$'ın $x_0$ çevresindeki öyle bir açık parçasını bulabiliriz ki bu parçadaki her $x$ için $h(x)$ ile $h(x_0)$ arasındaki uzaklık $\epsilon$'dan küçüktür.
+ }
+ 
+-Öyleyse $p$ ile $\epsilon$'u belirttiğinizi varsayalım. Bu aslında merkezi
++Öyleyse $x_0$ ile $\epsilon$'u belirttiğinizi varsayalım. $p = h(x_0)$ olsun. Bu aslında merkezi
+ $p$, yarıçapı $\epsilon$ olan bir çemberi $\unitsquare$ üzerine çizmektir.
+ (Çember $\unitsquare$'in kenarından taşabilir, ama bunun önemi yoktur.) Şimdi
+ $h_n$ fonksiyonunu betimlerken $2^n \times 2^n$'lik bir ızgarayı
+ $\unitsquare$ üzerine çizdiğimizi anımsayın. Açıktır ki $\epsilon$ ne kadar küçük olursa
+-olsun, öyle bir $n$ vardır ki $2^n \times 2^n$ ızgaranın $\unitsquare$
+-üzerindeki tek bir gözü, merkezi $p$ ve yarıçapı $\epsilon$ olan çemberin
++olsun, öyle bir $n$ vardır ki $\unitsquare$ üzerindeki $2^n \times 2^n$ ızgaranın $p$'yi içeren her gözü, merkezi $p$ ve yarıçapı $\epsilon$ olan çemberin
+ bütünüyle içinde kalır.
+ 
+-O $n$'yi alın ve $I$, $\unitline$'ın $h_n$ tarafından bütünüyle ilgili ızgara
+-gözünün içine eşlenen en büyük açık parçası olsun. ($(a,b)$'nin var olduğu
+-açıktır; çünkü $h_n$'nin $2^n\times 2^n$ ızgaradaki her gözden geçtiğini daha
+-önce belirtmiştik.) Şimdi $x \in I$ olduğunda $h(x)$ noktasının aynı ızgara
+-gözünde kaldığını göstermek yeterlidir. \emph{Bunu} göstermek için de herhangi bir
++O $n$'yi alın ve $I$, $\unitline$'ın $x_0$ çevresindeki açık bir parçası olsun. $I$'yı öyle seçin ki $h_n$ onu bütünüyle tek bir ızgara gözüne, tam $x_0$'da bir ızgara gözünden ötekine geçiyorsa da bütünüyle bu iki gözün birleşimine eşlesin. Şimdi $x \in I$ olduğunda $h(x)$ noktasının $h_n(x)$ ile aynı ızgara gözünde kaldığını göstermek yeterlidir. ($x = x_0$ için buradan söz konusu bir ya da iki gözün her birinin $p$'yi içerdiği, dolayısıyla çemberin içinde kaldığı çıkar.) \emph{Bunu} göstermek için de herhangi bir
+ $h_m(x)$'in aynı ızgara gözünde bulunduğunu, herhangi bir $m > n$ için
+ göstermek yeterlidir. Ama bu açıktır. $h_m$'de ne olduğunu $m > n$ için ele
+ alırsak birim aralığın
+diff --git a/content/history/set-theory/infinitesimals.tex b/content/history/set-theory/infinitesimals.tex
+index 9c18a57..601b03a 100644
+--- a/content/history/set-theory/infinitesimals.tex
++++ b/content/history/set-theory/infinitesimals.tex
+@@ -65,7 +65,7 @@ Newton'ın izleyicilerini şöyle eleştirir:
+ ediyorum: dolayısıyla özgün $c + \beta$ gösteriminde $\beta$ ya bir artışı ya
+ da hiçliği gösterebilirdi. Fakat ona bunlardan hangisini göstertecekseniz o
+ anlamla tutarlı biçimde akıl yürütmeli, çift anlam üzerinden ilerlememelisiniz:
+-bunu yapmak açık bir safsata olurdu. (\citealt[\S{}XIII]{Berkeley1734},
++bunu yapmak açık bir safsata olurdu. (\citealt[\S{}XV]{Berkeley1734},
+ değişkenler önceki metne uyacak biçimde değiştirilmiştir)
+ \end{quote}
+ Sonsuz küçükler kalkülüsünü Berkeley'e karşı savunmak için, ``sonsuz
+diff --git a/content/history/set-theory/limits.tex b/content/history/set-theory/limits.tex
+index 2dd5e74..9a9109f 100644
+--- a/content/history/set-theory/limits.tex
++++ b/content/history/set-theory/limits.tex
+@@ -14,9 +14,9 @@ Günümüzde yukarıdaki problemin standart çözümü sonsuz küçükleri ortad
+ kaldırmaktır. Bunun nasıl yapıldığını görelim.
+ 
+ $\beta$ küçüldükçe eğime ilişkin daha iyi yaklaşımlar elde ettiğimizi gördük.
+-Gerçekten de $\beta$, $0$'a istediğimiz kadar yaklaştığında $f'(c)$'nin değeri
++Gerçekten de $\beta$, $0$'a istediğimiz kadar yaklaştığında $(f(c+\beta)-f(c))/\beta$ bölümünün değeri
+ istediğimiz eğime ``sınırsızca yaklaşır''. Öyleyse $\beta = 0$ \emph{iken}
+-ne olduğunu ele almak yerine, yalnızca $f'(c)$'nin, $\beta$ $0$'a yaklaşırken
++ne olduğunu ele almak yerine, yalnızca bu bölümün, $\beta$ $0$'a yaklaşırken
+ gösterdiği \emph{eğilimi} ele almamız gerekir.
+ 
+ Bu biçimde ortaya konduğunda genel güçlük, şu biçimdeki iddiaları
+@@ -34,7 +34,7 @@ $\ell$'ye istediğimiz kadar yaklaştırabilmemizdir; bunun için $x$'i $c$'ye
+ uygun ölçüde yaklaştırırız. Daha kesin söylersek $\lim_{x \rightarrow c} g(x) =
+ \ell$ ifadesinin şu anlama gelmesini kararlaştırırız:
+ \[
+-(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
++(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(0 < |x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+ \]
+ Buradaki dikey çizgiler mutlak değeri gösterir. Başka bir deyişle $|x| = x$
+ eşitliği $x \geq 0$ iken, $|x| =-x$ eşitliği de $x < 0$ iken geçerlidir;
+@@ -44,7 +44,7 @@ eşitliği $x \geq 0$ iken, $|x| =-x$ eşitliği de $x < 0$ iken geçerlidir;
+ 	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
+ 	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
+ 	
+-	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
++		\foreach \x/\xtext in {-2/-2, -1/-1, 1/1, 2/2}
+ 	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
+ 	
+ 	\foreach \y/\ytext in {1/1, 2/2}
+@@ -54,9 +54,8 @@ eşitliği $x \geq 0$ iken, $|x| =-x$ eşitliği de $x < 0$ iken geçerlidir;
+ 	\end{tikzpicture}
+ \end{center}
+ Öyleyse tanım kabaca şunu söyler: ``Hatanızı'' $\epsilon$'dan küçük (yani
+-$|g(x) - \ell| < \epsilon$) kılabilirsiniz; bunun için $\delta$'dan fazla
+-uzakta olmayan argümanları $c$ çevresinden seçersiniz (yani
+-$|x - c| < \delta$).
++$|g(x) - \ell| < \epsilon$) kılabilirsiniz; bunun için $c$'den farklı ve $c$'ye uzaklığı $\delta$'dan küçük olan argümanları seçersiniz (yani
++$0<|x - c| < \delta$).
+ 
+ Limit kavramını tanımladıktan sonra, $f$'nin $c$'deki eğiminin şu formülle
+ verildiğini kararlaştırarak sonsuz küçüklerden tümüyle kaçınabiliriz:
+diff --git a/content/history/set-theory/pathologies.tex b/content/history/set-theory/pathologies.tex
+index 9d17bea..00c91c6 100644
+--- a/content/history/set-theory/pathologies.tex
++++ b/content/history/set-theory/pathologies.tex
+@@ -47,7 +47,7 @@ yeniden döneceğiz. Cantor'un ispatı \olref[his][set][cantorplane]{sec}'te
+ özetlenir.)
+ 
+ Cantor'un sonucundan esinlenen Peano, bir doğrunun bir düzlem üzerine
+-\emph{pürüzsüzce} eşlenmesinin mümkün olup olmadığını düşünmeye başladı. Bu,
++\emph{sürekli olarak} eşlenmesinin mümkün olup olmadığını düşünmeye başladı. Bu,
+ \emph{uzayı dolduran bir eğri} olacaktı. Peano \citeyear{Peano1890}'da tam da
+ böyle bir eğri kurdu. Bu gerçekten sezgiye aykırıdır: Öklid doğruyu ``genişliği
+ olmayan uzunluk'' (I. Kitap, 2. Tanım) diye tanımlamıştı; fakat Peano bir
+diff --git a/content/incompleteness/theories-computability/first-incompleteness.tex b/content/incompleteness/theories-computability/first-incompleteness.tex
+index 8615c82..3e0dc8e 100644
+--- a/content/incompleteness/theories-computability/first-incompleteness.tex
++++ b/content/incompleteness/theories-computability/first-incompleteness.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[tr]{inc}{tcp}{inc}
+ 
+-\olsection{$\Th{Q}$'nun Tam, Tutarlı, \printtoken{S}{axiomatizable}
++\olsection[$\Th{Q}$'nun Tam Genişletmeleri]{$\Th{Q}$'nun Tam, Tutarlı, \printtoken{S}{axiomatizable}
+   Genişletmesi Yoktur}
+ 
+ \begin{thm}
+diff --git a/content/incompleteness/theories-computability/inseparability.tex b/content/incompleteness/theories-computability/inseparability.tex
+index e60787a..e3e3b2f 100644
+--- a/content/incompleteness/theories-computability/inseparability.tex
++++ b/content/incompleteness/theories-computability/inseparability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[tr]{inc}{tcp}{ins}
+ 
+-\olsection{$\Th{Q}$ İçinde İspatlanabilir ve Çürütülebilir Tümceler
++\olsection[$\Th{Q}$ İçinde İspatlanabilir ve Çürütülebilir Tümceler]{$\Th{Q}$ İçinde İspatlanabilir ve Çürütülebilir Tümceler
+   Hesaplanabilir Biçimde Ayrılamazdır}
+ 
+ 
+diff --git a/content/incompleteness/theories-computability/interpretability.tex b/content/incompleteness/theories-computability/interpretability.tex
+index 206882f..c484392 100644
+--- a/content/incompleteness/theories-computability/interpretability.tex
++++ b/content/incompleteness/theories-computability/interpretability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[tr]{inc}{tcp}{itp}
+ 
+-\olsection{$\Th{Q}$'nun Yorumlanabildiği Kuramlar Karar Verilemezdir}
++\olsection[$\Th{Q}$'nun Yorumlanabildiği Kuramlar]{$\Th{Q}$'nun Yorumlanabildiği Kuramlar Karar Verilemezdir}
+ 
+ Bu sonuçları daha da güçlendirebiliriz. Gayriresmî olarak bir
+ $\Lang{L_1}$ dilinin başka bir $\Lang{L_2}$ dilindeki yorumu,
+diff --git a/content/intuitionistic-logic/introduction/bhk-interpretation.tex b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+index eaa7bd2..fea2e02 100644
+--- a/content/intuitionistic-logic/introduction/bhk-interpretation.tex
++++ b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[tr]{int}{int}{bhk}
+ 
+-\olsection{Brouwer--Heyting--Kolmogorov Yorumu}
++\olsection[BHK Yorumu]{Brouwer--Heyting--Kolmogorov Yorumu}
+ 
+ \begin{editorial}
+   BHK yorumu kullanılarak sezgici önermelerin geçerliliğinin ispatlanması
+diff --git a/content/lambda-calculus/introduction/basic-pr-lambda.tex b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+index f507ae4..e9b109d 100644
+--- a/content/lambda-calculus/introduction/basic-pr-lambda.tex
++++ b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[tr]{lam}{int}{bas}
+-\olsection{Temel İlkel Özyinelemeli Fonksiyonlar \usetoken{S}{lambda definable}}
++\olsection[Temel Fonksiyonlar \usetoken{S}{lambda definable}]{Temel İlkel Özyinelemeli Fonksiyonlar \usetoken{S}{lambda definable}}
+ 
+ \begin{lem}
+ $\Zero$, $\Succ$ ve $\Proj{n}{i}$ fonksiyonları !!{lambda definable}.
+diff --git a/content/lambda-calculus/introduction/composition.tex b/content/lambda-calculus/introduction/composition.tex
+index 8029102..0e8d2c2 100644
+--- a/content/lambda-calculus/introduction/composition.tex
++++ b/content/lambda-calculus/introduction/composition.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[tr]{lam}{int}{com}
+-\olsection{\usetoken{S}{lambda definable} Fonksiyonlar Bileşim Altında Kapalıdır}
++\olsection[\usetoken{S}{lambda definable} Fonksiyonların Bileşimi]{\usetoken{S}{lambda definable} Fonksiyonlar Bileşim Altında Kapalıdır}
+ 
+ \begin{lem}
+ !!^{lambda definable} fonksiyonlar bileşim altında kapalıdır.
+diff --git a/content/lambda-calculus/introduction/minimization.tex b/content/lambda-calculus/introduction/minimization.tex
+index 36825ff..fbd4a3d 100644
+--- a/content/lambda-calculus/introduction/minimization.tex
++++ b/content/lambda-calculus/introduction/minimization.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[tr]{lam}{int}{min}
+-\olsection{\usetoken{S}{lambda definable} Fonksiyonlar Minimizasyon Altında Kapalıdır}
++\olsection[\usetoken{S}{lambda definable} Fonksiyonların Minimizasyonu]{\usetoken{S}{lambda definable} Fonksiyonlar Minimizasyon Altında Kapalıdır}
+ 
+ \begin{lem}
+ $f(x,y)$'nin !!{lambda definable} olduğunu varsayın. $g$,
+diff --git a/content/lambda-calculus/introduction/primitive-recursion.tex b/content/lambda-calculus/introduction/primitive-recursion.tex
+index 07cc167..f065f44 100644
+--- a/content/lambda-calculus/introduction/primitive-recursion.tex
++++ b/content/lambda-calculus/introduction/primitive-recursion.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[tr]{lam}{int}{pr}
+-\olsection{\usetoken{S}{lambda definable} Fonksiyonlar İlkel Özyineleme Altında Kapalıdır}
++\olsection[\usetoken{S}{lambda definable} Fonksiyonların İlkel Özyinelemesi]{\usetoken{S}{lambda definable} Fonksiyonlar İlkel Özyineleme Altında Kapalıdır}
+ 
+ İlkel özyinelemeye gelince artık biraz çalışmamız gerekir. Aşamalar hâlinde
+ ilerlememiz gerekecek. Önceki gibi, $G$ ve $H$ terimleri sırasıyla $g$ ve $h$
+diff --git a/content/proof-theory/cut-elimination/interpolation.tex b/content/proof-theory/cut-elimination/interpolation.tex
+index 91976a5..dd5e79d 100644
+--- a/content/proof-theory/cut-elimination/interpolation.tex
++++ b/content/proof-theory/cut-elimination/interpolation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[tr]{pt}{cut}{itp}
+ 
+-\olsection{Maehara Lemması ve Craig Aradeğerleme Teoremi}
++\olsection[Maehara Lemması ve Aradeğerleme]{Maehara Lemması ve Craig Aradeğerleme Teoremi}
+ 
+ William Craig'e ait aradeğerleme teoremi, $!A \Entails !B$ ise $!A
+ \Entails !C$ ve $!C \Entails !B$ olacak biçimde !!a{sentence}~$!C$ (bir
+diff --git a/content/proof-theory/normalization/translations.tex b/content/proof-theory/normalization/translations.tex
+index 23e3497..55e500d 100644
+--- a/content/proof-theory/normalization/translations.tex
++++ b/content/proof-theory/normalization/translations.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[tr]{pt}{nor}{tr}
+ 
+-\olsection{Normal \Log{N2i}-\usetoken{P}{proof} ile \Log{G2i} Arasında Çeviri}
++\olsection[Normal \Log{N2i}-\usetoken{P}{proof} ve \Log{G2i}]{Normal \Log{N2i}-\usetoken{P}{proof} ile \Log{G2i} Arasında Çeviri}
+ 
+ \Log{N2i} içindeki !!{proof} örnekleri, \Log{G2i} içindeki !!{proof} biçimine
+ ve bunun tersi yönde çevrilebilir. Öncelikle, kesmesiz \Log{2i}
+diff --git a/content/second-order-logic/metatheory/loewenheim-skolem.tex b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+index da11599..74fde60 100644
+--- a/content/second-order-logic/metatheory/loewenheim-skolem.tex
++++ b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[tr]{sol}{met}{lst}
+ 
+-\olsection{Löwenheim--Skolem Teoremi İkinci Dereceden Mantıkta Geçersizdir}
++\olsection[Löwenheim--Skolem Teoremi Geçersizdir]{Löwenheim--Skolem Teoremi İkinci Dereceden Mantıkta Geçersizdir}
+ 
+ \begin{explain}
+ (Aşağı Doğru) Löwenheim--Skolem Teoremi, sonsuz bir modeli olan her
+diff --git a/content/set-theory/z/arbintersections.tex b/content/set-theory/z/arbintersections.tex
+index 9fe9efc..e238f6a 100644
+--- a/content/set-theory/z/arbintersections.tex
++++ b/content/set-theory/z/arbintersections.tex
+@@ -3,7 +3,7 @@
+ \begin{document}
+ 
+ \olfileid[tr]{sth}{z}{arbintersections}
+-\olsection{Ek: Kapanış, Küme Oluşturma ve Kesişim}
++\olsection[Ek: Kapanış ve Kesişim]{Ek: Kapanış, Küme Oluşturma ve Kesişim}
+ 
+ \Olref[sth][z][milestone]{sec} içinde, \olref[sfr][][]{part}'deki
+ naif çalışmaya geri dönüp bunun $\Zminus$ içinde yürütülebileceğini
+diff --git a/textbooks/incompleteness-computability/include/ce-theories.tex b/textbooks/incompleteness-computability/include/ce-theories.tex
+index fd42ba3..37805f4 100644
+--- a/textbooks/incompleteness-computability/include/ce-theories.tex
++++ b/textbooks/incompleteness-computability/include/ce-theories.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[tr]{inc}{cpi}{int}
+-\olsection{Hesaplanabilir Biçimde Sayılabilirlik ve Aksiyomlaştırılabilir Kuramlar}
++\olsection[H.B.S. ve Aksiyomlaştırılabilir Kuramlar]{Hesaplanabilir Biçimde Sayılabilirlik ve Aksiyomlaştırılabilir Kuramlar}
+ 
+ Eksiklik teoremleri ile hesaplanabilirlik arasında yakın bir bağlantı
+ vardır. Bu, şu olgudan anlaşılıyor olmalıdır: Birinci ve ikinci

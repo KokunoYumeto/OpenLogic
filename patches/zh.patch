@@ -1,0 +1,342 @@
+diff --git a/content/computability/computability-theory/complement-ce.tex b/content/computability/computability-theory/complement-ce.tex
+index e4dc5f0..fc0681a 100644
+--- a/content/computability/computability-theory/complement-ce.tex
++++ b/content/computability/computability-theory/complement-ce.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[zh]{cmp}{thy}{cmp}
+-\olsection{可计算枚举集合对补运算不封闭}
++\olsection[可计算枚举集合的补集]{可计算枚举集合对补运算不封闭}
+ 
+ 设 $A$ 可计算枚举。$A$ 的补集 $\Complement{A}=\Nat\setminus A$ 是否
+ 也总是可计算枚举？下面的定理及其推论表明，答案是否定的。
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index 605b13f..ee6ff4e 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -10,7 +10,7 @@
+       {\olfileid[zh]{fol}{axd}{prp}}
+       {\olfileid[zh]{pl}{axd}{prp}}
+ 
+-\olsection{命题联结词的公理与规则}
++\olsection[联结词的公理与规则]{命题联结词的公理与规则}
+ 
+ \begin{defn}[公理]
+ 命题联结词的\emph{公理}集 $\PAx$ 由下列各形式的一切!!{formula}组成：
+diff --git a/content/history/set-theory/cantor-plane.tex b/content/history/set-theory/cantor-plane.tex
+index e17a482..4fbed49 100644
+--- a/content/history/set-theory/cantor-plane.tex
++++ b/content/history/set-theory/cantor-plane.tex
+@@ -32,17 +32,17 @@ f(a, b) & = 0.a_1b_1a_2b_2a_3b_3a_4b_4\dots
+ \end{proof}
+ 
+ 遗憾的是，正如戴德金向康托尔指出的那样，这并没有回答最初的问题。考虑
+-$0.\dot{1}\dot{0} = 0.1010101010\ldots$。我们需要 $f(a,b) = 0.\dot{1}\dot{0}$，其中：
++$0.00\dot{1}\dot{0} = 0.0010101010\ldots$。我们需要 $f(a,b) = 0.00\dot{1}\dot{0}$，其中：
+ \begin{align*}
+-a&= 0.\dot{1}\dot{1} = 0.111111\ldots\\
++a&= 0.0\dot{1} = 0.011111\ldots\\
+ b&= 0
+ \end{align*}
+-但 $a = 0.\dot{1}\dot{1} = 1$。因此，当我们说“把 $a$ 和 $b$ 写成二进制形式”时，
++但 $a = 0.0\dot{1} = \nicefrac{1}{2}$。因此，当我们说“把 $a$ 和 $b$ 写成二进制形式”时，
+ 必须选择使用\emph{哪一种}记法；而且由于 $f$ 应当是一个\emph{函数}，
+ 我们在两种可能的记法中只能使用\emph{一种}。例如，如果采用简单记法，把 $a$ 写成
+-“$1.000\ldots$”，那么就不存在序对 $\tuple{a, b}$ 使得 $f(a, b) = 0.\dot{1}\dot{0}$。
++“$0.1000\ldots$”，那么就不存在序对 $\tuple{a, b}$ 使得 $f(a, b) = 0.00\dot{1}\dot{0}$。
+ 
+-总之，戴德金指出，由于某些数存在循环小数展开，康托尔的函数 $f$ 是
++总之，戴德金指出，由于某些数存在循环的二进制展开，康托尔的函数 $f$ 是
+ !!a{injection}，但\emph{不是}!!a{surjection}。因此，康托尔只证明了
+ $\cardle{\unitsquare}{\unitline}$，而\emph{没有}证明
+ $\cardeq{\unitsquare}{\unitline}$。
+@@ -60,8 +60,7 @@ $\cardeq{\unitline}{\unitsquare}$.
+ \end{proof}
+ 
+ 当然，康托尔当时不能用这种方式完成最后一步，因为施罗德--伯恩斯坦定理尚未
+-得到证明。事实上，尽管康托尔后来把它表述为一般猜想，它直到1897年才得到
+-令人满意的证明。（因此，1877年晚些时候，康托尔又为
++得到证明。事实上，尽管康托尔后来把它表述为一般猜想，直到1897年才有令人满意的证明为人所知。戴德金在1887年就找到了一个这样的证明，却没有发表。（因此，1877年晚些时候，康托尔又为
+ \olref{thm:cantorplane} 给出了另一个不经施罗德--伯恩斯坦定理的证明。）
+ 
+ \end{document}
+diff --git a/content/history/set-theory/hilbert-curve.tex b/content/history/set-theory/hilbert-curve.tex
+index 2998d76..759f116 100644
+--- a/content/history/set-theory/hilbert-curve.tex
++++ b/content/history/set-theory/hilbert-curve.tex
+@@ -87,7 +87,7 @@ $h_3$ 也由 $h_2$ 非红色部分的四个缩小副本（以黑色绘出）构
+ \end{center}
+ 现在可以看出由 $h_n$ 定义 $h_{n+1}$ 的一般模式。
+ 最后，我们考虑这一连串函数 $h_1$、$h_2$、\dots\@ 的逐点极限，
+-从而定义曲线 $h$ \emph{本身}。也就是说，对每个 $x \in \unitsquare$：
++从而定义曲线 $h$ \emph{本身}。也就是说，对每个 $x \in \unitline$：
+ \begin{align*}
+ 	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+ \end{align*}
+@@ -102,8 +102,7 @@ $h_3$ 也由 $h_2$ 非红色部分的四个缩小副本（以黑色绘出）构
+ \[
+ \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+ \]
+-也就是说：$\unitsquare$ 中的每一点到~$h$ 的距离都是 $0$。换言之，
+-$\unitsquare$ 的每一点都位于这条曲线\emph{上}。因此 $h$ 填满空间！{}
++也就是说：$\unitsquare$ 中的每一点到~$h$ 的距离都是 $0$。由于 $h$ 连续（稍后将证明这一点），$\unitsquare$ 的每一点都位于这条曲线\emph{上}。\footnote{$\unitline$ 上连续函数的值域是闭集。到闭集的距离为~$0$ 的点属于该闭集。}因此 $h$ 填满空间！{}
+ 
+ 还须证明 $h$ 的确是一条\emph{曲线}。为此，先要定义这个概念。现代定义建立在
+ 若尔当1887年给出的定义之上（也就是第一条空间填充曲线问世前仅仅数年）：
+@@ -112,22 +111,19 @@ $\unitsquare$ 的每一点都位于这条曲线\emph{上}。因此 $h$ 填满空
+ 曲线是从 $\unitline$ 到 $\Real^2$ 的连续映射。
+ \end{defn}
+ 
+-这个定义相当直观：直观地说，曲线就是把一条标准线段映到平面 $\Real^2$ 上的“光滑”映射。
++这个定义相当直观：直观地说，曲线就是把一条标准线段映入平面 $\Real^2$ 的“不间断”映射。
+ 我们的函数 $h$ 的确是从 $\unitline$ 到 $\Real^2$ 的映射，所以只须证明 $h$ 连续。
+ 我们在 \olref[limits]{sec} 中用 $\epsilon$/$\delta$ 记号定义了连续性。
+-用日常语言说，我们要确立如下结论：\emph{只要你在 $\unitsquare$ 中指定一个点 $p$，
+-连同任意所需的精度 $\epsilon$，我们就能在 $\unitline$ 中找到一个开区间段，使得对于该开区间段中的
+-任意 $x$，$h(x)$ 到 $p$ 的距离都在 $\epsilon$ 以内。}
++用日常语言说，我们要确立如下结论：\emph{只要你在 $\unitline$ 中指定一个点 $x_0$，再给定任意所需的精度 $\epsilon$，我们就能在 $\unitline$ 中找到 $x_0$ 的一个开邻域，使得对于该邻域中的任意 $x$，$h(x)$ 到 $h(x_0)$ 的距离都小于 $\epsilon$。}
+ 
+-于是：假设你已经指定了 $p$ 和 $\epsilon$。这实际上就是在 $\unitsquare$ 上以 $p$ 为圆心、
++于是，假设你已经指定了 $x_0$ 和 $\epsilon$，并令 $p = h(x_0)$。这实际上就是在 $\unitsquare$ 上以 $p$ 为圆心、
+ $\epsilon$ 为半径画一个圆。（圆可能会超出 $\unitsquare$ 的边界，但这没有关系。）
+ 现在回忆一下，在描述函数 $h_n$ 时，我们在 $\unitsquare$ 上画了一个 $2^n \times 2^n$ 网格。
+ 显然，无论 $\epsilon$ 多么小，总存在某个 $n$，使得 $\unitsquare$ 上 $2^n \times 2^n$ 网格中的
+-某一个网格小格完全落在以 $p$ 为圆心、$\epsilon$ 为半径的圆内。
++每个包含 $p$ 的网格小格完全落在以 $p$ 为圆心、$\epsilon$ 为半径的圆内。
+ 
+-取这个 $n$，并令 $I$ 为 $\unitline$ 中被 $h_n$ 完全映入该网格小格的最大开部分。
+-（显然 $(a,b)$ 存在，因为前面已经注意到 $h_n$ 经过 $2^n\times 2^n$ 网格中的每个网格小格。）
+-现在只须证明：每当 $x \in I$ 时，点 $h(x)$ 都落在同一个网格小格中。
++取这个 $n$，并令 $I$ 为 $\unitline$ 中$x_0$ 的一个开邻域，使得 $h_n$ 将 $I$ 完全映入一个网格小格，或在恰于~$x_0$ 处从一个网格小格进入下一个时，将 $I$ 完全映入这两个小格的并集。
++现在只须证明：每当 $x \in I$ 时，点 $h(x)$ 与 $h_n(x)$ 落在同一个网格小格中。（取 $x = x_0$ 可知，上述一个或两个网格小格都包含~$p$，因而都在圆内。）
+ 而要证明\emph{这一点}，只须证明对任意 $m > n$，$h_m(x)$ 都落在同一个网格小格中。
+ 但这很明显：考察 $m > n$ 时 $h_m$ 的情形可见，单位区间中完全“相同的那一部分”仍被映入
+ 同一个网格小格，只是以越来越拉长、越来越曲折的方式映入该区域。
+diff --git a/content/history/set-theory/infinitesimals.tex b/content/history/set-theory/infinitesimals.tex
+index cf67f09..92f33cc 100644
+--- a/content/history/set-theory/infinitesimals.tex
++++ b/content/history/set-theory/infinitesimals.tex
+@@ -57,7 +57,7 @@ $0$；但若 $\beta > 0$，得到的就只是斜率的\emph{近似值}，而不
+ 我承认，符号既可以用来表示某物，也可以什么都不表示；因此，在原来的记号
+ $c + \beta$ 中，$\beta$ 既可能表示一个增量，也可能什么都不表示。但无论
+ 你让它表示哪一个，都必须始终依照这一意义进行论证，而不能凭借双重意义继续
+-推理；否则显然是在诡辩。（\citealt[\S{}XIII]{Berkeley1734}；变量已改为
++推理；否则显然是在诡辩。（\citealt[\S{}XV]{Berkeley1734}；变量已改为
+ 与上文一致）
+ \end{quote}
+ 为了替无穷小微积分回应贝克莱，人们也许会说，“无穷小量”只是一种比喻：
+diff --git a/content/history/set-theory/limits.tex b/content/history/set-theory/limits.tex
+index c233cab..90d3400 100644
+--- a/content/history/set-theory/limits.tex
++++ b/content/history/set-theory/limits.tex
+@@ -13,8 +13,8 @@
+ 如今，解决上述问题的标准办法是摆脱无穷小量。下面说明具体做法。
+ 
+ 我们已经看到，$\beta$ 越小，对斜率的近似就越好。事实上，当 $\beta$
+-任意接近 $0$ 时，$f'(c)$ 的值便“无限趋近于”我们所求的斜率。因此，我们不必
+-考虑在 $\beta = 0$ \emph{时}会发生什么，只须考察 $f'(c)$ 在 $\beta$ 趋近
++任意接近 $0$ 时，商 $(f(c+\beta)-f(c))/\beta$ 的值便“无限趋近于”我们所求的斜率。因此，我们不必
++考虑在 $\beta = 0$ \emph{时}会发生什么，只须考察 这个商在 $\beta$ 趋近
+ $0$ 时的\emph{变化趋势}。
+ 
+ 这样一来，一般性任务便是说明如下形式的断言究竟是什么意思：
+@@ -29,8 +29,7 @@ $0$ 时的\emph{变化趋势}。
+ 定义。其思想正是：只要让 $x$ 适当地接近~$c$，就能使 $g(x)$ 任意接近~$\ell$。更准确地说，我们约定
+ $\lim_{x \rightarrow c} g(x) = \ell$ 意味着：
+ \[
+-(\forall\epsilon > 0)(\exists \delta > 0)\forall x
+-\left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
++(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(0 < |x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+ \]
+ 这里的竖线表示绝对值。也就是说，当 $x \geq 0$ 时 $|x| = x$，而当
+ $x < 0$ 时 $|x| =-x$；这个函数的图像如下：
+@@ -39,7 +38,7 @@ $x < 0$ 时 $|x| =-x$；这个函数的图像如下：
+ 	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
+ 	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
+ 	
+-	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
++		\foreach \x/\xtext in {-2/-2, -1/-1, 1/1, 2/2}
+ 	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
+ 	
+ 	\foreach \y/\ytext in {1/1, 2/2}
+@@ -48,8 +47,8 @@ $x < 0$ 时 $|x| =-x$；这个函数的图像如下：
+ 	\draw[thick] (-2.5, 2.5)--(0,0)--(2.5, 2.5);
+ 	\end{tikzpicture}
+ \end{center}
+-因此，这个定义粗略地说就是：可以选取与~$c$ 相距不足 $\delta$ 的自变量
+-（即 $|x-c|<\delta$），从而使“误差”小于
++因此，这个定义粗略地说就是：可以选取与~$c$ 相距不足 $\delta$ 且不等于~$c$ 的自变量
++（即 $0<|x-c|<\delta$），从而使“误差”小于
+ $\epsilon$（即 $|g(x)-\ell|<\epsilon$）。
+ 
+ 定义了极限概念后，我们就可以彻底避开无穷小量，约定 $f$ 在 $c$ 处的斜率
+diff --git a/content/history/set-theory/pathologies.tex b/content/history/set-theory/pathologies.tex
+index 0b4c013..fb34bd3 100644
+--- a/content/history/set-theory/pathologies.tex
++++ b/content/history/set-theory/pathologies.tex
+@@ -35,7 +35,7 @@
+ 将在 \olref[his][set][mythology]{sec} 中再次讨论。康托尔的证明梗概见
+ \olref[his][set][cantorplane]{sec}。）
+ 
+-受康托尔结果启发，皮亚诺开始思考能否把一条线\emph{光滑地}映满一个平面。
++受康托尔结果启发，皮亚诺开始思考能否把一条线\emph{连续地}映满一个平面。
+ 这样的映射会给出一条\emph{填充空间的曲线}。在 \citeyear{Peano1890}，
+ 皮亚诺确实构造了这种曲线。这个结果极其违反直觉：欧几里得曾把线定义为
+ “无宽度的长度”（第一卷，定义2），而皮亚诺却表明，只要适当地把一条线卷曲，
+diff --git a/content/incompleteness/theories-computability/first-incompleteness.tex b/content/incompleteness/theories-computability/first-incompleteness.tex
+index 6ffe8bf..6621888 100644
+--- a/content/incompleteness/theories-computability/first-incompleteness.tex
++++ b/content/incompleteness/theories-computability/first-incompleteness.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[zh]{inc}{tcp}{inc}
+ 
+-\olsection{$\Th{Q}$ 没有完备、一致且\printtoken{S}{axiomatizable}的扩张}
++\olsection[$\Th{Q}$ 的完备扩张]{$\Th{Q}$ 没有完备、一致且\printtoken{S}{axiomatizable}的扩张}
+ 
+ \begin{thm}
+ \ollabel{thm:first-incompleteness}
+diff --git a/content/incompleteness/theories-computability/inseparability.tex b/content/incompleteness/theories-computability/inseparability.tex
+index 5f5d00e..723c02c 100644
+--- a/content/incompleteness/theories-computability/inseparability.tex
++++ b/content/incompleteness/theories-computability/inseparability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[zh]{inc}{tcp}{ins}
+ 
+-\olsection{$\Th{Q}$ 中可证与可驳斥的句子计算不可分离}
++\olsection[$\Th{Q}$ 中可证与可驳斥的句子]{$\Th{Q}$ 中可证与可驳斥的句子计算不可分离}
+ 
+ 令~$\Th{\bar Q}$ 表示其\emph{否定}在~$\Th{Q}$ 中可证的句子集，即
+ $\Th{\bar Q}=\Setabs{!A}{\Th{Q}\Proves\lnot !A}$。回忆：若不交集合
+diff --git a/content/incompleteness/theories-computability/interpretability.tex b/content/incompleteness/theories-computability/interpretability.tex
+index 80a6ccf..0beba15 100644
+--- a/content/incompleteness/theories-computability/interpretability.tex
++++ b/content/incompleteness/theories-computability/interpretability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[zh]{inc}{tcp}{itp}
+ 
+-\olsection{可解释~$\Th{Q}$ 的理论不可判定}
++\olsection[可解释~$\Th{Q}$ 的理论]{可解释~$\Th{Q}$ 的理论不可判定}
+ 
+ 这些结果还能进一步加强。非形式地说，把语言~$\Lang{L_1}$ 解释到另一语言
+ $\Lang{L_2}$ 中，需要用~$\Lang{L_2}$ 的!!{formula}定义
+diff --git a/content/intuitionistic-logic/introduction/bhk-interpretation.tex b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+index 284bdc5..8816b6d 100644
+--- a/content/intuitionistic-logic/introduction/bhk-interpretation.tex
++++ b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[zh]{int}{int}{bhk}
+ 
+-\olsection{布劳威尔--海廷--柯尔莫哥洛夫解释}
++\olsection[BHK 解释]{布劳威尔--海廷--柯尔莫哥洛夫解释}
+ 
+ \begin{editorial}
+   用 BHK 解释证明直觉主义命题有效的现有论述不够清楚；这些证明需要更好的说明。
+diff --git a/content/lambda-calculus/introduction/basic-pr-lambda.tex b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+index 5bf0674..34d6b92 100644
+--- a/content/lambda-calculus/introduction/basic-pr-lambda.tex
++++ b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[zh]{lam}{int}{bas}
+-\olsection{基本原始递归函数是\usetoken{S}{lambda definable}的}
++\olsection[基本函数是\usetoken{S}{lambda definable}的]{基本原始递归函数是\usetoken{S}{lambda definable}的}
+ 
+ \begin{lem}
+ 函数~$\Zero$、$\Succ$ 与~$\Proj{n}{i}$ 都是!!{lambda definable}的。
+diff --git a/content/lambda-calculus/introduction/composition.tex b/content/lambda-calculus/introduction/composition.tex
+index 8c23d8b..8017eca 100644
+--- a/content/lambda-calculus/introduction/composition.tex
++++ b/content/lambda-calculus/introduction/composition.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[zh]{lam}{int}{com}
+-\olsection{\usetoken{S}{lambda definable}函数类对复合封闭}
++\olsection[\usetoken{S}{lambda definable}函数的复合]{\usetoken{S}{lambda definable}函数类对复合封闭}
+ 
+ \begin{lem}
+ !!{lambda definable}函数类对复合封闭。
+diff --git a/content/lambda-calculus/introduction/minimization.tex b/content/lambda-calculus/introduction/minimization.tex
+index 865aefa..b12a722 100644
+--- a/content/lambda-calculus/introduction/minimization.tex
++++ b/content/lambda-calculus/introduction/minimization.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[zh]{lam}{int}{min}
+-\olsection{\usetoken{S}{lambda definable}函数类对极小化封闭}
++\olsection[\usetoken{S}{lambda definable}函数的极小化]{\usetoken{S}{lambda definable}函数类对极小化封闭}
+ 
+ \begin{lem}
+ 设~$f(x,y)$ 是!!{lambda definable}（lambda definable）的。定义~$g$ 如下：
+diff --git a/content/lambda-calculus/introduction/primitive-recursion.tex b/content/lambda-calculus/introduction/primitive-recursion.tex
+index c48c5ed..6db0d59 100644
+--- a/content/lambda-calculus/introduction/primitive-recursion.tex
++++ b/content/lambda-calculus/introduction/primitive-recursion.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[zh]{lam}{int}{pr}
+-\olsection{\usetoken{S}{lambda definable}函数类对原始递归封闭}
++\olsection[\usetoken{S}{lambda definable}函数的原始递归]{\usetoken{S}{lambda definable}函数类对原始递归封闭}
+ 
+ 到了原始递归这里，终于需要做些工作了。我们分几个阶段进行。
+ 同前，假定已有项~$G$ 与~$H$ 分别!!{lambda define}函数~$g$ 与~$h$，我们要找出项~$H$，
+diff --git a/content/proof-theory/cut-elimination/interpolation.tex b/content/proof-theory/cut-elimination/interpolation.tex
+index e5ae458..95e6b67 100644
+--- a/content/proof-theory/cut-elimination/interpolation.tex
++++ b/content/proof-theory/cut-elimination/interpolation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[zh]{pt}{cut}{itp}
+ 
+-\olsection{Maehara 引理与 Craig 插值定理}
++\olsection[Maehara 引理与插值]{Maehara 引理与 Craig 插值定理}
+ 
+ William Craig 提出的插值定理断言：若 $!A \Entails !B$，则存在
+ !!a{sentence}~$!C$（称为\emph{插值式}），使得 $!A \Entails !C$ 且
+diff --git a/content/proof-theory/normalization/translations.tex b/content/proof-theory/normalization/translations.tex
+index d2b0b62..3589ad9 100644
+--- a/content/proof-theory/normalization/translations.tex
++++ b/content/proof-theory/normalization/translations.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[zh]{pt}{nor}{tr}
+ 
+-\olsection{正规 \Log{N2i}-\usetoken{P}{proof}与 \Log{G2i} 之间的转换}
++\olsection[正规 \Log{N2i}-\usetoken{P}{proof}与 \Log{G2i}]{正规 \Log{N2i}-\usetoken{P}{proof}与 \Log{G2i} 之间的转换}
+ 
+ \Log{N2i} 中的!!^{proof}可以转换为 \Log{G2i} 中的!!{proof}，反之亦然。
+ 首先，把无切割的 \Log{2i}-!!{proof}转换所得的 \Log{N2i}-!!{proof}
+diff --git a/content/second-order-logic/metatheory/loewenheim-skolem.tex b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+index 128d796..77c1066 100644
+--- a/content/second-order-logic/metatheory/loewenheim-skolem.tex
++++ b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[zh]{sol}{met}{lst}
+ 
+-\olsection{L\"owenheim--Skolem 定理对二阶逻辑失效}
++\olsection[L\"owenheim--Skolem 定理失效]{L\"owenheim--Skolem 定理对二阶逻辑失效}
+ 
+ \begin{explain}
+ （向下）L\"owenheim--Skolem 定理断言，每个具有无限模型的
+diff --git a/content/set-theory/z/arbintersections.tex b/content/set-theory/z/arbintersections.tex
+index a7d3dcd..73693b2 100644
+--- a/content/set-theory/z/arbintersections.tex
++++ b/content/set-theory/z/arbintersections.tex
+@@ -3,7 +3,7 @@
+ \begin{document}
+ 
+ \olfileid[zh]{sth}{z}{arbintersections}
+-\olsection{附录：闭包、概括与交集}
++\olsection[附录：闭包与交集]{附录：闭包、概括与交集}
+ 
+ 在 \olref[sth][z][milestone]{sec} 中，我们建议回顾
+ \olref[sfr][][]{part} 里的朴素工作，并检验它能否在~$\Zminus$ 中完成。

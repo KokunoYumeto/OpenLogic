@@ -1,0 +1,401 @@
+diff --git a/content/computability/computability-theory/complement-ce.tex b/content/computability/computability-theory/complement-ce.tex
+index 5818f38..db146b2 100644
+--- a/content/computability/computability-theory/complement-ce.tex
++++ b/content/computability/computability-theory/complement-ce.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[jv]{cmp}{thy}{cmp}
+-\olsection{Himpunan kang Bisa Didhaptar kanthi Komputasi Ora Katutup tumrap Komplemèn}
++\olsection[Komplemèn Himpunan c.e.]{Himpunan kang Bisa Didhaptar kanthi Komputasi Ora Katutup tumrap Komplemèn}
+ 
+ Upamakna $A$ bisa didhaptar kanthi komputasi.
+ Apa komplemèn~$A$,
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index 77a7448..6b26b00 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -10,7 +10,7 @@
+       {\olfileid[jv]{fol}{axd}{prp}}
+       {\olfileid[jv]{pl}{axd}{prp}}
+ 
+-\olsection{Aksioma lan Aturan kanggo Konektif Proposisional}
++\olsection[Aksioma lan Aturan kanggo Konektif]{Aksioma lan Aturan kanggo Konektif Proposisional}
+ 
+ \begin{defn}[Aksioma]
+ Himpunan $\PAx$, yaiku himpunan \emph{aksioma} kanggo konektif
+diff --git a/content/history/set-theory/cantor-plane.tex b/content/history/set-theory/cantor-plane.tex
+index 5d45518..d532f2d 100644
+--- a/content/history/set-theory/cantor-plane.tex
++++ b/content/history/set-theory/cantor-plane.tex
+@@ -59,14 +59,14 @@ saéngga $a = c$ lan $b = d$.
+ Sayangé, kaya kang dituduhaké
+ Dedekind marang Cantor, iki
+ durung mangsuli pitakonan
+-wiwitan. Delengen $0.\dot{1}\dot{0} =
+-0.1010101010\ldots$. Kita mbutuhaké
+-$f(a,b) = 0.\dot{1}\dot{0}$, kanthi:
++wiwitan. Delengen $0.00\dot{1}\dot{0} =
++0.0010101010\ldots$. Kita mbutuhaké
++$f(a,b) = 0.00\dot{1}\dot{0}$, kanthi:
+ \begin{align*}
+-a&= 0.\dot{1}\dot{1} = 0.111111\ldots\\
++a&= 0.0\dot{1} = 0.011111\ldots\\
+ b&= 0
+ \end{align*}
+-Nanging $a = 0.\dot{1}\dot{1} = 1$.
++Nanging $a = 0.0\dot{1} = \nicefrac{1}{2}$.
+ Mula nalika kandha ``tulis
+ $a$ lan $b$ nganggo notasi
+ binèr'', kita kudu milih
+@@ -78,14 +78,14 @@ rong notasi kang mungkin.
+ Nanging yèn, upamané, kita
+ nganggo notasi kang prasaja,
+ lan nulis $a$ minangka
+-``$1.000\ldots$'', mula ora
++``$0.1000\ldots$'', mula ora
+ ana pasangan $\tuple{a, b}$
+ saéngga
+-$f(a, b) = 0.\dot{1}\dot{0}$.
++$f(a, b) = 0.00\dot{1}\dot{0}$.
+ 
+ Cekaké: Dedekind nuduhaké
+ yèn, amarga mungkin ana
+-èkspansi desimal tartamtu
++èkspansi binèr tartamtu
+ kang mbalèni, fungsi
+ Cantor~$f$ iku
+ !!a{injection}
+@@ -124,9 +124,9 @@ Schr\"{o}der-Bernstein
+ wektu iku durung dibuktèkaké.
+ Satemené, sanajan Cantor mengko
+ ngrumusaké minangka
+-konjèktur umum, teorema iki
+-lagi dibuktèkaké kanthi
+-maremaké ing taun 1897.
++konjèktur umum, bukti kang maremaké
++lagi diweruhi ing taun 1897. Dedekind wis nemu bukti kaya mangkono
++ing taun 1887, nanging ora nerbitaké bukti iku.
+ (Mula, mengko
+ ing taun 1877, Cantor
+ mènèhi bukti liya
+diff --git a/content/history/set-theory/hilbert-curve.tex b/content/history/set-theory/hilbert-curve.tex
+index b89764e..8760d5e 100644
+--- a/content/history/set-theory/hilbert-curve.tex
++++ b/content/history/set-theory/hilbert-curve.tex
+@@ -102,7 +102,7 @@ disambungaké marang wates kothak nganggo garis !!{colorC}.
+ Saiki kita weruh pola umum kanggo netepaké $h_{n+1}$ saka $h_n$.
+ Pungkasané, kita netepaké kurva $h$ \emph{iku dhéwé} kanthi nimbang
+ limit titik mbaka titik saka fungsi-fungsi kang urut iki, $h_1$, $h_2$,
+-\dots\@ Tegesé, kanggo saben $x \in \unitsquare$:
++\dots\@ Tegesé, kanggo saben $x \in \unitline$:
+ \begin{align*}
+ 	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+ \end{align*} 
+@@ -120,9 +120,12 @@ titik endi waé marang $h$ yaiku:
+ \[
+ \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+ \]
+-Tegesé: saben titik ing $\unitsquare$ jaraké $0$ saka~$h$. Kanthi
+-tembung liya, saben titik ing $\unitsquare$ dumunung \emph{ing} kurva
+-iku. Dadi $h$ ngebaki bidang!{}
++Tegesé: saben titik ing $\unitsquare$ jaraké $0$ saka~$h$. Amarga
++$h$ kontinu (kaya kang bakal kita tuduhaké sedhéla manèh), mula saben
++titik ing $\unitsquare$ dumunung \emph{ing} kurva iku.\footnote{Jangkauan
++sawijining fungsi kontinu ing $\unitline$ iku himpunan katutup, lan
++titik kang jaraké~$0$ saka sawijining himpunan katutup iku anggota
++himpunan kasebut.} Dadi $h$ ngebaki bidang!{}
+ 
+ Isih perlu dituduhaké yèn $h$ pancèn sawijining \emph{kurva}.
+ Kanggo kuwi, kita kudu netepaké pangertèné. Definisi modhèren
+@@ -135,33 +138,35 @@ Kurva yaiku pemetaan kontinu saka $\unitline$ menyang $\Real^2$.
+ \end{defn}
+ 
+ Definisi iki cukup intuitif: miturut pangertèn intuitif, kurva yaiku pemetaan
+-kang ``lancar'' saka garis kanonik menyang bidang $\Real^2$. Fungsi kita,
++kang ``ora pedhot'' saka garis kanonik menyang bidang $\Real^2$. Fungsi kita,
+ $h$, pancèn pemetaan
+ saka $\unitline$ menyang $\Real^2$. Dadi kita mung kudu nuduhaké yèn $h$
+ kontinu. Kontinuitas wis ditetepaké ing \olref[limits]{sec} nganggo notasi
+ $\epsilon$/$\delta$. Kanthi basa saben dina, kita kepéngin mbuktèkaké
+-perkara iki: \emph{Yèn sampeyan nemtokaké titik $p$ ing $\unitsquare$,
++perkara iki: \emph{Yèn sampeyan nemtokaké titik $x_0$ ing $\unitline$,
+ bebarengan karo tingkat katlitèn $\epsilon$ endi waé kang dikarepaké,
+-kita bisa nemu pérangan kabuka saka $\unitline$ saéngga, kanggo saben
++kita bisa nemu pérangan kabuka saka $\unitline$ ing sakupengé~$x_0$ saéngga, kanggo saben
+ $x$ ing pérangan kabuka iku, $h(x)$ adohé ora nganti $\epsilon$
+-saka $p$.}
++saka $h(x_0)$.}
+ 
+-Dadi, anggepen $p$ lan $\epsilon$ wis ditemtokaké. Iki satemené padha
++Dadi, anggepen $x_0$ lan $\epsilon$ wis ditemtokaké. Tetepna $p = h(x_0)$. Iki satemené padha
+ karo nggambar bunderan kang puseré $p$ lan radiusé $\epsilon$
+ ing $\unitsquare$. (Bunderan iki bisa ngliwati wates
+ $\unitsquare$, nanging kuwi ora dadi prakara.) Saiki élinga yèn nalika
+ njlèntrèhaké fungsi $h_n$, kita nggambar kisi $2^n \times 2^n$
+ ing $\unitsquare$. Cetha yèn, sepira waé ciliking $\epsilon$, ana $n$
+-saéngga sawijining petak ing kisi $2^n \times 2^n$ ing $\unitsquare$
+-mapan sakabèhé ing njero bunderan kang puseré $p$ lan
++saéngga ing kisi $2^n \times 2^n$ ing $\unitsquare$, saben petak
++kang ngemot $p$ mapan sakabèhé ing njero bunderan kang puseré $p$ lan
+ radiusé $\epsilon$.
+ 
+-Dadi, jupuken $n$ iku, lan anggepen $I$ pérangan kabuka paling gedhé
+-saka $\unitline$ kang sakabèhé dipetakaké déning $h_n$ menyang petak
+-kisi kang dimaksud. (Cetha yèn $(a,b)$ ana, amarga wis kita cathet yèn
+-$h_n$ ngliwati saben petak ing kisi $2^n\times 2^n$.) Saiki cukup
+-nuduhaké yèn, saben $x \in I$, titik $h(x)$ dumunung ing petak kisi
+-kang padha iku. Lan kanggo \emph{iki}, cukup nuduhaké yèn $h_m(x)$
++Dadi, jupuken $n$ iku, lan anggepen $I$ pérangan kabuka saka $\unitline$ ing sakupengé~$x_0$ saéngga $h_n$
++metakaké sakabèhé $I$ menyang siji petak kisi utawa, yèn ing~$x_0$
++kurva $h_n$ lagi nyabrang wates antarané petak siji lan petak sabanjuré,
++sakabèhé $I$ menyang gabungané rong petak mau. Saiki cukup
++nuduhaké yèn, kanggo saben $x \in I$, titik $h(x)$ lan $h_n(x)$ dumunung ing
++petak kisi kang padha. (Kanggo $x = x_0$, iki nuduhaké yèn siji utawa
++rong petak kisi mau ngemot~$p$, mula kabèh petak mau mapan ing njero
++bunderan.) Lan kanggo \emph{iki}, cukup nuduhaké yèn $h_m(x)$
+ dumunung ing petak kisi kang padha iku, kanggo saben $m > n$. Nanging
+ iki cetha. Yèn kita nggatèkaké apa kang kedadéyan karo $h_m$ kanggo
+ $m > n$, kita weruh yèn persis ``pérangan kang padha'' saka interval
+diff --git a/content/history/set-theory/infinitesimals.tex b/content/history/set-theory/infinitesimals.tex
+index bdacfdf..3274006 100644
+--- a/content/history/set-theory/infinitesimals.tex
++++ b/content/history/set-theory/infinitesimals.tex
+@@ -87,7 +87,7 @@ kang sampeyan pilih, panalaran sampeyan kudu
+ ajeg manut teges iku, lan aja nerusaké kanthi
+ nganggo rong teges bareng: tumindak mangkono
+ iku kesesatan nalar kang cetha.
+-(\citealt[\S{}XIII]{Berkeley1734},
++(\citealt[\S{}XV]{Berkeley1734},
+ variabèl diganti supaya cocog karo tèks sadurungé)
+ \end{quote}
+ Kanggo mbéla kalkulus infinitesimal saka kritik
+diff --git a/content/history/set-theory/limits.tex b/content/history/set-theory/limits.tex
+index f8ea445..0b2f726 100644
+--- a/content/history/set-theory/limits.tex
++++ b/content/history/set-theory/limits.tex
+@@ -17,11 +17,11 @@ infinitesimal. Mangkéné carané.
+ Kita wis weruh yèn nalika $\beta$ saya cilik,
+ taksiran gradièné saya becik. Malah, nalika
+ $\beta$ bisa saya cedhak marang $0$ tanpa
+-wates, nilai $f'(c)$ ``nyedhaki tanpa wates'' gradièn kang
++wates, nilai asil pambagian $(f(c+\beta)-f(c))/\beta$ ``nyedhaki tanpa wates'' gradièn kang
+ dikarepaké.
+ Mula, tinimbang nggatèkaké apa kang kelakon
+ \emph{ing} $\beta = 0$, kita mung perlu
+-nggatèkaké \emph{arah owahé} $f'(c)$ nalika $\beta$
++nggatèkaké \emph{arah owahé} asil pambagian iki nalika $\beta$
+ nyedhaki $0$.
+ 
+ Kanthi cara ngandharaké iki, tantangan
+@@ -44,7 +44,7 @@ Luwih persis, kita netepaké yèn
+ $\lim_{x \rightarrow c} g(x) = \ell$
+ ateges:
+ \[
+-(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
++(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(0 < |x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+ \]
+ Garis-garis tegak ing kéné nandhani
+ nilai mutlak. Tegesé, $|x| = x$
+@@ -56,7 +56,7 @@ bisa digambar mangkéné:
+ 	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
+ 	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
+ 	
+-	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
++		\foreach \x/\xtext in {-2/-2, -1/-1, 1/1, 2/2}
+ 	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
+ 	
+ 	\foreach \y/\ytext in {1/1, 2/2}
+@@ -69,8 +69,8 @@ Dadi kurang luwih definisi iki
+ kandha: ``kaluputan'' bisa digawé
+ kurang saka $\epsilon$ (yaiku,
+ $|g(x) - \ell| < \epsilon$) kanthi
+-milih argumèn kang jaraké saka~$c$ ora ngluwihi $\delta$
+-(yaiku, $|x - c| < \delta$).
++milih argumèn kang béda karo $c$ lan kang jaraké saka~$c$ kurang saka $\delta$
++(yaiku, $0<|x - c| < \delta$).
+ 
+ Sawisé netepaké limit,
+ kita bisa ngindhari infinitesimal
+diff --git a/content/history/set-theory/pathologies.tex b/content/history/set-theory/pathologies.tex
+index 4ecee88..74b2fda 100644
+--- a/content/history/set-theory/pathologies.tex
++++ b/content/history/set-theory/pathologies.tex
+@@ -77,7 +77,7 @@ ing \olref[his][set][cantorplane]{sec}.)
+ 
+ Kasilé Cantor mènèhi inspirasi marang Peano
+ kanggo nimbang apa garis bisa dipetakaké
+-kanthi \emph{lancar} menyang sawijining
++kanthi \emph{kontinu} menyang sakabèhé
+ bidang. Iki bakal dadi \emph{kurva kang
+ ngebaki bidang}. Ing \citeyear{Peano1890},
+ Peano mbangun kurva kaya mangkono.
+diff --git a/content/incompleteness/theories-computability/first-incompleteness.tex b/content/incompleteness/theories-computability/first-incompleteness.tex
+index 73b7a1a..0919da1 100644
+--- a/content/incompleteness/theories-computability/first-incompleteness.tex
++++ b/content/incompleteness/theories-computability/first-incompleteness.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[jv]{inc}{tcp}{inc}
+ 
+-\olsection{$\Th{Q}$ ora nduwèni Ekstensi kang Jangkep, Konsistèn, lan
++\olsection[Ekstensi Jangkep saka $\Th{Q}$]{$\Th{Q}$ ora nduwèni Ekstensi kang Jangkep, Konsistèn, lan
+   \printtoken{S}{axiomatizable}}
+ 
+ \begin{thm}
+diff --git a/content/incompleteness/theories-computability/inseparability.tex b/content/incompleteness/theories-computability/inseparability.tex
+index 76e1e91..020f814 100644
+--- a/content/incompleteness/theories-computability/inseparability.tex
++++ b/content/incompleteness/theories-computability/inseparability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[jv]{inc}{tcp}{ins}
+ 
+-\olsection{Ukara kang Bisa Dibuktèkaké lan Dibantah ing $\Th{Q}$ Ora Bisa
++\olsection[Ukara kang Bisa Dibuktèkaké lan kang Bisa Dibantah ing $\Th{Q}$]{Ukara kang Bisa Dibuktèkaké lan Dibantah ing $\Th{Q}$ Ora Bisa
+   Dipisahaké kanthi Komputabèl}
+ 
+ 
+diff --git a/content/incompleteness/theories-computability/interpretability.tex b/content/incompleteness/theories-computability/interpretability.tex
+index 5c3e4a9..4723a25 100644
+--- a/content/incompleteness/theories-computability/interpretability.tex
++++ b/content/incompleteness/theories-computability/interpretability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[jv]{inc}{tcp}{itp}
+ 
+-\olsection{Teori kang ing jeroné $\Th{Q}$ bisa diinterpretasikaké ora bisa diputusaké}
++\olsection[Teori kang ing Jeroné $\Th{Q}$ Bisa Diinterpretasikaké]{Teori kang ing jeroné $\Th{Q}$ bisa diinterpretasikaké ora bisa diputusaké}
+ 
+ Kita isih bisa luwih ngiyataké asil-asil iki manèh. Kanthi informal,
+ interpretasi basa $\Lang{L_1}$ ing basa liyané
+diff --git a/content/intuitionistic-logic/introduction/bhk-interpretation.tex b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+index 27f6fae..b843dbc 100644
+--- a/content/intuitionistic-logic/introduction/bhk-interpretation.tex
++++ b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[jv]{int}{int}{bhk}
+ 
+-\olsection{Interpretasi Brouwer--Heyting--Kolmogorov}
++\olsection[Interpretasi BHK]{Interpretasi Brouwer--Heyting--Kolmogorov}
+ 
+ \begin{editorial}
+ Bukti-bukti validitas proposisi intuisionistik nganggo interpretasi BHK iku mbingungaké lan perlu diterangaké kanthi luwih cetha.
+diff --git a/content/lambda-calculus/introduction/basic-pr-lambda.tex b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+index 570bb82..bc63886 100644
+--- a/content/lambda-calculus/introduction/basic-pr-lambda.tex
++++ b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[jv]{lam}{int}{bas}
+-\olsection{Fungsi Rekursif Primitif Dhasar iku \usetoken{S}{lambda definable}}
++\olsection[Fungsi Dhasar iku \usetoken{S}{lambda definable}]{Fungsi Rekursif Primitif Dhasar iku \usetoken{S}{lambda definable}}
+ 
+ \begin{lem}
+ Fungsi $\Zero$, $\Succ$, lan $\Proj{n}{i}$
+diff --git a/content/lambda-calculus/introduction/composition.tex b/content/lambda-calculus/introduction/composition.tex
+index fc5040e..b8c4e15 100644
+--- a/content/lambda-calculus/introduction/composition.tex
++++ b/content/lambda-calculus/introduction/composition.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[jv]{lam}{int}{com}
+-\olsection{Fungsi kang \usetoken{S}{lambda definable} Katutup tumrap Komposisi}
++\olsection[Komposisi Fungsi kang \usetoken{S}{lambda definable}]{Fungsi kang \usetoken{S}{lambda definable} Katutup tumrap Komposisi}
+ 
+ \begin{lem}
+ Fungsi kang !!{lambda definable}
+diff --git a/content/lambda-calculus/introduction/minimization.tex b/content/lambda-calculus/introduction/minimization.tex
+index 8d1608a..f80e0c9 100644
+--- a/content/lambda-calculus/introduction/minimization.tex
++++ b/content/lambda-calculus/introduction/minimization.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[jv]{lam}{int}{min}
+-\olsection{Fungsi kang \usetoken{S}{lambda definable} Katutup tumrap Minimisasi}
++\olsection[Minimisasi Fungsi kang \usetoken{S}{lambda definable}]{Fungsi kang \usetoken{S}{lambda definable} Katutup tumrap Minimisasi}
+ 
+ \begin{lem}
+ Upamakna $f(x,y)$ iku !!{lambda definable}.
+diff --git a/content/lambda-calculus/introduction/primitive-recursion.tex b/content/lambda-calculus/introduction/primitive-recursion.tex
+index c5e5038..677f2e8 100644
+--- a/content/lambda-calculus/introduction/primitive-recursion.tex
++++ b/content/lambda-calculus/introduction/primitive-recursion.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[jv]{lam}{int}{pr}
+-\olsection{Fungsi kang \usetoken{S}{lambda definable} Katutup tumrap Rekursi Primitif}
++\olsection[Rekursi Primitif Fungsi kang \usetoken{S}{lambda definable}]{Fungsi kang \usetoken{S}{lambda definable} Katutup tumrap Rekursi Primitif}
+ 
+ Nalika tekan rekursi primitif, pungkasané ana
+ pakaryan kang kudu ditindakaké. Kita kudu
+diff --git a/content/proof-theory/cut-elimination/interpolation.tex b/content/proof-theory/cut-elimination/interpolation.tex
+index a04f84e..1bac2d3 100644
+--- a/content/proof-theory/cut-elimination/interpolation.tex
++++ b/content/proof-theory/cut-elimination/interpolation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[jv]{pt}{cut}{itp}
+ 
+-\olsection{Lema Maehara lan Teorema Interpolasi Craig}
++\olsection[Lema Maehara lan Interpolasi]{Lema Maehara lan Teorema Interpolasi Craig}
+ 
+ Teorema interpolasi anggitané William Craig mratélakaké yèn manawa
+ $!A \Entails !B$, mula ana !!a{sentence}~$!C$
+diff --git a/content/proof-theory/normalization/translations.tex b/content/proof-theory/normalization/translations.tex
+index 9f086bd..56350a7 100644
+--- a/content/proof-theory/normalization/translations.tex
++++ b/content/proof-theory/normalization/translations.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[jv]{pt}{nor}{tr}
+ 
+-\olsection{Nerjemahaké Antarané \Log{N2i}-\usetoken{P}{proof} Normal lan \Log{G2i}}
++\olsection[\Log{N2i}-\usetoken{P}{proof} Normal lan \Log{G2i}]{Nerjemahaké Antarané \Log{N2i}-\usetoken{P}{proof} Normal lan \Log{G2i}}
+ 
+ !!^{proof}s ing \Log{N2i} bisa diterjemahaké dadi !!{proof}s ing
+ \Log{G2i}, lan kosok baliné. Luwih dhisik, asil terjemahan saka !!{proof}s
+diff --git a/content/second-order-logic/metatheory/loewenheim-skolem.tex b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+index 440a4ab..429b6df 100644
+--- a/content/second-order-logic/metatheory/loewenheim-skolem.tex
++++ b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[jv]{sol}{met}{lst}
+ 
+-\olsection{Teorema L\"owenheim--Skolem Ora Bener kanggo Logika Tataran Kapindho}
++\olsection[Teorema L\"owenheim--Skolem Ora Bener]{Teorema L\"owenheim--Skolem Ora Bener kanggo Logika Tataran Kapindho}
+ 
+ \begin{explain}
+ Teorema L\"owenheim--Skolem (Mudhun) nyatakaké yèn saben
+diff --git a/content/set-theory/z/arbintersections.tex b/content/set-theory/z/arbintersections.tex
+index a156717..817e026 100644
+--- a/content/set-theory/z/arbintersections.tex
++++ b/content/set-theory/z/arbintersections.tex
+@@ -3,7 +3,7 @@
+ \begin{document}
+ 
+ \olfileid[jv]{sth}{z}{arbintersections}
+-\olsection{Lampiran: Tutupan, Komprehensi, lan Irisan}
++\olsection[Lampiran: Tutupan lan Irisan]{Lampiran: Tutupan, Komprehensi, lan Irisan}
+ 
+ Ing \olref[sth][z][milestone]{sec}, kita mènèhi saran
+ supaya sampeyan nyawang manèh pakaryan naif ing
+diff --git a/textbooks/incompleteness-computability/include/ce-theories.tex b/textbooks/incompleteness-computability/include/ce-theories.tex
+index f3327a6..8294209 100644
+--- a/textbooks/incompleteness-computability/include/ce-theories.tex
++++ b/textbooks/incompleteness-computability/include/ce-theories.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[jv]{inc}{cpi}{int}
+-\olsection{Bisa Didhaptar Kanthi Komputasi lan Teori kang Bisa Diaksiomatisasi}
++\olsection[C.e. lan Teori kang Bisa Diaksiomatisasi]{Bisa Didhaptar Kanthi Komputasi lan Teori kang Bisa Diaksiomatisasi}
+ 
+ Ana gegayutan kang raket antarané teorema-teorema ora jangkep lan
+ komputabilitas. Iki mesthiné cetha saka kasunyatan yèn supaya bisa

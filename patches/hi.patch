@@ -1,0 +1,351 @@
+diff --git a/content/computability/computability-theory/complement-ce.tex b/content/computability/computability-theory/complement-ce.tex
+index 952a7e6..a72d493 100644
+--- a/content/computability/computability-theory/complement-ce.tex
++++ b/content/computability/computability-theory/complement-ce.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[hi]{cmp}{thy}{cmp}
+-\olsection{संगणनीयतः परिगणनीय समुच्चय पूरक के अंतर्गत संवृत नहीं हैं}
++\olsection[संगणनीयतः परिगणनीय समुच्चयों के पूरक]{संगणनीयतः परिगणनीय समुच्चय पूरक के अंतर्गत संवृत नहीं हैं}
+ 
+ मान लें कि $A$ संगणनीयतः परिगणनीय है। क्या~$A$ का पूरक
+ $\Complement{A} = \Nat \setminus A$ भी सदैव संगणनीयतः परिगणनीय होता है?
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index af565fd..cc51e31 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -10,7 +10,7 @@
+       {\olfileid[hi]{fol}{axd}{prp}}
+       {\olfileid[hi]{pl}{axd}{prp}}
+ 
+-\olsection{प्रतिज्ञप्ति-संयोजकों के अभिगृहीत और नियम}
++\olsection[संयोजकों के अभिगृहीत और नियम]{प्रतिज्ञप्ति-संयोजकों के अभिगृहीत और नियम}
+ 
+ \begin{defn}[अभिगृहीत]
+ प्रतिज्ञप्ति-संयोजकों के \emph{अभिगृहीतों} का समुच्चय $\PAx$ निम्न रूपों के
+diff --git a/content/history/set-theory/cantor-plane.tex b/content/history/set-theory/cantor-plane.tex
+index c414a93..ccb37db 100644
+--- a/content/history/set-theory/cantor-plane.tex
++++ b/content/history/set-theory/cantor-plane.tex
+@@ -35,20 +35,20 @@ f(a, b) & = 0.a_1b_1a_2b_2a_3b_3a_4b_4\dots
+ \end{proof}
+ 
+ दुर्भाग्य से, जैसा डेडेकिंड ने कैंटर को बताया, यह मूल प्रश्न का उत्तर नहीं
+-देता। $0.\dot{1}\dot{0} = 0.1010101010\ldots$ पर विचार करें। हमें चाहिए कि
+-$f(a,b) = 0.\dot{1}\dot{0}$, जहाँ:
++देता। $0.00\dot{1}\dot{0} = 0.0010101010\ldots$ पर विचार करें। हमें चाहिए कि
++$f(a,b) = 0.00\dot{1}\dot{0}$, जहाँ:
+ \begin{align*}
+-a&= 0.\dot{1}\dot{1} = 0.111111\ldots\\
++a&= 0.0\dot{1} = 0.011111\ldots\\
+ b&= 0
+ \end{align*}
+-किंतु $a = 0.\dot{1}\dot{1} = 1$। अतः जब हम कहते हैं ``$a$ और $b$ को
++किंतु $a = 0.0\dot{1} = \nicefrac{1}{2}$। अतः जब हम कहते हैं ``$a$ और $b$ को
+ द्विआधारी संकेतन में लिखें'', तो हमें चुनना पड़ता है कि \emph{कौन-सा} संकेतन
+ उपयोग करें; और चूँकि $f$ को एक \emph{फलन} होना है, हम दोनों संभावित संकेतनों
+ में से केवल \emph{एक} का उपयोग कर सकते हैं। किंतु यदि, उदाहरण के लिए, हम सरल
+-संकेतन का उपयोग करें और $a$ को ``$1.000\ldots$'' लिखें, तो हमारे पास ऐसा कोई
+-युग्म $\tuple{a, b}$ नहीं है जिसके लिए $f(a, b) = 0.\dot{1}\dot{0}$ हो।
++संकेतन का उपयोग करें और $a$ को ``$0.1000\ldots$'' लिखें, तो हमारे पास ऐसा कोई
++युग्म $\tuple{a, b}$ नहीं है जिसके लिए $f(a, b) = 0.00\dot{1}\dot{0}$ हो।
+ 
+-संक्षेप में: डेडेकिंड ने बताया कि कुछ आवर्ती दशमलव प्रसारों की संभावना के
++संक्षेप में: डेडेकिंड ने बताया कि कुछ आवर्ती द्विआधारी प्रसारों की संभावना के
+ कारण कैंटर का फलन $f$ !!a{injection} तो है, किंतु !!a{surjection}
+ \emph{नहीं}। अतः कैंटर ने केवल $\cardle{\unitsquare}{\unitline}$ दिखाया
+ है, $\cardeq{\unitsquare}{\unitline}$ \emph{नहीं}।
+@@ -68,7 +68,7 @@ $\cardeq{\unitline}{\unitsquare}$।
+ किंतु निस्संदेह कैंटर अंतिम पंक्ति को इन पदों में पूरा नहीं कर सकते थे,
+ क्योंकि श्रेडर--बर्नस्टाइन प्रमेय तब तक सिद्ध नहीं हुआ था। वास्तव में, यद्यपि
+ कैंटर ने बाद में इसे एक सामान्य अनुमान के रूप में सूत्रबद्ध किया, फिर भी
+-यह 1897 तक संतोषजनक रूप से सिद्ध नहीं हुआ। (और इसलिए 1877 में बाद में कैंटर ने
++1897 तक कोई संतोषजनक प्रमाण ज्ञात नहीं हुआ। डेडेकिंड ने 1887 में ऐसा एक प्रमाण खोज लिया था, किंतु उसे प्रकाशित नहीं किया। (और इसलिए 1877 में बाद में कैंटर ने
+ \olref{thm:cantorplane} का एक भिन्न प्रमाण दिया, जो श्रेडर--बर्नस्टाइन से
+ होकर नहीं जाता था।)
+ 
+diff --git a/content/history/set-theory/hilbert-curve.tex b/content/history/set-theory/hilbert-curve.tex
+index b0d7409..60811bd 100644
+--- a/content/history/set-theory/hilbert-curve.tex
++++ b/content/history/set-theory/hilbert-curve.tex
+@@ -95,7 +95,7 @@ $h_1$ के गैर-!!{colorC} भाग की छोटे पैमान
+ और अब हम $h_n$ से $h_{n+1}$ परिभाषित करने का सामान्य प्रतिरूप देखते हैं।
+ अंततः हम इन उत्तरोत्तर फलनों $h_1$, $h_2$, \dots\@ की बिंदु-दर-बिंदु सीमा
+ पर विचार करके \emph{स्वयं} वक्र $h$ को परिभाषित करते हैं। अर्थात् प्रत्येक
+-$x \in \unitsquare$ के लिए:
++$x \in \unitline$ के लिए:
+ \begin{align*}
+ 	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+ \end{align*}
+@@ -112,8 +112,7 @@ $x \in \unitsquare$ के लिए:
+ \[
+ \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+ \]
+-अर्थात् $\unitsquare$ का प्रत्येक बिंदु~$h$ से $0$ दूरी पर है। दूसरे शब्दों
+-में, $\unitsquare$ का प्रत्येक बिंदु वक्र \emph{पर} स्थित है। अतः $h$ अंतरिक्ष
++अर्थात् $\unitsquare$ का प्रत्येक बिंदु~$h$ से $0$ दूरी पर है। चूँकि $h$ सतत है (जैसा कि हम अभी दिखाएँगे), इसलिए $\unitsquare$ का प्रत्येक बिंदु वक्र \emph{पर} स्थित है।\footnote{$\unitline$ पर किसी सतत फलन का परिसर एक संवृत समुच्चय होता है। किसी संवृत समुच्चय से $0$ दूरी पर स्थित बिंदु उसी समुच्चय में होता है।} अतः $h$ अंतरिक्ष
+ की पूर्ति करता है!{}
+ 
+ यह दिखाना शेष है कि $h$ वास्तव में एक \emph{वक्र} है। इसे दिखाने के लिए हमें
+@@ -125,28 +124,20 @@ $x \in \unitsquare$ के लिए:
+ वक्र, $\unitline$ से $\Real^2$ में एक सतत प्रतिचित्रण है।
+ \end{defn}
+ 
+-यह काफ़ी अंतर्ज्ञान-सुलभ है: वक्र, सहज रूप से, एक ``सुचारु'' प्रतिचित्रण है जो
+-मानक रेखा को समतल $\Real^2$ पर ले जाता है। हमारा फलन $h$ वास्तव में $\unitline$
++यह काफ़ी अंतर्ज्ञान-सुलभ है: वक्र, सहज रूप से, एक ``अविच्छिन्न'' प्रतिचित्रण है जो
++मानक रेखा को समतल $\Real^2$ में ले जाता है। हमारा फलन $h$ वास्तव में $\unitline$
+ से $\Real^2$ में प्रतिचित्रण है। अतः हमें केवल दिखाना है कि $h$ सतत है। हमने
+ \olref[limits]{sec} में $\epsilon$/$\delta$ संकेतन से सांतत्य परिभाषित किया
+-था। साधारण भाषा में, हम निम्न स्थापित करना चाहते हैं: \emph{यदि आप $\unitsquare$
+-में कोई बिंदु $p$ और परिशुद्धता का कोई भी वांछित स्तर $\epsilon$ निर्दिष्ट
+-करें, तो हम $\unitline$ का एक खुला खंड खोज सकते हैं कि उस खुले खंड के किसी भी
+-$x$ के लिए $h(x)$, $p$ से $\epsilon$ दूरी के भीतर हो।}
++था। साधारण भाषा में, हम निम्न स्थापित करना चाहते हैं: \emph{यदि आप $\unitline$ में कोई बिंदु $x_0$ और परिशुद्धता का कोई भी वांछित स्तर $\epsilon$ निर्दिष्ट करें, तो हम $\unitline$ में $x_0$ के आसपास एक ऐसा खुला खंड खोज सकते हैं जिसके किसी भी $x$ के लिए $h(x)$, $h(x_0)$ से $\epsilon$ दूरी के भीतर हो।}
+ 
+-अतः मान लें कि आपने $p$ और $\epsilon$ निर्दिष्ट कर दिए हैं। वास्तव में यह
++अतः मान लें कि आपने $x_0$ और $\epsilon$ निर्दिष्ट कर दिए हैं। अब $p = h(x_0)$ लें। वास्तव में यह
+ $\unitsquare$ पर केंद्र $p$ और त्रिज्या $\epsilon$ वाला वृत्त खींचने जैसा है।
+ (यह वृत्त $\unitsquare$ के किनारे से बाहर भी जा सकता है, किंतु इससे कोई अंतर
+ नहीं पड़ता।) अब याद करें कि फलन $h_n$ का वर्णन करते समय हमने $\unitsquare$ पर
+ $2^n \times 2^n$ जाल खींचा था। स्पष्ट है कि $\epsilon$ चाहे जितना छोटा हो,
+-कोई $n$ ऐसा है कि $\unitsquare$ पर $2^n \times 2^n$ जाल का कोई एकल जाल-खाना
+-केंद्र $p$ और त्रिज्या $\epsilon$ वाले वृत्त के पूर्णतः भीतर स्थित होता है।
++कोई $n$ ऐसा है कि $\unitsquare$ पर $2^n \times 2^n$ जाल का हर वह जाल-खाना जिसमें $p$ स्थित है, केंद्र $p$ और त्रिज्या $\epsilon$ वाले वृत्त के पूर्णतः भीतर स्थित होता है।
+ 
+-अतः वह $n$ लें, और मान लें कि $I$, $\unitline$ का वह सबसे बड़ा खुला भाग है
+-जिसे $h_n$ पूर्णतः संबद्ध जाल-खाने में प्रतिचित्रित करता है। (यह स्पष्ट है कि
+-$(a,b)$ अस्तित्व में है, क्योंकि हम पहले ही कह चुके हैं कि $h_n$, $2^n\times 2^n$
+-जाल के प्रत्येक जाल-खाने से होकर गुजरता है।) अब यह दिखाना पर्याप्त है कि जब भी
+-$x \in I$, बिंदु $h(x)$ उसी जाल-खाने में स्थित होता है। और \emph{यह} दिखाने के
++अतः वह $n$ लें, और मान लें कि $I$, $\unitline$ में $x_0$ के आसपास का ऐसा खुला भाग है जिसे $h_n$ पूर्णतः एक ही जाल-खाने में प्रतिचित्रित करता है, या यदि $h_n$ बिंदु~$x_0$ पर एक जाल-खाने से अगले जाल-खाने में जा रहा है, तो पूर्णतः उन दोनों जाल-खानों में प्रतिचित्रित करता है। अब यह दिखाना पर्याप्त है कि जब भी $x \in I$, बिंदु $h(x)$ उसी जाल-खाने में स्थित होता है जिसमें $h_n(x)$ स्थित होता है। ($x = x_0$ के लिए इससे पता चलता है कि $p$ उस एक जाल-खाने में या उन दोनों जाल-खानों में स्थित है। इसलिए इनमें से प्रत्येक जाल-खाना वृत्त के भीतर है।) और \emph{यह} दिखाने के
+ लिए इतना दिखाना पर्याप्त है कि किसी भी $m > n$ के लिए $h_m(x)$ उसी जाल-खाने में
+ स्थित होता है। किंतु यह स्पष्ट है। यदि हम देखें कि $m > n$ के लिए $h_m$ के साथ
+ क्या होता है, तो पाते हैं कि इकाई अंतराल का ठीक ``वही भाग'' उसी जाल-खाने में
+diff --git a/content/history/set-theory/infinitesimals.tex b/content/history/set-theory/infinitesimals.tex
+index 8ec86dc..1c1374d 100644
+--- a/content/history/set-theory/infinitesimals.tex
++++ b/content/history/set-theory/infinitesimals.tex
+@@ -65,7 +65,7 @@ $f(x) = \nicefrac{x^2}{4} + \nicefrac{1}{2}$ पर विचार करें
+ किसी वृद्धि अथवा कुछ भी नहीं, दोनों में से किसी का अर्थ दे सकता था। किंतु
+ फिर आप उससे इनमें से जिसका भी अर्थ दिलाएँ, आपको उसी अर्थ के अनुरूप संगत तर्क
+ करना चाहिए और दोहरे अर्थ के आधार पर आगे नहीं बढ़ना चाहिए: ऐसा करना स्पष्ट
+-कुतर्क होगा। (\citealt[\S{}XIII]{Berkeley1734}, चरों को पिछले पाठ के अनुरूप
++कुतर्क होगा। (\citealt[\S{}XV]{Berkeley1734}, चरों को पिछले पाठ के अनुरूप
+ बदला गया है)
+ \end{quote}
+ बर्कली के विरुद्ध अनंतसूक्ष्म कलन का बचाव करने के लिए कोई उत्तर दे सकता है
+diff --git a/content/history/set-theory/limits.tex b/content/history/set-theory/limits.tex
+index 7d1f6dd..a576eee 100644
+--- a/content/history/set-theory/limits.tex
++++ b/content/history/set-theory/limits.tex
+@@ -15,9 +15,9 @@
+ 
+ हमने देखा कि जैसे-जैसे $\beta$ छोटा होता है, हमें प्रवणता के बेहतर सन्निकटन
+ मिलते हैं। वास्तव में, जैसे-जैसे $\beta$ मनचाहे ढंग से $0$ के निकट आता है,
+-$f'(c)$ का मान हमारी इच्छित प्रवणता की ओर ``बिना सीमा के प्रवृत्त होता है''। इसलिए
++भागफल $(f(c+\beta)-f(c))/\beta$ का मान हमारी इच्छित प्रवणता की ओर ``बिना सीमा के प्रवृत्त होता है''। इसलिए
+ $\beta = 0$ \emph{पर} क्या होता है, इस पर विचार करने के स्थान पर हमें केवल
+-$\beta$ के $0$ के निकट आने पर $f'(c)$ की \emph{प्रवृत्ति} पर विचार करना है।
++$\beta$ के $0$ के निकट आने पर इस भागफल की \emph{प्रवृत्ति} पर विचार करना है।
+ 
+ इस प्रकार कहें तो सामान्य चुनौती इस रूप के दावों का अर्थ स्पष्ट करना है:
+ \begin{center}
+@@ -34,7 +34,7 @@ $\beta$ के $0$ के निकट आने पर $f'(c)$ की \emph{प
+ हैं। अधिक ठीक-ठीक, हम निर्धारित करते हैं कि $\lim_{x \rightarrow c} g(x) =
+ \ell$ का अर्थ होगा:
+ \[
+-(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
++(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(0 < |x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+ \]
+ यहाँ खड़ी पट्टियाँ परम मान दर्शाती हैं। अर्थात् जब $x \geq 0$ तब $|x| = x$,
+ और जब $x < 0$ तब $|x| =-x$; \emph{उस} फलन को आप इस प्रकार दिखा सकते हैं:
+@@ -43,7 +43,7 @@ $\beta$ के $0$ के निकट आने पर $f'(c)$ की \emph{प
+ 	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
+ 	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
+ 	
+-	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
++		\foreach \x/\xtext in {-2/-2, -1/-1, 1/1, 2/2}
+ 	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
+ 	
+ 	\foreach \y/\ytext in {1/1, 2/2}
+@@ -52,8 +52,7 @@ $\beta$ के $0$ के निकट आने पर $f'(c)$ की \emph{प
+ 	\draw[thick] (-2.5, 2.5)--(0,0)--(2.5, 2.5);
+ 	\end{tikzpicture}
+ \end{center}
+-अतः परिभाषा मोटे तौर पर यह कहती है: आप ऐसे कोणांक चुनकर जो~$c$ से $\delta$ से
+-अधिक दूरी पर न हों (अर्थात् $|x - c| < \delta$), अपनी ``त्रुटि'' को
++अतः परिभाषा मोटे तौर पर यह कहती है: आप ऐसे कोणांक चुनकर जो $c$ से भिन्न हों और जिनकी~$c$ से दूरी $\delta$ से कम हो (अर्थात् $0<|x - c| < \delta$), अपनी ``त्रुटि'' को
+ $\epsilon$ से कम (अर्थात् $|g(x) - \ell| < \epsilon$) कर सकते हैं।
+ 
+ सीमा की संकल्पना परिभाषित करने के बाद हम उससे अनंतसूक्ष्म राशियों को पूरी तरह
+diff --git a/content/history/set-theory/pathologies.tex b/content/history/set-theory/pathologies.tex
+index 5ebdf0c..6a1d927 100644
+--- a/content/history/set-theory/pathologies.tex
++++ b/content/history/set-theory/pathologies.tex
+@@ -42,7 +42,7 @@
+ की रूपरेखा \olref[his][set][cantorplane]{sec} में है।)
+ 
+ कैंटर के परिणाम से प्रेरित होकर पियानो ने विचार करना आरंभ किया कि क्या किसी
+-रेखा को किसी समतल पर \emph{सुचारु रूप से} प्रतिचित्रित करना संभव है। यह एक
++रेखा को किसी समतल पर \emph{सतत रूप से} प्रतिचित्रित करना संभव है। यह एक
+ \emph{अंतरिक्ष-पूर्ति वक्र} होता। \citeyear{Peano1890} में पियानो ने ठीक ऐसा
+ वक्र बनाया। यह सच में अंतर्ज्ञान-विरोधी है: यूक्लिड ने रेखा को ``चौड़ाई-रहित
+ लंबाई'' (पुस्तक I, परिभाषा 2) कहा था, किंतु पियानो ने दिखाया कि रेखा को
+diff --git a/content/incompleteness/theories-computability/first-incompleteness.tex b/content/incompleteness/theories-computability/first-incompleteness.tex
+index b63f429..103b5e1 100644
+--- a/content/incompleteness/theories-computability/first-incompleteness.tex
++++ b/content/incompleteness/theories-computability/first-incompleteness.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[hi]{inc}{tcp}{inc}
+ 
+-\olsection{$\Th{Q}$ का कोई पूर्ण, संगत, \printtoken{S}{axiomatizable} विस्तार नहीं है}
++\olsection[$\Th{Q}$ के पूर्ण विस्तार]{$\Th{Q}$ का कोई पूर्ण, संगत, \printtoken{S}{axiomatizable} विस्तार नहीं है}
+ 
+ \begin{thm}
+ \ollabel{thm:first-incompleteness}
+diff --git a/content/incompleteness/theories-computability/inseparability.tex b/content/incompleteness/theories-computability/inseparability.tex
+index 3c3903a..e1e18d8 100644
+--- a/content/incompleteness/theories-computability/inseparability.tex
++++ b/content/incompleteness/theories-computability/inseparability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[hi]{inc}{tcp}{ins}
+ 
+-\olsection{$\Th{Q}$ में सिद्ध-योग्य और खंडनीय वाक्य संगणनीयतः अपृथक्करणीय हैं}
++\olsection[$\Th{Q}$ में सिद्ध-योग्य वाक्य और खंडनीय वाक्य]{$\Th{Q}$ में सिद्ध-योग्य और खंडनीय वाक्य संगणनीयतः अपृथक्करणीय हैं}
+ 
+ $\Th{\bar Q}$ को उन वाक्यों का समुच्चय मानें जिनके {\em निषेध}
+ $\Th{Q}$ में सिद्ध-योग्य हैं, अर्थात्
+diff --git a/content/incompleteness/theories-computability/interpretability.tex b/content/incompleteness/theories-computability/interpretability.tex
+index 879a7c4..84b15f3 100644
+--- a/content/incompleteness/theories-computability/interpretability.tex
++++ b/content/incompleteness/theories-computability/interpretability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[hi]{inc}{tcp}{itp}
+ 
+-\olsection{जिन सिद्धांतों में $\Th{Q}$ व्याख्येय है वे अनिर्णेय हैं}
++\olsection[जिन सिद्धांतों में $\Th{Q}$ व्याख्येय है]{जिन सिद्धांतों में $\Th{Q}$ व्याख्येय है वे अनिर्णेय हैं}
+ 
+ हम इन परिणामों को और भी प्रबल बना सकते हैं। अनौपचारिक रूप से, किसी भाषा
+ $\Lang{L_1}$ की किसी दूसरी भाषा $\Lang{L_2}$ में व्याख्या करने में
+diff --git a/content/intuitionistic-logic/introduction/bhk-interpretation.tex b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+index 96fcd92..418936b 100644
+--- a/content/intuitionistic-logic/introduction/bhk-interpretation.tex
++++ b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[hi]{int}{int}{bhk}
+ 
+-\olsection{ब्राउवर--हाइटिंग--कोल्मोगोरोव व्याख्या}
++\olsection[BHK व्याख्या]{ब्राउवर--हाइटिंग--कोल्मोगोरोव व्याख्या}
+ 
+ \begin{editorial}
+   BHK व्याख्या का उपयोग करके अंतःप्रज्ञावादी प्रतिज्ञप्तियों की मान्यता के
+diff --git a/content/lambda-calculus/introduction/basic-pr-lambda.tex b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+index 61e3fa9..f1233e6 100644
+--- a/content/lambda-calculus/introduction/basic-pr-lambda.tex
++++ b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[hi]{lam}{int}{bas}
+-\olsection{मूल आदिम पुनरावर्ती फलन \usetoken{S}{lambda definable} हैं}
++\olsection[मूल फलन \usetoken{S}{lambda definable} हैं]{मूल आदिम पुनरावर्ती फलन \usetoken{S}{lambda definable} हैं}
+ 
+ \begin{lem}
+ फलन $\Zero$, $\Succ$ और $\Proj{n}{i}$ !!{lambda definable} हैं।
+diff --git a/content/lambda-calculus/introduction/composition.tex b/content/lambda-calculus/introduction/composition.tex
+index 71c9ec4..caf6d80 100644
+--- a/content/lambda-calculus/introduction/composition.tex
++++ b/content/lambda-calculus/introduction/composition.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[hi]{lam}{int}{com}
+-\olsection{\usetoken{S}{lambda definable} फलन संयोजन के अधीन संवृत हैं}
++\olsection[\usetoken{S}{lambda definable} फलनों का संयोजन]{\usetoken{S}{lambda definable} फलन संयोजन के अधीन संवृत हैं}
+ 
+ \begin{lem}
+ !!{lambda definable} फलन संयोजन के अधीन संवृत हैं।
+diff --git a/content/lambda-calculus/introduction/minimization.tex b/content/lambda-calculus/introduction/minimization.tex
+index 6382dec..a2ca05b 100644
+--- a/content/lambda-calculus/introduction/minimization.tex
++++ b/content/lambda-calculus/introduction/minimization.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[hi]{lam}{int}{min}
+-\olsection{\usetoken{S}{lambda definable} फलन न्यूनीकरण के अधीन संवृत हैं}
++\olsection[\usetoken{S}{lambda definable} फलनों का न्यूनीकरण]{\usetoken{S}{lambda definable} फलन न्यूनीकरण के अधीन संवृत हैं}
+ 
+ \begin{lem}
+ मान लें $f(x,y)$ !!{lambda definable} है। $g$ को इस प्रकार परिभाषित करें:
+diff --git a/content/lambda-calculus/introduction/primitive-recursion.tex b/content/lambda-calculus/introduction/primitive-recursion.tex
+index a1806d0..72e47f9 100644
+--- a/content/lambda-calculus/introduction/primitive-recursion.tex
++++ b/content/lambda-calculus/introduction/primitive-recursion.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[hi]{lam}{int}{pr}
+-\olsection{\usetoken{S}{lambda definable} फलन आदिम पुनरावर्तन के अधीन संवृत हैं}
++\olsection[\usetoken{S}{lambda definable} फलनों का आदिम पुनरावर्तन]{\usetoken{S}{lambda definable} फलन आदिम पुनरावर्तन के अधीन संवृत हैं}
+ 
+ आदिम पुनरावर्तन के लिए अंततः हमें कुछ काम करना पड़ेगा। हमें चरणों में आगे
+ बढ़ना होगा। पहले की तरह मान लें कि हमारे पास पहले से ऐसे पद $G$ और $H$ हैं
+diff --git a/content/proof-theory/cut-elimination/interpolation.tex b/content/proof-theory/cut-elimination/interpolation.tex
+index 258f29b..111ca7a 100644
+--- a/content/proof-theory/cut-elimination/interpolation.tex
++++ b/content/proof-theory/cut-elimination/interpolation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[hi]{pt}{cut}{itp}
+ 
+-\olsection{माएहारा की प्रमेयिका और क्रेग अंतर्वेशन प्रमेय}
++\olsection[माएहारा की प्रमेयिका और अंतर्वेशन]{माएहारा की प्रमेयिका और क्रेग अंतर्वेशन प्रमेय}
+ 
+ विलियम क्रेग का अंतर्वेशन प्रमेय कहता है कि यदि $!A \Entails !B$, तो ऐसा
+ !!a{sentence}~$!C$ (\emph{अंतर्वेशक}) है कि $!A \Entails !C$ और $!C \Entails
+diff --git a/content/proof-theory/normalization/translations.tex b/content/proof-theory/normalization/translations.tex
+index 1025899..f71ea42 100644
+--- a/content/proof-theory/normalization/translations.tex
++++ b/content/proof-theory/normalization/translations.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[hi]{pt}{nor}{tr}
+ 
+-\olsection{प्रसामान्य \Log{N2i}-\usetoken{P}{proof}ों और \Log{G2i} के बीच अनुवाद}
++\olsection[प्रसामान्य \Log{N2i}-\usetoken{P}{proof} और \Log{G2i}]{प्रसामान्य \Log{N2i}-\usetoken{P}{proof}ों और \Log{G2i} के बीच अनुवाद}
+ 
+ \Log{N2i} के !!{proof}ों का \Log{G2i} के !!{proof}ों में और इसके विपरीत अनुवाद
+ किया जा सकता है। सबसे पहले, कट-मुक्त \Log{2i} !!{proof}ों का अनुवाद प्रसामान्य
+diff --git a/content/second-order-logic/metatheory/loewenheim-skolem.tex b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+index 2ad0992..8c0fc35 100644
+--- a/content/second-order-logic/metatheory/loewenheim-skolem.tex
++++ b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[hi]{sol}{met}{lst}
+ 
+-\olsection{द्वितीय-कोटि तर्कशास्त्र के लिए ल्योवेनहाइम--स्कोलेम प्रमेय विफल होता है}
++\olsection[ल्योवेनहाइम--स्कोलेम प्रमेय की विफलता]{द्वितीय-कोटि तर्कशास्त्र के लिए ल्योवेनहाइम--स्कोलेम प्रमेय विफल होता है}
+ 
+ \begin{explain}
+ (अवरोही) ल्योवेनहाइम--स्कोलेम प्रमेय कहता है कि !!{sentence}s के जिस भी
+diff --git a/content/set-theory/z/arbintersections.tex b/content/set-theory/z/arbintersections.tex
+index e3a467e..afe726c 100644
+--- a/content/set-theory/z/arbintersections.tex
++++ b/content/set-theory/z/arbintersections.tex
+@@ -3,7 +3,7 @@
+ \begin{document}
+ 
+ \olfileid[hi]{sth}{z}{arbintersections}
+-\olsection{परिशिष्ट: संवरक, समुच्चय-निर्माण और सर्वनिष्ठ}
++\olsection[परिशिष्ट: संवरक और सर्वनिष्ठ]{परिशिष्ट: संवरक, समुच्चय-निर्माण और सर्वनिष्ठ}
+ 
+ \olref[sth][z][milestone]{sec} में हमने सुझाव दिया था कि आपको
+ \olref[sfr][][]{part} के अनौपचारिक कार्य को पीछे देखकर जाँचना चाहिए कि

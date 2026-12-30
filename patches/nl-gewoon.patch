@@ -1,0 +1,336 @@
+diff --git a/content/computability/computability-theory/complement-ce.tex b/content/computability/computability-theory/complement-ce.tex
+index c007f70..26a4c8b 100644
+--- a/content/computability/computability-theory/complement-ce.tex
++++ b/content/computability/computability-theory/complement-ce.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[nl-gewoon]{cmp}{thy}{cmp}
+-\olsection{Berekenbaar opsombare verzamelingen zijn niet gesloten onder complement}
++\olsection[Complement van berekenbaar opsombare verzamelingen]{Berekenbaar opsombare verzamelingen zijn niet gesloten onder complement}
+ 
+ Stel dat $A$ berekenbaar opsombaar is. Is het complement van~$A$, dus $\Complement{A} = \Nat \setminus A$, dan ook altijd berekenbaar opsombaar? De volgende stelling en het gevolg laten zien dat het antwoord ``nee'' is.
+ 
+diff --git a/content/history/set-theory/cantor-plane.tex b/content/history/set-theory/cantor-plane.tex
+index de7e1ee..eef6bb8 100644
+--- a/content/history/set-theory/cantor-plane.tex
++++ b/content/history/set-theory/cantor-plane.tex
+@@ -32,19 +32,19 @@ Deze $f$ is !!a{injection}. Want als $f(a, b) = f(c,d)$, dan is $a_n = c_n$ en $
+ \end{proof}
+ 
+ Helaas is de vraag hiermee nog niet beantwoord, liet Dedekind aan Cantor weten. Kijk naar
+-$0{,}\dot{1}\dot{0} =
+-0{,}1010101010\ldots$. We moeten $f(a,b) = 0{,}\dot{1}\dot{0}$ kunnen krijgen, met:
++$0{,}00\dot{1}\dot{0} =
++0{,}0010101010\ldots$. We moeten $f(a,b) = 0{,}00\dot{1}\dot{0}$ kunnen krijgen, met:
+ \begin{align*}
+-a&= 0{,}\dot{1}\dot{1} = 0{,}111111\ldots\\
++a&= 0{,}0\dot{1} = 0{,}011111\ldots\\
+ b&= 0
+ \end{align*}
+-Maar $a = 0{,}\dot{1}\dot{1} = 1$. Als je ``$a$ en $b$ binair opschrijft'', moet
++Maar $a = 0{,}0\dot{1} = \nicefrac{1}{2}$. Als je ``$a$ en $b$ binair opschrijft'', moet
+ je dus kiezen \emph{welke} schrijfwijze je neemt. En omdat $f$ een
+ \emph{functie} moet zijn, mag je er maar \emph{één} van de twee gebruiken.
+-Neem je bijvoorbeeld de eenvoudigste, met $a$ als ``$1{,}000\ldots$'', dan is er
+-geen paar $\tuple{a, b}$ meer waarvoor $f(a, b) = 0{,}\dot{1}\dot{0}$.
++Neem je bijvoorbeeld de eenvoudigste, met $a$ als ``$0{,}1000\ldots$'', dan is er
++geen paar $\tuple{a, b}$ meer waarvoor $f(a, b) = 0{,}00\dot{1}\dot{0}$.
+ 
+-Samengevat: Dedekind liet zien dat het misgaat bij bepaalde getallen met cijfers die zich eindeloos
++Samengevat: Dedekind liet zien dat het misgaat bij bepaalde getallen met een binaire schrijfwijze waarin cijfers zich eindeloos
+ herhalen. Daardoor is de functie $f$ van Cantor wel !!a{injection}, maar \emph{niet}
+ !!a{surjection}. Cantor heeft dus alleen laten zien dat $\cardle{\unitsquare}{\unitline}$, en
+ \emph{niet} dat $\cardeq{\unitsquare}{\unitline}$.
+@@ -61,7 +61,7 @@ $\cardeq{\unitline}{\unitsquare}$.
+ \end{proof}
+ 
+ Maar zo kon Cantor die laatste stap natuurlijk niet zetten, want de stelling van
+-Schr\"{o}der-Bernstein was nog niet bewezen. Als algemeen vermoeden schreef Cantor haar later wel op, maar een goed bewijs kwam er pas in 1897. (En daarom gaf Cantor later in 1877 een ander
++Schr\"{o}der-Bernstein was nog niet bewezen. Als algemeen vermoeden schreef Cantor haar later wel op, maar een goed bewijs werd pas in 1897 bekend. Dedekind had er al in 1887 een gevonden, maar publiceerde het niet. (En daarom gaf Cantor later in 1877 een ander
+ bewijs van \olref{thm:cantorplane}, waarin hij Schr\"{o}der--Bernstein niet nodig had.)
+ 
+ \end{document}
+diff --git a/content/history/set-theory/hilbert-curve.tex b/content/history/set-theory/hilbert-curve.tex
+index e8dad7e..b520b86 100644
+--- a/content/history/set-theory/hilbert-curve.tex
++++ b/content/history/set-theory/hilbert-curve.tex
+@@ -92,7 +92,7 @@ elkaar (met !!{colorE}s lijnen), en ten slotte met de rand van het vierkant
+ \end{center}
+ Zo zie je wel hoe je $h_{n+1}$ altijd uit $h_n$ maakt. En dan hebben we
+ eindelijk de kromme $h$ \emph{zelf}: in elk punt nemen we de limiet van de
+-functies $h_1$, $h_2$, \dots\@ Dus voor elke $x \in \unitsquare$ is
++functies $h_1$, $h_2$, \dots\@ Dus voor elke $x \in \unitline$ is
+ \begin{align*}
+ 	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+ \end{align*} 
+@@ -108,8 +108,8 @@ $h_3$, \dots\@ Dus kan een punt hoogstens zo ver van $h$ af liggen:
+ \[
+ \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+ \]
+-Dat betekent dat elk punt van $\unitsquare$ afstand $0$ tot~$h$ heeft. Anders gezegd: elk punt van
+-$\unitsquare$ ligt \emph{op} de kromme. Dus $h$ vult de ruimte!{}
++Dat betekent dat elk punt van $\unitsquare$ afstand $0$ tot~$h$ heeft. We laten zo zien dat $h$ continu is. Daaruit volgt dat elk punt van
++$\unitsquare$ \emph{op} de kromme ligt.\footnote{Het bereik van een continue functie op $\unitline$ is een gesloten verzameling. Ligt een punt op afstand~$0$ van een gesloten verzameling, dan hoort het bij die verzameling.} Dus $h$ vult de ruimte!{}
+ 
+ Maar is $h$ ook echt een \emph{kromme}? Dan moeten we eerst zeggen wat dat is. De moderne definitie bouwt voort op die van Jordan uit 1887 (dus maar een paar jaar voor de eerste ruimtevullende kromme):
+ 
+@@ -117,24 +117,23 @@ Maar is $h$ ook echt een \emph{kromme}? Dan moeten we eerst zeggen wat dat is. D
+ Een kromme is een continue functie van $\unitline$ naar $\Real^2$.
+ \end{defn}
+ 
+-Dat is best goed voor te stellen. Een kromme beeldt een gewoon lijnstuk ``vloeiend'' af op het vlak
++Dat is best goed voor te stellen. Een kromme beeldt een gewoon lijnstuk ``zonder onderbreking'' af in het vlak
+ $\Real^2$. Onze functie $h$ gaat inderdaad van $\unitline$ naar $\Real^2$. Alleen of $h$
+ continu is, weten we nog niet. Wat dat betekent, hebben we in
+ \olref[limits]{sec} met $\epsilon$ en $\delta$ gezegd, en in gewone woorden
+ komt het hierop neer: \emph{Stel dat jij een punt
+-$p$ in $\unitsquare$ kiest, en zegt hoe precies je het wilt, dus een $\epsilon$. Dan kunnen wij een
+-open stuk van $\unitline$ vinden, zodat $h(x)$ voor elke $x$ in dat open stuk minder dan $\epsilon$ van
+-$p$ af ligt.}
++$x_0$ in $\unitline$ kiest, en zegt hoe precies je het wilt, dus een $\epsilon$. Dan kunnen wij een
++open stuk van $\unitline$ rond~$x_0$ vinden, zodat $h(x)$ voor elke $x$ in dat open stuk minder dan $\epsilon$ van
++$h(x_0)$ af ligt.}
+ 
+-Stel dus dat jij $p$ en $\epsilon$ hebt gekozen. Eigenlijk teken je dan in $\unitsquare$ een cirkel
++Stel dus dat jij $x_0$ en $\epsilon$ hebt gekozen. Neem $p = h(x_0)$. Eigenlijk teken je dan in $\unitsquare$ een cirkel
+ met middelpunt $p$ en straal $\epsilon$. (Misschien steekt de cirkel over de rand van $\unitsquare$
+ heen, maar dat geeft niet.) We weten nog dat we $\unitsquare$ in $2^n \times 2^n$ vakjes verdeelden
+ toen we de functie $h_n$ beschreven. Hoe klein $\epsilon$ ook is, het is duidelijk dat er een $n$ is
+-waarbij één van de $2^n \times 2^n$ vakjes van $\unitsquare$ helemaal binnen de cirkel met middelpunt
++waarbij elk vakje van het $2^n \times 2^n$-rooster op $\unitsquare$ dat $p$ bevat, helemaal binnen de cirkel met middelpunt
+ $p$ en straal $\epsilon$ ligt.
+ 
+-Neem die $n$, en neem voor $I$ het grootste open stuk van $\unitline$ dat $h_n$ helemaal in dat vakje afbeeldt. (Het is duidelijk dat $(a,b)$ er is, want we zagen al dat $h_n$ door elk van de
+-$2^n\times 2^n$ vakjes gaat.) Als nu $h(x)$ voor elke $x \in I$ in datzelfde vakje ligt, zijn we klaar. En
++Neem die $n$, en neem voor $I$ een open stuk van $\unitline$ rond~$x_0$. Kies het zo dat $h_n$ het hele stuk in één vakje afbeeldt, behalve als $h_n$ bij~$x_0$ net van het ene vakje naar het volgende gaat. Kies $I$ in dat geval zo dat $h_n$ het hele stuk in die twee vakjes samen afbeeldt. Als nu $h(x)$ voor elke $x \in I$ in hetzelfde vakje ligt als $h_n(x)$, zijn we klaar. (Bij $x = x_0$ zie je dan dat $p$ in dat ene vakje of in allebei de vakjes ligt. Elk van die vakjes ligt dus binnen de cirkel.) En
+ \emph{dat} is zo als $h_m(x)$ in datzelfde vakje ligt voor elke $m > n$. Maar
+ dat is duidelijk. Kijk maar wat er met $h_m$ gebeurt als $m > n$: precies
+ ``hetzelfde stuk'' van het eenheidslijnstuk komt in hetzelfde vakje terecht,
+diff --git a/content/history/set-theory/infinitesimals.tex b/content/history/set-theory/infinitesimals.tex
+index 3535a1b..05fd1a7 100644
+--- a/content/history/set-theory/infinitesimals.tex
++++ b/content/history/set-theory/infinitesimals.tex
+@@ -64,7 +64,7 @@ volgelingen van Newton:
+ Ik geef toe dat je met een teken iets kunt aanduiden of niets, en dat $\beta$ in de
+ oorspronkelijke notatie $c + \beta$ dus een aangroei kon betekenen of niets. Maar welke van die twee
+ je ook kiest, je moet je aan die betekenis houden, en niet met een dubbele betekenis verder
+-redeneren. Doe je dat wel, dan is dat duidelijk een drogreden. (\citealt[\S{}XIII]{Berkeley1734};
++redeneren. Doe je dat wel, dan is dat duidelijk een drogreden. (\citealt[\S{}XV]{Berkeley1734};
+ de letters zijn aangepast aan de tekst hierboven)
+ \end{quote}
+ Je zou Berkeley kunnen antwoorden dat ``oneindig klein'' maar een manier van
+diff --git a/content/history/set-theory/limits.tex b/content/history/set-theory/limits.tex
+index 48e3e80..d753787 100644
+--- a/content/history/set-theory/limits.tex
++++ b/content/history/set-theory/limits.tex
+@@ -14,9 +14,9 @@ Tegenwoordig lossen we dit probleem meestal op door de oneindig kleine getallen
+ gaat zo.
+ 
+ We zagen dat de benadering steeds beter wordt als $\beta$ kleiner wordt. En
+-komt $\beta$ willekeurig dicht bij $0$, dan komt de waarde van $f'(c)$ ook
++komt $\beta$ willekeurig dicht bij $0$, dan komt de waarde van het quotiënt $(f(c+\beta)-f(c))/\beta$ ook
+ willekeurig dicht bij de helling die we zoeken. Wat er \emph{bij} $\beta = 0$
+-gebeurt, doet er dan niet toe. We hoeven alleen te kijken waar $f'(c)$
++gebeurt, doet er dan niet toe. We hoeven alleen te kijken waar dat quotiënt
+ \emph{naartoe gaat} als $\beta$ steeds dichter bij $0$ komt.
+ 
+ De vraag is dan alleen nog wat zinnen als deze precies betekenen:
+@@ -31,7 +31,7 @@ In de negentiende eeuw gaf Weierstrass hier, voortbouwend op eerder werk van Cau
+ krijgen als we willen, door $x$ dicht genoeg bij~$c$ te kiezen. Preciezer: we spreken af dat
+ $\lim_{x \rightarrow c} g(x) = \ell$ het volgende betekent:
+ \[
+-(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
++(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(0 < |x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+ \]
+ De rechte strepen staan voor de absolute waarde. Dus $|x| = x$ als $x \geq 0$, en $|x| =-x$ als $x <
+ 0$. \emph{Die} functie ziet er zo uit:
+@@ -40,7 +40,7 @@ De rechte strepen staan voor de absolute waarde. Dus $|x| = x$ als $x \geq 0$, e
+ 	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
+ 	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
+ 	
+-	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
++		\foreach \x/\xtext in {-2/-2, -1/-1, 1/1, 2/2}
+ 	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
+ 	
+ 	\foreach \y/\ytext in {1/1, 2/2}
+@@ -50,8 +50,8 @@ De rechte strepen staan voor de absolute waarde. Dus $|x| = x$ als $x \geq 0$, e
+ 	\end{tikzpicture}
+ \end{center}
+ Ruw gezegd staat er dus dit: je kunt zorgen dat je er minder dan $\epsilon$
+-naast zit (dus dat $|g(x) - \ell| < \epsilon$), als je maar invoeren kiest die
+-minder dan $\delta$ van~$c$ af liggen (dus $|x - c| < \delta$).
++naast zit (dus dat $|g(x) - \ell| < \epsilon$), als je maar invoeren kiest die van $c$ verschillen en
++minder dan $\delta$ van~$c$ af liggen (dus $0<|x - c| < \delta$).
+ 
+ Nu we weten wat een limiet is, hebben we oneindig kleine getallen helemaal
+ niet meer nodig. De helling van $f$ bij $c$ is, zo spreken we af:
+diff --git a/content/history/set-theory/pathologies.tex b/content/history/set-theory/pathologies.tex
+index 5438b58..c38d54e 100644
+--- a/content/history/set-theory/pathologies.tex
++++ b/content/history/set-theory/pathologies.tex
+@@ -39,7 +39,7 @@ wiskundigen van toen. (De brieven staan in \citet{Gouvea2011}. We komen erop ter
+ \olref[his][set][cantorplane]{sec}.)
+ 
+ Wat Cantor had gevonden, bracht Peano op een nieuwe vraag: kun je een lijn
+-misschien \emph{vloeiend} op een vlak afbeelden? Dan zou je een
++misschien \emph{continu} op een vlak afbeelden? Dan zou je een
+ \emph{ruimtevullende kromme} hebben. In \citeyear{Peano1890} maakte Peano precies zo'n kromme. Dat gaat echt tegen je gevoel in. Euclides had
+ gezegd dat een lijn een ``lengte zonder breedte'' is (Boek I, Definitie 2). Maar Peano liet zien dat
+ je een lijn zo kunt opkrullen dat haar lengte in breedte verandert. In \citeyear{Hilbert1891}
+diff --git a/content/incompleteness/theories-computability/first-incompleteness.tex b/content/incompleteness/theories-computability/first-incompleteness.tex
+index 6bec865..2ac0c89 100644
+--- a/content/incompleteness/theories-computability/first-incompleteness.tex
++++ b/content/incompleteness/theories-computability/first-incompleteness.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[nl-gewoon]{inc}{tcp}{inc}
+ 
+-\olsection{$\Th{Q}$ heeft geen volledige, consistente, \printtoken{p}{axiomatizable} uitbreidingen}
++\olsection[Volledige uitbreidingen van $\Th{Q}$]{$\Th{Q}$ heeft geen volledige, consistente, \printtoken{p}{axiomatizable} uitbreidingen}
+ 
+ \begin{thm}
+ \ollabel{thm:first-incompleteness}
+diff --git a/content/incompleteness/theories-computability/inseparability.tex b/content/incompleteness/theories-computability/inseparability.tex
+index 0d549d1..d1f0f99 100644
+--- a/content/incompleteness/theories-computability/inseparability.tex
++++ b/content/incompleteness/theories-computability/inseparability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[nl-gewoon]{inc}{tcp}{ins}
+ 
+-\olsection{Wat $\Th{Q}$ bewijst en wat $\Th{Q}$ weerlegt, is berekenbaar onscheidbaar}
++\olsection[Zinnen die $\Th{Q}$ bewijst en zinnen die ze weerlegt]{Wat $\Th{Q}$ bewijst en wat $\Th{Q}$ weerlegt, is berekenbaar onscheidbaar}
+ 
+ Laat $\Th{\bar Q}$ de verzameling zinnen zijn waarvan de {\em negatie} bewijsbaar is in $\Th{Q}$, dus $\Th{\bar Q} = \Setabs{!A}{\Th{Q}
+ \Proves \lnot !A}$. Je weet nog dat twee disjuncte verzamelingen $A$ en $B$ berekenbaar onscheidbaar heten als er geen berekenbare
+diff --git a/content/incompleteness/theories-computability/interpretability.tex b/content/incompleteness/theories-computability/interpretability.tex
+index be83e27..4ce0b9d 100644
+--- a/content/incompleteness/theories-computability/interpretability.tex
++++ b/content/incompleteness/theories-computability/interpretability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[nl-gewoon]{inc}{tcp}{itp}
+ 
+-\olsection{Theorieën waarin je $\Th{Q}$ kunt interpreteren, zijn onbeslisbaar}
++\olsection[Theorieën waarin je $\Th{Q}$ kunt interpreteren]{Theorieën waarin je $\Th{Q}$ kunt interpreteren, zijn onbeslisbaar}
+ 
+ We kunnen deze resultaten nog sterker maken. Informeel gezegd interpreteer je een taal $\Lang{L_1}$ in een andere taal $\Lang{L_2}$ door
+ het universum, de predicaatsymbolen en de functiesymbolen van $\Lang{L_1}$ te definiëren met !!{formula}s in $\Lang{L_2}$. We nemen er de
+diff --git a/content/intuitionistic-logic/introduction/bhk-interpretation.tex b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+index 4442096..63f7150 100644
+--- a/content/intuitionistic-logic/introduction/bhk-interpretation.tex
++++ b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[nl-gewoon]{int}{int}{bhk}
+ 
+-\olsection{Wat een constructie moet leveren: de
++\olsection[De BHK-interpretatie]{Wat een constructie moet leveren: de
+   Brouwer--Heyting--Kolmogorov-interpretatie}
+ 
+ \begin{editorial}
+diff --git a/content/lambda-calculus/introduction/basic-pr-lambda.tex b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+index c78af25..79a8fe4 100644
+--- a/content/lambda-calculus/introduction/basic-pr-lambda.tex
++++ b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[nl-gewoon]{lam}{int}{bas}
+-\olsection{De basisfuncties voor primitieve recursie zijn \printtoken{s}{lambda definable}}
++\olsection[De basisfuncties zijn \printtoken{s}{lambda definable}]{De basisfuncties voor primitieve recursie zijn \printtoken{s}{lambda definable}}
+ 
+ \begin{lem}
+ De functies $\Zero$, $\Succ$ en $\Proj{n}{i}$ zijn !!{lambda definable}.
+diff --git a/content/lambda-calculus/introduction/composition.tex b/content/lambda-calculus/introduction/composition.tex
+index eb85c9d..a1d6157 100644
+--- a/content/lambda-calculus/introduction/composition.tex
++++ b/content/lambda-calculus/introduction/composition.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[nl-gewoon]{lam}{int}{com}
+-\olsection{Functies die \printtoken{s}{lambda definable} zijn, blijven dat na samenstelling}
++\olsection[Samenstelling van \printtoken{p}{lambda definable} functies]{Functies die \printtoken{s}{lambda definable} zijn, blijven dat na samenstelling}
+ 
+ \begin{lem}
+ De !!{lambda definable}s functies zijn gesloten onder samenstelling.
+diff --git a/content/lambda-calculus/introduction/minimization.tex b/content/lambda-calculus/introduction/minimization.tex
+index 3c4cbb5..9c05a71 100644
+--- a/content/lambda-calculus/introduction/minimization.tex
++++ b/content/lambda-calculus/introduction/minimization.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[nl-gewoon]{lam}{int}{min}
+-\olsection{Functies die \printtoken{s}{lambda definable} zijn, blijven dat bij onbegrensd zoeken}
++\olsection[Onbegrensd zoeken bij \printtoken{p}{lambda definable} functies]{Functies die \printtoken{s}{lambda definable} zijn, blijven dat bij onbegrensd zoeken}
+ 
+ \begin{lem}
+ Stel dat $f(x,y)$ !!{lambda definable} is, en laat $g$ gedefinieerd zijn door
+diff --git a/content/lambda-calculus/introduction/primitive-recursion.tex b/content/lambda-calculus/introduction/primitive-recursion.tex
+index d54733e..d368bd9 100644
+--- a/content/lambda-calculus/introduction/primitive-recursion.tex
++++ b/content/lambda-calculus/introduction/primitive-recursion.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[nl-gewoon]{lam}{int}{pr}
+-\olsection{Functies die \printtoken{s}{lambda definable} zijn, blijven dat na primitieve recursie}
++\olsection[Primitieve recursie met \printtoken{p}{lambda definable} functies]{Functies die \printtoken{s}{lambda definable} zijn, blijven dat na primitieve recursie}
+ 
+ Bij primitieve recursie moeten we eindelijk eens echt aan het werk, en we doen het in etappes. Net als eerst nemen we aan
+ dat we al termen $G$ en $H$ hebben die de functies $g$ en~$h$ !!{lambda define}. Nu willen we een term $H$ voor de
+diff --git a/content/proof-theory/cut-elimination/interpolation.tex b/content/proof-theory/cut-elimination/interpolation.tex
+index 290cbbb..54186a5 100644
+--- a/content/proof-theory/cut-elimination/interpolation.tex
++++ b/content/proof-theory/cut-elimination/interpolation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[nl-gewoon]{pt}{cut}{itp}
+ 
+-\olsection{Een formule ertussenin: het lemma van Maehara en de
++\olsection[Het lemma van Maehara en interpolatie]{Een formule ertussenin: het lemma van Maehara en de
+ interpolatiestelling van Craig}
+ 
+ De interpolatiestelling is van William Craig. Ze zegt: als
+diff --git a/content/proof-theory/normalization/translations.tex b/content/proof-theory/normalization/translations.tex
+index dbd6fab..367dca5 100644
+--- a/content/proof-theory/normalization/translations.tex
++++ b/content/proof-theory/normalization/translations.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[nl-gewoon]{pt}{nor}{tr}
+ 
+-\olsection{Vertalen tussen normale \Log{N2i}-\usetoken{p}{proof} en \Log{G2i}}
++\olsection[Normale \Log{N2i}-\usetoken{p}{proof} en \Log{G2i}]{Vertalen tussen normale \Log{N2i}-\usetoken{p}{proof} en \Log{G2i}}
+ 
+ !!^{proof}s in \Log{N2i} kun je vertalen naar !!{proof}s in \Log{G2i}, en
+ andersom. Om te beginnen: vertaal je snedevrije \Log{2i}-!!{proof}s, dan krijg
+diff --git a/content/second-order-logic/metatheory/loewenheim-skolem.tex b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+index 0b80e42..632554b 100644
+--- a/content/second-order-logic/metatheory/loewenheim-skolem.tex
++++ b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[nl-gewoon]{sol}{met}{lst}
+ 
+-\olsection{De stelling van L\"owenheim--Skolem geldt niet voor de tweede-ordelogica}
++\olsection[De stelling van L\"owenheim--Skolem geldt niet]{De stelling van L\"owenheim--Skolem geldt niet voor de tweede-ordelogica}
+ 
+ \begin{explain}
+ De (neerwaartse) stelling van L\"owenheim--Skolem zegt dat elke verzameling !!{sentence}s met een oneindig model ook !!a{enumerable} model heeft. Ook die volgt uit de
+diff --git a/content/set-theory/z/arbintersections.tex b/content/set-theory/z/arbintersections.tex
+index 624d341..829c2af 100644
+--- a/content/set-theory/z/arbintersections.tex
++++ b/content/set-theory/z/arbintersections.tex
+@@ -3,7 +3,7 @@
+ \begin{document}
+ 
+ \olfileid[nl-gewoon]{sth}{z}{arbintersections}
+-\olsection{Bijlage: afsluiting, comprehensie en doorsnede}
++\olsection[Bijlage: afsluiting en doorsnede]{Bijlage: afsluiting, comprehensie en doorsnede}
+ 
+ In \olref[sth][z][milestone]{sec} raadden we je aan om het naïeve werk
+ uit \olref[sfr][][]{part} nog eens door te bladeren, en na te gaan dat

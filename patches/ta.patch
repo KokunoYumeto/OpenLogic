@@ -1,0 +1,375 @@
+diff --git a/content/computability/computability-theory/complement-ce.tex b/content/computability/computability-theory/complement-ce.tex
+index 4c5de0a..74fd054 100644
+--- a/content/computability/computability-theory/complement-ce.tex
++++ b/content/computability/computability-theory/complement-ce.tex
+@@ -8,7 +8,7 @@
+ 
+ 
+ \olfileid[ta]{cmp}{thy}{cmp}
+-\olsection[க.வ.எ. கணங்கள் நிரப்பியின்கீழ் மூடியவை அல்ல]{கணிக்கத்தக்கவாறு எண்ணிடத்தக்க கணங்கள் நிரப்பியின்கீழ் மூடியவை அல்ல}
++\olsection[க.வ.எ. கணங்களின் நிரப்பி]{கணிக்கத்தக்கவாறு எண்ணிடத்தக்க கணங்கள் நிரப்பியின்கீழ் மூடியவை அல்ல}
+ 
+ $A$ கணிக்கத்தக்கவாறு எண்ணிடத்தக்கது எனக் கொள்க. $A$ இன் நிரப்பி,
+ $\Complement{A} = \Nat \setminus A$, எப்போதும் கணிக்கத்தக்கவாறு
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index 4c6b9d9..a7a2d3a 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -10,7 +10,7 @@
+       {\olfileid[ta]{fol}{axd}{prp}}
+       {\olfileid[ta]{pl}{axd}{prp}}
+ 
+-\olsection{கூற்று இணைப்பிகளுக்கான அடிகோள்களும் விதிகளும்}
++\olsection[இணைப்பிகளுக்கான அடிகோள்களும் விதிகளும்]{கூற்று இணைப்பிகளுக்கான அடிகோள்களும் விதிகளும்}
+ 
+ \begin{defn}[அடிகோள்கள்]
+ கூற்று இணைப்பிகளுக்கான \emph{அடிகோள்களின்} கணம் $\PAx$, பின்வரும்
+diff --git a/content/history/set-theory/cantor-plane.tex b/content/history/set-theory/cantor-plane.tex
+index 713e342..98101bf 100644
+--- a/content/history/set-theory/cantor-plane.tex
++++ b/content/history/set-theory/cantor-plane.tex
+@@ -46,22 +46,22 @@ d$.
+ \end{proof}
+ 
+ துரதிருஷ்டவசமாக, டெடெகிண்ட் கேன்ட்டரிடம் சுட்டிக்காட்டியபடி,
+-இது முதலில் எழுப்பிய கேள்விக்குப் பதிலளிப்பதில்லை. $0.\dot{1}\dot{0} =
+-0.1010101010\ldots$ என்பதைக் கவனிப்போம். $f(a,b) = 0.\dot{1}\dot{0}$
++இது முதலில் எழுப்பிய கேள்விக்குப் பதிலளிப்பதில்லை. $0.00\dot{1}\dot{0} =
++0.0010101010\ldots$ என்பதைக் கவனிப்போம். $f(a,b) = 0.00\dot{1}\dot{0}$
+ ஆக இருக்க வேண்டும்; இங்கே:
+ \begin{align*}
+-a&= 0.\dot{1}\dot{1} = 0.111111\ldots\\
++a&= 0.0\dot{1} = 0.011111\ldots\\
+ b&= 0
+ \end{align*}
+-ஆனால் $a = 0.\dot{1}\dot{1} = 1$. எனவே, ``$a$ மற்றும் $b$ ஐ
++ஆனால் $a = 0.0\dot{1} = \nicefrac{1}{2}$. எனவே, ``$a$ மற்றும் $b$ ஐ
+ இருமக் குறியீட்டில் எழுதுக'' என்று கூறும்போது, \emph{எந்தக்} குறியீட்டைப்
+ பயன்படுத்துவது என்பதைத் தேர்ந்தெடுக்க வேண்டும்; மேலும் $f$ ஒரு
+ \emph{சார்பாக} இருக்க வேண்டியதால், சாத்தியமான இரு குறியீடுகளில்
+ \emph{ஒன்றை} மட்டுமே பயன்படுத்த முடியும். ஆனால், எடுத்துக்காட்டாக,
+-எளிய குறியீட்டைப் பயன்படுத்தி $a$ ஐ ``$1.000\ldots$'' என்று எழுதினால்,
+-$f(a, b) = 0.\dot{1}\dot{0}$ ஆகும் $\tuple{a, b}$ என்ற இணை எதுவும் இல்லை.
++எளிய குறியீட்டைப் பயன்படுத்தி $a$ ஐ ``$0.1000\ldots$'' என்று எழுதினால்,
++$f(a, b) = 0.00\dot{1}\dot{0}$ ஆகும் $\tuple{a, b}$ என்ற இணை எதுவும் இல்லை.
+ 
+-சுருக்கமாகச் சொன்னால், சில மீள்வரும் தசம விரிவாக்கங்கள்
++சுருக்கமாகச் சொன்னால், சில மீள்வரும் இரும விரிவாக்கங்கள்
+ சாத்தியம் என்பதால் கேன்ட்டரின் $f$ சார்பு
+ !!a{injection} என்றாலும் !!a{surjection} \emph{அல்ல}
+ என்று டெடெகிண்ட் சுட்டிக்காட்டினார்.
+@@ -88,8 +88,7 @@ $\cardeq{\unitline}{\unitsquare}$.
+ ஆனால் நிச்சயமாக, அந்தக் காலத்தில் ஷ்ரோடர்--பெர்ன்ஸ்டைன் தேற்றம்
+ இன்னும் நிறுவப்படாததால், கேன்ட்டர் கடைசி வரியை
+ இவ்வாறு நிறைவு செய்ய இயலவில்லை. இதை ஒரு பொதுவான
+-ஊகமாக அவர் பின்னர் முன்வைத்தபோதும், 1897-இல்தான்
+-அது திருப்திகரமாக நிறுவப்பட்டது. (ஆகவே 1877-இலேயே
++ஊகமாக அவர் பின்னர் முன்வைத்தபோதும், திருப்திகரமான நிறுவல் ஒன்று 1897 வரை அறியப்படவில்லை. டெடெகிண்ட் 1887-இலேயே அத்தகைய ஒரு நிறுவலைக் கண்டறிந்திருந்தார். அதை அவர் வெளியிடவில்லை. (ஆகவே 1877-இலேயே
+ பின்னர் கேன்ட்டர், ஷ்ரோடர்--பெர்ன்ஸ்டைன் தேற்றத்தைச்
+ சாராத \olref{thm:cantorplane} என்பதற்கான வேறொரு
+ நிறுவலை அளித்தார்.)
+diff --git a/content/history/set-theory/hilbert-curve.tex b/content/history/set-theory/hilbert-curve.tex
+index 289e9e2..db661dd 100644
+--- a/content/history/set-theory/hilbert-curve.tex
++++ b/content/history/set-theory/hilbert-curve.tex
+@@ -116,7 +116,7 @@ $h_3$ ஆனது $h_2$-இன் சிவப்பு அல்லாத ப
+ $h_n$ இலிருந்து $h_{n+1}$ ஐ வரையறுக்கும் பொதுவான முறையை இப்போது காண்கிறோம்.
+ இறுதியாக, அடுத்தடுத்த சார்புகளான $h_1$, $h_2$, \dots\@ இன்
+ புள்ளிவாரி எல்லையைக் கருதி $h$ \emph{வளைவையே} வரையறுக்கிறோம்.
+-அதாவது, ஒவ்வொரு $x \in \unitsquare$ க்கும்:
++அதாவது, ஒவ்வொரு $x \in \unitline$ க்கும்:
+ \begin{align*}
+ 	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+ \end{align*}
+@@ -137,7 +137,7 @@ $\unitsquare$ மீது $2^n \times 2^n$ கட்டத்தை
+ \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+ \]
+ அதாவது, $\unitsquare$ இன் ஒவ்வொரு புள்ளியும்~$h$ இலிருந்து $0$ தூரத்தில் உள்ளது.
+-வேறு சொற்களில், $\unitsquare$ இன் ஒவ்வொரு புள்ளியும் வளைவின் \emph{மீதே} உள்ளது.
++$h$ தொடர்ச்சியானது என்பதால் (இதைச் சற்றுப் பின் காட்டுவோம்), $\unitsquare$ இன் ஒவ்வொரு புள்ளியும் வளைவின் \emph{மீதே} உள்ளது.\footnote{$\unitline$ இல் வரையறுக்கப்பட்ட ஒரு தொடர்ச்சியான சார்பின் வீச்சகம் ஒரு மூடிய கணம். ஒரு மூடிய கணத்திலிருந்து~$0$ தூரத்தில் உள்ள புள்ளி அக்கணத்தைச் சேர்ந்தது.}
+ எனவே $h$ வெளியை நிரப்புகிறது!{}
+ 
+ $h$ உண்மையில் ஒரு \emph{வளைவு} என்பதைக்
+@@ -153,32 +153,29 @@ $\Real^2$-க்குச் செல்லும் தொடர்ச்ச
+ \end{defn}
+ 
+ இது உள்ளுணர்வுக்கு மிகவும் பொருந்துகிறது: உள்ளுணர்வின்படி, ஒரு வளைவு என்பது
+-ஒரு நியமமான கோட்டை $\Real^2$ தளத்திற்கு எடுத்துச் செல்லும் ``மென்மையான''
++ஒரு நியமமான கோட்டை $\Real^2$ தளத்திற்குள் எடுத்துச் செல்லும் ``இடைவெளியற்ற''
+ படமாக்கல். நமது சார்பு $h$ உண்மையில் $\unitline$-இலிருந்து $\Real^2$-க்குச்
+ செல்லும் படமாக்கல். எனவே $h$ தொடர்ச்சியானது என்று காட்டினால் போதும்.
+ தொடர்ச்சியை \olref[limits]{sec} இல் $\epsilon$/$\delta$ குறியீட்டால்
+ வரையறுத்தோம். அன்றாடச் சொற்களில், பின்வருவதை நிறுவ விரும்புகிறோம்:
+-\emph{$\unitsquare$ இல் ஒரு புள்ளி $p$ ஐயும் விரும்பிய துல்லிய அளவு
+-$\epsilon$ ஐயும் நீங்கள் குறிப்பிட்டால், அந்தத் திறந்த பகுதியில் உள்ள
+-எந்த $x$ க்கும் $h(x)$ ஆனது $p$ இலிருந்து $\epsilon$ தூரத்திற்குள்
+-இருக்குமாறு $\unitline$ இன் ஒரு திறந்த பகுதியைக் கண்டுபிடிக்கலாம்.}
++\emph{$\unitline$ இல் ஒரு புள்ளி $x_0$ ஐயும் விரும்பிய துல்லிய அளவு
++$\epsilon$ ஐயும் நீங்கள் குறிப்பிட்டால், $x_0$ ஐச் சுற்றி $\unitline$ இல்
++ஒரு திறந்த பகுதியைக் கண்டுபிடிக்கலாம். அந்தத் திறந்த பகுதியில் உள்ள
++எந்த $x$ க்கும் $h(x)$ ஆனது $h(x_0)$ இலிருந்து $\epsilon$ தூரத்திற்குள் இருக்கும்.}
+ 
+-ஆகவே, நீங்கள் $p$ மற்றும் $\epsilon$ ஐக் குறிப்பிட்டுள்ளீர்கள் என்க.
++ஆகவே, நீங்கள் $x_0$ ஐயும் $\epsilon$ ஐயும் குறிப்பிட்டுள்ளீர்கள் என்க. $p = h(x_0)$ எனக் கொள்க.
+ இது உண்மையில் $\unitsquare$ மீது $p$ ஐ மையமாகவும் $\epsilon$ ஐ ஆரமாகவும்
+ கொண்ட ஒரு வட்டத்தை வரைவதாகும். (அந்த வட்டம் $\unitsquare$ இன் விளிம்பைத்
+ தாண்டிச் செல்லலாம்; அது பொருட்டல்ல.) $h_n$ சார்பை விவரிக்கும்போது,
+ $\unitsquare$ மீது $2^n \times 2^n$ கட்டத்தை வரைந்தோம் என்பதை நினைவுகூர்க.
+ $\epsilon$ எவ்வளவு சிறிதாக இருந்தாலும், $\unitsquare$ மீதுள்ள
+-$2^n \times 2^n$ கட்டத்தின் ஒரு தனிச் சிறுபகுதி, $p$ ஐ மையமாகவும்
++$2^n \times 2^n$ கட்டத்தில் $p$ ஐக் கொண்டிருக்கும் ஒவ்வொரு சிறுபகுதியும் $p$ ஐ மையமாகவும்
+ $\epsilon$ ஐ ஆரமாகவும் கொண்ட வட்டத்தினுள் முழுமையாக அமையுமாறு
+ ஏதோ ஒரு $n$ உள்ளது என்பது தெளிவு.
+ 
+-ஆகவே, அந்த $n$ ஐ எடுத்துக்கொண்டு, உரிய கட்டச் சிறுபகுதிக்குள் $h_n$
+-முழுமையாகப் படமாக்கும் $\unitline$ இன் மிகப்பெரிய திறந்த பகுதி $I$ ஆகட்டும்.
+-($2^n\times 2^n$ கட்டத்தின் ஒவ்வொரு சிறுபகுதியையும் $h_n$ கடந்து செல்கிறது
+-என்பதை ஏற்கெனவே கவனித்ததால், $(a,b)$ உள்ளது என்பது தெளிவு.)
+-இப்போது $x \in I$ ஆகும்போதெல்லாம் $h(x)$ அதே கட்டச் சிறுபகுதியில்
+-உள்ளது என்று காட்டினால் போதும். \emph{இதைக்} காட்ட, எந்த $m > n$ க்கும்
++ஆகவே, அந்த $n$ ஐ எடுத்துக்கொள்வோம். $x_0$ ஐச் சுற்றியுள்ள $\unitline$ இன் ஒரு திறந்த பகுதியை $I$ என இவ்வாறு தேர்ந்தெடுப்போம். $x_0$ இல் $h_n$ ஒரு கட்டச் சிறுபகுதியிலிருந்து அடுத்ததற்குக் கடக்குமானால், $h_n$ ஆனது $I$ முழுவதையும் அவ்விரு சிறுபகுதிகளின் சேர்ப்புக்குள் படமாக்க வேண்டும். மற்ற சந்தர்ப்பங்களில் $I$ முழுவதையும் ஒரே கட்டச் சிறுபகுதிக்குள் படமாக்க வேண்டும்.
++இப்போது $x \in I$ ஆகும்போதெல்லாம் $h(x)$ ஆனது $h_n(x)$ உள்ள அதே கட்டச் சிறுபகுதியில்
++உள்ளது என்று காட்டினால் போதும். ($x = x_0$ எனில், அந்த ஒன்று அல்லது இரண்டு கட்டச் சிறுபகுதிகளில் ஒவ்வொன்றும்~$p$ ஐக் கொண்டுள்ளது என்று இதிலிருந்து தெரிகிறது. எனவே அவை வட்டத்தினுள் உள்ளன.) \emph{இதைக்} காட்ட, எந்த $m > n$ க்கும்
+ $h_m(x)$ அதே கட்டச் சிறுபகுதியில் உள்ளது என்று காட்டினால் போதும்.
+ ஆனால் இது தெளிவு. $m > n$ க்கு $h_m$ இல் என்ன நடக்கிறது என்று பார்த்தால்,
+ அலகு இடைவெளியின் அதே ``பகுதி'' அதே கட்டச் சிறுபகுதிக்குள் படமாக்கப்படுவதைக்
+diff --git a/content/history/set-theory/infinitesimals.tex b/content/history/set-theory/infinitesimals.tex
+index 0b13272..48d36c4 100644
+--- a/content/history/set-theory/infinitesimals.tex
++++ b/content/history/set-theory/infinitesimals.tex
+@@ -77,7 +77,7 @@ $\nicefrac{1}{2}$.
+ இவற்றில் எதைக் குறிக்கிறது என்று நீங்கள் தேர்ந்தெடுத்தாலும், அந்தப்
+ பொருளோடு முரணின்றி வாதிட வேண்டும்; ஒரே குறிக்கு இரு பொருள்களை மாறி மாறிக்
+ கொண்டு வாதத்தைத் தொடரக் கூடாது. அப்படிச் செய்வது வெளிப்படையான
+-குதர்க்கமாகும். (\citealt[\S{}XIII]{Berkeley1734};
++குதர்க்கமாகும். (\citealt[\S{}XV]{Berkeley1734};
+ முன்னுள்ள உரையுடன் பொருந்துமாறு மாறிகள் மாற்றப்பட்டுள்ளன)
+ \end{quote}
+ பெர்க்லியின் விமர்சனத்திலிருந்து நுண்ணளவுக் கணிதத்தைக் காக்க,
+diff --git a/content/history/set-theory/limits.tex b/content/history/set-theory/limits.tex
+index 8ea33ff..e98108d 100644
+--- a/content/history/set-theory/limits.tex
++++ b/content/history/set-theory/limits.tex
+@@ -15,9 +15,9 @@
+ 
+ $\beta$ சிறிதாகும்போது சாய்வின் தோராயம் மேம்படுவதைக் கண்டோம்.
+ உண்மையில், $\beta$ ஆனது $0$-ஐ விரும்பிய அளவுக்கு அணுகும்போது,
+-$f'(c)$ இன் மதிப்பு நமக்குத் தேவைப்படும் சாய்வை ``எல்லையின்றி
++$(f(c+\beta)-f(c))/\beta$ என்ற ஈவின் மதிப்பு நமக்குத் தேவைப்படும் சாய்வை ``எல்லையின்றி
+ நெருங்குகிறது''. எனவே $\beta = 0$ \emph{எனும்போது} என்ன நடக்கிறது என்று
+-ஆராய்வதற்குப் பதிலாக, $\beta$ ஆனது $0$-ஐ அணுகும்போது $f'(c)$ இன்
++ஆராய்வதற்குப் பதிலாக, $\beta$ ஆனது $0$-ஐ அணுகும்போது இந்த ஈவின்
+ \emph{நெருங்கும் போக்கையே} ஆராய்ந்தால் போதும்.
+ 
+ இவ்வாறு பார்த்தால், பின்வரும் வடிவிலான கூற்றுகளுக்குத் துல்லியமான
+@@ -36,7 +36,7 @@ $\ell$-க்கு நாம் விரும்பும் அளவுக
+ கருத்து. இன்னும் துல்லியமாக, $\lim_{x \rightarrow c} g(x) = \ell$
+ என்பதன் பொருள் இதுவாகும்:
+ \[
+-(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
++(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(0 < |x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+ \]
+ இங்கு செங்குத்துக் கோடுகள் தனிமதிப்பைக் குறிக்கின்றன. அதாவது,
+ $x \geq 0$ எனில் $|x| = x$; $x < 0$ எனில் $|x| =-x$.
+@@ -46,7 +46,7 @@ $x \geq 0$ எனில் $|x| = x$; $x < 0$ எனில் $|x| =-x$.
+ 	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
+ 	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
+ 
+-	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
++		\foreach \x/\xtext in {-2/-2, -1/-1, 1/1, 2/2}
+ 	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
+ 
+ 	\foreach \y/\ytext in {1/1, 2/2}
+@@ -56,8 +56,8 @@ $x \geq 0$ எனில் $|x| = x$; $x < 0$ எனில் $|x| =-x$.
+ 	\end{tikzpicture}
+ \end{center}
+ ஆகவே, வரையறையின் தோராயமான பொருள் இதுதான்: $c$-இலிருந்து
+-$\delta$-ஐவிட அதிகமல்லாத தூரத்திலுள்ள உள்ளீட்டுறுப்புகளைத் தேர்ந்தெடுத்தால்
+-(அதாவது, $|x - c| < \delta$), உங்கள் “பிழையை” $\epsilon$-ஐவிடக்
++$\delta$-ஐவிடக் குறைந்த தூரத்தில் உள்ள, $c$ அல்லாத உள்ளீட்டுறுப்புகளைத் தேர்ந்தெடுத்தால்
++(அதாவது, $0<|x - c| < \delta$), உங்கள் “பிழையை” $\epsilon$-ஐவிடக்
+ குறைவாக (அதாவது, $|g(x) - \ell| < \epsilon$) ஆக்கலாம்.
+ 
+ எல்லை என்ற கருத்தை வரையறுத்துவிட்டதால், நுண்ணளவுகளை முற்றிலும்
+diff --git a/content/history/set-theory/pathologies.tex b/content/history/set-theory/pathologies.tex
+index 6e90e4c..2bc99f7 100644
+--- a/content/history/set-theory/pathologies.tex
++++ b/content/history/set-theory/pathologies.tex
+@@ -60,7 +60,7 @@ $|x|$ போன்ற, எல்லா இடங்களிலும் தொ
+ இல் தரப்படுகிறது.)
+ 
+ கேன்ட்டரின் முடிவால் தூண்டப்பட்ட பியானோ, ஒரு கோட்டை ஒரு தளத்தின்மீது
+-\emph{இடைவெளியின்றி} படமாக்க முடியுமா என்று சிந்திக்கத் தொடங்கினார்.
++\emph{தொடர்ச்சியாக}ப் படமாக்க முடியுமா என்று சிந்திக்கத் தொடங்கினார்.
+ அது \emph{வெளியை நிரப்பும் வளைவாக} இருக்கும். \citeyear{Peano1890}-இல்
+ பியானோ அத்தகைய வளைவை அமைத்தார். இது உண்மையிலேயே உள்ளுணர்வுக்கு
+ மாறானது: யூக்ளிட் ஒரு கோட்டை “அகலமற்ற நீளம்” (முதல் நூல்,
+diff --git a/content/incompleteness/theories-computability/first-incompleteness.tex b/content/incompleteness/theories-computability/first-incompleteness.tex
+index 3a65677..2bab917 100644
+--- a/content/incompleteness/theories-computability/first-incompleteness.tex
++++ b/content/incompleteness/theories-computability/first-incompleteness.tex
+@@ -9,7 +9,7 @@
+ 
+ \olfileid[ta]{inc}{tcp}{inc}
+ 
+-\olsection{$\Th{Q}$ க்கு முழுமையான, முரணற்ற, \printtoken{S}{axiomatizable}
++\olsection[$\Th{Q}$ இன் முழுமையான விரிவாக்கங்கள்]{$\Th{Q}$ க்கு முழுமையான, முரணற்ற, \printtoken{S}{axiomatizable}
+   விரிவாக்கங்கள் இல்லை}
+ 
+ \begin{thm}
+diff --git a/content/incompleteness/theories-computability/inseparability.tex b/content/incompleteness/theories-computability/inseparability.tex
+index 16d5f62..4035e3b 100644
+--- a/content/incompleteness/theories-computability/inseparability.tex
++++ b/content/incompleteness/theories-computability/inseparability.tex
+@@ -9,7 +9,7 @@
+ 
+ \olfileid[ta]{inc}{tcp}{ins}
+ 
+-\olsection{$\Th{Q}$ இல் நிறுவத்தக்க மற்றும் மறுதலிக்கத்தக்க வாக்கியங்கள்
++\olsection[$\Th{Q}$ இல் நிறுவத்தக்க வாக்கியங்களும் மறுதலிக்கத்தக்கவையும்]{$\Th{Q}$ இல் நிறுவத்தக்க மற்றும் மறுதலிக்கத்தக்க வாக்கியங்கள்
+   கணிக்கத்தக்கவாறு பிரிக்கவியலாதவை}
+ 
+ {\em மறுப்புகள்}~$\Th{Q}$ இல் நிறுவத்தக்க வாக்கியங்களின் கணம்
+diff --git a/content/incompleteness/theories-computability/interpretability.tex b/content/incompleteness/theories-computability/interpretability.tex
+index 356efc4..1d07132 100644
+--- a/content/incompleteness/theories-computability/interpretability.tex
++++ b/content/incompleteness/theories-computability/interpretability.tex
+@@ -9,7 +9,7 @@
+ 
+ \olfileid[ta]{inc}{tcp}{itp}
+ 
+-\olsection{$\Th{Q}$ பொருள்கோளிடத்தக்க கோட்பாடுகள் தீர்மானிக்கவியலாதவை}
++\olsection[$\Th{Q}$ பொருள்கோளிடத்தக்க கோட்பாடுகள்]{$\Th{Q}$ பொருள்கோளிடத்தக்க கோட்பாடுகள் தீர்மானிக்கவியலாதவை}
+ 
+ இம்முடிவுகளை இன்னும் வலுப்படுத்தலாம். முறைசாராமல் கூறினால்,
+ ஒரு மொழி~$\Lang{L_1}$ ஐ மற்றொரு மொழி~$\Lang{L_2}$ இல் பொருள்கோளிடுவது,
+diff --git a/content/intuitionistic-logic/introduction/bhk-interpretation.tex b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+index 2fcf9fe..6899d87 100644
+--- a/content/intuitionistic-logic/introduction/bhk-interpretation.tex
++++ b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ta]{int}{int}{bhk}
+ 
+-\olsection{பிரௌவர்--ஹெய்ட்டிங்--கொல்மொகோரோவ் பொருள்கோள்}
++\olsection[BHK பொருள்கோள்]{பிரௌவர்--ஹெய்ட்டிங்--கொல்மொகோரோவ் பொருள்கோள்}
+ 
+ \begin{editorial}
+   BHK பொருள்கோளைப் பயன்படுத்தி உள்ளுணர்வுவாதக் கூற்றுகளின்
+diff --git a/content/lambda-calculus/introduction/basic-pr-lambda.tex b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+index e9f6a9f..53fb9ca 100644
+--- a/content/lambda-calculus/introduction/basic-pr-lambda.tex
++++ b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ta]{lam}{int}{bas}
+-\olsection{அடிப்படை முதன்மை மீள்வரையறைச் சார்புகள் \usetoken{S}{lambda definable}}
++\olsection[அடிப்படைச் சார்புகள் \usetoken{S}{lambda definable}வை]{அடிப்படை முதன்மை மீள்வரையறைச் சார்புகள் \usetoken{S}{lambda definable}}
+ 
+ \begin{lem}
+ சார்புகள் $\Zero$, $\Succ$, $\Proj{n}{i}$ ஆகியவை !!{lambda definable}.
+diff --git a/content/lambda-calculus/introduction/composition.tex b/content/lambda-calculus/introduction/composition.tex
+index 17b6bfc..2ed5888 100644
+--- a/content/lambda-calculus/introduction/composition.tex
++++ b/content/lambda-calculus/introduction/composition.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ta]{lam}{int}{com}
+-\olsection{\usetoken{S}{lambda definable} சார்புகள் தொகுப்பின் கீழ் மூடியவை}
++\olsection[\usetoken{S}{lambda definable} சார்புகளின் தொகுப்பு]{\usetoken{S}{lambda definable} சார்புகள் தொகுப்பின் கீழ் மூடியவை}
+ 
+ \begin{lem}
+ !!{lambda definable} சார்புகள் தொகுப்பின் கீழ் மூடியவை.
+diff --git a/content/lambda-calculus/introduction/minimization.tex b/content/lambda-calculus/introduction/minimization.tex
+index 7d07d92..82b83a5 100644
+--- a/content/lambda-calculus/introduction/minimization.tex
++++ b/content/lambda-calculus/introduction/minimization.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ta]{lam}{int}{min}
+-\olsection{\usetoken{S}{lambda definable} சார்புகள் சிறுமமாக்கலின் கீழ் மூடியவை}
++\olsection[\usetoken{S}{lambda definable} சார்புகளின் சிறுமமாக்கல்]{\usetoken{S}{lambda definable} சார்புகள் சிறுமமாக்கலின் கீழ் மூடியவை}
+ 
+ \begin{lem}
+ $f(x,y)$ ஆனது !!{lambda definable} என்று கொள்க. $g$ ஐ
+diff --git a/content/lambda-calculus/introduction/primitive-recursion.tex b/content/lambda-calculus/introduction/primitive-recursion.tex
+index 8f251c5..6e81bd4 100644
+--- a/content/lambda-calculus/introduction/primitive-recursion.tex
++++ b/content/lambda-calculus/introduction/primitive-recursion.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ta]{lam}{int}{pr}
+-\olsection[\usetoken{S}{lambda definable} சார்புகளும் முதன்மை மீள்வரையறையும்]{\usetoken{S}{lambda definable} சார்புகள் முதன்மை மீள்வரையறையின் கீழ் மூடியவை}
++\olsection[\usetoken{S}{lambda definable} சார்புகளின் முதன்மை மீள்வரையறை]{\usetoken{S}{lambda definable} சார்புகள் முதன்மை மீள்வரையறையின் கீழ் மூடியவை}
+ 
+ முதன்மை மீள்வரையறையைப் பொறுத்தவரை, இறுதியாக நாம் ஓரளவு வேலை செய்ய
+ வேண்டும். படிப்படியாகச் செல்ல வேண்டியிருக்கும். முன்புபோல, சார்புகள் $g$
+diff --git a/content/proof-theory/cut-elimination/interpolation.tex b/content/proof-theory/cut-elimination/interpolation.tex
+index 5685ba3..b9ba294 100644
+--- a/content/proof-theory/cut-elimination/interpolation.tex
++++ b/content/proof-theory/cut-elimination/interpolation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ta]{pt}{cut}{itp}
+ 
+-\olsection{மாஎஹாராவின் துணைத்தேற்றமும் கிரெய்கின் இடையீட்டுத் தேற்றமும்}
++\olsection[மாஎஹாராவின் துணைத்தேற்றமும் இடையீடும்]{மாஎஹாராவின் துணைத்தேற்றமும் கிரெய்கின் இடையீட்டுத் தேற்றமும்}
+ 
+ வில்லியம் கிரெய்கின் இடையீட்டுத் தேற்றத்தின்படி, $!A \Entails !B$
+ எனில், $!A \Entails !C$ மற்றும் $!C \Entails !B$ ஆகிய இரண்டும்
+diff --git a/content/proof-theory/normalization/translations.tex b/content/proof-theory/normalization/translations.tex
+index 0013d9f..b6a71c4 100644
+--- a/content/proof-theory/normalization/translations.tex
++++ b/content/proof-theory/normalization/translations.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ta]{pt}{nor}{tr}
+ 
+-\olsection{இயல்பு வடிவ \Log{N2i}-\usetoken{p-datum}{proof} \Log{G2i} க்கும் இடையிலான மாற்றம்}
++\olsection[இயல்பு வடிவ \Log{N2i}-\usetoken{P}{proof} மற்றும் \Log{G2i}]{இயல்பு வடிவ \Log{N2i}-\usetoken{p-datum}{proof} \Log{G2i} க்கும் இடையிலான மாற்றம்}
+ 
+ \Log{N2i} இல் உள்ள \printtoken{p-acc}{proof} \Log{G2i} இல் உள்ள
+ \printtoken{p-predum}{proof} மறுதிசையிலும் மாற்றலாம். முதலில்,
+diff --git a/content/second-order-logic/metatheory/loewenheim-skolem.tex b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+index 35ab6e9..32672e7 100644
+--- a/content/second-order-logic/metatheory/loewenheim-skolem.tex
++++ b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+@@ -9,7 +9,7 @@
+ 
+ \olfileid[ta]{sol}{met}{lst}
+ 
+-\olsection[இரண்டாம்தரத் தருக்கத்தில் லோவென்ஹைம்--ஸ்கோலம்]{லோவென்ஹைம்--ஸ்கோலம் தேற்றம் இரண்டாம்தரத் தருக்கத்தில் தோல்வியடைகிறது}
++\olsection[லோவென்ஹைம்--ஸ்கோலம் தேற்றம் தோல்வியடைகிறது]{லோவென்ஹைம்--ஸ்கோலம் தேற்றம் இரண்டாம்தரத் தருக்கத்தில் தோல்வியடைகிறது}
+ 
+ \begin{explain}
+ (கீழ்நோக்கிய) லோவென்ஹைம்--ஸ்கோலம் தேற்றம், முடிவிலா மாதிரியைக்
+diff --git a/content/set-theory/z/arbintersections.tex b/content/set-theory/z/arbintersections.tex
+index af85e40..280fb79 100644
+--- a/content/set-theory/z/arbintersections.tex
++++ b/content/set-theory/z/arbintersections.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ta]{sth}{z}{arbintersections}
+-\olsection{பின்னிணைப்பு: மூடல், பண்புவழிக் கணமாக்கல், வெட்டு}
++\olsection[பின்னிணைப்பு: மூடலும் வெட்டும்]{பின்னிணைப்பு: மூடல், பண்புவழிக் கணமாக்கல், வெட்டு}
+ 
+ \olref[sth][z][milestone]{sec} இல், \olref[sfr][][]{part} இல்
+ முறைசாராமல் செய்தவற்றைத் திரும்பிப் பார்த்து, அவற்றை $\Zminus$ இல்
+diff --git a/textbooks/incompleteness-computability/include/ce-theories.tex b/textbooks/incompleteness-computability/include/ce-theories.tex
+index 72d81f5..708c902 100644
+--- a/textbooks/incompleteness-computability/include/ce-theories.tex
++++ b/textbooks/incompleteness-computability/include/ce-theories.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ta]{inc}{cpi}{int}
+-\olsection{கணிக்கத்தக்கவாறு எண்ணிடத்தக்கதன்மையும் அடிகோளாக்கத்தக்க கோட்பாடுகளும்}
++\olsection[க.வ.எ. தன்மையும் அடிகோளாக்கத்தக்க கோட்பாடுகளும்]{கணிக்கத்தக்கவாறு எண்ணிடத்தக்கதன்மையும் அடிகோளாக்கத்தக்க கோட்பாடுகளும்}
+ 
+ முழுமையின்மைத் தேற்றங்களுக்கும் கணிப்புத்தன்மைக்கும் இடையே நெருங்கிய
+ உறவு உள்ளது. முதல், இரண்டாம் முழுமையின்மைத் தேற்றங்களின்

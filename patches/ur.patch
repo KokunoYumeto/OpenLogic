@@ -1,0 +1,344 @@
+diff --git a/content/computability/computability-theory/complement-ce.tex b/content/computability/computability-theory/complement-ce.tex
+index aa027d7..e27933d 100644
+--- a/content/computability/computability-theory/complement-ce.tex
++++ b/content/computability/computability-theory/complement-ce.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ur]{cmp}{thy}{cmp}
+-\olsection{کمپیوٹیبلی اینیومریبل سیٹ کا کمپلیمنٹ ویسا ہی ہو، یہ ضروری نہیں}
++\olsection[c.e. سیٹوں کا کمپلیمنٹ]{کمپیوٹیبلی اینیومریبل سیٹ کا کمپلیمنٹ ویسا ہی ہو، یہ ضروری نہیں}
+ 
+ مان لیجیے $A$ کمپیوٹیبلی اینیومریبل ہے۔ جو نیچرل نمبر $A$ میں نہیں ہیں، ان سب کا سیٹ~$A$ کا کمپلیمنٹ (complement) ہے: $\Complement{A} = \Nat \setminus
+ A$۔ کیا وہ بھی ہمیشہ کمپیوٹیبلی اینیومریبل ہوتا ہے؟ آگے کی تھیورم، اور اس سے براہ راست نکلنے والا نتیجہ، دکھاتے ہیں کہ جواب ہے: ``نہیں۔''
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index da4410f..27921f6 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -10,7 +10,7 @@
+       {\olfileid[ur]{fol}{axd}{prp}}
+       {\olfileid[ur]{pl}{axd}{prp}}
+ 
+-\olsection{پروپوزیشنل آپریٹروں کے ایکسیوم اور اصول}
++\olsection[آپریٹروں کے ایکسیوم اور اصول]{پروپوزیشنل آپریٹروں کے ایکسیوم اور اصول}
+ 
+ \begin{defn}[ایکسیوم]
+ پروپوزیشنل آپریٹروں کے \emph{ایکسیوموں} (axiom) کے سیٹ $\PAx$ میں ان شکلوں کے سارے !!{formula}s ہیں:
+diff --git a/content/history/set-theory/cantor-plane.tex b/content/history/set-theory/cantor-plane.tex
+index 26109b9..b86a729 100644
+--- a/content/history/set-theory/cantor-plane.tex
++++ b/content/history/set-theory/cantor-plane.tex
+@@ -26,15 +26,15 @@ f(a, b) & = 0.a_1b_1a_2b_2a_3b_3a_4b_4\dots
+ اب $f$ ایک !!{injection} ہے۔ وجہ یہ ہے کہ اگر $f(a, b) = f(c,d)$، تو ہر $n \in \Nat$ کے لیے $a_n = c_n$ اور $b_n = d_n$، اور اس لیے $a = c$ اور $b = d$۔
+ \end{proof}
+ 
+-بدقسمتی سے، جیسا ڈیڈیکنڈ نے کانٹور کو بتایا، اس سے اصل سوال کا جواب نہیں ملتا۔ نمبر $0.\dot{1}\dot{0} = 0.1010101010\ldots$ لیجیے۔ ہمیں چاہیے کہ $f(a,b) = 0.\dot{1}\dot{0}$ ہو، جہاں:
++بدقسمتی سے، جیسا ڈیڈیکنڈ نے کانٹور کو بتایا، اس سے اصل سوال کا جواب نہیں ملتا۔ نمبر $0.00\dot{1}\dot{0} = 0.0010101010\ldots$ لیجیے۔ ہمیں چاہیے کہ $f(a,b) = 0.00\dot{1}\dot{0}$ ہو، جہاں:
+ \begin{align*}
+-a&= 0.\dot{1}\dot{1} = 0.111111\ldots\\
++a&= 0.0\dot{1} = 0.011111\ldots\\
+ b&= 0
+ \end{align*}
+-لیکن $a = 0.\dot{1}\dot{1} = 1$۔ تو جب ہم کہتے ہیں کہ ``$a$ اور $b$ کو بائنری میں لکھیے''، تو ہمیں چننا پڑتا ہے کہ \emph{کون سی} صورت لیں؛ اور $f$ کو \emph{فنکشن} ہونا ہے، اس لیے دونوں ممکن صورتوں میں سے ہم \emph{ایک} ہی لے سکتے ہیں۔ لیکن اگر ہم، مثلاً، سیدھی سادی صورت لیں اور $a$ کو ``$1.000\ldots$'' لکھیں، تو ایسا کوئی جوڑا $\tuple{a, b}$ بچتا ہی نہیں جس کے لیے $f(a, b) =
+-0.\dot{1}\dot{0}$ ہو۔
++لیکن $a = 0.0\dot{1} = \nicefrac{1}{2}$۔ تو جب ہم کہتے ہیں کہ ``$a$ اور $b$ کو بائنری میں لکھیے''، تو ہمیں چننا پڑتا ہے کہ \emph{کون سی} صورت لیں؛ اور $f$ کو \emph{فنکشن} ہونا ہے، اس لیے دونوں ممکن صورتوں میں سے ہم \emph{ایک} ہی لے سکتے ہیں۔ لیکن اگر ہم، مثلاً، سیدھی سادی صورت لیں اور $a$ کو ``$0.1000\ldots$'' لکھیں، تو ایسا کوئی جوڑا $\tuple{a, b}$ بچتا ہی نہیں جس کے لیے $f(a, b) =
++0.00\dot{1}\dot{0}$ ہو۔
+ 
+-مختصر یہ کہ ڈیڈیکنڈ نے بتایا کہ کچھ نمبر ایسے ہوتے ہیں جن کے ہندسے آگے ایک ہی طرح سے دہرائے جاتے ہیں، اور اسی وجہ سے کانٹور کا فنکشن $f$ !!{injective} تو ہے، لیکن !!{surjective} \emph{نہیں}۔ تو کانٹور
++مختصر یہ کہ ڈیڈیکنڈ نے بتایا کہ کچھ نمبر ایسے ہوتے ہیں جن کے ہندسے بائنری میں آگے ایک ہی طرح سے دہرائے جاتے ہیں، اور اسی وجہ سے کانٹور کا فنکشن $f$ !!{injective} تو ہے، لیکن !!{surjective} \emph{نہیں}۔ تو کانٹور
+ نے صرف یہ دکھایا ہے کہ $\cardle{\unitsquare}{\unitline}$، یہ \emph{نہیں} کہ $\cardeq{\unitsquare}{\unitline}$۔
+ 
+ کانٹور نے ڈیڈیکنڈ کو لگ بھگ فوراً جواب لکھا، اور اصل میں یہ سجھایا کہ ثبوت کو اس طرح پورا کیا جا سکتا ہے:
+@@ -45,7 +45,7 @@ $\cardle{\unitline}{\unitsquare}$ اور $\cardle{\unitsquare}{\unitline}$۔ ش
+ \end{proof}
+ 
+ لیکن ظاہر ہے، کانٹور آخری لائن ان لفظوں میں پوری نہیں کر سکتے تھے، کیونکہ شروڈر--برنسٹین تھیورم تب تک ثابت ہی نہیں ہوئی تھی۔ کانٹور نے آگے چل کر اسے ہر سیٹ کے لیے ایک قیاس کی شکل میں
+-رکھا تو سہی، لیکن اس کا ایسا ثبوت جس سے تسلی ہو، 1897 میں جا کر ملا۔ (اور اسی لیے، 1877 میں ہی تھوڑا آگے چل کر، کانٹور نے \olref{thm:cantorplane} کا ایک دوسرا ثبوت دیا، جس میں شروڈر--برنسٹین کی ضرورت
++رکھا تو سہی، لیکن 1897 تک اس کا کوئی تسلی بخش ثبوت سامنے نہیں آیا۔ ڈیڈیکنڈ نے 1887 میں ایسا ایک ثبوت ڈھونڈ لیا تھا، مگر اسے شائع نہیں کیا۔ (اور اسی لیے، 1877 میں ہی تھوڑا آگے چل کر، کانٹور نے \olref{thm:cantorplane} کا ایک دوسرا ثبوت دیا، جس میں شروڈر--برنسٹین کی ضرورت
+ نہیں پڑتی تھی۔)
+ 
+ \end{document}
+\ No newline at end of file
+diff --git a/content/history/set-theory/hilbert-curve.tex b/content/history/set-theory/hilbert-curve.tex
+index 0ad2656..18f4342 100644
+--- a/content/history/set-theory/hilbert-curve.tex
++++ b/content/history/set-theory/hilbert-curve.tex
+@@ -80,7 +80,7 @@ $h$ کی رینج ہم اکائی چوکور $\unitsquare$ لیں گے۔ $h$ ک
+ 	\end{tikzpicture}
+ \end{center}
+ اب ہمیں وہ طریقہ نظر آ جاتا ہے جس سے ہر بار $h_n$ سے $h_{n+1}$ بنتا ہے۔ آخر میں \emph{خود} خم $h$ کی تعریف ہم ایک کے بعد ایک آنے والے ان فنکشنوں $h_1$، $h_2$، \dots\@ کی نقطہ بہ نقطہ لمٹ لے کر
+-دیتے ہیں۔ یعنی ہر $x \in \unitsquare$ کے لیے:
++دیتے ہیں۔ یعنی ہر $x \in \unitline$ کے لیے:
+ \begin{align*}
+ 	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+ \end{align*}
+@@ -94,7 +94,7 @@ $h_1$، $h_2$، $h_3$، \dots\@ کی لمٹ ہے۔ تو کوئی بھی نقطہ
+ \[
+ \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+ \]
+-یعنی $\unitsquare$ کا ہر نقطہ~$h$ سے $0$ فاصلے پر ہے۔ دوسرے لفظوں میں، $\unitsquare$ کا ہر نقطہ خم \emph{پر} ہی ہے۔ تو $h$ جگہ بھر دیتا ہے!{}
++یعنی $\unitsquare$ کا ہر نقطہ~$h$ سے $0$ فاصلے پر ہے۔ $h$ کنٹینیوئس ہے (یہ ہم ابھی دکھائیں گے)، اس لیے $\unitsquare$ کا ہر نقطہ خم \emph{پر} ہی ہے۔\footnote{$\unitline$ پر کسی کنٹینیوئس فنکشن کی رینج ایک بند سیٹ ہوتی ہے۔ جو نقطہ کسی بند سیٹ سے $0$ فاصلے پر ہو، وہ اسی سیٹ میں ہوتا ہے۔} تو $h$ جگہ بھر دیتا ہے!{}
+ 
+ اب یہ دکھانا باقی ہے کہ $h$ سچ مچ ایک \emph{خم} ہے۔ اس کے لیے ہمیں بتانا ہوگا کہ خم کہتے کسے ہیں۔ آج کی تعریف اس تعریف پر بنی ہے جو جارڈن نے 1887 میں دی تھی (یعنی جگہ بھرنے والا پہلا خم آنے
+ سے بس کچھ ہی سال پہلے):
+@@ -103,17 +103,16 @@ $h_1$، $h_2$، $h_3$، \dots\@ کی لمٹ ہے۔ تو کوئی بھی نقطہ
+ خم وہ کنٹینیوئس فنکشن ہے جو $\unitline$ سے $\Real^2$ میں جاتا ہے۔
+ \end{defn}
+ 
+-یہ بات آسانی سے ذہن میں بیٹھ جاتی ہے: خم کو آپ یوں سمجھ سکتے ہیں کہ وہ ایک طے شدہ لائن کو ``بغیر کہیں توڑے'' سطح $\Real^2$ پر بچھا دیتا ہے۔ ہمارا فنکشن $h$ سچ مچ $\unitline$ سے $\Real^2$ میں جاتا ہے۔ تو ہمیں
++یہ بات آسانی سے ذہن میں بیٹھ جاتی ہے: خم کو آپ یوں سمجھ سکتے ہیں کہ وہ ایک طے شدہ لائن کو ``بغیر کہیں توڑے'' سطح $\Real^2$ میں لے جاتا ہے۔ ہمارا فنکشن $h$ سچ مچ $\unitline$ سے $\Real^2$ میں جاتا ہے۔ تو ہمیں
+ بس یہ دکھانا ہے کہ $h$ کنٹینیوئس ہے۔ کنٹینیوئس ہونے کی تعریف ہم نے \olref[limits]{sec} میں $\epsilon$/$\delta$ والے طریقے سے دی تھی۔ بول چال کی زبان میں، ہمیں یہ ثابت کرنا ہے: \emph{اگر آپ
+-$\unitsquare$ میں کوئی نقطہ $p$ بتائیں، اور ساتھ میں $\epsilon$ بھی، یعنی جتنی باریکی آپ چاہتے ہیں، تو ہم $\unitline$ کا ایک ایسا کھلا ٹکڑا ڈھونڈ سکتے ہیں کہ اس کھلے ٹکڑے میں سے چاہے کوئی بھی $x$ لیں،
+-$h(x)$ نقطے $p$ سے $\epsilon$ کے اندر اندر رہے۔}
++$\unitline$ پر کوئی نقطہ $x_0$ بتائیں، اور ساتھ میں $\epsilon$ بھی، یعنی جتنی باریکی آپ چاہتے ہیں، تو ہم $\unitline$ پر $x_0$ کے آس پاس کا ایک ایسا کھلا ٹکڑا ڈھونڈ سکتے ہیں کہ اس کھلے ٹکڑے میں سے چاہے کوئی بھی $x$ لیں،
++$h(x)$ نقطے $h(x_0)$ سے $\epsilon$ کے اندر اندر رہے۔}
+ 
+-تو مان لیجیے کہ آپ نے $p$ اور $\epsilon$ بتا دیے۔ اصل میں یہ $\unitsquare$ پر ایک دائرہ کھینچنا ہے، جس کا مرکز $p$ اور نصف قطر $\epsilon$ ہے۔ (ہو سکتا ہے دائرہ $\unitsquare$ کے کنارے سے باہر چھلک جائے،
++تو مان لیجیے کہ آپ نے $x_0$ اور $\epsilon$ بتا دیے۔ اب $p = h(x_0)$ رکھ لیجیے۔ اصل میں یہ $\unitsquare$ پر ایک دائرہ کھینچنا ہے، جس کا مرکز $p$ اور نصف قطر $\epsilon$ ہے۔ (ہو سکتا ہے دائرہ $\unitsquare$ کے کنارے سے باہر چھلک جائے،
+ لیکن اس سے فرق نہیں پڑتا۔) اب یاد کیجیے کہ فنکشن $h_n$ کے بارے میں بتاتے وقت ہم نے $\unitsquare$ پر $2^n \times 2^n$ کی جالی کھینچی تھی۔ ظاہر ہے کہ $\epsilon$ چاہے جتنا بھی چھوٹا ہو، ایسا کوئی $n$ ہے کہ
+-$\unitsquare$ پر $2^n \times 2^n$ والی جالی کا کوئی ایک خانہ پورا کا پورا اس دائرے کے اندر آ جائے جس کا مرکز $p$ اور نصف قطر $\epsilon$ ہے۔
++$\unitsquare$ پر $2^n \times 2^n$ والی جالی کا ہر وہ خانہ جس میں $p$ ہے، پورا کا پورا اس دائرے کے اندر آ جائے جس کا مرکز $p$ اور نصف قطر $\epsilon$ ہے۔
+ 
+-تو وہی $n$ لیجیے، اور مان لیجیے $I$ اکائی لائن $\unitline$ کا وہ سب سے بڑا کھلا حصہ ہے جسے $h_n$ پورا کا پورا اس خانے میں لے جاتا ہے۔ (صاف ہے کہ ایسا حصہ $(a,b)$ ہے، کیونکہ ہم پہلے ہی دیکھ چکے ہیں کہ $h_n$
+-$2^n\times 2^n$ والی جالی کے ہر خانے سے ہو کر جاتا ہے۔) اب اتنا دکھانا کافی ہے کہ جب بھی $x \in I$ ہو، تو نقطہ $h(x)$ اسی خانے میں پڑتا ہے۔ اور \emph{یہ} دکھانے کے لیے اتنا دکھانا کافی ہے کہ $m > n$ کوئی
++تو وہی $n$ لیجیے، اور مان لیجیے $I$ اکائی لائن $\unitline$ پر $x_0$ کے آس پاس کا ایک کھلا حصہ ہے۔ اسے اس طرح چنیے کہ $h_n$ پورا حصہ ایک خانے میں لے جائے، یا اگر $h_n$ ٹھیک $x_0$ پر ایک خانے سے اگلے خانے میں جا رہا ہے، تو پورا حصہ ان دو خانوں میں لے جائے۔ اب اتنا دکھانا کافی ہے کہ جب بھی $x \in I$ ہو، تو نقطہ $h(x)$ اسی خانے میں پڑتا ہے جس میں $h_n(x)$ پڑتا ہے۔ ($x = x_0$ پر اس سے پتا چلتا ہے کہ $p$ اس ایک خانے میں ہے یا ان دونوں خانوں میں ہے۔ اس لیے ان میں سے ہر خانہ دائرے کے اندر ہے۔) اور \emph{یہ} دکھانے کے لیے اتنا دکھانا کافی ہے کہ $m > n$ کوئی
+ بھی ہو، $h_m(x)$ اسی خانے میں پڑتا ہے۔ لیکن یہ تو ظاہر ہے۔ دیکھیے کہ $m > n$ کے لیے $h_m$ کے ساتھ کیا ہوتا ہے: اکائی لائن کا ٹھیک ``وہی حصہ'' اسی خانے میں جاتا ہے؛ بس اس جگہ میں وہ اور زیادہ کھنچتا،
+ اور زیادہ بل کھاتا ہوا بچھتا جاتا ہے۔ 
+ 
+diff --git a/content/history/set-theory/infinitesimals.tex b/content/history/set-theory/infinitesimals.tex
+index e180c56..8bc6be7 100644
+--- a/content/history/set-theory/infinitesimals.tex
++++ b/content/history/set-theory/infinitesimals.tex
+@@ -46,7 +46,7 @@
+ ایسا نہیں ہے کہ یہ سوال آج کے زمانے کا ہے اور ہم اسے زبردستی اس زمانے پر تھوپ رہے ہیں۔ یہ لیجیے، برکلے نیوٹن کے چیلوں پر تنقید کر رہے ہیں:
+ \begin{quote}
+ میں مانتا ہوں کہ نشان سے کوئی چیز بھی دکھائی جا سکتی ہے اور کچھ نہیں بھی: اور اس لیے اصل ایکسپریشن $c + \beta$ میں $\beta$ کا مطلب یا تو کوئی اضافہ ہو سکتا ہے، یا کچھ نہیں۔ لیکن ان دونوں میں سے آپ اس کا جو بھی
+-مطلب لیں، آپ کو اسی مطلب پر ٹک کر دلیل دینی ہوگی، دوہرے مطلب کی مدد سے آگے نہیں بڑھنا ہوگا: ایسا کرنا سراسر کج بحثی ہوگی۔ (\citealt[\S{}XIII]{Berkeley1734}، اوپر کی باتوں سے میل بٹھانے کے لیے ویری ایبل
++مطلب لیں، آپ کو اسی مطلب پر ٹک کر دلیل دینی ہوگی، دوہرے مطلب کی مدد سے آگے نہیں بڑھنا ہوگا: ایسا کرنا سراسر کج بحثی ہوگی۔ (\citealt[\S{}XV]{Berkeley1734}، اوپر کی باتوں سے میل بٹھانے کے لیے ویری ایبل
+ بدلے گئے ہیں)
+ \end{quote}
+ برکلے کے سامنے بے انتہا چھوٹے نمبروں والے کیلکولس کا بچاؤ کرنا ہو، تو کوئی کہہ سکتا ہے کہ ``بے انتہا چھوٹا'' تو بس کہنے کا ایک انداز ہے۔ کوئی کہہ سکتا ہے کہ اگر ہم \emph{سچ مچ بہت چھوٹا} تکون لیں، تو فنکشن کو
+diff --git a/content/history/set-theory/limits.tex b/content/history/set-theory/limits.tex
+index 6bc3878..f0baaed 100644
+--- a/content/history/set-theory/limits.tex
++++ b/content/history/set-theory/limits.tex
+@@ -12,8 +12,8 @@
+ 
+ آج کل اس مشکل کا رائج حل یہ ہے کہ بے انتہا چھوٹے نمبروں سے پیچھا ہی چھڑا لیا جائے۔ دیکھیے کیسے۔
+ 
+-ہم نے دیکھا کہ $\beta$ جتنا چھوٹا ہوتا جائے، ڈھلان کا اندازہ اتنا اچھا ہوتا جاتا ہے۔ اصل میں $\beta$ کو $0$ کے جتنا چاہیں اتنا قریب لے جائیں، تو $f'(c)$ کی ویلیو اس ڈھلان کے ``قریب آتی ہی چلی جاتی ہے''
+-جو ہمیں چاہیے۔ تو یہ دیکھنے کے بجائے کہ ٹھیک $\beta = 0$ \emph{پر} کیا ہوتا ہے، ہمیں بس اتنا دیکھنا ہے کہ $\beta$ جب $0$ کی طرف بڑھتا ہے، تو $f'(c)$ کا \emph{رجحان} کدھر ہے۔
++ہم نے دیکھا کہ $\beta$ جتنا چھوٹا ہوتا جائے، ڈھلان کا اندازہ اتنا اچھا ہوتا جاتا ہے۔ اصل میں $\beta$ کو $0$ کے جتنا چاہیں اتنا قریب لے جائیں، تو تقسیم سے ملنے والی ویلیو $(f(c+\beta)-f(c))/\beta$ اس ڈھلان کے ``قریب آتی ہی چلی جاتی ہے''
++جو ہمیں چاہیے۔ تو یہ دیکھنے کے بجائے کہ ٹھیک $\beta = 0$ \emph{پر} کیا ہوتا ہے، ہمیں بس اتنا دیکھنا ہے کہ $\beta$ جب $0$ کی طرف بڑھتا ہے، تو تقسیم سے ملنے والی اسی ویلیو کا \emph{رجحان} کدھر ہے۔
+ 
+ اس طرح کہیں، تو اب کام یہ ہے کہ اس شکل کی باتوں کا ٹھیک ٹھیک مطلب بتایا جائے:
+ \begin{center}
+@@ -26,7 +26,7 @@ $x$ جیسے جیسے $c$ کے قریب جاتا ہے، $g(x)$ ویسے ویسے
+ 19ویں صدی میں وائرشٹراس نے، کوشی کے پہلے کیے ہوئے کام کو آگے بڑھاتے ہوئے، لکھنے کے اس طریقے کی پوری طرح پختہ تعریف دی۔ بات سچ مچ یہی ہے کہ $x$ کو~$c$ کے کافی قریب رکھ کر ہم $g(x)$ کو~$\ell$ کے جتنا چاہیں
+ اتنا قریب لا سکتے ہیں۔ ٹھیک ٹھیک کہیں، تو ہم طے کر دیتے ہیں کہ $\lim_{x \rightarrow c} g(x) = \ell$ کا مطلب یہ ہوگا:
+ \[
+-(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
++(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(0 < |x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+ \]
+ یہاں کھڑی لائنوں کا مطلب ہے پلس مائنس ہٹا کر نمبر کا سائز (absolute magnitude)۔ یعنی $x \geq 0$ ہو، تو $|x| = x$، اور $x < 0$ ہو، تو $|x| =-x$؛ \emph{اس} فنکشن کی تصویر یہ ہے:
+ \begin{center}
+@@ -34,7 +34,7 @@ $x$ جیسے جیسے $c$ کے قریب جاتا ہے، $g(x)$ ویسے ویسے
+ 	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
+ 	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
+ 	
+-	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
++		\foreach \x/\xtext in {-2/-2, -1/-1, 1/1, 2/2}
+ 	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
+ 	
+ 	\foreach \y/\ytext in {1/1, 2/2}
+@@ -43,7 +43,7 @@ $x$ جیسے جیسے $c$ کے قریب جاتا ہے، $g(x)$ ویسے ویسے
+ 	\draw[thick] (-2.5, 2.5)--(0,0)--(2.5, 2.5);
+ 	\end{tikzpicture}
+ \end{center}
+-تو تعریف موٹے طور پر یہ کہتی ہے: آپ اپنی ``غلطی'' کو $\epsilon$ سے چھوٹا رکھ سکتے ہیں (یعنی $|g(x) - \ell| < \epsilon$)، بشرطیکہ آپ ایسے انپٹ چنیں جو~$c$ سے $\delta$ سے زیادہ دور نہ ہوں (یعنی $|x - c|
++تو تعریف موٹے طور پر یہ کہتی ہے: آپ اپنی ``غلطی'' کو $\epsilon$ سے چھوٹا رکھ سکتے ہیں (یعنی $|g(x) - \ell| < \epsilon$)، بشرطیکہ آپ ایسے انپٹ چنیں جو $c$ سے الگ ہوں اور جن کا~$c$ سے فاصلہ $\delta$ سے کم ہو (یعنی $0<|x - c|
+ < \delta$)۔
+ 
+ لمٹ (limit) کی تعریف ہو گئی، تو اب اس کی مدد سے ہم بے انتہا چھوٹے نمبروں سے پوری طرح بچ سکتے ہیں۔ ہم طے کر دیتے ہیں کہ $c$ پر $f$ کی ڈھلان یہ ہے:
+diff --git a/content/history/set-theory/pathologies.tex b/content/history/set-theory/pathologies.tex
+index eaa16d7..92192b7 100644
+--- a/content/history/set-theory/pathologies.tex
++++ b/content/history/set-theory/pathologies.tex
+@@ -26,7 +26,7 @@ ne le crois pas}''، یعنی ``میں اسے دیکھ رہا ہوں، لیکن
+ کے ریاضی دانوں کے لیے \emph{سچ مچ ناقابلِ یقین} تھے۔ (یہ خطوط \citet{Gouvea2011} میں دیے گئے ہیں، اور ہم \olref[his][set][mythology]{sec} میں ان پر لوٹیں گے۔ کانٹور کے ثبوت کا خاکہ
+ \olref[his][set][cantorplane]{sec} میں ہے۔)
+ 
+-کانٹور کے نتیجے سے تحریک لے کر پیآنو سوچنے لگے کہ کیا کسی لائن کو \emph{بغیر کہیں توڑے} پوری سطح پر بچھایا جا سکتا ہے۔ یہ \emph{جگہ بھر دینے والا خم} (curve) ہوگا۔ \citeyear{Peano1890} میں
++کانٹور کے نتیجے سے تحریک لے کر پیآنو سوچنے لگے کہ کیا کسی لائن کو \emph{کنٹینیوئس طریقے سے} پوری سطح پر بچھایا جا سکتا ہے۔ یہ \emph{جگہ بھر دینے والا خم} (curve) ہوگا۔ \citeyear{Peano1890} میں
+ پیآنو نے ٹھیک ایسا ہی ایک خم بنا دیا۔ یہ بات سچ مچ فطری سمجھ کے برعکس ہے: اقلیدس نے لائن کی تعریف دی تھی ``بغیر چوڑائی کی لمبائی'' (کتاب I، تعریف 2)، لیکن پیآنو نے دکھا دیا کہ لائن کو ٹھیک
+ انداز سے موڑتے لپیٹتے جائیں، تو اس کی لمبائی کو چوڑائی میں بدلا جا سکتا ہے۔ \citeyear{Hilbert1891} میں ہلبرٹ نے جگہ بھرنے والا ایک اور خم بتایا، جو سمجھنے میں تھوڑا آسان تھا، اور ساتھ میں اس کی کچھ
+ تصویریں بھی دیں۔ یہ خم ایک کے بعد ایک مرحلوں میں بنتا ہے، اور اس کے پہلے چھ مرحلے یہ ہیں:
+diff --git a/content/incompleteness/theories-computability/first-incompleteness.tex b/content/incompleteness/theories-computability/first-incompleteness.tex
+index e809a30..d614d31 100644
+--- a/content/incompleteness/theories-computability/first-incompleteness.tex
++++ b/content/incompleteness/theories-computability/first-incompleteness.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ur]{inc}{tcp}{inc}
+ 
+-\olsection{$\Th{Q}$ کی کوئی ایکسٹینشن کمپلیٹ، تضاد سے پاک اور \printtoken{S}{axiomatizable}، تینوں نہیں ہے}
++\olsection[$\Th{Q}$ کی کمپلیٹ ایکسٹینشنیں]{$\Th{Q}$ کی کوئی ایکسٹینشن کمپلیٹ، تضاد سے پاک اور \printtoken{S}{axiomatizable}، تینوں نہیں ہے}
+ 
+ \begin{thm}
+ \ollabel{thm:first-incompleteness}
+diff --git a/content/incompleteness/theories-computability/inseparability.tex b/content/incompleteness/theories-computability/inseparability.tex
+index eb35b90..3ecedf0 100644
+--- a/content/incompleteness/theories-computability/inseparability.tex
++++ b/content/incompleteness/theories-computability/inseparability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ur]{inc}{tcp}{ins}
+ 
+-\olsection{$\Th{Q}$ جن جملوں کو ثابت کرتی ہے اور جنہیں جھٹلاتی ہے، انہیں کمپیوٹیبل انداز سے الگ نہیں کیا جا سکتا}
++\olsection[$\Th{Q}$ جن جملوں کو ثابت کرتی ہے اور جنہیں جھٹلاتی ہے]{$\Th{Q}$ جن جملوں کو ثابت کرتی ہے اور جنہیں جھٹلاتی ہے، انہیں کمپیوٹیبل انداز سے الگ نہیں کیا جا سکتا}
+ 
+ 
+ مان لیجیے $\Th{\bar Q}$ ان جملوں کا سیٹ ہے جن کی {\em نفی} $\Th{Q}$ میں نکالی جا سکتی ہے، یعنی $\Th{\bar Q} = \Setabs{!A}{\Th{Q} \Proves
+diff --git a/content/incompleteness/theories-computability/interpretability.tex b/content/incompleteness/theories-computability/interpretability.tex
+index 8539077..0d098f7 100644
+--- a/content/incompleteness/theories-computability/interpretability.tex
++++ b/content/incompleteness/theories-computability/interpretability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ur]{inc}{tcp}{itp}
+ 
+-\olsection{جن تھیوریوں میں $\Th{Q}$ کا ترجمہ ہو سکتا ہے، وہ اَن ڈیسائیڈیبل ہیں}
++\olsection[جن تھیوریوں میں $\Th{Q}$ کا ترجمہ ہو سکتا ہے]{جن تھیوریوں میں $\Th{Q}$ کا ترجمہ ہو سکتا ہے، وہ اَن ڈیسائیڈیبل ہیں}
+ 
+ ان نتیجوں کو ہم اور بھی مضبوط کر سکتے ہیں۔ موٹے طور پر، ایک زبان $\Lang{L_1}$ کا دوسری زبان $\Lang{L_2}$ میں ترجمہ (interpretation) کرنے کا مطلب یہ ہے کہ $\Lang{L_1}$ کے ڈومین، ریلیشن سمبلوں اور فنکشن سمبلوں کی تعریف $\Lang{L_2}$ کے !![obl]{formula}s سے دی جائے۔ ہم یہاں اس پر وقت نہیں لگائیں گے، لیکن اس تعریف کو پوری طرح
+ ٹھیک ٹھیک بنایا جا سکتا ہے۔
+diff --git a/content/intuitionistic-logic/introduction/bhk-interpretation.tex b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+index ce3b00b..c0b65f6 100644
+--- a/content/intuitionistic-logic/introduction/bhk-interpretation.tex
++++ b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ur]{int}{int}{bhk}
+ 
+-\olsection{براؤور، ہائٹنگ اور کولموگوروف کا دیا ہوا مطلب}
++\olsection[BHK والا مطلب]{براؤور، ہائٹنگ اور کولموگوروف کا دیا ہوا مطلب}
+ 
+ \begin{editorial}
+   BHK والے مطلب کی مدد سے یہ ثابت کرنا کہ انٹیوشنسٹک پروپوزیشن ویلیڈ ہیں، ابھی الجھانے والا ہے؛ ان ثبوتوں کو اور اچھی طرح
+diff --git a/content/lambda-calculus/introduction/basic-pr-lambda.tex b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+index da678fd..6c679a7 100644
+--- a/content/lambda-calculus/introduction/basic-pr-lambda.tex
++++ b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ur]{lam}{int}{bas}
+-\olsection{بنیادی پریمیٹیو ریکرسیو فنکشن \usetoken{S}{lambda definable} ہیں}
++\olsection[بنیادی فنکشن \usetoken{S}{lambda definable} ہیں]{بنیادی پریمیٹیو ریکرسیو فنکشن \usetoken{S}{lambda definable} ہیں}
+ 
+ \begin{lem}
+ فنکشن $\Zero$، $\Succ$ اور $\Proj{n}{i}$ !!{lambda definable} ہیں۔
+diff --git a/content/lambda-calculus/introduction/composition.tex b/content/lambda-calculus/introduction/composition.tex
+index 2a52f09..5b4101d 100644
+--- a/content/lambda-calculus/introduction/composition.tex
++++ b/content/lambda-calculus/introduction/composition.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ur]{lam}{int}{com}
+-\olsection{\usetoken{S}{lambda definable} فنکشن کمپوزیشن کے تحت بند ہیں}
++\olsection[\usetoken{S}{lambda definable} فنکشنوں کی کمپوزیشن]{\usetoken{S}{lambda definable} فنکشن کمپوزیشن کے تحت بند ہیں}
+ 
+ \begin{lem}
+ !!{lambda definable} فنکشن کمپوزیشن کے تحت بند ہیں۔
+diff --git a/content/lambda-calculus/introduction/minimization.tex b/content/lambda-calculus/introduction/minimization.tex
+index ead7385..10418c6 100644
+--- a/content/lambda-calculus/introduction/minimization.tex
++++ b/content/lambda-calculus/introduction/minimization.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ur]{lam}{int}{min}
+-\olsection{\usetoken{S}{lambda definable} فنکشن سب سے چھوٹا نمبر ڈھونڈنے کے تحت بند ہیں}
++\olsection[\usetoken{S}{lambda definable} فنکشنوں سے سب سے چھوٹا نمبر ڈھونڈنا]{\usetoken{S}{lambda definable} فنکشن سب سے چھوٹا نمبر ڈھونڈنے کے تحت بند ہیں}
+ 
+ \begin{lem}
+ مان لیجیے $f(x,y)$ !!{lambda definable} ہے، اور $g$ یہ فنکشن ہے:
+diff --git a/content/lambda-calculus/introduction/primitive-recursion.tex b/content/lambda-calculus/introduction/primitive-recursion.tex
+index 6b2dd8b..aabdc27 100644
+--- a/content/lambda-calculus/introduction/primitive-recursion.tex
++++ b/content/lambda-calculus/introduction/primitive-recursion.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ur]{lam}{int}{pr}
+-\olsection{\usetoken{S}{lambda definable} فنکشن پریمیٹیو ریکرژن کے تحت بند ہیں}
++\olsection[\usetoken{S}{lambda definable} فنکشنوں کی پریمیٹیو ریکرژن]{\usetoken{S}{lambda definable} فنکشن پریمیٹیو ریکرژن کے تحت بند ہیں}
+ 
+ پریمیٹیو ریکرژن پر آ کر آخرکار ہمیں تھوڑی محنت کرنی پڑے گی۔ ہم ٹکڑوں میں آگے بڑھیں گے۔ پہلے کی طرح مان لیتے
+ ہیں کہ ہمارے پاس ایسی ٹرمیں $G$ اور $H$ پہلے سے ہیں جن سے اسی ترتیب میں فنکشن $g$ اور~$h$ لیمبڈا میں لکھے جاتے ہیں۔ اب ہمیں ایسی ٹرم $H$ چاہیے جس سے یہ فنکشن~$f$ لیمبڈا میں لکھا جائے:
+diff --git a/content/proof-theory/cut-elimination/interpolation.tex b/content/proof-theory/cut-elimination/interpolation.tex
+index a0d2fcf..e16dbc1 100644
+--- a/content/proof-theory/cut-elimination/interpolation.tex
++++ b/content/proof-theory/cut-elimination/interpolation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ur]{pt}{cut}{itp}
+ 
+-\olsection{مائیہارا کا لیما، اور بیچ کے جملے پر کریگ کی تھیورم}
++\olsection[مائیہارا کا لیما اور بیچ کا جملہ]{مائیہارا کا لیما، اور بیچ کے جملے پر کریگ کی تھیورم}
+ 
+ بیچ کے جملے کی تھیورم (interpolation theorem) ولیم کریگ کی ہے۔ وہ کہتی ہے کہ اگر $!A \Entails !B$، تو ایک ایسا !!{sentence}~$!C$ ہے کہ $!A \Entails !C$ اور $!C \Entails !B$۔ ایسے !![obl]{sentence} کو \emph{بیچ
+ کا جملہ} (interpolant) کہتے ہیں۔ اہم بات یہ ہے کہ بیچ کا جملہ~$!C$ اس طرح چنا جا سکتا ہے کہ~$!C$ میں جتنے !!{constant}s اور !!{predicate}s آتے ہیں، وہ سب~$!A$ میں بھی آتے ہوں اور~$!B$ میں بھی۔ (ہم مان کر چلتے
+diff --git a/content/proof-theory/normalization/translations.tex b/content/proof-theory/normalization/translations.tex
+index 3104d43..a7e978a 100644
+--- a/content/proof-theory/normalization/translations.tex
++++ b/content/proof-theory/normalization/translations.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ur]{pt}{nor}{tr}
+ 
+-\olsection{نارمل \Log{N2i}-\usetoken{P}{proof} اور \Log{G2i}: ایک سے دوسرے میں ترجمہ}
++\olsection[نارمل \Log{N2i}-\usetoken{P}{proof} اور \Log{G2i}]{نارمل \Log{N2i}-\usetoken{P}{proof} اور \Log{G2i}: ایک سے دوسرے میں ترجمہ}
+ 
+ \Log{N2i} کی !![obl]{proof}s کا ترجمہ \Log{G2i} کی !![obl]{proof}s میں کیا جا سکتا ہے، اور \Log{G2i} کی !![obl]{proof}s کا
+ \Log{N2i} کی !![obl]{proof}s میں بھی۔ پہلی بات تو یہ کہ \Log{2i} کے بغیر کٹ والی !![obl]{proof}s کا ترجمہ کریں، تو نارمل
+diff --git a/content/second-order-logic/metatheory/loewenheim-skolem.tex b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+index a71a595..0831cd1 100644
+--- a/content/second-order-logic/metatheory/loewenheim-skolem.tex
++++ b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ur]{sol}{met}{lst}
+ 
+-\olsection{سیکنڈ آرڈر لاجک میں لووینہائم--سکولم تھیورم نہیں چلتی}
++\olsection[لووینہائم--سکولم تھیورم نہیں چلتی]{سیکنڈ آرڈر لاجک میں لووینہائم--سکولم تھیورم نہیں چلتی}
+ 
+ \begin{explain}
+ (نیچے جانے والی، یعنی چھوٹے ماڈل کی طرف لے جانے والی) لووینہائم--سکولم تھیورم کہتی ہے کہ !![obl]{sentence}s کے جس بھی سیٹ کا کوئی لامتناہی ماڈل ہے، اس کا ایک !!{enumerable} ماڈل بھی ہے۔ یہ بھی کمپلیٹنس تھیورم سے نکلتی ہے: کمپلیٹنس کا ثبوت !![obl]{sentence}s کے ہر تضاد سے پاک سیٹ کے لیے ایک ماڈل بنا دیتا ہے، اور وہ ماڈل !!{enumerable} ہوتا ہے۔ اوپر جانے والی، یعنی بڑے ماڈل کی طرف لے جانے والی لووینہائم--سکولم تھیورم بھی ہے، جو کہتی ہے کہ اگر !![obl]{sentence}s کے
+diff --git a/content/set-theory/z/arbintersections.tex b/content/set-theory/z/arbintersections.tex
+index 039934a..9fdf64e 100644
+--- a/content/set-theory/z/arbintersections.tex
++++ b/content/set-theory/z/arbintersections.tex
+@@ -3,7 +3,7 @@
+ \begin{document}
+ 
+ \olfileid[ur]{sth}{z}{arbintersections}
+-\olsection{الگ سے: کلوژر، شرط سے سیٹ، اور انٹرسیکشن}
++\olsection[الگ سے: کلوژر اور انٹرسیکشن]{الگ سے: کلوژر، شرط سے سیٹ، اور انٹرسیکشن}
+ 
+ \olref[sth][z][milestone]{sec} میں ہم نے صلاح دی تھی کہ آپ \olref[sfr][][]{part} کے سیدھے سادے کام پر پیچھے مڑ کر نظر ڈالیں، اور
+ جانچیں کہ وہ~$\Zminus$ میں ہو سکتا ہے۔ اگر آپ نے یہ صلاح مانی، تو شاید \emph{ایک} جگہ آپ کو ٹھوکر لگی ہو: جہاں ڈیڈیکنڈ
+diff --git a/textbooks/incompleteness-computability/include/ce-theories.tex b/textbooks/incompleteness-computability/include/ce-theories.tex
+index d6ca180..3b11957 100644
+--- a/textbooks/incompleteness-computability/include/ce-theories.tex
++++ b/textbooks/incompleteness-computability/include/ce-theories.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ur]{inc}{cpi}{int}
+-\olsection{ایکسیوموں والی تھیوریاں اور کمپیوٹیبلی اینیومریبل سیٹ}
++\olsection[c.e. اور ایکسیوموں والی تھیوریاں]{ایکسیوموں والی تھیوریاں اور کمپیوٹیبلی اینیومریبل سیٹ}
+ 
+ انکمپلیٹنس تھیورموں کا کمپیوٹیبلٹی سے گہرا تعلق ہے۔ یہ بات اسی سے نظر آ جانی چاہیے کہ پہلی اور دوسری انکمپلیٹنس تھیورم کی وہ صورتیں حاصل کرنے کے لیے، جو ڈیریویشنوں کی بات کرتی ہیں، ہمیں پہلے کمپیوٹیبل فنکشنوں کی تھیوری کا اچھا خاصا حصہ کھڑا کرنا پڑا۔ ہمیں پریمیٹیو
+ ریکرسیو فنکشنوں کی تعریف دینی پڑی؛ یہ دکھانا پڑا کہ ``کیا نکالا جا سکتا ہے'' والی بات کو ہم پریمیٹیو ریکرسیو فنکشنوں کی مدد سے

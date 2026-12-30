@@ -1,0 +1,367 @@
+diff --git a/content/computability/computability-theory/complement-ce.tex b/content/computability/computability-theory/complement-ce.tex
+index 8119ee7..4388226 100644
+--- a/content/computability/computability-theory/complement-ce.tex
++++ b/content/computability/computability-theory/complement-ce.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ps]{cmp}{thy}{cmp}
+-\olsection{په محاسبوي ډول د شمېر وړ سټونه د متمم له مخې بند نۀ دي}
++\olsection[د c.e. سټونو متمم]{په محاسبوي ډول د شمېر وړ سټونه د متمم له مخې بند نۀ دي}
+ 
+ فرض کړئ $A$ په محاسبوي ډول د شمېر وړ دے۔ ايا د~$A$ متمم،
+ $\Complement{A} = \Nat \setminus A$، همېشه په محاسبوي ډول د شمېر وړ
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index 0a82051..b7cae36 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -10,7 +10,7 @@
+       {\olfileid[ps]{fol}{axd}{prp}}
+       {\olfileid[ps]{pl}{axd}{prp}}
+ 
+-\olsection{د بياني نښلوونکو دپاره بديهي اصول او قاعدې}
++\olsection[د نښلوونکو دپاره بديهي اصول او قاعدې]{د بياني نښلوونکو دپاره بديهي اصول او قاعدې}
+ 
+ \begin{defn}[بديهي اصول]
+ د بياني نښلوونکو د بديهي اصولو سټ~$\PAx$ د لاندې ټولو بڼو
+diff --git a/content/history/set-theory/cantor-plane.tex b/content/history/set-theory/cantor-plane.tex
+index 855bafd..289a328 100644
+--- a/content/history/set-theory/cantor-plane.tex
++++ b/content/history/set-theory/cantor-plane.tex
+@@ -28,20 +28,20 @@ d$ دي۔
+ \end{proof}
+ 
+ له بده مرغه، لکه چې ډېډېکېنډ کانټور ته څرګنده کړه، دا اصلي پوښتنه نۀ ځوابوي۔
+-$0.\dot{1}\dot{0} = 0.1010101010\ldots$ په پام کښې ونيسئ۔
+-پکار ده چې $f(a,b) = 0.\dot{1}\dot{0}$ وي، چېرته چې:
++$0.00\dot{1}\dot{0} = 0.0010101010\ldots$ په پام کښې ونيسئ۔
++پکار ده چې $f(a,b) = 0.00\dot{1}\dot{0}$ وي، چېرته چې:
+ \begin{align*}
+-a&= 0.\dot{1}\dot{1} = 0.111111\ldots\\
++a&= 0.0\dot{1} = 0.011111\ldots\\
+ b&= 0
+ \end{align*}
+-خو $a = 0.\dot{1}\dot{1} = 1$۔ نو چې وايو «$a$ او $b$ په دوه‌ييزه
++خو $a = 0.0\dot{1} = \nicefrac{1}{2}$۔ نو چې وايو «$a$ او $b$ په دوه‌ييزه
+ نښه‌ليکنه وليکئ»، بايد وټاکو چې \emph{کومه} نښه‌ليکنه وکاروو؛ او ځکه چې
+ $f$ بايد يوه \emph{تابع} وي، له دواړو ممکنو نښه‌ليکنو څخه يوازې
+ \emph{يوه} کارولے شو۔ خو که، د بېلګې په توګه، ساده نښه‌ليکنه وکاروو او
+-$a$ د «$1.000\ldots$» په بڼه وليکو، نو داسې جوړه $\tuple{a, b}$ نۀ لرو
+-چې $f(a, b) = 0.\dot{1}\dot{0}$ وي۔
++$a$ د «$0.1000\ldots$» په بڼه وليکو، نو داسې جوړه $\tuple{a, b}$ نۀ لرو
++چې $f(a, b) = 0.00\dot{1}\dot{0}$ وي۔
+ 
+-په لنډه توګه، ډېډېکېنډ څرګنده کړه چې د ځينو تکرارېدونکو اعشاري
++په لنډه توګه، ډېډېکېنډ څرګنده کړه چې د ځينو تکرارېدونکو دوه‌ييزو
+ پراختياوو د امکان له امله، د کانټور تابع $f$ !!a{injection} ده، خو !!a{surjection} \emph{نۀ} ده۔ نو کانټور يوازې $\cardle{\unitsquare}{\unitline}$ ښودلې ده، \emph{نۀ} دا چې $\cardeq{\unitsquare}{\unitline}$۔
+ 
+ کانټور نژدې سمدستي ډېډېکېنډ ته ځواب وليکه او په اصل کښې ئې وړانديز وکړ چې ثبوت په لاندې ډول بشپړېداے شي:
+@@ -50,6 +50,6 @@ $a$ د «$1.000\ldots$» په بڼه وليکو، نو داسې جوړه $\tuple
+ نو موږ ښودلې ده چې $\cardle{\unitsquare}{\unitline}$۔ خو ښکاره ده چې له $\unitline$ څخه $\unitsquare$ ته !!a{injection} شته: يوازې خط د مربع د يوې څنډې پر اوږدوالي کېږدئ۔ نو $\cardle{\unitline}{\unitsquare}$ او $\cardle{\unitsquare}{\unitline}$ دي۔ د شروډر--برنشتاين له مخې (\olref[sfr][siz][sb]{thm:schroder-bernstein})، $\cardeq{\unitline}{\unitsquare}$۔
+ \end{proof}
+ 
+-خو، څرګنده ده چې کانټور وروستۍ کرښه په دې ټکو نۀ شوه بشپړولے، ځکه د شروډر--برنشتاين قضيه لا نۀ وه ثابته شوې۔ په رښتيا، که څه هم کانټور وروسته دا د يوې عمومي فرضيې په توګه وړاندې کړه، خو تر 1897 پورې ئې د قناعت وړ ثبوت نۀ و ورکړل شوے۔ (ځکه نو، وروسته په 1877 کښې، کانټور د \refcase{oblique}\olref{thm:cantorplane} يو بل ثبوت وړاندې کړ چې د شروډر--برنشتاين له لارې نۀ و۔)
++خو، څرګنده ده چې کانټور وروستۍ کرښه په دې ټکو نۀ شوه بشپړولے، ځکه د شروډر--برنشتاين قضيه لا نۀ وه ثابته شوې۔ په رښتيا، که څه هم کانټور وروسته دا د يوې عمومي فرضيې په توګه وړاندې کړه، خو تر 1897 پورې ئې د قناعت وړ ثبوت نۀ و څرګند شوے۔ ډېډېکېنډ په 1887 کښې داسې يو ثبوت موندلے و، خو خپور ئې نۀ کړ۔ (ځکه نو، وروسته په 1877 کښې، کانټور د \refcase{oblique}\olref{thm:cantorplane} يو بل ثبوت وړاندې کړ چې د شروډر--برنشتاين له لارې نۀ و۔)
+ 
+ \end{document}
+diff --git a/content/history/set-theory/hilbert-curve.tex b/content/history/set-theory/hilbert-curve.tex
+index 55489d8..7e17290 100644
+--- a/content/history/set-theory/hilbert-curve.tex
++++ b/content/history/set-theory/hilbert-curve.tex
+@@ -74,7 +74,7 @@
+ اوس له $h_n$ څخه د $h_{n+1}$ د تعريف عمومي بڼه وينو۔
+ په پاے کښې منحني خط $h$ \emph{پخپله} د دغو پرله‌پسې تابعو
+ $h_1$, $h_2$, \dots\@ د ټکي په ټکي حد په پام کښې
+-نيولو سره تعريفوو۔ يعنې د هر $x \in \unitsquare$ لپاره:
++نيولو سره تعريفوو۔ يعنې د هر $x \in \unitline$ لپاره:
+ \begin{align*}
+  h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+ \end{align*}
+@@ -92,8 +92,7 @@ $h_1$, $h_2$, $h_3$, \dots\@ د حد په توګه تعريف شوے دے۔
+ \[
+ \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+ \]
+-يعنې په $\unitsquare$ کښې د هر ټکي واټن له~$h$ څخه $0$ دے۔ په نورو
+-ټکو، د $\unitsquare$ هر ټکے د منحني خط \emph{پر مخ} دے۔ نو $h$ ځاے ډکوي!{}
++يعنې په $\unitsquare$ کښې د هر ټکي واټن له~$h$ څخه $0$ دے۔ څرنګه چې $h$ پيوسته دے (لکه چې لږ وروسته به ئې وښيو)، نو د $\unitsquare$ هر ټکے د منحني خط \emph{پر مخ} دے۔\footnote{که يوه تابع پر $\unitline$ پيوسته وي، نو د قيمتونو سټ ئې يو بند سټ دے۔ هر هغه ټکے چې له يوه بند سټ څخه ئې واټن~$0$ وي، په هماغه سټ کښې شامل دے۔} نو $h$ ځاے ډکوي!{}
+ 
+ دا ښودل پاتې دي چې $h$ په رښتيا يو \emph{منحني خط} دے۔ د دې لپاره بايد دغه مفهوم تعريف کړو۔ نوے تعريف پر هغه تعريف ولاړ دے چې ژورډان په 1887 کښې ورکړے و، يعنې د لومړي ځاے ډکوونکي منحني خط له وړاندې کولو څخه يوازې څو کاله مخکې:
+ 
+@@ -101,30 +100,30 @@ $h_1$, $h_2$, $h_3$, \dots\@ د حد په توګه تعريف شوے دے۔
+ منحني خط له $\unitline$ څخه $\Real^2$ ته يو پيوسته تصوير دے۔
+ \end{defn}
+ 
+-دا خبره تر ډېره په بداهت پوهېدلے شو: په بديهي توګه منحني خط يو «هموار»
+-تصوير دے چې يو معياري خط د $\Real^2$ پر مستوي باندې وړي۔ زموږ تابع
++دا خبره تر ډېره په بداهت پوهېدلے شو: په بديهي توګه منحني خط يو «بې‌پرېکونه»
++تصوير دے چې يو معياري خط د $\Real^2$ مستوي ته وړي۔ زموږ تابع
+ $h$ په رښتيا له $\unitline$ څخه $\Real^2$ ته تصوير دے۔ نو يوازې دا
+ ښودل پکار دي چې $h$ پيوسته دے۔ په \olref[limits]{sec} کښې مو پيوستون
+ د $\epsilon$/$\delta$ په نښه‌ليکنه تعريف کړ۔ په عامه
+-ژبه غواړو دا ثابته کړو: \emph{که په $\unitsquare$ کښې يو ټکے $p$ د
+-دقت له هرې غوښتل شوې کچې $\epsilon$ سره وټاکئ، نو د $\unitline$ داسې
++ژبه غواړو دا ثابته کړو: \emph{که په $\unitline$ کښې يو ټکے $x_0$ د
++دقت له هرې غوښتل شوې کچې $\epsilon$ سره وټاکئ، نو د~$x_0$ شاوخوا د $\unitline$ داسې
+ يوه پرانيستې برخه موندلے شو چې په هغې پرانيستې برخه کښې د هر $x$
+-لپاره د $h(x)$ واټن له $p$ څخه تر $\epsilon$ کم وي۔}
++لپاره د $h(x)$ واټن له $h(x_0)$ څخه تر $\epsilon$ کم وي۔}
+ 
+-نو فرض کړئ چې $p$ او $\epsilon$ مو ټاکلي دي۔ دا په اصل کښې پر
++نو فرض کړئ چې $x_0$ او $\epsilon$ مو ټاکلي دي، او $p = h(x_0)$ ونيسئ۔ دا په اصل کښې پر
+ $\unitsquare$ د داسې دايرې رسمول دي چې مرکز ئې $p$ او شعاع ئې
+ $\epsilon$ وي۔ (کېدے شي دايره د $\unitsquare$ له څنډې ووځي، خو دا
+ پروا نۀ لري۔) اوس په ياد کړئ چې د تابع $h_n$ د بيانولو پر وخت مو
+ پر $\unitsquare$ د $2^n \times 2^n$ خانه‌جال رسم کړ۔ څرګنده ده چې
+ $\epsilon$ هر څومره کوچنے وي، داسې يو $n$ شته چې پر $\unitsquare$
+-د $2^n \times 2^n$ خانه‌جال کومه يوه خانه ټوله په هغه دايره کښې وي
++د $2^n \times 2^n$ خانه‌جال هره هغه خانه چې $p$ پکښې وي، ټوله په هغه دايره کښې وي
+ چې مرکز ئې $p$ او شعاع ئې $\epsilon$ وي۔
+ 
+-نو هماغه $n$ واخلئ، او $I$ دې د $\unitline$ تر ټولو لويه پرانيستې
+-برخه وي چې $h_n$ ئې ټوله د جال اړوندې خانې ته وړي۔ (ښکاره ده چې
+-$(a,b)$ شته، ځکه مخکې مو وليدل چې $h_n$ د $2^n\times 2^n$ خانه‌جال
+-له هرې خانې تېرېږي۔) اوس دومره ښودل بس دي چې هر کله $x \in I$ وي،
+-ټکے $h(x)$ د جال په هماغه خانه کښې وي۔ او د \emph{دې} لپاره دومره
++نو هماغه $n$ واخلئ، او $I$ دې د~$x_0$ شاوخوا د $\unitline$ يوه پرانيستې
++برخه وي چې $h_n$ ئې ټوله د جال يوې خانې ته وړي، يا که $h_n$ په~$x_0$
++کښې له يوې خانې څخه بلې ته اوړي، نو ټوله برخه د همدغو دوو خانو اتحاد ته وړي۔ اوس دومره ښودل بس دي چې هر کله $x \in I$ وي،
++ټکے $h(x)$ د جال په هماغه خانه کښې وي چې $h_n(x)$ پکښې وي۔
++(د $x = x_0$ لپاره له دې څرګندېږي چې $p$ په هغې يوې خانې يا په هغو دواړو خانو کښې پروت دے، نو دا خانه يا دواړه خانې په دايره کښې دي۔) او د \emph{دې} لپاره دومره
+ ښودل بس دي چې د هر $m > n$ لپاره $h_m(x)$ د جال په هماغه خانه کښې
+ وي۔ خو دا خو ښکاره ده۔ که وګورو چې د $m > n$ لپاره له $h_m$ سره څه
+ کېږي، وينو چې د واحدې وقفې کټ مټ «هماغه برخه» د جال هماغې خانې ته
+diff --git a/content/history/set-theory/infinitesimals.tex b/content/history/set-theory/infinitesimals.tex
+index 455ffc3..33d7b1a 100644
+--- a/content/history/set-theory/infinitesimals.tex
++++ b/content/history/set-theory/infinitesimals.tex
+@@ -46,7 +46,7 @@ $f(\nicefrac{1}{2}+\beta) - f(\nicefrac{1}{2})$ دے؛ ځکه نو د وتر م
+ 
+ دا د پخواني وخت په اړه د وروستي وخت يوه بې‌ځايه اندېښنه نۀ ده۔ برکلي د نيوټن پر پيروانو داسې نيوکه کوي:
+ \begin{quote}
+-زه دا منم چې په نښو هر څيز يا هېڅ څيز ښودلے شو۔ نو په ليکنه $c + \beta$ کښې $\beta$ د زياتوالي يا د هېڅ شي نښه کېدے شوه۔ له دې دوو معناوو چې هره يوه ورته ټاکئ، استدلال بايد هماغې معنا ته وفادار پاتې شي۔ په دوو معناوو استدلال څرګنده مغالطه ده۔ (\citealt[\S{}XIII]{Berkeley1734}، د پورتنۍ بېلګې په نښو۔)
++زه دا منم چې په نښو هر څيز يا هېڅ څيز ښودلے شو۔ نو په ليکنه $c + \beta$ کښې $\beta$ د زياتوالي يا د هېڅ شي نښه کېدے شوه۔ له دې دوو معناوو چې هره يوه ورته ټاکئ، استدلال بايد هماغې معنا ته وفادار پاتې شي۔ په دوو معناوو استدلال څرګنده مغالطه ده۔ (\citealt[\S{}XV]{Berkeley1734}، د پورتنۍ بېلګې په نښو۔)
+ \end{quote}
+ له برکلي څخه د انفينټېسيمال حسابان د دفاع لپاره څوک ويلے شي چې د «انفينټېسيمالونو» خبرې يوازې مجازي دي۔ ويلے شي چې تر څو يو \emph{په رښتيا کوچنے} مثلث واخلو، د مماس \emph{کافي ښه} تقريب به ترلاسه کړو۔ برکلي دې ته هم ځواب درلود: دا که د انجينيرۍ لپاره کافي ښه وي، خو د رياضياتو \emph{حيثيت} کمزورے کوي، ځکه
+ \begin{quote}
+diff --git a/content/history/set-theory/limits.tex b/content/history/set-theory/limits.tex
+index 2fc286d..ea3f45d 100644
+--- a/content/history/set-theory/limits.tex
++++ b/content/history/set-theory/limits.tex
+@@ -12,7 +12,7 @@
+ 
+ نن سبا د پورتنۍ مسئلې معياري حل د انفينټېسيمالونو پرېښودل دي۔ دا ئې طريقه ده۔
+ 
+-ومو ليدل چې څومره $\beta$ کوچنے کېږي، د ميلان هومره ښه تقريبونه ترلاسه کوو۔ په رښتيا، چې $\beta$ له $0$ سره هر څومره نژدې کېږي، د $f'(c)$ ارزښت هغه ميلان ته «بې له حده ورنژدې کېږي» چې موږ ئې غواړو۔ نو د دې پر ځاے چې د $\beta = 0$ \emph{په حالت کښې} پېښې په پام کښې ونيسو، يوازې د $f'(c)$ \emph{بهير} په پام کښې نيولو ته اړتيا لرو، کله چې $\beta$ له $0$ سره نژدې کېږي۔
++ومو ليدل چې څومره $\beta$ کوچنے کېږي، د ميلان هومره ښه تقريبونه ترلاسه کوو۔ په رښتيا، چې $\beta$ له $0$ سره هر څومره نژدې کېږي، د خارج قسمت $(f(c+\beta)-f(c))/\beta$ ارزښت هغه ميلان ته «بې له حده ورنژدې کېږي» چې موږ ئې غواړو۔ نو د دې پر ځاے چې د $\beta = 0$ \emph{په حالت کښې} پېښې په پام کښې ونيسو، يوازې د دې خارج قسمت \emph{بهير} په پام کښې نيولو ته اړتيا لرو، کله چې $\beta$ له $0$ سره نژدې کېږي۔
+ 
+ په دې ډول چې ئې ووايو، عمومي ستونزه د داسې دعوو په معنا پوهېدل دي:
+ \begin{center}
+@@ -25,7 +25,7 @@
+ په 19مه پېړۍ کښې وايرشټراس، د کوشي د پخواني کار پر بنسټ، د دې عبارت يو پوره کره تعريف وړاندې کړ۔ نظر دا دے چې $g(x)$ له~$\ell$ سره هر څومره چې وغواړو نژدې کولے شو، که $x$ له~$c$ سره په مناسبه توګه نژدې کړو۔ په لا کره توګه، دا ټاکو چې
+ $\lim_{x \rightarrow c} g(x) = \ell$ به دا معنا لري:
+ \[
+-(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
++(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(0 < |x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+ \]
+ دلته عمودي کرښې مطلقه اندازه ښيي۔ يعنې $|x| = x$ که $x \geq 0$ وي، او $|x| =-x$ که $x < 0$ وي؛ \emph{دا} تابع داسې ښودلے شئ:
+ \begin{center}
+@@ -33,7 +33,7 @@ $\lim_{x \rightarrow c} g(x) = \ell$ به دا معنا لري:
+ 	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
+ 	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
+ 
+-	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
++		\foreach \x/\xtext in {-2/-2, -1/-1, 1/1, 2/2}
+ 	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
+ 
+ 	\foreach \y/\ytext in {1/1, 2/2}
+@@ -42,7 +42,7 @@ $\lim_{x \rightarrow c} g(x) = \ell$ به دا معنا لري:
+ 	\draw[thick] (-2.5, 2.5)--(0,0)--(2.5, 2.5);
+ 	\end{tikzpicture}
+ \end{center}
+-نو تعريف تقريباً دا وايي: خپل «خطا» له $\epsilon$ څخه کمه کولے شئ (يعنې $|g(x) - \ell| < \epsilon$)، که داسې ارګومېنټونه وټاکئ چې له~$\delta$ څخه زيات واټن له~$c$ سره ونۀ لري (يعنې $|x - c| < \delta$)۔
++نو تعريف تقريباً دا وايي: خپل «خطا» له $\epsilon$ څخه کمه کولے شئ (يعنې $|g(x) - \ell| < \epsilon$)، که له $c$ پرته داسې ارګومېنټونه وټاکئ چې له~$c$ څخه ئې واټن تر $\delta$ کم وي (يعنې $0<|x - c| < \delta$)۔
+ 
+ چې د حد مفهوم مو تعريف کړ، نو د انفينټېسيمالونو د پوره پرېښودلو لپاره ئې کارولے شو، او دا ټاکلے شو چې د $f$ ميلان په $c$ کښې داسې راکول کېږي:
+ \[
+diff --git a/content/history/set-theory/pathologies.tex b/content/history/set-theory/pathologies.tex
+index ab2828e..58c7911 100644
+--- a/content/history/set-theory/pathologies.tex
++++ b/content/history/set-theory/pathologies.tex
+@@ -25,7 +25,7 @@
+ خو په 1877 کښې کانټور ثابته کړه چې د هغه پخوانے ګومان ناسم و۔ په رښتيا، يوه مستقيمه ټوټه او يوه مربع عين يو هومره نقطې لري۔ د 1877 د جون په 29مه نېټه ئې ډېډېکېنډ ته وليکل: «\emph{je le vois, mais je ne le crois pas}»؛ يعنې «وينم يې، خو باور پرې نۀ کوم»۔ د رياضياتو په «رواجي تاريخ» کښې دا خبره ډېر ځله د دې نښې په توګه اخيستل کېږي چې دا نوې نتيجې د هغه وخت د رياضيپوهانو لپاره څومره \emph{په لفظي معنا د باور وړ نۀ وې}۔ (دا ليکونه په \citet{Gouvea2011} کښې وړاندې شوي، او په \olref[his][set][mythology]{sec} کښې ورته بېرته راځو۔ د کانټور د ثبوت خاکه په \olref[his][set][cantorplane]{sec} کښې شته۔)
+ 
+ د کانټور له نتيجې څخه په الهام، پېانو په دې فکر پيل وکړ چې ايا يو خط
+-په يوه مستوي باندې په \emph{همواره توګه} انځورېدلے شي۔ دا به
++په يوه مستوي باندې په \emph{پيوسته توګه} انځورېدلے شي۔ دا به
+ \emph{ځاے ډکوونکے منحني خط} وي۔ په \citeyear{Peano1890} کښې پېانو همداسې منحني جوړه کړه۔
+ دا په رښتيا له وجدان سره مخالفه خبره ده۔ اقليدس خط «بې پلنوالي اوږدوالے» تعريف کړے و (لومړے کتاب،
+ تعريف 2)، خو پېانو ښودلې وه چې که خط په مناسبه توګه تاو راتاو شي، اوږدوالے ئې په پلنوالي بدلېدے شي۔ په \citeyear{Hilbert1891} کښې هېلبرټ يو څه زيات له وجدان سره سم ځاے ډکوونکے منحني خط بيان کړ او د هغه د څرګندولو لپاره ئې ځينې انځورونه هم وړاندې کړل۔ دا منحني خط په پرله‌پسې پړاوونو کښې جوړېږي، او دلته د جوړښت لومړني شپږ پړاوونه دي:
+diff --git a/content/incompleteness/theories-computability/first-incompleteness.tex b/content/incompleteness/theories-computability/first-incompleteness.tex
+index b35ede1..2a2b41b 100644
+--- a/content/incompleteness/theories-computability/first-incompleteness.tex
++++ b/content/incompleteness/theories-computability/first-incompleteness.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ps]{inc}{tcp}{inc}
+ 
+-\olsection{$\Th{Q}$ هېڅ بشپړه، سازګاره او \printtoken{S}{axiomatizable}
++\olsection[د $\Th{Q}$ بشپړې غځونې]{$\Th{Q}$ هېڅ بشپړه، سازګاره او \printtoken{S}{axiomatizable}
+   غځونه نۀ لري}
+ 
+ \begin{thm}
+diff --git a/content/incompleteness/theories-computability/inseparability.tex b/content/incompleteness/theories-computability/inseparability.tex
+index eeb1fff..406057b 100644
+--- a/content/incompleteness/theories-computability/inseparability.tex
++++ b/content/incompleteness/theories-computability/inseparability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ps]{inc}{tcp}{ins}
+ 
+-\olsection{په~$\Th{Q}$ کښې ثابتېدونکې او ردېدونکې جملې په محاسبوي
++\olsection[په~$\Th{Q}$ کښې ثابتېدونکې جملې او ردېدونکې جملې]{په~$\Th{Q}$ کښې ثابتېدونکې او ردېدونکې جملې په محاسبوي
+   ډول نه بېلېدونکې دي}
+ 
+ 
+diff --git a/content/incompleteness/theories-computability/interpretability.tex b/content/incompleteness/theories-computability/interpretability.tex
+index abfee37..bdc830c 100644
+--- a/content/incompleteness/theories-computability/interpretability.tex
++++ b/content/incompleteness/theories-computability/interpretability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ps]{inc}{tcp}{itp}
+ 
+-\olsection{هغه تيورۍ ناپرېکړه‌وړې دي چې~$\Th{Q}$ پکې تفسيرېدونکې وي}
++\olsection[هغه تيورۍ چې~$\Th{Q}$ پکې تفسيرېدونکې وي]{هغه تيورۍ ناپرېکړه‌وړې دي چې~$\Th{Q}$ پکې تفسيرېدونکې وي}
+ 
+ دا پايلې لا نورې هم پياوړې کولے شو۔ په غيرصوري ډول، په بله
+ ژبه~$\Lang{L_2}$ کښې د يوې ژبې~$\Lang{L_1}$ تفسيرول دا غواړي چې د
+diff --git a/content/intuitionistic-logic/introduction/bhk-interpretation.tex b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+index cf13892..2c708bf 100644
+--- a/content/intuitionistic-logic/introduction/bhk-interpretation.tex
++++ b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ps]{int}{int}{bhk}
+ 
+-\olsection{د براور--هايتنګ--کولموګوروف تفسير}
++\olsection[د بي‌اېچ‌کې تفسير]{د براور--هايتنګ--کولموګوروف تفسير}
+ 
+ \begin{editorial}
+   د بي‌اېچ‌کې د تفسير په کارولو د شهودي بيانونو د اعتبار ثبوتونه
+diff --git a/content/lambda-calculus/introduction/basic-pr-lambda.tex b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+index dcf938d..7a03111 100644
+--- a/content/lambda-calculus/introduction/basic-pr-lambda.tex
++++ b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ps]{lam}{int}{bas}
+-\olsection{لومړنۍ بنسټيزې بازګشتي تابعې \usetoken{S}{lambda definable} دي}
++\olsection[بنسټيزې تابعې \usetoken{S}{lambda definable} دي]{لومړنۍ بنسټيزې بازګشتي تابعې \usetoken{S}{lambda definable} دي}
+ 
+ \begin{lem}
+ تابعې $\Zero$، $\Succ$ او $\Proj{n}{i}$ !!{lambda definable} دي۔
+diff --git a/content/lambda-calculus/introduction/composition.tex b/content/lambda-calculus/introduction/composition.tex
+index 3d20025..dc68f50 100644
+--- a/content/lambda-calculus/introduction/composition.tex
++++ b/content/lambda-calculus/introduction/composition.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ps]{lam}{int}{com}
+-\olsection{\usetoken{S}{lambda definable} تابعې د ترکيب له مخې بندې دي}
++\olsection[د \usetoken{S}{lambda definable} تابعو ترکيب]{\usetoken{S}{lambda definable} تابعې د ترکيب له مخې بندې دي}
+ 
+ \begin{lem}
+ !!{lambda definable} تابعې د ترکيب له مخې بندې دي۔
+diff --git a/content/lambda-calculus/introduction/minimization.tex b/content/lambda-calculus/introduction/minimization.tex
+index 6c72f21..db091cc 100644
+--- a/content/lambda-calculus/introduction/minimization.tex
++++ b/content/lambda-calculus/introduction/minimization.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ps]{lam}{int}{min}
+-\olsection{\usetoken{S}{lambda definable} تابعې د کمينه‌موندنې له مخې بندې دي}
++\olsection[د \usetoken{S}{lambda definable} تابعو کمينه‌موندنه]{\usetoken{S}{lambda definable} تابعې د کمينه‌موندنې له مخې بندې دي}
+ 
+ \begin{lem}
+ فرض کړئ $f(x,y)$ !!{lambda definable} ده۔ $g$ داسې تعريف کړئ:
+diff --git a/content/lambda-calculus/introduction/primitive-recursion.tex b/content/lambda-calculus/introduction/primitive-recursion.tex
+index 501c730..fda65ed 100644
+--- a/content/lambda-calculus/introduction/primitive-recursion.tex
++++ b/content/lambda-calculus/introduction/primitive-recursion.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ps]{lam}{int}{pr}
+-\olsection{\usetoken{S}{lambda definable} تابعې د بنسټيز بازګښت له مخې بندې دي}
++\olsection[د \usetoken{S}{lambda definable} تابعو بنسټيز بازګښت]{\usetoken{S}{lambda definable} تابعې د بنسټيز بازګښت له مخې بندې دي}
+ 
+ د بنسټيز بازګښت په برخه کښې بالاخره يو څۀ کار ته اړتيا لرو۔ دا کار
+ به په پړاوونو کښې کوو۔ د پخوا په شان، فرض کوو چې ترمونه $G$ او $H$
+diff --git a/content/proof-theory/cut-elimination/interpolation.tex b/content/proof-theory/cut-elimination/interpolation.tex
+index 4efd49d..bc55bba 100644
+--- a/content/proof-theory/cut-elimination/interpolation.tex
++++ b/content/proof-theory/cut-elimination/interpolation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ps]{pt}{cut}{itp}
+ 
+-\olsection{د مايېهارا لم او د کرېګ د منځګړيتوب قضيه}
++\olsection[د مايېهارا لم او منځګړيتوب]{د مايېهارا لم او د کرېګ د منځګړيتوب قضيه}
+ 
+ د منځګړيتوب قضيه، چې ويليم کرېګ وړاندې کړې ده، وايي: که $!A
+ \Entails !B$ وي، نو داسې !!a{sentence}~$!C$ (\emph{منځګړے}) شته
+diff --git a/content/proof-theory/normalization/translations.tex b/content/proof-theory/normalization/translations.tex
+index e930474..fead5b1 100644
+--- a/content/proof-theory/normalization/translations.tex
++++ b/content/proof-theory/normalization/translations.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ps]{pt}{nor}{tr}
+ 
+-\olsection{د عادي \Log{N2i}-\usetoken{oblique plural}{proof} او \Log{G2i} تر منځ اړول}
++\olsection[عادي \Log{N2i}-\usetoken{P}{proof} او \Log{G2i}]{د عادي \Log{N2i}-\usetoken{oblique plural}{proof} او \Log{G2i} تر منځ اړول}
+ 
+ په \Log{N2i} کښې !!^{proof}s په \Log{G2i} کښې
+ \psOblique{!!{proof}s} ته اړولے شو او برعکس هم۔ لومړے، د بې‌پرېکونه
+diff --git a/content/second-order-logic/metatheory/loewenheim-skolem.tex b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+index 607bfbc..6210e02 100644
+--- a/content/second-order-logic/metatheory/loewenheim-skolem.tex
++++ b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[ps]{sol}{met}{lst}
+ 
+-\olsection{د لوېنهايم--سکولم قضيه د دويمې درجې منطق دپاره نۀ صدق کوي}
++\olsection[د لوېنهايم--سکولم قضيه نۀ صدق کوي]{د لوېنهايم--سکولم قضيه د دويمې درجې منطق دپاره نۀ صدق کوي}
+ 
+ \begin{explain}
+ د (ښکته) لوېنهايم--سکولم قضيه وايي چې د \psOblique{!!{sentence}s} هر هغه سټ
+diff --git a/content/set-theory/z/arbintersections.tex b/content/set-theory/z/arbintersections.tex
+index 97d7786..a260e7d 100644
+--- a/content/set-theory/z/arbintersections.tex
++++ b/content/set-theory/z/arbintersections.tex
+@@ -3,7 +3,7 @@
+ \begin{document}
+ 
+ \olfileid[ps]{sth}{z}{arbintersections}
+-\olsection{ضميمه: بندښت، ادراک او تقاطع}
++\olsection[ضميمه: بندښت او تقاطع]{ضميمه: بندښت، ادراک او تقاطع}
+ 
+ په \olref[sth][z][milestone]{sec} کښې مو وړانديز وکړ چې
+ د \refcase{oblique}\olref[sfr][][]{part} ساده کار ته بېرته وګورئ او ويې څېړئ
+diff --git a/textbooks/incompleteness-computability/include/ce-theories.tex b/textbooks/incompleteness-computability/include/ce-theories.tex
+index be2d1b8..6457ec6 100644
+--- a/textbooks/incompleteness-computability/include/ce-theories.tex
++++ b/textbooks/incompleteness-computability/include/ce-theories.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[ps]{inc}{cpi}{int}
+-\olsection{په محاسبوي ډول د شمېر وړ والے او د اصل‌بندۍ وړ تيورۍ}
++\olsection[c.e. او د اصل‌بندۍ وړ تيورۍ]{په محاسبوي ډول د شمېر وړ والے او د اصل‌بندۍ وړ تيورۍ}
+ 
+ د ناتکميلۍ د قضيو او
+ محاسبه کېدنې ترمنځ نژدې اړيکه شته۔ دا بايد له دې حقيقت څخه ښکاره وي چې

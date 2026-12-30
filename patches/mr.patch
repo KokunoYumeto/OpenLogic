@@ -1,0 +1,315 @@
+diff --git a/content/computability/computability-theory/complement-ce.tex b/content/computability/computability-theory/complement-ce.tex
+index 78138be..462d108 100644
+--- a/content/computability/computability-theory/complement-ce.tex
++++ b/content/computability/computability-theory/complement-ce.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[mr]{cmp}{thy}{cmp}
+-\olsection{पूरक घेण्याच्या क्रियेखाली संगणनक्षमपणे प्रगणनीय संच बंद नसतात}
++\olsection[संगणनक्षमपणे प्रगणनीय संचांचे पूरक]{पूरक घेण्याच्या क्रियेखाली संगणनक्षमपणे प्रगणनीय संच बंद नसतात}
+ 
+ $A$ संगणनक्षमपणे प्रगणनीय आहे असे समजा. मग~$A$ चा पूरक संच,
+ $\Complement{A} = \Nat \setminus A$, हाही नेहमी संगणनक्षमपणे
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index a8d9f10..23ef884 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -10,7 +10,7 @@
+       {\olfileid[mr]{fol}{axd}{prp}}
+       {\olfileid[mr]{pl}{axd}{prp}}
+ 
+-\olsection{विधानीय संयोजकांसाठी स्वयंसिद्धके आणि नियम}
++\olsection[संयोजकांसाठी स्वयंसिद्धके आणि नियम]{विधानीय संयोजकांसाठी स्वयंसिद्धके आणि नियम}
+ 
+ \begin{defn}[स्वयंसिद्धके]
+ विधानीय संयोजकांसाठीच्या \emph{स्वयंसिद्धकांचा} संच $\PAx$ हा पुढील रूपांच्या
+diff --git a/content/history/set-theory/cantor-plane.tex b/content/history/set-theory/cantor-plane.tex
+index 1624552..4137c9b 100644
+--- a/content/history/set-theory/cantor-plane.tex
++++ b/content/history/set-theory/cantor-plane.tex
+@@ -25,14 +25,14 @@ f(a,b)&=0.a_1b_1a_2b_2a_3b_3a_4b_4\dots
+ आता $f$ हे !!a{injection} आहे, कारण $f(a, b) = f(c,d)$ असेल तर प्रत्येक $n \in \Nat$ साठी $a_n = c_n$ आणि $b_n = d_n$, त्यामुळे $a = c$ आणि $b = d$.
+ \end{proof}
+ 
+-दुर्दैवाने, डेडेकिंड यांनी कँटर यांच्या निदर्शनास आणून दिल्याप्रमाणे, याने मूळ प्रश्नाचे उत्तर मिळत नाही. $0.\dot{1}\dot{0} = 0.1010101010\ldots$ विचारात घ्या. आपल्याला $f(a,b) = 0.\dot{1}\dot{0}$ हवे आहे, जेथे
++दुर्दैवाने, डेडेकिंड यांनी कँटर यांच्या निदर्शनास आणून दिल्याप्रमाणे, याने मूळ प्रश्नाचे उत्तर मिळत नाही. $0.00\dot{1}\dot{0} = 0.0010101010\ldots$ विचारात घ्या. आपल्याला $f(a,b) = 0.00\dot{1}\dot{0}$ हवे आहे, जेथे
+ \begin{align*}
+-a&= 0.\dot{1}\dot{1} = 0.111111\ldots\\
++a&= 0.0\dot{1} = 0.011111\ldots\\
+ b&= 0
+ \end{align*}
+-पण $a = 0.\dot{1}\dot{1} = 1$. म्हणून ``$a$ आणि $b$ द्विमान चिन्हांकनात लिहा'' असे आपण म्हणतो तेव्हा \emph{कोणते} चिन्हांकन वापरायचे हे निवडावे लागते. शिवाय $f$ हे \emph{फलन} असायचे असल्याने दोन शक्य चिन्हांकनांपैकी \emph{एकच} वापरता येते. पण उदाहरणार्थ, साधे चिन्हांकन वापरून $a$ ही संख्या ``$1.000\ldots$'' अशी लिहिली, तर $f(a, b) = 0.\dot{1}\dot{0}$ अशी कोणतीही जोडी $\tuple{a, b}$ आपल्याला मिळत नाही.
++पण $a = 0.0\dot{1} = \nicefrac{1}{2}$. म्हणून ``$a$ आणि $b$ द्विमान चिन्हांकनात लिहा'' असे आपण म्हणतो तेव्हा \emph{कोणते} चिन्हांकन वापरायचे हे निवडावे लागते. शिवाय $f$ हे \emph{फलन} असायचे असल्याने दोन शक्य चिन्हांकनांपैकी \emph{एकच} वापरता येते. पण उदाहरणार्थ, साधे चिन्हांकन वापरून $a$ ही संख्या ``$0.1000\ldots$'' अशी लिहिली, तर $f(a, b) = 0.00\dot{1}\dot{0}$ अशी कोणतीही जोडी $\tuple{a, b}$ आपल्याला मिळत नाही.
+ 
+-थोडक्यात, काही आवर्ती दशमान विस्तार शक्य असल्यामुळे कँटर यांचे $f$ हे फलन !!a{injection} आहे, पण !!a{surjection} \emph{नाही}, हे डेडेकिंड यांनी निदर्शनास आणले. म्हणून कँटर यांनी फक्त $\cardle{\unitsquare}{\unitline}$ दाखवले आहे, $\cardeq{\unitsquare}{\unitline}$ हे \emph{दाखवलेले नाही}.
++थोडक्यात, काही आवर्ती द्विमान विस्तार शक्य असल्यामुळे कँटर यांचे $f$ हे फलन !!a{injection} आहे, पण !!a{surjection} \emph{नाही}, हे डेडेकिंड यांनी निदर्शनास आणले. म्हणून कँटर यांनी फक्त $\cardle{\unitsquare}{\unitline}$ दाखवले आहे, $\cardeq{\unitsquare}{\unitline}$ हे \emph{दाखवलेले नाही}.
+ 
+ कँटर यांनी डेडेकिंड यांना जवळजवळ लगेच उत्तर लिहून सिद्धता पुढीलप्रमाणे पूर्ण करता येईल असे मूलतः सुचवले:
+ 
+@@ -40,6 +40,6 @@ b&= 0
+ आपण $\cardle{\unitsquare}{\unitline}$ दाखवले आहे. पण $\unitline$ वरून $\unitsquare$ मध्ये जाणारे !!a{injection} उघडच आहे: रेषा चौरसाच्या एका बाजूवर सरळ ठेवा. म्हणून $\cardle{\unitline}{\unitsquare}$ आणि $\cardle{\unitsquare}{\unitline}$. श्रेडर--बर्नस्टाइन प्रमेयानुसार (\olref[sfr][siz][sb]{thm:schroder-bernstein}) $\cardeq{\unitline}{\unitsquare}$.
+ \end{proof}
+ 
+-मात्र कँटर यांना अर्थातच शेवटची ओळ या रूपात पूर्ण करता आली नसती, कारण श्रेडर--बर्नस्टाइन प्रमेय तेव्हा अजून सिद्ध झाले नव्हते. पुढे कँटर यांनी हा सर्वसाधारण अंदाज मांडला, तरी त्याची समाधानकारक सिद्धता 1897 पर्यंत मिळाली नव्हती. (म्हणूनच 1877 मध्ये पुढे कँटर यांनी \olref{thm:cantorplane} ची श्रेडर--बर्नस्टाइन प्रमेयाचा आधार न घेणारी वेगळी सिद्धता दिली.)
++मात्र कँटर यांना अर्थातच शेवटची ओळ या रूपात पूर्ण करता आली नसती, कारण श्रेडर--बर्नस्टाइन प्रमेय तेव्हा अजून सिद्ध झाले नव्हते. पुढे कँटर यांनी हा सर्वसाधारण अंदाज मांडला, तरी त्याची कोणतीही समाधानकारक सिद्धता 1897 पर्यंत ज्ञात झाली नव्हती. डेडेकिंड यांना 1887 मध्ये अशी एक सिद्धता सापडली होती, पण त्यांनी ती प्रकाशित केली नाही. (म्हणूनच 1877 मध्ये पुढे कँटर यांनी \olref{thm:cantorplane} ची श्रेडर--बर्नस्टाइन प्रमेयाचा आधार न घेणारी वेगळी सिद्धता दिली.)
+ 
+ \end{document}
+diff --git a/content/history/set-theory/hilbert-curve.tex b/content/history/set-theory/hilbert-curve.tex
+index ddceb34..fe72b4c 100644
+--- a/content/history/set-theory/hilbert-curve.tex
++++ b/content/history/set-theory/hilbert-curve.tex
+@@ -72,7 +72,7 @@ $h_2$ कसा रचला ते वेगवेगळ्या रंगा
+ 	\end{scope}
+ 	\end{tikzpicture}
+ \end{center}
+-आता $h_n$ वरून $h_{n+1}$ व्याख्यित करण्याची सर्वसाधारण रीत आपल्याला दिसते. अखेरीस $h_1$, $h_2$, \dots\@ या क्रमाने येणाऱ्या फलनांची बिंदुवार सीमा घेऊन आपण \emph{खुद्द} $h$ या वक्राची व्याख्या करतो. म्हणजे प्रत्येक $x \in \unitsquare$ साठी
++आता $h_n$ वरून $h_{n+1}$ व्याख्यित करण्याची सर्वसाधारण रीत आपल्याला दिसते. अखेरीस $h_1$, $h_2$, \dots\@ या क्रमाने येणाऱ्या फलनांची बिंदुवार सीमा घेऊन आपण \emph{खुद्द} $h$ या वक्राची व्याख्या करतो. म्हणजे प्रत्येक $x \in \unitline$ साठी
+ \begin{align*}
+  h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+ \end{align*}
+@@ -84,7 +84,7 @@ $h_2$ कसा रचला ते वेगवेगळ्या रंगा
+ \[
+ \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+ \]
+-म्हणजे $\unitsquare$ मधील प्रत्येक बिंदू $h$ पासून $0$ अंतरावर आहे. दुसऱ्या शब्दांत, $\unitsquare$ मधील प्रत्येक बिंदू वक्रा\emph{वर} आहे. म्हणून $h$ अवकाश भरतो!{}
++म्हणजे $\unitsquare$ मधील प्रत्येक बिंदू $h$ पासून $0$ अंतरावर आहे. $h$ सतत असल्यामुळे (हे आपण थोड्याच वेळात दाखवू), $\unitsquare$ मधील प्रत्येक बिंदू वक्रा\emph{वर} आहे.\footnote{$\unitline$ वरील सतत फलनाची व्याप्ती हा बंद संच असतो. बंद संचापासून~$0$ अंतरावरचा बिंदू त्या संचात असतो.} म्हणून $h$ अवकाश भरतो!{}
+ 
+ आता $h$ हा खरोखर \emph{वक्र} आहे हे दाखवायचे आहे. त्यासाठी वक्र म्हणजे काय, याची व्याख्या करावी लागेल. आधुनिक व्याख्या 1887 मध्ये जॉर्डन यांनी दिलेल्या व्याख्येवर आधारलेली आहे (म्हणजे पहिला अवकाश भरणारा वक्र येण्याच्या अवघ्या काही वर्षांपूर्वीची).
+ 
+@@ -92,10 +92,10 @@ $h_2$ कसा रचला ते वेगवेगळ्या रंगा
+ वक्र म्हणजे $\unitline$ वरून $\Real^2$ मध्ये जाणारे सतत फलन.
+ \end{defn}
+ 
+-ही कल्पना बरीच सहज समजते. सहज अर्थाने वक्र म्हणजे एका प्रमाणभूत रेषेचे $\Real^2$ या प्रतलावर प्रतिचित्रण करणारे ``गुळगुळीत'' फलन होय. आपले $h$ हे $\unitline$ वरून $\Real^2$ मध्ये जाणारे फलन आहे. म्हणून $h$ सतत आहे हेच दाखवायचे उरते. \olref[limits]{sec} मध्ये आपण $\epsilon$/$\delta$ चिन्हांकन वापरून सातत्याची व्याख्या केली. साध्या भाषेत सांगायचे तर आपल्याला पुढील विधान सिद्ध करायचे आहे. \emph{तुम्ही $\unitsquare$ मधील एखादा बिंदू $p$ आणि हवी ती अचूकतेची पातळी $\epsilon$ दिल्यास आपल्याला $\unitline$ चा असा एक खुला भाग शोधता येतो की त्या खुल्या भागातील कोणताही $x$ घेतला तरी $h(x)$ हे $p$ पासून $\epsilon$ च्या आत असते.}
++ही कल्पना बरीच सहज समजते. सहज अर्थाने वक्र म्हणजे एका प्रमाणभूत रेषेचे $\Real^2$ या प्रतलात प्रतिचित्रण करणारे ``अखंड'' फलन होय. आपले $h$ हे $\unitline$ वरून $\Real^2$ मध्ये जाणारे फलन आहे. म्हणून $h$ सतत आहे हेच दाखवायचे उरते. \olref[limits]{sec} मध्ये आपण $\epsilon$/$\delta$ चिन्हांकन वापरून सातत्याची व्याख्या केली. साध्या भाषेत सांगायचे तर आपल्याला पुढील विधान सिद्ध करायचे आहे. \emph{तुम्ही $\unitline$ मधील एखादा बिंदू $x_0$ आणि हवी ती अचूकतेची पातळी $\epsilon$ दिल्यास आपल्याला $x_0$ च्या भोवती $\unitline$ चा असा एक खुला भाग शोधता येतो की त्या भागातील कोणत्याही $x$ साठी $h(x)$ आणि $h(x_0)$ यांच्यातील अंतर $\epsilon$ पेक्षा कमी असते.}
+ 
+-तर तुम्ही $p$ आणि $\epsilon$ दिले आहेत असे समजा. म्हणजेच $\unitsquare$ वर $p$ हे केंद्र आणि $\epsilon$ ही त्रिज्या असलेले वर्तुळ काढले आहे. (वर्तुळाचा काही भाग $\unitsquare$ च्या बाहेर गेला तरी हरकत नाही.) आता आठवा, $h_n$ या फलनाचे वर्णन करताना आपण $\unitsquare$ वर $2^n \times 2^n$ अशी जाळी आखली होती. $\epsilon$ कितीही लहान असले तरी असा एखादा $n$ असतो की $\unitsquare$ वरील $2^n \times 2^n$ जाळीतील एखादे घर $p$ हे केंद्र आणि $\epsilon$ ही त्रिज्या असलेल्या वर्तुळात पूर्णपणे सामावते, हे उघड आहे.
++तर तुम्ही $x_0$ आणि $\epsilon$ दिले आहेत असे समजा आणि $p = h(x_0)$ घ्या. म्हणजेच $\unitsquare$ वर $p$ हे केंद्र आणि $\epsilon$ ही त्रिज्या असलेले वर्तुळ काढले आहे. (वर्तुळाचा काही भाग $\unitsquare$ च्या बाहेर गेला तरी हरकत नाही.) आता आठवा, $h_n$ या फलनाचे वर्णन करताना आपण $\unitsquare$ वर $2^n \times 2^n$ अशी जाळी आखली होती. $\epsilon$ कितीही लहान असले तरी असा एखादा $n$ असतो की $\unitsquare$ वरील $2^n \times 2^n$ जाळीतील $p$ असलेले प्रत्येक घर $p$ हे केंद्र आणि $\epsilon$ ही त्रिज्या असलेल्या वर्तुळात पूर्णपणे सामावते, हे उघड आहे.
+ 
+-म्हणून तो $n$ घ्या आणि $\unitline$ च्या ज्या सर्वांत मोठ्या खुल्या भागाचे $h_n$ द्वारे संपूर्णपणे संबंधित घरात प्रतिचित्रण होते, तो भाग $I$ आहे असे समजा. ($h_n$ हा $2^n\times 2^n$ जाळीतील प्रत्येक घरातून जातो हे आधीच पाहिले असल्याने $(a,b)$ अस्तित्वात आहे हे स्पष्ट आहे.) आता $x \in I$ असताना $h(x)$ हा बिंदू त्याच घरात असतो इतके दाखवणे पुरेसे आहे. आणि \emph{हे} दाखवण्यासाठी कोणत्याही $m > n$ साठी $h_m(x)$ त्याच घरात असतो हे दाखवणे पुरेसे आहे. पण हे तर उघड आहे. $m > n$ असताना $h_m$ चे काय होते याचा विचार केल्यास एकक अंतरालाच्या नेमक्या ``त्याच भागाचे'' त्याच घरात प्रतिचित्रण होते असे दिसते. फक्त त्या भागाचे त्या प्रदेशात प्रतिचित्रण करताना आपण तो अधिकाधिक ताणतो आणि त्याला अधिकाधिक वळणे देतो.
++म्हणून तो $n$ घ्या आणि $I$ हा $x_0$ भोवतीचा $\unitline$ चा असा खुला भाग आहे असे समजा की $h_n$ त्या भागाचे संपूर्णपणे एका घरात प्रतिचित्रण करतो, किंवा बरोबर~$x_0$ येथे $h_n$ एका घरातून पुढच्या घरात जात असेल, तर त्या भागाचे संपूर्णपणे त्या दोन घरांच्या संयोगात प्रतिचित्रण करतो. आता $x \in I$ असताना $h(x)$ हा बिंदू $h_n(x)$ ज्या घरात असतो त्याच घरात असतो इतके दाखवणे पुरेसे आहे. ($x = x_0$ घेतल्यावर यावरून कळते की संबंधित एक किंवा दोन घरांपैकी प्रत्येकात~$p$ आहे आणि म्हणून त्यांपैकी प्रत्येक घर वर्तुळाच्या आत आहे.) आणि \emph{हे} दाखवण्यासाठी कोणत्याही $m > n$ साठी $h_m(x)$ त्याच घरात असतो हे दाखवणे पुरेसे आहे. पण हे तर उघड आहे. $m > n$ असताना $h_m$ चे काय होते याचा विचार केल्यास एकक अंतरालाच्या नेमक्या ``त्याच भागाचे'' त्याच घरात प्रतिचित्रण होते असे दिसते. फक्त त्या भागाचे त्या प्रदेशात प्रतिचित्रण करताना आपण तो अधिकाधिक ताणतो आणि त्याला अधिकाधिक वळणे देतो.
+ 
+ \end{document}
+diff --git a/content/history/set-theory/infinitesimals.tex b/content/history/set-theory/infinitesimals.tex
+index ab35de9..aa7d5f0 100644
+--- a/content/history/set-theory/infinitesimals.tex
++++ b/content/history/set-theory/infinitesimals.tex
+@@ -41,7 +41,7 @@
+ 
+ ही शंका आजच्या चष्म्यातून घेतलेली नाही. न्यूटन यांच्या अनुयायांवर टीका करताना बर्कली असे म्हणतात:
+ \begin{quote}
+-चिन्हे कोणतीही गोष्ट किंवा काहीच नाही असे दर्शवू शकतात, हे मी मान्य करतो. त्यामुळे मूळ चिन्हांकनातील $c + \beta$ या पदात $\beta$ हे वाढीचे प्रमाण किंवा काहीच नाही, यांपैकी काहीही दर्शवू शकले असते. पण तुम्ही त्याला यांपैकी जो अर्थ द्याल, त्या अर्थाशी सुसंगतपणे युक्तिवाद केला पाहिजे; दुहेरी अर्थाचा आधार घेऊन पुढे जाता कामा नये. तसे करणे म्हणजे उघड कुतर्क होय. (\citealt[\S{}XIII]{Berkeley1734}; आधीच्या मजकुराशी जुळण्यासाठी चरे बदलली आहेत.)
++चिन्हे कोणतीही गोष्ट किंवा काहीच नाही असे दर्शवू शकतात, हे मी मान्य करतो. त्यामुळे मूळ चिन्हांकनातील $c + \beta$ या पदात $\beta$ हे वाढीचे प्रमाण किंवा काहीच नाही, यांपैकी काहीही दर्शवू शकले असते. पण तुम्ही त्याला यांपैकी जो अर्थ द्याल, त्या अर्थाशी सुसंगतपणे युक्तिवाद केला पाहिजे; दुहेरी अर्थाचा आधार घेऊन पुढे जाता कामा नये. तसे करणे म्हणजे उघड कुतर्क होय. (\citealt[\S{}XV]{Berkeley1734}; आधीच्या मजकुराशी जुळण्यासाठी चरे बदलली आहेत.)
+ \end{quote}
+ बर्कली यांच्या टीकेपासून अतिसूक्ष्म राशींवरील कलनाचा बचाव करताना, ``अतिसूक्ष्म राशी'' हा शब्दप्रयोग केवळ रूपकात्मक आहे, असे कोणी म्हणू शकेल. जोपर्यंत आपण \emph{खरोखर फार लहान} त्रिकोण घेतो, तोपर्यंत स्पर्शरेषेचे \emph{पुरेसे चांगले} निकटन मिळेल, असे म्हणता येईल. यावरही बर्कली यांचे उत्तर होते: अभियांत्रिकीसाठी ते पुरेसे असेलही, पण त्यामुळे गणिताच्या \emph{दर्जाला} धक्का बसतो; कारण
+ \begin{quote}
+diff --git a/content/history/set-theory/limits.tex b/content/history/set-theory/limits.tex
+index 2d66182..de2a8e2 100644
+--- a/content/history/set-theory/limits.tex
++++ b/content/history/set-theory/limits.tex
+@@ -12,7 +12,7 @@
+ 
+ आजकाल आधीच्या समस्येवरचे मानक उत्तर म्हणजे अतिसूक्ष्म राशी काढूनच टाकणे. कसे, ते पाहा.
+ 
+-आपण पाहिले की $\beta$ जसजसा लहान होतो तसतशी उताराची अधिक चांगली निकटने मिळतात. खरे तर $\beta$ हा $0$ च्या कितीही जवळ जात असताना, $f'(c)$ चे मूल्य आपल्याला हव्या असलेल्या उताराकडे ``मर्यादेशिवाय झुकते''. त्यामुळे $\beta = 0$ \emph{असतानाची} स्थिती पाहण्याऐवजी, $\beta$ हा $0$ कडे जात असताना $f'(c)$ चा \emph{कल} पाहणे पुरेसे आहे.
++आपण पाहिले की $\beta$ जसजसा लहान होतो तसतशी उताराची अधिक चांगली निकटने मिळतात. खरे तर $\beta$ हा $0$ च्या कितीही जवळ जात असताना, भागाकार $(f(c+\beta)-f(c))/\beta$ याचे मूल्य आपल्याला हव्या असलेल्या उताराकडे ``मर्यादेशिवाय झुकते''. त्यामुळे $\beta = 0$ \emph{असतानाची} स्थिती पाहण्याऐवजी, $\beta$ हा $0$ कडे जात असताना या भागाकाराचा \emph{कल} पाहणे पुरेसे आहे.
+ 
+ अशा प्रकारे मांडल्यास, पुढील स्वरूपाच्या विधानांचा अर्थ स्पष्ट करणे हे सर्वसाधारण आव्हान ठरते:
+ \begin{center}
+@@ -24,7 +24,7 @@ $x$ हा $c$ कडे जात असताना $g(x)$ चे मूल्
+ \]
+ एकोणिसाव्या शतकात कोशी यांच्या आधीच्या कार्याचा आधार घेत वायेरश्ट्रास यांनी या विधानाची पूर्णपणे काटेकोर व्याख्या दिली. $x$ हा $c$ च्या योग्य इतका जवळ घेतल्यास $g(x)$ हे $\ell$ च्या आपल्याला हवे तितके जवळ नेता येते, हीच त्यामागील कल्पना आहे. अधिक नेमकेपणे, $\lim_{x \rightarrow c} g(x) = \ell$ याचा अर्थ असा ठरवू:
+ \[
+-(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
++(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(0 < |x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+ \]
+ %
+ येथील उभ्या रेषा निरपेक्ष मूल्य दर्शवतात. म्हणजे $x \geq 0$ असेल तेव्हा $|x| = x$, आणि $x < 0$ असेल तेव्हा $|x| =-x$; \emph{त्या} फलनाचा आलेख पुढीलप्रमाणे दाखवता येतो:
+@@ -33,7 +33,7 @@ $x$ हा $c$ कडे जात असताना $g(x)$ चे मूल्
+ 	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
+ 	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
+ 
+-	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
++		\foreach \x/\xtext in {-2/-2, -1/-1, 1/1, 2/2}
+ 	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
+ 
+ 	\foreach \y/\ytext in {1/1, 2/2}
+@@ -42,7 +42,7 @@ $x$ हा $c$ कडे जात असताना $g(x)$ चे मूल्
+ 	\draw[thick] (-2.5, 2.5)--(0,0)--(2.5, 2.5);
+ 	\end{tikzpicture}
+ \end{center}
+-म्हणून या व्याख्येचा ढोबळ अर्थ असा: $c$ पासून जास्तीत जास्त $\delta$ अंतरावर असलेले फलसाधक निवडून (म्हणजे $|x - c| < \delta$), आपली ``त्रुटी'' $\epsilon$ पेक्षा लहान करता येते (म्हणजे $|g(x) - \ell| < \epsilon$).
++म्हणून या व्याख्येचा ढोबळ अर्थ असा: $c$ पेक्षा वेगळे आणि~$c$ पासून $\delta$ पेक्षा कमी अंतरावर असलेले फलसाधक निवडून (म्हणजे $0<|x - c| < \delta$), आपली ``त्रुटी'' $\epsilon$ पेक्षा लहान करता येते (म्हणजे $|g(x) - \ell| < \epsilon$).
+ 
+ सीमेची संकल्पना व्याख्येने निश्चित केल्यावर आपण अतिसूक्ष्म राशी पूर्णपणे टाळू शकतो. त्यासाठी $c$ येथील $f$ चा उतार असा ठरवू:
+ \[
+diff --git a/content/history/set-theory/pathologies.tex b/content/history/set-theory/pathologies.tex
+index 9a69837..6173972 100644
+--- a/content/history/set-theory/pathologies.tex
++++ b/content/history/set-theory/pathologies.tex
+@@ -18,7 +18,7 @@
+ \end{quote}
+ पण 1877 मध्ये कँटर यांनी स्वतःचा अंदाज चुकीचा असल्याचे सिद्ध केले. प्रत्यक्षात रेषा आणि चौरस यांवरील बिंदूंची संख्या अगदी सारखी असते. 29 जून 1877 रोजी त्यांनी डेडेकिंड यांना ``\emph{je le vois, mais je ne le crois pas}'' असे लिहिले; म्हणजे, ``ते मला दिसते, पण त्यावर माझा विश्वास बसत नाही.'' गणिताच्या ``प्रचलित इतिहासकथनात'' याचा अर्थ अनेकदा असा घेतला जातो की त्या काळच्या गणितज्ञांना हे नवे निष्कर्ष \emph{अक्षरशः अविश्वसनीय} वाटत होते. (हा पत्रव्यवहार \citet{Gouvea2011} येथे दिला आहे आणि \olref[his][set][mythology]{sec} मध्ये आपण त्याकडे पुन्हा वळू. कँटर यांच्या सिद्धतेचा आराखडा \olref[his][set][cantorplane]{sec} मध्ये दिला आहे.)
+ 
+-कँटर यांच्या निष्कर्षाने प्रेरित होऊन, एखाद्या रेषेचे प्रतलावर \emph{गुळगुळीतपणे} प्रतिचित्रण करून ते प्रतल भरून काढता येईल का, असा विचार पेआनो यांनी सुरू केला. असे प्रतिचित्रण म्हणजे \emph{अवकाश भरणारा वक्र} असेल. \citeyear{Peano1890} मध्ये पेआनो यांनी असाच वक्र रचला. हे अंतर्ज्ञानाला खरोखर विरुद्ध वाटते: यूक्लिड यांनी रेषेची व्याख्या ``रुंदीविरहित लांबी'' अशी केली होती (पुस्तक I, व्याख्या 2); पण रेषा योग्य प्रकारे वळवली, तर तिची लांबी रुंदीत बदलता येते, हे पेआनो यांनी दाखवले. \citeyear{Hilbert1891} मध्ये हिल्बर्ट यांनी याहून किंचित अधिक सहज समजणारा अवकाश भरणारा वक्र आणि त्याची काही चित्रे दिली. हा वक्र टप्प्याटप्प्याने रचला जातो; रचनेचे पहिले सहा टप्पे येथे दिले आहेत:
++कँटर यांच्या निष्कर्षाने प्रेरित होऊन, एखाद्या रेषेचे प्रतलावर \emph{सततपणे} प्रतिचित्रण करून ते प्रतल भरून काढता येईल का, असा विचार पेआनो यांनी सुरू केला. असे प्रतिचित्रण म्हणजे \emph{अवकाश भरणारा वक्र} असेल. \citeyear{Peano1890} मध्ये पेआनो यांनी असाच वक्र रचला. हे अंतर्ज्ञानाला खरोखर विरुद्ध वाटते: यूक्लिड यांनी रेषेची व्याख्या ``रुंदीविरहित लांबी'' अशी केली होती (पुस्तक I, व्याख्या 2); पण रेषा योग्य प्रकारे वळवली, तर तिची लांबी रुंदीत बदलता येते, हे पेआनो यांनी दाखवले. \citeyear{Hilbert1891} मध्ये हिल्बर्ट यांनी याहून किंचित अधिक सहज समजणारा अवकाश भरणारा वक्र आणि त्याची काही चित्रे दिली. हा वक्र टप्प्याटप्प्याने रचला जातो; रचनेचे पहिले सहा टप्पे येथे दिले आहेत:
+ \begin{center}
+ \begin{tikzpicture}
+ \begin{scope}[xshift=20pt, yshift=20pt]
+diff --git a/content/incompleteness/theories-computability/first-incompleteness.tex b/content/incompleteness/theories-computability/first-incompleteness.tex
+index 7b08eb4..f8bb7f1 100644
+--- a/content/incompleteness/theories-computability/first-incompleteness.tex
++++ b/content/incompleteness/theories-computability/first-incompleteness.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[mr]{inc}{tcp}{inc}
+ 
+-\olsection{$\Th{Q}$ चा संपूर्ण, सुसंगत, \printtoken{S}{axiomatizable}
++\olsection[$\Th{Q}$ चे संपूर्ण विस्तार]{$\Th{Q}$ चा संपूर्ण, सुसंगत, \printtoken{S}{axiomatizable}
+   विस्तार नाही}
+ 
+ \begin{thm}
+diff --git a/content/incompleteness/theories-computability/inseparability.tex b/content/incompleteness/theories-computability/inseparability.tex
+index 70fc210..59af91f 100644
+--- a/content/incompleteness/theories-computability/inseparability.tex
++++ b/content/incompleteness/theories-computability/inseparability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[mr]{inc}{tcp}{ins}
+ 
+-\olsection{$\Th{Q}$ मध्ये सिद्ध होणाऱ्या वाक्यांचा संच आणि नकरणे सिद्ध
++\olsection[$\Th{Q}$ मध्ये सिद्ध होणारी वाक्ये आणि नकरणे सिद्ध होणारी वाक्ये]{$\Th{Q}$ मध्ये सिद्ध होणाऱ्या वाक्यांचा संच आणि नकरणे सिद्ध
+   होणाऱ्या वाक्यांचा संच संगणनक्षमपणे अविलगनीय आहेत}
+ 
+ 
+diff --git a/content/incompleteness/theories-computability/interpretability.tex b/content/incompleteness/theories-computability/interpretability.tex
+index 9314bbc..3d8cbbd 100644
+--- a/content/incompleteness/theories-computability/interpretability.tex
++++ b/content/incompleteness/theories-computability/interpretability.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[mr]{inc}{tcp}{itp}
+ 
+-\olsection{ज्यांत $\Th{Q}$ चे अर्थनिर्धारण करता येते अशा उपपत्ती अनिर्णेय असतात}
++\olsection[ज्यांत $\Th{Q}$ चे अर्थनिर्धारण करता येते अशा उपपत्ती]{ज्यांत $\Th{Q}$ चे अर्थनिर्धारण करता येते अशा उपपत्ती अनिर्णेय असतात}
+ 
+ हे निष्कर्ष आणखी प्रबळ करता येतात. अनौपचारिकपणे सांगायचे तर,
+ $\Lang{L_1}$ या भाषेचे $\Lang{L_2}$ या दुसऱ्या भाषेत
+diff --git a/content/intuitionistic-logic/introduction/bhk-interpretation.tex b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+index bd763e8..4418de4 100644
+--- a/content/intuitionistic-logic/introduction/bhk-interpretation.tex
++++ b/content/intuitionistic-logic/introduction/bhk-interpretation.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[mr]{int}{int}{bhk}
+ 
+-\olsection{ब्रौवर--हीटिंग--कोल्मोगोरोव अर्थनिर्धारण}
++\olsection[BHK अर्थनिर्धारण]{ब्रौवर--हीटिंग--कोल्मोगोरोव अर्थनिर्धारण}
+ 
+ \begin{editorial}
+   BHK अर्थनिर्धारण वापरून अंतःप्रज्ञावादी विधानांची
+diff --git a/content/lambda-calculus/introduction/basic-pr-lambda.tex b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+index ec2e234..37f9a35 100644
+--- a/content/lambda-calculus/introduction/basic-pr-lambda.tex
++++ b/content/lambda-calculus/introduction/basic-pr-lambda.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[mr]{lam}{int}{bas}
+-\olsection{मूलभूत आदिम पुनरावर्ती फलने \usetoken{S}{lambda definable} असतात}
++\olsection[मूलभूत फलने \usetoken{S}{lambda definable} असतात]{मूलभूत आदिम पुनरावर्ती फलने \usetoken{S}{lambda definable} असतात}
+ 
+ \begin{lem}
+ $\Zero$, $\Succ$ आणि $\Proj{n}{i}$ ही फलने
+diff --git a/content/lambda-calculus/introduction/composition.tex b/content/lambda-calculus/introduction/composition.tex
+index 2e2d0d3..f9acc97 100644
+--- a/content/lambda-calculus/introduction/composition.tex
++++ b/content/lambda-calculus/introduction/composition.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[mr]{lam}{int}{com}
+-\olsection{\usetoken{S}{lambda definable} फलने संयोजनाखाली बंद असतात}
++\olsection[\usetoken{S}{lambda definable} फलनांचे संयोजन]{\usetoken{S}{lambda definable} फलने संयोजनाखाली बंद असतात}
+ 
+ \begin{lem}
+ !!{lambda definable} फलनांचा वर्ग संयोजनाखाली बंद असतो.
+diff --git a/content/lambda-calculus/introduction/minimization.tex b/content/lambda-calculus/introduction/minimization.tex
+index 337c0ff..75dc2c6 100644
+--- a/content/lambda-calculus/introduction/minimization.tex
++++ b/content/lambda-calculus/introduction/minimization.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[mr]{lam}{int}{min}
+-\olsection{\usetoken{S}{lambda definable} फलने लघुतमीकरणाखाली बंद असतात}
++\olsection[\usetoken{S}{lambda definable} फलनांचे लघुतमीकरण]{\usetoken{S}{lambda definable} फलने लघुतमीकरणाखाली बंद असतात}
+ 
+ \begin{lem}
+ $f(x,y)$ हे !!{lambda definable} आहे असे समजा.
+diff --git a/content/lambda-calculus/introduction/primitive-recursion.tex b/content/lambda-calculus/introduction/primitive-recursion.tex
+index 9bbb42b..bb07e85 100644
+--- a/content/lambda-calculus/introduction/primitive-recursion.tex
++++ b/content/lambda-calculus/introduction/primitive-recursion.tex
+@@ -7,7 +7,7 @@
+ \begin{document}
+ 
+ \olfileid[mr]{lam}{int}{pr}
+-\olsection{\usetoken{S}{lambda definable} फलने आदिम पुनरावर्तनाखाली बंद असतात}
++\olsection[\usetoken{S}{lambda definable} फलनांचे आदिम पुनरावर्तन]{\usetoken{S}{lambda definable} फलने आदिम पुनरावर्तनाखाली बंद असतात}
+ 
+ %
+ आदिम पुनरावर्तनाच्या बाबतीत आपल्याला अखेर काही काम करावे
+diff --git a/content/proof-theory/cut-elimination/interpolation.tex b/content/proof-theory/cut-elimination/interpolation.tex
+index ca09169..0dd4fbd 100644
+--- a/content/proof-theory/cut-elimination/interpolation.tex
++++ b/content/proof-theory/cut-elimination/interpolation.tex
+@@ -10,7 +10,7 @@
+ 
+ \olfileid[mr]{pt}{cut}{itp}
+ 
+-\olsection{माएहाराचे पूर्वप्रमेय आणि क्रेगचे अंतर्वेशन प्रमेय}
++\olsection[माएहाराचे पूर्वप्रमेय आणि अंतर्वेशन]{माएहाराचे पूर्वप्रमेय आणि क्रेगचे अंतर्वेशन प्रमेय}
+ 
+ विल्यम क्रेग यांचे अंतर्वेशन प्रमेय असे सांगते:
+ $!A \Entails !B$ असेल, तर असे !!a{sentence}~$!C$
+diff --git a/content/proof-theory/normalization/translations.tex b/content/proof-theory/normalization/translations.tex
+index 58e1878..bd861b9 100644
+--- a/content/proof-theory/normalization/translations.tex
++++ b/content/proof-theory/normalization/translations.tex
+@@ -11,7 +11,7 @@
+ 
+ \olfileid[mr]{pt}{nor}{tr}
+ 
+-\olsection{प्रसामान्य \Log{N2i}-\usetoken{P}{proof} आणि \Log{G2i} यांतील रूपांतरे}
++\olsection[प्रसामान्य \Log{N2i}-\usetoken{P}{proof} आणि \Log{G2i}]{प्रसामान्य \Log{N2i}-\usetoken{P}{proof} आणि \Log{G2i} यांतील रूपांतरे}
+ 
+ \Log{N2i} मधील \printtoken{oblique plural}{proof}चे \Log{G2i} मधील \printtoken{oblique plural}{proof}मध्ये
+ आणि उलट दिशेने रूपांतर करता येते. प्रथम,
+diff --git a/content/second-order-logic/metatheory/loewenheim-skolem.tex b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+index 6b44e36..502dd12 100644
+--- a/content/second-order-logic/metatheory/loewenheim-skolem.tex
++++ b/content/second-order-logic/metatheory/loewenheim-skolem.tex
+@@ -8,7 +8,7 @@
+ 
+ \olfileid[mr]{sol}{met}{lst}
+ 
+-\olsection{द्वितीय-क्रम तर्कशास्त्रात लोव्हेनहाइम--स्कोलेम प्रमेय लागू होत नाही}
++\olsection[लोव्हेनहाइम--स्कोलेम प्रमेय लागू होत नाही]{द्वितीय-क्रम तर्कशास्त्रात लोव्हेनहाइम--स्कोलेम प्रमेय लागू होत नाही}
+ 
+ \begin{explain}
+ (अधोगामी) लोव्हेनहाइम--स्कोलेम प्रमेयानुसार,
+diff --git a/content/set-theory/z/arbintersections.tex b/content/set-theory/z/arbintersections.tex
+index 3eb71d5..daed1b5 100644
+--- a/content/set-theory/z/arbintersections.tex
++++ b/content/set-theory/z/arbintersections.tex
+@@ -3,7 +3,7 @@
+ \begin{document}
+ 
+ \olfileid[mr]{sth}{z}{arbintersections}
+-\olsection{परिशिष्ट: संवरण, गुणधर्माधारित संचरचना आणि छेद}
++\olsection[परिशिष्ट: संवरण आणि छेद]{परिशिष्ट: संवरण, गुणधर्माधारित संचरचना आणि छेद}
+ 
+ \olref[sth][z][milestone]{sec} मध्ये आपण \olref[sfr][][]{part} मधील अनौपचारिक काम मागे पाहून ते~$\Zminus$ मध्ये करता येते का हे तपासायला सांगितले. तसे केले असल्यास \emph{एक} मुद्दा अडला असेल: डेडेकिंड यांच्या \emph{संवरणांच्या} मांडणीत वापरलेला \emph{छेद}.
+ 
