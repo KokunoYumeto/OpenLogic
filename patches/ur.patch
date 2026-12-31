@@ -1044,7 +1044,7 @@ index 31846ef..e759bc6 100644
  \end{document}
  
 diff --git a/open-logic-config.sty b/open-logic-config.sty
-index 15f3de2..b4bf1d2 100644
+index 15f3de2..d398d0f 100644
 --- a/open-logic-config.sty
 +++ b/open-logic-config.sty
 @@ -423,8 +423,21 @@
@@ -1071,11 +1071,19 @@ index 15f3de2..b4bf1d2 100644
  % Words in a formula of a book set from right to left: \text{ X } is a box set from right to left in a formula set from
  % left to right. The space before X parts it from the formula on its left, the space after X from the formula on its
  % right; inside the box both fell on the left side, and X touched the formula on its right. They are set outside the box
-@@ -554,3 +567,6 @@
+@@ -554,3 +567,14 @@
    \else\OLP@locnumalignorig{#1}\fi
    \OLP@locnumwraptrue}
  \OLPlocfitrestoreat
 +
++% His \problemsperchapter (31 December 2026) writes the heading of the problems into the .prb file with \problemsname
++% expanded; in a language that babel provides that is an internal command with @, which cannot be read back. The name
++% itself is written instead. Nothing happens here when his file does so already.
++\AddToHook{begindocument/before}{%
++  \patchcmd\problemsperchapter{*{\problemsname}}{*{\string\problemsname}}{}{}%
++  \patchcmd\problemsperchapter{{section}{\problemsname}}{{section}{\string\problemsname}}{}{}%
++  \patchcmd\memendofchapterhook{*{\problemsname}}{*{\string\problemsname}}{}{}% already set in the complete text
++  \patchcmd\memendofchapterhook{{section}{\problemsname}}{{section}{\string\problemsname}}{}{}}
 +% The main file began to read this file with @ as a letter and goes on to open-logic-envs.sty, which needs it so.
 +\makeatletter
 diff --git a/open-logic-debug.tex b/open-logic-debug.tex

@@ -997,7 +997,7 @@ index ae8c2ad..b4b0b39 100644
  \end{document}
  
 diff --git a/open-logic-config.sty b/open-logic-config.sty
-index e00460e..4694c6e 100644
+index e00460e..6c2c767 100644
 --- a/open-logic-config.sty
 +++ b/open-logic-config.sty
 @@ -351,8 +351,21 @@
@@ -1024,11 +1024,19 @@ index e00460e..4694c6e 100644
  % tableaux (oltableau): set in a box first; one wider than the line is scaled down to it
  \newsavebox\OLP@loctabbox
  \renewenvironment{oltableau}
-@@ -450,3 +463,6 @@
+@@ -450,3 +463,14 @@
  % stands between two Chinese characters (after a term, around a reference or an emphasis, also the space of a tie, whose
  % penalty stays) before LuaTeX-ja spaces the text. LuaLaTeX only.
  \ifdefined\directlua\AtBeginDocument{\directlua{dofile("\olpath/locale/\ollangid/open-logic-cjk-space.lua")}}\fi
 +
++% His \problemsperchapter (31 December 2026) writes the heading of the problems into the .prb file with \problemsname
++% expanded; in a language that babel provides that is an internal command with @, which cannot be read back. The name
++% itself is written instead. Nothing happens here when his file does so already.
++\AddToHook{begindocument/before}{%
++  \patchcmd\problemsperchapter{*{\problemsname}}{*{\string\problemsname}}{}{}%
++  \patchcmd\problemsperchapter{{section}{\problemsname}}{{section}{\string\problemsname}}{}{}%
++  \patchcmd\memendofchapterhook{*{\problemsname}}{*{\string\problemsname}}{}{}% already set in the complete text
++  \patchcmd\memendofchapterhook{{section}{\problemsname}}{{section}{\string\problemsname}}{}{}}
 +% The main file began to read this file with @ as a letter and goes on to open-logic-envs.sty, which needs it so.
 +\makeatletter
 diff --git a/open-logic-debug.tex b/open-logic-debug.tex

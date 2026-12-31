@@ -1047,7 +1047,7 @@ index 197e037..6b19293 100644
  \end{document}
  
 diff --git a/open-logic-config.sty b/open-logic-config.sty
-index a13d52d..83566bc 100644
+index a13d52d..b5c9ff1 100644
 --- a/open-logic-config.sty
 +++ b/open-logic-config.sty
 @@ -364,8 +364,21 @@
@@ -1074,11 +1074,19 @@ index a13d52d..83566bc 100644
  % tableaux (oltableau): set in a box first; one wider than the line is scaled down to it
  \newsavebox\OLP@loctabbox
  \renewenvironment{oltableau}
-@@ -537,3 +550,6 @@
+@@ -537,3 +550,14 @@
  \ExplSyntaxOff
  \AddToHook{begindocument/end}{\let\cardfont\OLP@loccardfont}
  \OLPloclayrestoreat
 +
++% His \problemsperchapter (31 December 2026) writes the heading of the problems into the .prb file with \problemsname
++% expanded; in a language that babel provides that is an internal command with @, which cannot be read back. The name
++% itself is written instead. Nothing happens here when his file does so already.
++\AddToHook{begindocument/before}{%
++  \patchcmd\problemsperchapter{*{\problemsname}}{*{\string\problemsname}}{}{}%
++  \patchcmd\problemsperchapter{{section}{\problemsname}}{{section}{\string\problemsname}}{}{}%
++  \patchcmd\memendofchapterhook{*{\problemsname}}{*{\string\problemsname}}{}{}% already set in the complete text
++  \patchcmd\memendofchapterhook{{section}{\problemsname}}{{section}{\string\problemsname}}{}{}}
 +% The main file began to read this file with @ as a letter and goes on to open-logic-envs.sty, which needs it so.
 +\makeatletter
 diff --git a/open-logic-debug.tex b/open-logic-debug.tex
