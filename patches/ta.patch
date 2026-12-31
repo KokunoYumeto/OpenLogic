@@ -1,0 +1,1089 @@
+diff --git a/README.md b/README.md
+index 7c54275..71ebabf 100644
+--- a/README.md
++++ b/README.md
+@@ -43,7 +43,7 @@ latexmk -r ../../../latexmkrc completeness
+ 
+ மூலநூல் [Open Logic Project](https://openlogicproject.org/) மற்றும் அதன் பங்களிப்பாளர்களின் படைப்பு. ஒவ்வொரு பகுதியின் மூலமும் `content/` கோப்புகளில் குறிப்பிடப்பட்டுள்ளது.
+ 
+-மொழிபெயர்ப்பு, மறுபார்வை, அச்சுக்கோப்பு ஆகியவை செயற்கை நுண்ணறிவால் செய்யப்பட்டவை (KokunoYumeto தொகுப்பு); எந்த மனிதரும் சரிபார்க்கவில்லை. மொழிபெயர்ப்பு: OpenAI Codex இல் GPT-5.6 Sol, GPT-6 Sol (Ultra). டிசம்பர் 2026 ஆங்கில உரைக்கு ஏற்ப: GPT-6 Astra (ChatGPT Pro முறை), Gemini 4 Neon (Google, effort extra high). தற்போதைய அமைப்பு: Claude Opus 5.5 (Anthropic, effort max). முந்தைய பதிப்புகளும் அவற்றின் குறிப்புகளும் பதிவுகளும் [archive/edition-2026-12](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/tree/archive/edition-2026-12) கிளையிலும் [வெளியீடுகளிலும்](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/releases) உள்ளன. 21 டிசம்பர் 2026 அன்று Gemini 4 Neon (Google, effort extra high) மொழிபெயர்ப்பை ஆங்கில உரையுடன் (திருத்தம் `0c87d6b9`) ஒப்பிட்டு, ஆங்கில உரைக்கு நாங்கள் முன்மொழிந்த திருத்தங்களை மொழிபெயர்ப்பிலிருந்து நீக்கியது; இதனால் மொழிபெயர்ப்பு மீண்டும் ஆங்கில உரையைப் பின்பற்றுகிறது. Claude Opus 5.5 (Anthropic, effort max) அதைச் சரிபார்த்து இணைத்தது. 22 டிசம்பர் 2026 அன்று Claude Opus 5.5 (Anthropic, effort xhigh) ஒவ்வொரு கோப்பையும் Richard Zach இன் ஆங்கில உரையுடன் (திருத்தம் `e96cf52b`) வாக்கியம் வாக்கியமாகவும் சூத்திரம் சூத்திரமாகவும் ஒப்பிட்டுப் படித்தது; அதனால் செய்யப்பட்ட மாற்றங்கள் [records](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/tree/main/records) இல் பதிவாகியுள்ளன. 23 டிசம்பர் 2026 அன்று Claude Opus 5.5 (Anthropic, effort xhigh) கலைச்சொற்களை ஒருமைப்படுத்தியது: ஆங்கிலத்தின் ஒவ்வொரு பொருளுக்கும் ஒரே வடிவம், அந்த வடிவம் எடுக்கப்பட்ட மூலத்துடன்; அதே நாளில் Claude Opus 5.5 (Anthropic, effort max) கலைச்சொற்களுக்குப் பின் தனிச் சொல்லாக நின்ற வேற்றுமை உருபுகளை அவற்றோடு இணைத்தது; இவையும் records இல் பதிவாகியுள்ளன. பின்னர் அதே நாளில் Claude Opus 5.5 (Anthropic, effort max), Richard Zach தம் உரையில் அண்மையில் சேர்த்த #478, #471, #500, #474 திருத்தங்களை (திருத்தம் `1e06e297`) மொழிபெயர்ப்பில் சேர்த்தது; #474 இல் மாறிய வாய்பாடுகளை ஒரு நிரல் அவரது உரையிலிருந்து எடுத்தது, அதன் புதிய வாக்கியங்களை Claude Opus 5.5 (Anthropic, effort xhigh) மொழிபெயர்த்தது. 24 டிசம்பர் 2026 அன்று Claude Opus 5.6 (Anthropic, effort max), வேற்றுமை உருபு தவறான வடிவத்தோடு அச்சிடப்பட்ட இடங்களைத் திருத்தியது; இதுவும் records இல் பதிவாகியுள்ளது. 27 டிசம்பர் 2026 அன்று Claude Opus 5.6 (Anthropic, effort high), Richard Zach தம் உரையில் அண்மையில் செய்த திருத்தங்களை (திருத்தம் `b7816c38`) மொழிபெயர்ப்பில் சேர்த்தது; Claude Opus 5.6 (Anthropic, effort medium) அவை ஒவ்வொன்றையும் ஆங்கில மூலத்துடன் ஒப்பிட்டுப் படித்தது. 30 டிசம்பர் 2026 அன்று GPT-6.2 Sol (OpenAI, reasoning effort max), ஆங்கில உரையில் அதன்பின் `f7981a64` திருத்தம் வரை செய்யப்பட்ட மாற்றங்களை மொழிபெயர்த்தது; GPT-6.3 Astra (OpenAI, reasoning effort max) அவற்றை மொழிபெயர்ப்பில் சேர்த்துச் சரிபார்த்தது; Claude Opus 5.6 (Anthropic, effort max) அவற்றை ஆங்கில மூலத்துடன் ஒப்பிட்டுப் படித்தது.
++மொழிபெயர்ப்பு, மறுபார்வை, அச்சுக்கோப்பு ஆகியவை செயற்கை நுண்ணறிவால் செய்யப்பட்டவை (KokunoYumeto தொகுப்பு); எந்த மனிதரும் சரிபார்க்கவில்லை. மொழிபெயர்ப்பு: OpenAI Codex இல் GPT-5.6 Sol, GPT-6 Sol (Ultra). டிசம்பர் 2026 ஆங்கில உரைக்கு ஏற்ப: GPT-6 Astra (ChatGPT Pro முறை), Gemini 4 Neon (Google, effort extra high). தற்போதைய அமைப்பு: Claude Opus 5.5 (Anthropic, effort max). முந்தைய பதிப்புகளும் அவற்றின் குறிப்புகளும் பதிவுகளும் [archive/edition-2026-12](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/tree/archive/edition-2026-12) கிளையிலும் [வெளியீடுகளிலும்](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/releases) உள்ளன. 21 டிசம்பர் 2026 அன்று Gemini 4 Neon (Google, effort extra high) மொழிபெயர்ப்பை ஆங்கில உரையுடன் (திருத்தம் `0c87d6b9`) ஒப்பிட்டு, ஆங்கில உரைக்கு நாங்கள் முன்மொழிந்த திருத்தங்களை மொழிபெயர்ப்பிலிருந்து நீக்கியது; இதனால் மொழிபெயர்ப்பு மீண்டும் ஆங்கில உரையைப் பின்பற்றுகிறது. Claude Opus 5.5 (Anthropic, effort max) அதைச் சரிபார்த்து இணைத்தது. 22 டிசம்பர் 2026 அன்று Claude Opus 5.5 (Anthropic, effort xhigh) ஒவ்வொரு கோப்பையும் Richard Zach இன் ஆங்கில உரையுடன் (திருத்தம் `e96cf52b`) வாக்கியம் வாக்கியமாகவும் சூத்திரம் சூத்திரமாகவும் ஒப்பிட்டுப் படித்தது; அதனால் செய்யப்பட்ட மாற்றங்கள் [records](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/tree/main/records) இல் பதிவாகியுள்ளன. 23 டிசம்பர் 2026 அன்று Claude Opus 5.5 (Anthropic, effort xhigh) கலைச்சொற்களை ஒருமைப்படுத்தியது: ஆங்கிலத்தின் ஒவ்வொரு பொருளுக்கும் ஒரே வடிவம், அந்த வடிவம் எடுக்கப்பட்ட மூலத்துடன்; அதே நாளில் Claude Opus 5.5 (Anthropic, effort max) கலைச்சொற்களுக்குப் பின் தனிச் சொல்லாக நின்ற வேற்றுமை உருபுகளை அவற்றோடு இணைத்தது; இவையும் records இல் பதிவாகியுள்ளன. பின்னர் அதே நாளில் Claude Opus 5.5 (Anthropic, effort max), Richard Zach தம் உரையில் அண்மையில் சேர்த்த #478, #471, #500, #474 திருத்தங்களை (திருத்தம் `1e06e297`) மொழிபெயர்ப்பில் சேர்த்தது; #474 இல் மாறிய வாய்பாடுகளை ஒரு நிரல் அவரது உரையிலிருந்து எடுத்தது, அதன் புதிய வாக்கியங்களை Claude Opus 5.5 (Anthropic, effort xhigh) மொழிபெயர்த்தது. 24 டிசம்பர் 2026 அன்று Claude Opus 5.6 (Anthropic, effort max), வேற்றுமை உருபு தவறான வடிவத்தோடு அச்சிடப்பட்ட இடங்களைத் திருத்தியது; இதுவும் records இல் பதிவாகியுள்ளது. 27 டிசம்பர் 2026 அன்று Claude Opus 5.6 (Anthropic, effort high), Richard Zach தம் உரையில் அண்மையில் செய்த திருத்தங்களை (திருத்தம் `b7816c38`) மொழிபெயர்ப்பில் சேர்த்தது; Claude Opus 5.6 (Anthropic, effort medium) அவை ஒவ்வொன்றையும் ஆங்கில மூலத்துடன் ஒப்பிட்டுப் படித்தது. 30 டிசம்பர் 2026 அன்று GPT-6.2 Sol (OpenAI, reasoning effort max), ஆங்கில உரையில் அதன்பின் `f7981a64` திருத்தம் வரை செய்யப்பட்ட மாற்றங்களை மொழிபெயர்த்தது; GPT-6.3 Astra (OpenAI, reasoning effort max) அவற்றை மொழிபெயர்ப்பில் சேர்த்துச் சரிபார்த்தது; Claude Opus 5.6 (Anthropic, effort max) அவற்றை ஆங்கில மூலத்துடன் ஒப்பிட்டுப் படித்தது. 31 டிசம்பர் 2026 அன்று Gemini 4 Carbon (Google, effort high), ஆங்கில உரையில் அன்று `38dc3088` திருத்தம் வரை செய்யப்பட்ட மாற்றங்களை மொழிபெயர்த்தது; மற்றொரு Gemini 4 Carbon அவற்றை ஆங்கில மூலத்துடன் ஒப்பிட்டுப் படித்தது; Claude Opus 5.6 (Anthropic, effort max) அவற்றை மொழிபெயர்ப்பில் சேர்த்து, சரிபார்த்து, ஆங்கில மூலத்துடன் ஒப்பிட்டுப் படித்தது.
+ 
+ இந்த உரை [கிரியேட்டிவ் காமன்ஸ் பெயர்சுட்டுதல் 4.0 பன்னாட்டு உரிமத்தின்](https://creativecommons.org/licenses/by/4.0/deed.ta) கீழ் வழங்கப்படுகிறது. [நிழற்படங்களுக்குத்](https://github.com/OpenLogicProject/photos) தனி விதிமுறைகள் உள்ளன; அவை நூலின் இறுதியில் உள்ள படங்களுக்கான நன்றியுரையில் தரப்பட்டுள்ளன. எழுத்துருக்கள் SIL Open Font License இன் கீழ் உள்ளன (`fonts/NOTO-LICENSE.txt`).
+ 
+diff --git a/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex b/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex
+index 1eb0dbc..d2c3fb4 100644
+--- a/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex
++++ b/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex
+@@ -14,7 +14,7 @@
+ தருக்கங்களில் இருந்த அதே மாதிரிகளே. எனினும், பொது அறிவிப்புச்
+ செயலிக்கான பொருண்மையியல் புதியதாகும்.
+ 
+-\begin{defn}\ollabel{defn:mmodels} \emph{ஒரு~$\mModel M = \tuple{W, R, V}$
++\begin{defn}\ollabel{defn:mmodels} \emph{ஒரு மாதிரி~$\mModel M = \tuple{W, R, V}$
+   இல் $w$ இல் !!a{formula}~$!A$ இன் மெய்மை}, குறியீட்டில்:
+   $\mSat{M}{!A}[w]$, பின்வருமாறு தொகுமுறையில் வரையறுக்கப்படுகிறது:
+   \begin{enumerate}
+diff --git a/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex b/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
+index 034eefd..0459329 100644
+--- a/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
++++ b/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
+@@ -10,6 +10,11 @@
+ 
+ \olsection{காலத் தருக்கத்தின் பொருண்மையியல்}
+ 
++காலத் தருக்கத்திற்கு ஒரு பொருண்மையியலை வழங்க, \printtoken{p-gen}{formula}
++கணத்தையும், ஒரு கால மாதிரி என்பது என்ன என்பதையும், ஒரு கால மாதிரியில்
++காலம்~$t$ இல் \article{formula}~\printtoken{s-gen}{formula} மெய்மை என்ற
++கருத்தையும் முறையாகக் குறிப்பிட வேண்டும்.
++
+ \begin{defn}
+ காலத் தருக்கத்தின் அடிப்படை மொழி பின்வருவனவற்றைக் கொண்டுள்ளது:
+ \begin{enumerate}
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index a7a2d3a..d59b46e 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -12,6 +12,10 @@
+ 
+ \olsection[இணைப்பிகளுக்கான அடிகோள்களும் விதிகளும்]{கூற்று இணைப்பிகளுக்கான அடிகோள்களும் விதிகளும்}
+ 
++\printtoken{p-gen}{derivation} தொடக்கப் புள்ளியாக நாம் எடுத்துக்கொள்ளக்கூடிய
++அடிகோள்களின் பல்வேறு கணங்கள் உள்ளன. நாம் பயன்படுத்தப்போகும் கணம் இதோ. இந்த
++அடிகோள்கள் கூற்று இணைப்பிகளை மட்டுமே குறிப்பிடுகின்றன.
++
+ \begin{defn}[அடிகோள்கள்]
+ கூற்று இணைப்பிகளுக்கான \emph{அடிகோள்களின்} கணம் $\PAx$, பின்வரும்
+ வடிவங்களைக் கொண்ட எல்லா \printtoken{p-accum}{formula} உள்ளடக்குகிறது:
+@@ -33,6 +37,8 @@
+ \end{align}
+ \end{defn}
+ 
++கூற்று இணைப்பிகளைப் பொறுத்தவரை, நமக்கு ஒரே ஓர் அனுமான விதி மட்டுமே தேவை:
++
+ \begin{defn}[மோடஸ் போனென்ஸ்]
+   $!B$ மற்றும் $!B \lif !A$ ஆகியவை ஏற்கெனவே \article{derivation}~\printtoken{s-loc}{derivation}
+   வந்திருந்தால், $!A$ ஒரு சரியான அனுமானப் படி.
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
+index d298fbd..e02dd18 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{அளவையடைகளுக்கான அடிகோள்களும் விதிகளும்}
+ 
++அளவையடைகளைக் கையாள, நமக்கு இரண்டு கூடுதல் அடிகோள்களும் இரண்டு கூடுதல் அனுமான விதிகளும் தேவை.
++
+ \begin{defn}[அளவையடைகளுக்கான அடிகோள்கள்]
+ அளவையடைகளை ஆளும் \emph{அடிகோள்கள்} பின்வருவனவற்றின் அனைத்து
+ நிகழ்வுகளும் ஆகும்:
+diff --git a/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex b/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
+index be4ae14..4e9fe7d 100644
+--- a/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
++++ b/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
+@@ -36,8 +36,8 @@ $!A \Proves !B$ எனில் $\Gamma \Proves !B$ என்று
+ \begin{proof}
+   $\{!A, !A \lif !B\} \Proves !B$ என்பது நமக்குத் தெரியும்:
+   \begin{derivation}
+-    1. & $!A$ & Hyp.\\
+-    2. & $!A \lif !B$ & Hyp.\\
++    1. & $!A$ & Hyp.\\*
++    2. & $!A \lif !B$ & Hyp.\\*
+     3. & $!B$ & 1, 2, MP
+   \end{derivation}
+   \olref[ptn]{prop:transitivity} படி, $\Gamma \Proves !B$.
+diff --git a/content/first-order-logic/axiomatic-deduction/provability-propositional.tex b/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
+index c3d5b0f..22cfef2 100644
+--- a/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
+@@ -71,8 +71,8 @@
+   \begin{enumerate}
+   \item பின்வருமாறு !!{derive} இயலும்:
+     \begin{derivation}
+-      1. & $!A$ & \Hyp\\
+-      2. & $!A \lif !B$ & \Hyp\\
++      1. & $!A$ & \Hyp\\*
++      2. & $!A \lif !B$ & \Hyp\\*
+       3. & $!B$ & 1, 2, \MP
+     \end{derivation}
+     
+diff --git a/content/first-order-logic/axiomatic-deduction/provability.tex b/content/first-order-logic/axiomatic-deduction/provability.tex
+index 915ff3a..349c04b 100644
+--- a/content/first-order-logic/axiomatic-deduction/provability.tex
++++ b/content/first-order-logic/axiomatic-deduction/provability.tex
+@@ -67,8 +67,8 @@ $\Gamma \Proves !B$ ஆகிய இரண்டும் கிடைக்க
+ \item $\Gamma_0 \cup \{!A\} \Proves \lfalse$ எனக் கொள்வோம்.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & கருதுகோள் \\
+-2. & $\Gamma_1 \Proves !A$ & கருதுகோள் \\
++1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & கருதுகோள் \\*
++2. & $\Gamma_1 \Proves !A$ & கருதுகோள் \\*
+ 3. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & வெட்டு \\
+ \end{derivation}
+ 
+@@ -78,9 +78,9 @@ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$. எனவே $\Gamma \Proves \lfalse$
+ \item $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ எனக் கொள்வோம்.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & கருதுகோள் \\
++1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & கருதுகோள் \\*
+ 2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & உய்த்தறிதல் தேற்றம் \\
+-3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0 \\
++3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0 \\*
+ 4. & $\Gamma_0 \Proves !A$ & MP 2, 3 \\
+ \end{derivation}
+ 
+@@ -88,11 +88,11 @@ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$. எனவே $\Gamma \Proves \lfalse$
+ $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$ எனக் கொள்வோம்.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & கருதுகோள் \\
++1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & கருதுகோள் \\*
+ 2. & $\Gamma_0 \Proves !A \lif \lfalse$ & உய்த்தறிதல் தேற்றம் \\
+ 3. & $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$ & கருதுகோள் \\
+ 4. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0 \\
+-5. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 4 \\
++5. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 4 \\*
+ 6. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & வெட்டு 3, 5 \\
+ \end{derivation}
+ 
+@@ -107,8 +107,8 @@ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$. எனவே $\Gamma \Proves \lfalse$
+ $\Gamma_0 \Proves !A$ எனக் கொள்வோம்.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves !A$ & கருதுகோள் \\
+-2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0 \\
++1. & $\Gamma_0 \Proves !A$ & கருதுகோள் \\*
++2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0 \\*
+ 3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+ \end{derivation}
+ 
+@@ -120,8 +120,8 @@ $\Gamma_0 \Proves !A$ எனக் கொள்வோம்.
+ $\Gamma_0 \Proves !A \land !B$ எனக் கொள்வோம்.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves !A \land !B$ & கருதுகோள் \\
+-2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0 \\
++1. & $\Gamma_0 \Proves !A \land !B$ & கருதுகோள் \\*
++2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0 \\*
+ 3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+ \end{derivation}
+ 
+@@ -137,8 +137,8 @@ $\Gamma_0 \Proves !A$ மற்றும் $\Gamma_0 \Proves !A \lif !B $
+ ஆகிய இரண்டையும் கருதுவோம்.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves !A$ & கருதுகோள் \\
+-2. & $\Gamma_0 \Proves !A \lif !B $ & கருதுகோள் \\
++1. & $\Gamma_0 \Proves !A$ & கருதுகோள் \\*
++2. & $\Gamma_0 \Proves !A \lif !B $ & கருதுகோள் \\*
+ 3. & $\Gamma_0 \Proves !B$ & MP 1, 2 \\
+ \end{derivation}
+ 
+@@ -149,16 +149,16 @@ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$ என்பதால், $\Gamma \Pro
+ முதலில் $\Gamma \Proves \lnot !A$ எனக் கொள்வோம்.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves \lnot !A$ & கருதுகோள் \\
+-2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B) $ & Ax0 \\
++1. & $\Gamma_0 \Proves \lnot !A$ & கருதுகோள் \\*
++2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B) $ & Ax0 \\*
+ 3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1, 2 \\
+ \end{derivation}
+ 
+ $\Gamma \Proves !B$ என்பதற்கான நிறுவலும் இதேபோன்றது:
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves !B$ & கருதுகோள் \\
+-2. & $\Gamma_0 \Proves !B \lif (!A \lif !B) $ & Ax0 \\
++1. & $\Gamma_0 \Proves !B$ & கருதுகோள் \\*
++2. & $\Gamma_0 \Proves !B \lif (!A \lif !B) $ & Ax0 \\*
+ 3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1, 2 \\
+ \end{derivation}}}
+ 
+@@ -321,8 +321,8 @@ $\Proves \lforall[x][\Subst{!A}{x}{c}] \equiv
+ \tagitem{prvAll}{ $\Gamma_0 \Proves \lforall[x][!A(x)]$ எனக் கொள்வோம்.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & கருதுகோள் \\
+-2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\
++1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & கருதுகோள் \\*
++2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\*
+ 3. & $\Gamma_0 \Proves \Subst{!A}{t}{x}$ & MP 1, 2 \\
+ \end{derivation}}{}
+ 
+diff --git a/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex b/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
+index f29bcf7..2a84b46 100644
+--- a/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
++++ b/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{அளவையடைகளைக் கொண்ட \usetoken{P}{derivation}}
+ 
++அளவையடைகளைக் கொண்ட !!{derivation}s கூடுதல் அடிகோள்களையும் அனுமான விதிகளையும்
++பயன்படுத்துகின்றன. அவற்றை உள்ளடக்கிய ஓர் எடுத்துக்காட்டைப் பார்ப்போம்.
++
+ \begin{ex}
+ $(\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
+ \lforall[x][(!A(x) \land !B(x))]$ இன் !!a{derivation} ஒன்றைத் தருவோம்.
+diff --git a/content/first-order-logic/axiomatic-deduction/proving-things.tex b/content/first-order-logic/axiomatic-deduction/proving-things.tex
+index 913c462..cbb380d 100644
+--- a/content/first-order-logic/axiomatic-deduction/proving-things.tex
++++ b/content/first-order-logic/axiomatic-deduction/proving-things.tex
+@@ -12,6 +12,10 @@
+ 
+ \olsection{\usetoken{p-gen}{derivation} எடுத்துக்காட்டுகள்}
+ 
++அடிகோள் சார்ந்த \printtoken{p-acc}{derivation}க் கண்டறிவது மிகக் கடினமானது
++என்பது நன்கறிந்ததே. இதற்குத் தவறாமல் பலனளிக்கும் செய்முறைகள் எவையும் இல்லை;
++ஆனால் சில எடுத்துக்காட்டுகளைப் பார்ப்போம்.
++
+ 
+ \begin{ex}
+ $(\lnot !D \lor !E) \lif (!D \lif !E)$ என்பதை நிறுவ விரும்புகிறோம்
+@@ -31,11 +35,11 @@ $(\lnot !D \lor !E) \lif (!D \lif !E)$ என்பதை நிறுவ வி
+ என்பது \olref[prp]{ax:lif1} இன் நிகழ்வு என்றும் எளிதாகக் காணலாம். ஆகவே
+ நமது !!{derivation}:
+ \begin{derivation}
+-  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
+-  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
++  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\*
++  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\*
+   &\qquad $((!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E)))$ & \olref[prp]{ax:lor3}\\
+   3. & $(!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E))$ & 1, 2, \MP\\
+-  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\
++  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\*
+   5. & $(\lnot !D \lor !E) \lif (!D \lif !E)$ & 3, 4, \MP
+ \end{derivation}
+ \end{ex}
+@@ -71,11 +75,11 @@ $!B$ ஐ எவ்வாறு தேர்ந்தெடுப்பது? $!
+ $(!D \lif !D)$ ஆக இருந்தால், $!D \lif !B$ உம்
+ \olref[prp]{ax:lif1} இன் மற்றொரு நிகழ்வாகும். ஆகவே நமது !!{derivation}:
+ \begin{derivation}
+-  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
+-  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
++  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\*
++  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\*
+   & \qquad $((!D \lif (!D \lif !D)) \lif (!D \lif !D))$ & \olref[prp]{ax:lif2}\\
+   3. & $(!D \lif (!D \lif !D)) \lif (!D \lif !D)$ & 1, 2, \MP\\
+-  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\
++  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\*
+   5. & $!D \lif !D$ & 3, 4, \MP
+ \end{derivation}
+ \end{ex}
+@@ -86,13 +90,13 @@ $(!D \lif !D)$ ஆக இருந்தால், $!D \lif !B$ உம்
+ எடுத்துக்காட்டாக, $\Gamma = \{!A \lif !B, !B \lif !C\}$ இலிருந்து
+ $!A \lif !C$ ஐ !!{derive} செய்ய முடியும் எனக் காட்டுவோம்.
+ \begin{derivation}
+-  1. & $!A \lif !B$ & \Hyp\\
++  1. & $!A \lif !B$ & \Hyp\\*
+   2. & $!B \lif !C$ & \Hyp\\
+   3. & $(!B \lif !C) \lif (!A \lif (!B \lif !C))$ & \olref[prp]{ax:lif1} \\
+   4. & $!A \lif (!B \lif !C)$ & 2, 3, \MP\\
+-  5. & $(!A \lif (!B \lif !C)) \lif {}$\\
++  5. & $(!A \lif (!B \lif !C)) \lif {}$\\*
+   & \qquad $((!A \lif !B) \lif (!A \lif !C))$ & \olref[prp]{ax:lif2}\\
+-  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\
++  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\*
+   7. & $!A \lif !C$ & 1, 6, \MP
+ \end{derivation}
+ ``கருதுகோள்'' என்பதற்கான ``\Hyp'' குறி உள்ள வரிகள், அந்த வரியிலுள்ள
+diff --git a/content/first-order-logic/completeness/complete-consistent-sets.tex b/content/first-order-logic/completeness/complete-consistent-sets.tex
+index c50be27..ed6eeaa 100644
+--- a/content/first-order-logic/completeness/complete-consistent-sets.tex
++++ b/content/first-order-logic/completeness/complete-consistent-sets.tex
+@@ -16,6 +16,9 @@
+ 
+ \olsection{நிறைவான முரணற்ற \usetoken{P}{sentence}-கணங்கள்}
+ 
++முதலில், !!{sentence}s கொண்ட நிறைவான முரணற்ற கணங்களின் பண்புகளை ஆராய்வோம். ஒரு
++வரையறையுடன் தொடங்குவோம்.
++
+ \begin{defn}[நிறைவான கணம்]
+ \ollabel{def:complete-set} !!{sentence}s கொண்ட கணம்~$\Gamma$,
+ ஒவ்வொரு !!{sentence}~$!A$ க்கும் $!A \in \Gamma$ அல்லது
+diff --git a/content/first-order-logic/completeness/maximally-consistent-sets.tex b/content/first-order-logic/completeness/maximally-consistent-sets.tex
+index 035cf67..6922d23 100644
+--- a/content/first-order-logic/completeness/maximally-consistent-sets.tex
++++ b/content/first-order-logic/completeness/maximally-consistent-sets.tex
+@@ -12,6 +12,9 @@
+ \olfileid[ta]{fol}{com}{mcs}
+ \olsection{அதிகபட்ச முரணற்ற \usetoken{P}{sentence}-கணங்கள்}
+ 
++முதலில், !!{sentence}s கொண்ட அதிகபட்ச முரணற்ற கணங்களின் பண்புகளை ஆராய்வோம்.
++ஒரு வரையறையுடன் தொடங்குவோம்.
++
+ \begin{defn}[அதிகபட்ச முரணற்ற கணம்]
+ \ollabel{mcs}
+ !!{sentence}s கொண்ட கணம்~$\Gamma$, பின்வரும் இரண்டு நிபந்தனைகளும்
+diff --git a/content/first-order-logic/proof-systems/axiomatic-deduction.tex b/content/first-order-logic/proof-systems/axiomatic-deduction.tex
+index 361cbfc..9697171 100644
+--- a/content/first-order-logic/proof-systems/axiomatic-deduction.tex
++++ b/content/first-order-logic/proof-systems/axiomatic-deduction.tex
+@@ -56,8 +56,8 @@ $\Gamma$ வெறுமையாக உள்ள, அதாவது !!{derivat
+ இருந்தால் $!A$ ஒரு தேற்றம். எடுத்துக்காட்டாக, $\Proves
+ !A  \lif (!B \lif (!B \lor !A))$ என்பதைக் காட்டும் !!a{derivation} இதோ:
+ \begin{derivation}
+-  1. & $!B \lif (!B \lor !A)$ \\
+-  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
++  1. & $!B \lif (!B \lor !A)$ \\*
++  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\*
+   3. & $!A  \lif (!B \lif (!B \lor !A))$
+ \end{derivation}
+ வரி~1 இல் உள்ள !!{sentence}, $!A \lif (!A \lor !B)$ என்ற அடிகோளின்
+diff --git a/content/first-order-logic/syntax-and-semantics/formation-sequences.tex b/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
+index b708a4e..12d7938 100644
+--- a/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
++++ b/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
+@@ -81,6 +81,7 @@ $!A \ident !A_n$ ஆகவும், ஒவ்வொரு $i \leq n$ க்க
+ \end{defn}
+ 
+ \begin{ex}
++\printtoken{p-gen}{formula} வரிசையான
+ \[
+ \tuple{
+     \Atom{\Obj A^1_0}{\Obj v_0},
+diff --git a/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex b/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
+index b456fcf..ab35c56 100644
+--- a/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
++++ b/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
+@@ -10,6 +10,14 @@
+ 
+ \olsection{கட்டற்ற \printtoken{P}{variable} மற்றும் \printtoken{P}{sentence}}
+ 
++\printtoken{p-gen}{formula} வரையறையில், நாம் அணு \printtoken{p-abl}{formula}
++தொடங்கி, பின்னர் இணைப்பிகளையும் அளவையடைகளையும் பயன்படுத்தி அவற்றை
++ஒன்றிணைக்கிறோம். \article{formula}~\printtoken{s-dat}{formula} ஓர் அளவையடையை
++முன்னொட்டாக இடும்போது, அது அதற்குரிய \printtoken{s-acc}{variable}க்
++\emph{கட்டுகிறது}. எனவே \printtoken{p-loc}{formula} இடம்பெறும் !!{variable}s
++சில நேரங்களில் ஓர் அளவையடையால் கட்டுண்டவையாக இருக்கும்; இல்லையெனில், அவை
++\emph{கட்டற்றவை}. இதை மேலும் துல்லியமாக்குவோம்.
++
+ \begin{defn}[\article{variable}~\printtoken{s-gen}{variable} கட்டற்ற நிகழ்வுகள்]
+ \ollabel{defn:free-occ}
+ \article{formula}~\printtoken{s-loc}{formula} \article{variable}~\printtoken{s-gen}{variable} \emph{கட்டற்ற} நிகழ்வுகள்
+diff --git a/content/first-order-logic/syntax-and-semantics/main-operator.tex b/content/first-order-logic/syntax-and-semantics/main-operator.tex
+index 2d984ed..38bd6f9 100644
+--- a/content/first-order-logic/syntax-and-semantics/main-operator.tex
++++ b/content/first-order-logic/syntax-and-semantics/main-operator.tex
+@@ -75,7 +75,7 @@ $\lif$ இன் இரண்டாவது நிகழ்வே !!{main opera
+ அனைத்து !!{formula}s பற்றிய நிறுவல்களில் அவற்றைத் தனித்தனியாகக் கருதத்
+ தேவையில்லை.}
+ 
+-\begin{table}[!h]
++\begin{table}
+ \centering
+ \begin{tabular}{c | c | c}
+ !!^{main operator} & \printtoken{s-gen}{formula} வகை & எடுத்துக்காட்டு\\
+diff --git a/content/first-order-logic/syntax-and-semantics/substitution.tex b/content/first-order-logic/syntax-and-semantics/substitution.tex
+index 2a619d6..d332b4f 100644
+--- a/content/first-order-logic/syntax-and-semantics/substitution.tex
++++ b/content/first-order-logic/syntax-and-semantics/substitution.tex
+@@ -10,6 +10,19 @@
+ 
+ \olsection{மாற்றீடு}
+ 
++!!^{variable}s, சொற்கள் ஆகிய இரண்டும் பொருள்களைக் குறிக்கின்றன; எனவே
++\printtoken{p-acc}{variable}ச் சொற்களால் மாற்றுவது குறித்து எண்ணுவது
++இயல்பானதே. ஆனால் நாம் கவனமாக இருக்க வேண்டும்:
++\article{formula}~\printtoken{s-loc}{formula} இடம்பெறும் எந்த
++\printtoken{s-acc}{variable} வேண்டுமானாலும் எந்தச் சொல்லால் வேண்டுமானாலும்
++மாற்றிவிட முடியாது. வெளிப்படையாகவே, \printtoken{p-gen}{variable} கட்டற்ற
++நிகழ்வுகளை மட்டுமே நாம் மாற்ற வேண்டும். மேலும், மாற்றீடாக இடப்படும் ஒரு
++சொல்லிலுள்ள !!a{variable}, நாம் அச்சொல்லைச் செருகும்
++\printtoken{s-loc}{formula} உள்ள ஓர் அளவையடையால் கட்டுண்டதாகிவிடும் சூழலையும்
++நாம் தவிர்க்க வேண்டும். \article{formula}~\printtoken{s-loc}{formula} உள்ள
++\article{variable}~\printtoken{s-acc}{variable} இது நிகழாதவாறு (கவனமாக)
++மாற்றுவதே \emph{மாற்றீடு} எனப்படுகிறது.
++
+ \begin{defn}[ஒரு சொல்லில் மாற்றீடு]
+ $\Subst{s}{t}{x}$ என்பதை, $s$ இல் வரும் ஒவ்வொரு~$x$ நிகழ்வுக்கும் $t$ ஐ
+ \emph{மாற்றீடு} செய்த பின் கிடைக்கும் விளைவாக, மீள்வரையறை வழியில்
+diff --git a/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex b/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
+index fbc8b41..26668ee 100644
+--- a/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
++++ b/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
+@@ -29,8 +29,8 @@ $\delta$ என்பது $!A_1$, \dots,~$!A_n$ என்ற !!{formula}s க
+ \begin{ex}
+   மிக எளிய பின்வரும் \printtoken{s-acc}{derivation}க் கருதுக:
+   \begin{derivation}
+-  1. & $!B \lif (!B \lor !A)$ \\
+-  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
++  1. & $!B \lif (!B \lor !A)$ \\*
++  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\*
+   3. & $!A  \lif (!B \lif (!B \lor !A))$
+   \end{derivation}
+   இந்த \printtoken{s-gen}{derivation} கோடல் எண்
+diff --git a/content/incompleteness/arithmetization-syntax/substitution.tex b/content/incompleteness/arithmetization-syntax/substitution.tex
+index 266c764..bb18646 100644
+--- a/content/incompleteness/arithmetization-syntax/substitution.tex
++++ b/content/incompleteness/arithmetization-syntax/substitution.tex
+@@ -17,8 +17,7 @@ $\Subst{!A}{t}{u}$ என்று எழுதப்படுகிறது. !
+ மீள்வரையறையானது.
+ 
+ \begin{prop}\ollabel{prop:subst-primrec}
+-பின்வரும் பண்பைக் கொண்ட $\fn{Subst}(x, y, z)$ என்ற முதன்மை மீள்வரையறைச்
+-சார்பு ஒன்று உள்ளது:
++பின்வரும் பண்பைக் கொண்ட $\fn{Subst}(x, y, z)$ என்ற சார்பு முதன்மை மீள்வரையறையானது:
+ \[
+ \fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
+ \]
+diff --git a/content/incompleteness/representability-in-q/comp-representable.tex b/content/incompleteness/representability-in-q/comp-representable.tex
+index a2436d8..f882ff2 100644
+--- a/content/incompleteness/representability-in-q/comp-representable.tex
++++ b/content/incompleteness/representability-in-q/comp-representable.tex
+@@ -10,14 +10,18 @@
+ \olfileid[ta]{inc}{req}{crq}
+ \olsection{கணிக்கத்தக்க சார்புகள் $\Th{Q}$ இல் பிரதிநிதித்துவப்படுத்தத்தக்கவை}
+ 
++கணிக்கத்தக்க சார்புகள் அனைத்தும்~$\Th{Q}$ இல் பிரதிநிதித்துவப்படுத்தத்தக்கவை
++என்று காட்ட, ஒரு குறிப்பிட்ட கணிப்பு மாதிரிக்கு, எடுத்துக்காட்டாக, பொதுவான
++மீள்வரையறைச் சார்பு என்ற கருத்துக்கு, இம்முடிவை நாம் நிறுவ வேண்டும். அப்போது
++ஒவ்வொரு பொதுவான மீள்வரையறைச் சார்பும்~$\Th{Q}$ இல்
++பிரதிநிதித்துவப்படுத்தத்தக்கது என்று காட்டுவதே போதுமானது.
++
+ \begin{thm}
+ ஒவ்வொரு கணிக்கத்தக்க சார்பும்~$\Th{Q}$ இல் பிரதிநிதித்துவப்படுத்தத்தக்கது.
+ \end{thm}
+ 
+ \begin{proof}
+-துல்லியமாகக் கூறுவதற்காகவும் சர்ச்--டியூரிங் முன்வைப்பைப் பயன்படுத்தியும்,
+-ஒரு சார்பு கணிக்கத்தக்கது எனில், எனில் மட்டுமே அது பொதுவான மீள்வரையறைச்
+-சார்பு என்று கொள்வோம். பொதுவான மீள்வரையறைச் சார்புகள் என்பவை சுழியச்
++பொதுவான மீள்வரையறைச் சார்புகள் என்பவை சுழியச்
+ சார்பு~$\Zero$, தொடரிச் சார்பு~$\Succ$, வீழ்த்தல் சார்பு~$\Proj{n}{i}$
+ ஆகியவற்றிலிருந்து தொகுப்பு, முதன்மை மீள்வரையறை, ஒழுங்கான சிறுமமாக்கல்
+ ஆகியவற்றைப் பயன்படுத்தி வரையறுக்கப்படக்கூடியவை.
+diff --git a/content/intuitionistic-logic/tableaux/proofs.tex b/content/intuitionistic-logic/tableaux/proofs.tex
+index 3a6b056..78b28ed 100644
+--- a/content/intuitionistic-logic/tableaux/proofs.tex
++++ b/content/intuitionistic-logic/tableaux/proofs.tex
+@@ -10,9 +10,14 @@
+ 
+ \olsection{உள்ளுணர்வுவாதத் தருக்கத்திற்கான \usetoken{P}{tableau}}
+ 
++உள்ளுணர்வுவாதத் தருக்கத்தில் \article{tableau}~\printtoken{s-acc}{tableau}ப்
++பயன்படுத்தி, \article{formula}~\printtoken{s-abl}{formula} மற்றொன்றின்
++\article{derivation}~\printtoken{s-dat}{derivation} ஓர் எடுத்துக்காட்டைத்
++தருவோம்.
++
+ \begin{ex}
+   $(!A \land !B) \lif !C \Proves !A \lif (!B \lif !C)$ என்று காட்டும்
+-  மூடிய அட்டவணை மரத்தைத் தருகிறோம்.
++  மூடிய \printtoken{s-acc}{tableau}த் தருகிறோம்.
+   \begin{oltableau}
+     [\pFmla{\True}{(\formula{A} \land \formula{B}) \lif \formula{C}}{1},
+       just =\TAss
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index 4be9322..d4f4f95 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{$\beta$-குறைத்தல்}
+ 
++(இணைநிலையல்லாத) $\beta$-குறைத்தல் சர்ச்--ரோசர் பண்பைக் கொண்டுள்ளது என்று
++காட்ட, $M \bred M'$ அப்போதும் அப்போது மட்டுமே $M \bredpar M'$ என்று
++காட்டுகிறோம்.
++
+ \begin{lem}\ollabel{lem:one-par}
+   $M \bredone M'$ எனில், $M \bredpar M'$.
+ \end{lem}
+diff --git a/content/lambda-calculus/introduction/church-rosser.tex b/content/lambda-calculus/introduction/church-rosser.tex
+index 6b2c46d..fd585aa 100644
+--- a/content/lambda-calculus/introduction/church-rosser.tex
++++ b/content/lambda-calculus/introduction/church-rosser.tex
+@@ -9,6 +9,11 @@
+ \olfileid[ta]{lam}{int}{cr}
+ \olsection{சர்ச்--ரோசர் பண்பு}
+ 
++ஒரு சொல்~$M$ ஐ இரு வழிகளில் $N_1$ மற்றும்~$N_2$ ஆகக் குறைக்க முடிந்தால், $N_1$
++மற்றும்~$N_2$ ஆகிய இரண்டும் ஒரே சொல்லாகக் குறையும் என்று சர்ச்--ரோசர் பண்பு
++கூறுகிறது. இதற்கு ஒரு முக்கியமான விளைவு உள்ளது: ஒரு சொல்லுக்கு அதிகபட்சம் ஓர்
++இயல்புவடிவமே உள்ளது.
++
+ \begin{thm}
+ \ollabel{thm:church-rosser}
+ $M$, $N_1$, $N_2$ ஆகியவை $M \red N_1$, $M \red N_2$ என அமையும் சொற்களாக
+diff --git a/content/many-valued-logic/syntax-and-semantics/formulas.tex b/content/many-valued-logic/syntax-and-semantics/formulas.tex
+index f1974e5..2fb7b74 100644
+--- a/content/many-valued-logic/syntax-and-semantics/formulas.tex
++++ b/content/many-valued-logic/syntax-and-semantics/formulas.tex
+@@ -10,6 +10,11 @@
+ 
+ \olsection{\usetoken{P}{formula}}
+ 
++பல்மதிப்புத் தருக்கங்களின் !!{formula}s, கூற்றுத் தருக்கத்திற்கு
++வரையறுக்கப்படுவதைப் போலவே தொகுத்தறிதலாக வரையறுக்கப்படுகின்றன. தன்னிச்சையான
++பல்மதிப்புத் தருக்கங்களுக்கு இவற்றைப் பொதுவாக வரையறுப்பதால், தேவையான விதிகள்
++அனைத்தையும் நம்மால் வெளிப்படையாகப் பட்டியலிட முடியாது.
++
+ \begin{defn}[வாய்பாடு]
+ \ollabel{defn:formulas}
+ கூற்று மொழி~$\Lang L$ இன் \emph{!!{formula}s} அடங்கிய கணம்~$\Frm[L]$
+diff --git a/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex b/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
+index 00b6aaf..800d79a 100644
+--- a/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
++++ b/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
+@@ -10,6 +10,15 @@
+ 
+ \olsection{\usetoken{P}{valuation} மற்றும் நிறைவுறுத்தல்}
+ 
++(இருமதிப்பு) கூற்றுத் தருக்கத்தில்,
++\article{formula}~\printtoken{s-gen}{formula} நிறைவுறுத்தல் என்ற கருத்தை
++மெய்மை நிபந்தனைகளை வழங்குவதன் மூலம் வரையறுக்கலாம். பல்மதிப்புத்
++தருக்கங்களுக்கு, சற்று மேலும் பொதுவான ஓர் அணுகுமுறை நமக்குத் தேவை: மெய்மதிப்பு
++ஒதுக்கீடுகள் \printtoken{p-acc}{propositional variable}க் கிடைக்கக்கூடிய
++மெய்மதிப்புகளுக்குப் படமாக்குகின்றன; பின்னர் இணைப்பிகளின் மெய்மை அட்டவணைகளைப்
++பயன்படுத்தி இந்தப் படமாக்கலை எல்லா \printtoken{p-datum}{formula}
++விரிவாக்கலாம்.
++
+ \begin{defn}[!!^{valuation}s]
+ $V$ என்பது மெய்மதிப்புகளின் ஒரு கணம் என்க. $\Lang{L}$ க்கான, $V$
+ க்குள் செல்லும் ஒரு \emph{!!{valuation}} என்பது மொழியின்
+diff --git a/content/methods/proofs/example-2.tex b/content/methods/proofs/example-2.tex
+index 39bf548..0376903 100644
+--- a/content/methods/proofs/example-2.tex
++++ b/content/methods/proofs/example-2.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{மற்றோர் எடுத்துக்காட்டு}
+ 
++மற்றோர் எடுத்துக்காட்டாக, பின்வருவதைக் காட்டுகிறோம்:
++
+ \begin{prop}
+ $A \subseteq C$ எனில் $A \cup (C \setminus A) = C$.
+ \end{prop}
+diff --git a/content/model-theory/interpolation/separation.tex b/content/model-theory/interpolation/separation.tex
+index 00cbaf5..d4f9027 100644
+--- a/content/model-theory/interpolation/separation.tex
++++ b/content/model-theory/interpolation/separation.tex
+@@ -30,9 +30,10 @@ $\Gamma \Entails !C$ மற்றும் $\Delta \Entails
+ \emph{பிரிக்கவியலாதவை}.
+ \end{defn}
+ 
+-$\Gamma$, $\Delta$, $!C$ ஆகியவற்றின் மாதிரி வகுப்புகளுக்கு இடையிலான
+-உள்ளடக்கத் தொடர்புகள் கீழே காட்டப்பட்டுள்ளன:
+-\begin{figure}[h]
++$\Gamma$, $\Delta$, $!C$ ஆகியவற்றின் மாதிரி வகுப்புகளுக்கு இடையிலான உள்ளடக்கத்
++தொடர்புகள் \olref{fig:sep} இல் காட்டப்பட்டுள்ளன:
++
++\begin{figure}
+   \centering
+   \begin{tikzpicture}[node distance=2cm, auto, thick]
+     \draw [rounded corners] (0,0) -- (6,0) -- (6,3) -- (0,3) --  cycle;
+diff --git a/content/model-theory/lindstrom/ls-property.tex b/content/model-theory/lindstrom/ls-property.tex
+index 6d9078f..2b7f3a7 100644
+--- a/content/model-theory/lindstrom/ls-property.tex
++++ b/content/model-theory/lindstrom/ls-property.tex
+@@ -95,7 +95,7 @@ $\Struct{M}^*$ மற்றும் $\Struct{N}^*$ ஐ உட்\printtoken{p-p
+ பொருள்கொள்கிறது; மேலும் !!{domain}s $\Domain{M}^*$
+ மற்றும்~$\Domain{N}*$ ஐக் குறிக்கும் \printtoken{p-accum}{predicate} கொண்டுள்ளது.
+ 
+-\begin{figure}[h]
++\begin{figure}
+   \centering
+   \begin{tikzpicture}[node distance=2cm, auto, thick, >=stealth']
+     \draw [rounded corners] (0,0) -- (8,0) -- (8,4) -- (0,4) --  cycle;
+diff --git a/content/normal-modal-logic/axioms-systems/derived-rules.tex b/content/normal-modal-logic/axioms-systems/derived-rules.tex
+index fc9f704..a4239fe 100644
+--- a/content/normal-modal-logic/axioms-systems/derived-rules.tex
++++ b/content/normal-modal-logic/axioms-systems/derived-rules.tex
+@@ -67,9 +67,12 @@ $\lnot\Diamond\lnot !A$ ஆல்} அல்லது $\lnot\lnot !A$ ஐ~$!A$ 
+ \end{prop}
+ 
+ \begin{proof}
++பெறப்பட்ட விதிகளைப் பயன்படுத்துவதால், பின்வருவது நுட்பரீதியாக ஒரு வருவித்தல்
++அல்ல. வரியின் தொடக்கத்தில் $\Log{K} \Proves$ என்பதை இடுவதன் மூலம் இதனைக்
++குறிக்கிறோம்.
+   \begin{derivation}
+-    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\
+-    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\
++    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\*
++    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\*
+     3. & $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \PL, 2
+   \end{derivation}
+ \end{proof}
+@@ -97,8 +100,8 @@ $\lnot\Diamond\lnot !A$ ஆல்} அல்லது $\lnot\lnot !A$ ஐ~$!A$ 
+ “$!B$ for $!A$” என்று குறிப்போம். வேறு சொற்களில், “$!B$ for $!A$” என்பது
+ பின்வருவதைச் சுருக்குகிறது:
+   \begin{derivation}
+-    & $\Proves !C(!A)$ \\
+-    & $\Proves !A \liff !B$\\
++    & $\Proves !C(!A)$ \\*
++    & $\Proves !A \liff !B$\\*
+     & $\Proves !C(!B)$ & \olref{prop:rewriting} ஆல்
+   \end{derivation}
+ எடுத்துக்காட்டாக:
+@@ -108,16 +111,17 @@ $\lnot\Diamond\lnot !A$ ஆல்} அல்லது $\lnot\lnot !A$ ஐ~$!A$ 
+ \end{prop}
+ 
+ \begin{proof}
++  பெறப்பட்ட விதிகளை மீண்டும் பயன்படுத்துகிறோம்:
+   \iftag{prvDiamond}{% Diamond ஆதிநிலையானது
+   \begin{derivation}
+     1. & $\Log{K} \Proves \Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ &
+-    \Dual\\
+-    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\
++    \Dual\\*
++    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\*
+     3. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ for $\lnot\lnot p$\\
+   \end{derivation}
+   }{% Diamond வரையறுக்கப்பட்டுள்ளது
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\
++    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\*
+     2. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ for $\lnot\lnot p$\\
+   \end{derivation}
+   வரி~$1$ இலுள்ள !!a{formula}, $q$ க்குப் பதிலாக
+@@ -131,8 +135,8 @@ $\lnot\Diamond\lnot !A$ ஆல்} அல்லது $\lnot\lnot !A$ ஐ~$!A$ 
+ என்பது பின்வருவதன் சுருக்கம்:
+   \begin{derivation}
+     & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
+-    p$\\
+-    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
++    p$\\*
++    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\*
+     & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & \olref{prop:rewriting} ஆல்
+   \end{derivation}
+ \olref{prop:rewriting} இல் $!C(q)$, $!A$, $!B$ வகிக்கும் பாத்திரங்களை
+diff --git a/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex b/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
+index 2c378df..8f84616 100644
+--- a/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
++++ b/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
+@@ -19,9 +19,9 @@
+   !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+ \begin{derivation}
+-1. & $\Log{K} \Proves (!A \lif !B) \lif (\lnot !B \lif \lnot !A)$ & \PL \\
++1. & $\Log{K} \Proves (!A \lif !B) \lif (\lnot !B \lif \lnot !A)$ & \PL \\*
+ 2. &  $\Log{K} \Proves \Box(!A \lif !B) \lif (\Box\lnot!B \lif \Box\lnot!A)$ & \RK, 1 \\
+ 3. & $\Log{K} \Proves (\Box\lnot!B \lif \Box\lnot!A) \lif (\lnot
+ \Box\lnot!A \lif \lnot\Box\lnot!B)$ & \Taut\\
+@@ -36,13 +36,13 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   \Diamond !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-  1. & $\Log{K} \Proves !A \lif (\lnot!B \lif \lnot (!A \lif !B))$ & \Taut \\
++  1. & $\Log{K} \Proves !A \lif (\lnot!B \lif \lnot (!A \lif !B))$ & \Taut \\*
+   2. & $\Log{K} \Proves \Box!A \lif  (\Box\lnot!B \lif \Box\lnot (!A\lif !B))$ &
+   \RK, 1 \\
+   3. &  $\Log{K} \Proves \Box!A \lif (\lnot \Box\lnot (!A\lif !B) \lif \lnot
+-  \Box\lnot!B)$ & \PL, 2 \\
++  \Box\lnot!B)$ & \PL, 2 \\*
+   4. & $\Log{K} \Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   \Diamond !B)$ & $\Diamond$ for $\lnot\Box\lnot$.
+   \end{derivation}
+@@ -52,15 +52,15 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   $\Log{K} \Proves (\Diamond!A \lor \Diamond!B) \lif \Diamond(!A \lor !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot(!A \lor !B) \lif \lnot!A$ & \Taut \\
++    1. & $\Log{K} \Proves \lnot(!A \lor !B) \lif \lnot!A$ & \Taut \\*
+     2. & $\Log{K} \Proves \Box\lnot(!A \lor !B) \lif \Box\lnot!A$ & \RK, 1 \\
+     3. & $\Log{K} \Proves \lnot\Box\lnot !A \lif \lnot\Box\lnot(!A \lor!B)$ &
+     \PL, 2\\
+     4. & $\Log{K} \Proves \Diamond!A \lif \Diamond(!A \lor !B)$ &
+     $\Diamond$ for $\lnot\Box\lnot$\\
+-    5. & $\Log{K} \Proves \Diamond!B \lif \Diamond(!A \lor !B)$ & அதேபோல்\\
++    5. & $\Log{K} \Proves \Diamond!B \lif \Diamond(!A \lor !B)$ & அதேபோல்\\*
+     6. & $\Log{K} \Proves (\Diamond!A \lor\Diamond!B) \lif \Diamond(!A \lor !B)$
+     & \PL, 4, 5.
+   \end{derivation}
+@@ -70,9 +70,9 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   $\Log{K} \Proves \Diamond(!A \lor!B) \lif (\Diamond!A \lor \Diamond!B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ & \Taut \\
++    1. & $\Log{K} \Proves \lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ & \Taut \\*
+     2. & $\Log{K} \Proves \Box\lnot !A \lif
+     (\Box\lnot!B \lif \Box \lnot (!A \lor !B))$ & \RK\\
+     3. & $\Log{K} \Proves \Box\lnot !A \lif (\lnot \Box \lnot (!A \lor!B)
+@@ -82,7 +82,7 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+     5. & $\Log{K} \Proves \lnot \Box \lnot(!A\lor!B) \lif (\lnot
+     \lnot\Box\lnot!B \lif \lnot\Box\lnot!A)$ & \PL, 4\\
+     6. & $\Log{K} \Proves \Diamond(!A \lor !B) \lif (\lnot
+-    \Diamond!B \lif \Diamond!A)$ & $\Diamond$ for $\lnot\Box\lnot$\\
++    \Diamond!B \lif \Diamond!A)$ & $\Diamond$ for $\lnot\Box\lnot$\\*
+     7. & $\Log{K} \Proves \Diamond(!A\lor!B) \lif (\Diamond!B \lor \Diamond!A)$ & \PL, 6. \\
+   \end{derivation}
+ \end{proof}
+diff --git a/content/normal-modal-logic/axioms-systems/proofs-in-K.tex b/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
+index 3606cda..0a6c24d 100644
+--- a/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
++++ b/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
+@@ -20,11 +20,12 @@
+ \end{prop}
+ 
+ \begin{proof}
++  ஒரு வருவித்தல் இதோ:
+   \begin{derivation}
+-    1. & $!A \lif (!B \lif !A)$ & \Taut \\
++    1. & $!A \lif (!B \lif !A)$ & \Taut \\*
+     2. & $\Box(!A \lif (!B \lif !A))$ & \Nec, 1 \\
+     3. & $\Box(!A \lif (!B \lif !A)) \lif
+-    (\Box!A \lif \Box(!B \lif !A))$ & \Ax{K}\\
++    (\Box!A \lif \Box(!B \lif !A))$ & \Ax{K}\\*
+     4. & $\Box!A \lif \Box (!B\lif !A)$ & \MP, 2, 3
+   \end{derivation}
+ \end{proof}
+@@ -34,8 +35,9 @@
+ \end{prop}
+ 
+ \begin{proof}
++இந்த வருவித்தல் சற்று நீளமானது:
+ \begin{derivation}
+-  1. & $(!A \land !B) \lif !A$ & \Taut \\
++  1. & $(!A \land !B) \lif !A$ & \Taut \\*
+   2. & $\Box((!A \land !B) \lif !A)$ & \Nec \\
+   3. & $\Box((!A \land !B) \lif !A) \lif (\Box(!A \land !B) \lif \Box!A)$
+   & \Ax{K} \\
+@@ -45,11 +47,11 @@
+   7. & $\Box((!A \land !B) \lif !B) \lif (\Box(!A \land !B) \lif \Box!B)$
+   & \Ax{K} \\
+   8. & $\Box(!A \land !B) \lif \Box!B$ & \MP, 6, 7 \\
+-  9. & $(\Box(!A \land !B) \lif \Box!A) \lif{}$ \\
+-  & \qquad $((\Box(!A \land !B) \lif \Box!B) \lif{}$ \\
++  9. & $(\Box(!A \land !B) \lif \Box!A) \lif{}$ \\*
++  & \qquad $((\Box(!A \land !B) \lif \Box!B) \lif{}$ \\*
+   & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B)))$ & \Taut\\
+-  10. &  $(\Box(!A \land !B) \lif \Box!B) \lif{}$ \\
+-  & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B))$ & \MP, 4, 9\\
++  10. &  $(\Box(!A \land !B) \lif \Box!B) \lif{}$ \\*
++  & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B))$ & \MP, 4, 9\\*
+   11. & $\Box(!A \land !B) \lif (\Box !A \land \Box!B)$ & \MP, 8, 10.
+ \end{derivation}
+ வரி~$9$ இலுள்ள !!a{formula}, பின்வரும் மெய்மத்தின் ஒரு நிகழ்வு என்பதைக்
+@@ -64,20 +66,21 @@
+ \end{prop}
+ 
+ \begin{proof}
++  ஒரு வருவித்தல் பின்வருமாறு கொடுக்கப்படுகிறது:
+   \begin{derivation}
+-    1. & $!A \lif (!B \lif (!A \land !B))$ & \Taut \\
++    1. & $!A \lif (!B \lif (!A \land !B))$ & \Taut \\*
+     2. & $\Box(!A \lif (!B \lif (!A \land !B)))$ & \Nec, 1 \\
+     3. & $\Box(!A \lif (!B \lif (!A \land !B))) \lif (\Box!A \lif \Box(!B \lif (!A \land !B)))$ & \Ax{K}\\
+     4. & $\Box!A \lif \Box(!B \lif (!A \land !B))$ & \MP, 2, 3\\
+     5. & $\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))$ & \Ax{K} \\
+-    6. & $(\Box!A \lif \Box(!B \lif (!A \land !B))) \lif {}$ \\
+-    & \qquad $((\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
++    6. & $(\Box!A \lif \Box(!B \lif (!A \land !B))) \lif {}$ \\*
++    & \qquad $((\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\*
+     & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))))$ & \Taut\\
+-    7. & $(\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
++    7. & $(\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\*
+     & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B)))$ & \MP, 4, 6\\
+     8. & $\Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \MP, 5, 7\\
+-    9. & $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))) \lif {}$\\
+-    & \qquad $((\Box!A \land \Box!B) \lif \Box(!A \land !B))$ & \Taut\\
++    9. & $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))) \lif {}$\\*
++    & \qquad $((\Box!A \land \Box!B) \lif \Box(!A \land !B))$ & \Taut\\*
+     10. & $(\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \MP, 8, 9
+   \end{derivation}
+   வரிகள்~$6$, $9$ இலுள்ள !!{formula}s முறையே பின்வரும் மெய்மங்களின்
+@@ -94,10 +97,11 @@
+ \end{prop}
+ 
+ \begin{proof}
++  மீண்டும், ஒரு வருவித்தல் இதோ:
+   \iftag{prvBox}{\iftag{prvDiamond}{% Box, Diamond இரண்டும் ஆதிநிலையானவை
+   \begin{derivation}
+-    1. & $\Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ & \Dual\\
+-    2. & $(\Diamond \lnot p \liff \lnot\Box\lnot\lnot p) \lif {}$ \\
++    1. & $\Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ & \Dual\\*
++    2. & $(\Diamond \lnot p \liff \lnot\Box\lnot\lnot p) \lif {}$ \\*
+     & \qquad $(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p)$& \Taut\\
+     3. & $\lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \MP, 1, 2\\
+     4. & $\lnot\lnot p \lif p$ & \Taut\\
+@@ -106,9 +110,11 @@
+     7. & $(\Box \lnot\lnot p \lif \Box p)$ & \MP, 5, 6\\
+     8. & $(\Box \lnot\lnot p \lif \Box p) \lif (\lnot \Box p \lif \lnot\Box\lnot\lnot p)$ & \Taut\\
+     9. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 7, 8\\
+-    10. & $(\lnot \Box p \lif \lnot\Box\lnot\lnot p) \lif {}$ \\
++    10. & $(\lnot \Box p \lif \lnot\Box\lnot\lnot p) \lif {}$ \\*
+     & \qquad $((\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p))$ & \Taut\\
+-    11. & $(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p)$ & \MP, 9, 10\\
++11. &
++$(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p)$
++& \MP, 9, 10\\*
+     12. & $\lnot\Box p \lif \Diamond \lnot p$ & \MP, 3, 11\\
+   \end{derivation}
+   வரிகள்~$8$, $10$ இலுள்ள !!{formula}s முறையே பின்வரும் மெய்மங்களின்
+@@ -119,12 +125,12 @@
+   \end{align*}
+   }{% Diamond வரையறுக்கப்பட்டுள்ளது
+   \begin{derivation}
+-    1. & $\lnot\lnot p \lif p$ & \Taut\\
++    1. & $\lnot\lnot p \lif p$ & \Taut\\*
+     2. & $\Box(\lnot\lnot p \lif p)$ & \Nec, 1\\
+     3. & $\Box(\lnot\lnot p \lif p) \lif (\Box \lnot\lnot p \lif \Box p)$ & \Ax{K}\\
+     4. & $(\Box \lnot\lnot p \lif \Box p)$ & \MP, 2, 3\\
+     5. & $(\Box \lnot\lnot p \lif \Box p) \lif (\lnot \Box p \lif \lnot\Box\lnot\lnot p)$ & \Taut\\
+-    6. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 4, 5\\
++    6. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 4, 5\\*
+     & $\lnot\Box p \lif \Diamond \lnot p$
+   \end{derivation}
+   $\Diamond$ ஆனது $\lnot\Box\lnot$ என வரையறுக்கப்பட்டுள்ளதால், கடைசி வரி
+@@ -135,11 +141,11 @@
+   \]
+   }}{% Box வரையறுக்கப்பட்டுள்ளது
+   \begin{derivation}
+-    1. & $\Diamond  p \liff \lnot\Box\lnot p$ & \Dual\\
++    1. & $\Diamond  p \liff \lnot\Box\lnot p$ & \Dual\\*
+     2. & $(\Diamond p \liff \lnot\Box\lnot p) \lif
+     (\Diamond p \lif \lnot \Box \lnot p)$& \Taut\\
+     3. & $\Diamond p \lif \lnot \Box \lnot p$ & \MP, 1, 2\\
+-    4. & $(\Diamond p \lif \lnot \Box \lnot p) \lif (\Box\lnot p \lif \lnot\Diamond p)$ & \Taut\\
++    4. & $(\Diamond p \lif \lnot \Box \lnot p) \lif (\Box\lnot p \lif \lnot\Diamond p)$ & \Taut\\*
+     5. & $\Box\lnot p \lif \lnot\Diamond p$ & \MP, 3, 4
+   \end{derivation}
+   வரி~$4$ இலுள்ள !!a{formula} பின்வரும் மெய்மத்தின் ஒரு நிகழ்வு:
+diff --git a/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex b/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
+index 9d1e823..d64f31f 100644
+--- a/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
++++ b/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
+@@ -26,57 +26,57 @@
+ \end{prop}
+ 
+ \begin{proof}
+-  ஒவ்வொன்றுக்கும் நிறுவல்களைக் கொடுக்கிறோம்.
++  ஒவ்வொன்றுக்கும் வருவித்தல்களைக் கொடுக்கிறோம்.
+   \begin{enumerate}
+     \item $\Log{KT5} \Proves \Ax{B}$:
+       \begin{derivation}
+-        1. & $\Log{KT5} \Proves \Diamond!A \lif \Box\Diamond!A$ & \Ax{5}\\
+-        2. & $\Log{KT5} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$\\
++        1. & $\Log{KT5} \Proves \Diamond!A \lif \Box\Diamond!A$ & \Ax{5}\\*
++        2. & $\Log{KT5} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$\\*
+         3. & $\Log{KT5} \Proves !A \lif \Box\Diamond!A$ & \PL, 2, 1.
+       \end{derivation}
+     \item $\Log{KT5} \Proves \Ax{4}$:
+       \begin{derivation}
+         1. &$\Log{KT5} \Proves \Diamond\Box!A \lif \Box\Diamond\Box!A$ & \Ax{5}
+-        இல் $p$ க்குப் பதிலாக $\Box!A$\\
++        இல் $p$ க்குப் பதிலாக $\Box!A$\\*
+         2. & $\Log{KT5} \Proves \Box!A \lif \Diamond\Box!A$ & $\Ax{T_\Diamond}$
+         இல் $p$ க்குப் பதிலாக $\Box!A$\\
+         3. & $\Log{KT5} \Proves \Box!A \lif \Box\Diamond\Box!A$ & \PL, 2, 1\\
+         4. & $\Log{KT5} \Proves \Diamond\Box!A \lif \Box!A$ & $\Ax{5_\Diamond}$\\
+-        5. & $\Log{KT5} \Proves \Box\Diamond\Box!A \lif \Box\Box!A$ & \RK{}, 4 \\
++        5. & $\Log{KT5} \Proves \Box\Diamond\Box!A \lif \Box\Box!A$ & \RK{}, 4 \\*
+         6. & $\Log{KT5} \Proves \Box!A \lif \Box\Box!A$ & \PL, 3, 5. \\
+       \end{derivation}
+     \item $\Log{KDB4} \Proves \Ax{T}$:
+       \begin{derivation}
+-        1. & $\Log{KDB4} \Proves \Diamond\Box!A \lif !A $ & $\Ax{B_\Diamond}$ \\
++        1. & $\Log{KDB4} \Proves \Diamond\Box!A \lif !A $ & $\Ax{B_\Diamond}$ \\*
+         2. & $\Log{KDB4} \Proves \Box\Box!A \lif \Diamond\Box!A$ & $\Ax{D}$
+         இல் $p$ க்குப் பதிலாக $\Box!A$\\
+         3. & $\Log{KDB4} \Proves \Box\Box!A \lif !A$ & \PL, 1, 2\\
+-        4. & $\Log{KDB4} \Proves \Box!A \lif \Box\Box!A$ & \Ax{4} \\
++        4. & $\Log{KDB4} \Proves \Box!A \lif \Box\Box!A$ & \Ax{4} \\*
+         5. & $\Log{KDB4} \Proves \Box!A \lif !A$ & \PL, 4, 3. \\
+       \end{derivation}
+     \item $\Log{KB4} \Proves \Ax{5}$:
+       \begin{derivation}
+         1. & $\Log{KB4} \Proves \Diamond!A \lif \Box \Diamond\Diamond!A$ & \Ax{B}
+-        இல் $p$ க்குப் பதிலாக $\Diamond!A$\\
++        இல் $p$ க்குப் பதிலாக $\Diamond!A$\\*
+         2. & $\Log{KB4} \Proves \Diamond\Diamond !A \lif \Diamond !A$ &
+         $\Ax{4_\Diamond}$ \\
+         3. & $\Log{KB4} \Proves \Box\Diamond\Diamond !A \lif \Box \Diamond!A$ &
+-        \RK{}, 2 \\
++        \RK{}, 2 \\*
+         4. & $\Log{KB4} \Proves \Diamond!A \lif \Box\Diamond!A$ & \PL, 1, 3.
+       \end{derivation}
+     \item $\Log{KB5} \Proves \Ax{4}$:
+       \begin{derivation}
+         1. & $\Log{KB5} \Proves \Box!A \lif \Box\Diamond\Box !A$ & \Ax{B} இல்
+-        $p$ க்குப் பதிலாக $\Box!A$ \\
++        $p$ க்குப் பதிலாக $\Box!A$ \\*
+         2. & $\Log{KB5} \Proves  \Diamond\Box!A \lif \Box !A$ &
+         $\Ax{5_\Diamond}$\\
+-        3. & $\Log{KB5} \Proves  \Box\Diamond\Box!A \lif \Box\Box !A$ & \RK{}, 2 \\
++        3. & $\Log{KB5} \Proves  \Box\Diamond\Box!A \lif \Box\Box !A$ & \RK{}, 2 \\*
+         4. & $\Log{KB5} \Proves  \Box!A \lif \Box\Box!A$ & \PL, 1, 3.
+       \end{derivation}
+     \item $\Log{KT} \Proves \Ax{D}$:
+       \begin{derivation}
+-        1. & $\Log{KT} \Proves \Box !A \lif !A$ & \Ax{T} \\
+-        2. & $\Log{KT} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$ \\
++        1. & $\Log{KT} \Proves \Box !A \lif !A$ & \Ax{T} \\*
++        2. & $\Log{KT} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$ \\*
+         3. & $\Log{KT} \Proves \Box !A \lif \Diamond !A$ &  \PL, 1, 2
+       \end{derivation}
+   \end{enumerate}
+diff --git a/content/normal-modal-logic/frame-definability/frames.tex b/content/normal-modal-logic/frame-definability/frames.tex
+index 14a9711..60d55d9 100644
+--- a/content/normal-modal-logic/frame-definability/frames.tex
++++ b/content/normal-modal-logic/frame-definability/frames.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{சட்டகங்கள்}
+ 
++ஒரு வாய்ப்புநிலைச் \emph{சட்டகம்} என்பது மெய்மதிப்பு ஒதுக்கீடு இல்லாத ஒரு வாய்ப்புநிலை மாதிரியாகும்.
++
+ \begin{defn}
+   \emph{சட்டகம்} என்பது $\mModel{F} = \tuple{W,R}$ என்ற இணையாகும்; இங்கு
+   $W$ என்பது காலியல்லாத உலகங்களின் கணம், $R$ என்பது~$W$ மீதான இருமத்
+diff --git a/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex b/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
+index 6bf02f2..a1fe07f 100644
+--- a/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
++++ b/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{அடிப்படை வாய்ப்புநிலைத் தருக்கத்தின் மொழி}
+ 
++அடிப்படை வாய்ப்புநிலைத் தருக்கத்தின் !!{formula}s, கூற்றுத் தருக்கத்திற்கு
++வரையறுக்கப்படுவதைப் போலவே தொகுத்தறிதல் முறையில் வரையறுக்கப்படுகின்றன. நாம்
++அனுமதிக்கும் குறியீடுகள் எவை என்பதை முதலில் துல்லியமாக்குவோம்.
++
+ \begin{defn}
+ வாய்ப்புநிலைத் தருக்கத்தின் அடிப்படை மொழியில் பின்வருவன உள்ளன:
+ \begin{enumerate}
+diff --git a/content/normal-modal-logic/syntax-and-semantics/schemas.tex b/content/normal-modal-logic/syntax-and-semantics/schemas.tex
+index 56e175d..1d18c2a 100644
+--- a/content/normal-modal-logic/syntax-and-semantics/schemas.tex
++++ b/content/normal-modal-logic/syntax-and-semantics/schemas.tex
+@@ -10,6 +10,13 @@
+ 
+ \olsection{திட்டவடிவங்களும் செல்லுபடித்தன்மையும்}
+ 
++வாய்ப்புநிலைத் தருக்கங்களுக்கான அடிகோள்களைக் குறிப்பிட, \emph{திட்டவடிவம்}
++என்ற கருத்து மையமானது. ஒரு திட்டவடிவம் ஒரு குறிப்பிட்ட
++\printtoken{s-acc}{formula}ப் போன்றதே; ஆனால் அணுக் கூறுகளுக்குக்
++\printtoken{p-acc}{propositional variable} மட்டுமல்லாமல் எந்த
++\printtoken{s-accum}{formula} நாம் அனுமதிக்கிறோம். பின்வரும் வரையறை
++இக்கருத்தைத் துல்லியமாக்குகிறது.
++
+ \begin{defn}
+   ஏதோ ஒரு வாய்ப்புநிலை !!{formula}~$!C$ இன் பதிலீட்டு நிகழ்வுகள்
+   அனைத்தையும், அவற்றை மட்டுமே கொண்ட \printtoken{p-gen}{formula} கணமே ஒரு
+diff --git a/content/proof-theory/natural-deduction/translation-N2i.tex b/content/proof-theory/natural-deduction/translation-N2i.tex
+index a7b58e6..b703afe 100644
+--- a/content/proof-theory/natural-deduction/translation-N2i.tex
++++ b/content/proof-theory/natural-deduction/translation-N2i.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{\Log{N2} இலிருந்து \Log{G2} க்கு மாற்றுதல்}
+ 
++இயல்பான வருவித்தலிலுள்ள எந்த \printtoken{s-accum}{proof} தொடரணிக்
++கணியத்திலுள்ள அதற்கொத்த ஒன்றாக மாற்றலாம். பொதுவாக, இந்த மாற்றத்திற்கு \Cut{}
++விதி தேவைப்படுகிறது.
++
+ \begin{prop}\ollabel{prop:N2-to-G2}
+ $\Log{N2c}\ (\Log{N2i}) \Proves \Gamma \Sequent !A$ எனில்,
+ $\Log{G2c}\ (\Log{N2i}) + \Cut \Proves \Gamma'
+diff --git a/content/propositional-logic/syntax-and-semantics/preliminaries.tex b/content/propositional-logic/syntax-and-semantics/preliminaries.tex
+index 6ad8725..b172793 100644
+--- a/content/propositional-logic/syntax-and-semantics/preliminaries.tex
++++ b/content/propositional-logic/syntax-and-semantics/preliminaries.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{முன்தயாரிப்புகள்}
+ 
++\printtoken{p-acc}{formula}ப் பற்றிப் பேசவும் அவற்றைப் பற்றியவற்றை நிறுவவும்
++நமக்குச் சில நெறிகளும் கருத்துகளும் தேவைப்படும்.
++
+ \begin{thm}[\emph{\printtoken{p-gen}{formula}மீதான தொகுத்தறிதல் நெறி}]
+   \ollabel{thm:induction}
+   ஏதோ ஒரு பண்பு~$P$ எல்லா அணு \printtoken{p-datum}{formula} பொருந்துவதாகவும்,
+diff --git a/content/second-order-logic/sol-and-set-theory/comparing-sets.tex b/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
+index 70be9ec..59a8ba0 100644
+--- a/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
++++ b/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
+@@ -11,6 +11,10 @@
+ 
+ \olsection{கணங்களை ஒப்பிடுதல்}
+ 
++கணங்களை நேரடியாக ஒப்பிடலாம்; அதாவது, ஒன்றாக இருத்தல் அல்லது உட்கணமாக இருத்தல்
++ஆகிய பழக்கமான தொடர்புகள் நமக்கு உள்ளன. கணங்களின் அளவையும் நாம் ஒப்பிடலாம்.
++இத்தொடர்புகள் அனைத்தையும் இரண்டாம்தரத் தருக்கத்தில் வெளிப்படுத்தலாம்.
++
+ \begin{prop}
+ !!{formula} $\lforall[x][(X(x) \lif Y(x))]$ ஆனது உட்கணத் தொடர்பை
+ வரையறுக்கிறது; அதாவது,
+diff --git a/content/sets-functions-relations/sets/important-sets.tex b/content/sets-functions-relations/sets/important-sets.tex
+index 1691148..1fa3f84 100644
+--- a/content/sets-functions-relations/sets/important-sets.tex
++++ b/content/sets-functions-relations/sets/important-sets.tex
+@@ -9,6 +9,10 @@
+ \olfileid[ta]{sfr}{set}{imp}
+ \olsection{முக்கியமான சில கணங்கள்}
+ 
++அடிப்படைக் கணிதத்திலிருந்து முழுக்கள், மெய்யெண்கள் போன்ற கணங்களின் சில
++எடுத்துக்காட்டுகள் உங்களுக்கு ஏற்கெனவே பழக்கமானவையாக இருக்கக்கூடும். இந்தக்
++கணங்களையும், அவ்வளவாகப் பழக்கமில்லாத வேறு சில கணங்களையும் பார்ப்போம்.
++
+ \begin{ex}
+ நாம் பெரும்பாலும் கணிதப் பொருள்களை \printtoken{p-pred}{element}க் கொண்ட கணங்களையே
+ கையாளுவோம். அவற்றில் நான்கு கணங்கள் தனிப்பெயர்கள் பெறும் அளவுக்கு முக்கியமானவை:
+diff --git a/content/sets-functions-relations/sets/unions-and-intersections.tex b/content/sets-functions-relations/sets/unions-and-intersections.tex
+index b0c4797..04f290c 100644
+--- a/content/sets-functions-relations/sets/unions-and-intersections.tex
++++ b/content/sets-functions-relations/sets/unions-and-intersections.tex
+@@ -136,7 +136,8 @@ $A$ இன் அனைத்து உறுப்புகளுக்கு
+ \end{defn}
+ 
+ \begin{ex}
+-$A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}$ என்க.
++பின்வருமாறு கொள்வோம்:
++\[A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}.\]
+ அப்போது $\bigcup A = \{ a, b, d, e \}$;
+ மேலும் $\bigcap A = \{ a \}$.
+ \end{ex}
+diff --git a/content/turing-machines/undecidability/unsolvability-decision-problem.tex b/content/turing-machines/undecidability/unsolvability-decision-problem.tex
+index b0a51c1..1d9004f 100644
+--- a/content/turing-machines/undecidability/unsolvability-decision-problem.tex
++++ b/content/turing-machines/undecidability/unsolvability-decision-problem.tex
+@@ -10,6 +10,9 @@
+ \olfileid[ta]{tur}{und}{uns} 
+ \olsection{தீர்மானச் சிக்கல் தீர்க்கவியலாதது}
+ 
++முதல்தர தருக்கத்தின் தீர்மானிக்கவியலாமை குறித்த சர்ச்--டியூரிங் தேற்றத்தைக்
++கூறவும் நிறுவவும் தக்க நிலையில் நாம் இப்போது உள்ளோம்.
++
+ \begin{thm}
+ \ollabel{thm:decision-prob}
+ தீர்மானச் சிக்கல் தீர்க்கவியலாதது: முதல்தர தருக்கத்தின் 
+diff --git a/open-logic-complete.tex b/open-logic-complete.tex
+index 2b351e9..2f5e713 100644
+--- a/open-logic-complete.tex
++++ b/open-logic-complete.tex
+@@ -310,8 +310,7 @@
+ 
+ \photocredits
+ 
+-\bibliographystyle{\olpath/bib/natbib-oup}
+-\bibliography{\olpath/bib/open-logic}
++\printbibliography
+ 
+ \end{document}
+ 
+diff --git a/open-logic-debug.tex b/open-logic-debug.tex
+index b21db10..ac8d625 100644
+--- a/open-logic-debug.tex
++++ b/open-logic-debug.tex
+@@ -29,7 +29,7 @@
+ 
+ % all sections have filename & link to GitHub printed
+ 
+-\setsechook{\noindent
++\setsechook{\oldebugplainpath\noindent
+     \hrulefill\par{\hfill
+       \href{\OLTlinkname/blob/master/\olfilebase\olfilename.tex}{\texttt{\olfilebase\olfilename.tex}}}\par}
+ 

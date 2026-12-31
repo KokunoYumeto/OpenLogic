@@ -1,0 +1,1048 @@
+diff --git a/README.md b/README.md
+index 7f846f7..346fda3 100644
+--- a/README.md
++++ b/README.md
+@@ -43,7 +43,7 @@ latexmk -r ../../../latexmkrc completeness
+ 
+ మూలగ్రంథం [Open Logic Project](https://openlogicproject.org/), దాని సహకారుల రచన. ప్రతి భాగపు మూలం `content/`లోని ఫైళ్లలో ఉంది.
+ 
+-అనువాదం, పునఃపరిశీలన, అక్షరకూర్పు కృత్రిమ మేధ చేసినవి (KokunoYumeto సంకలనం); ఏ మనిషీ సమీక్షించలేదు. అనువాదం: OpenAI Codexలో GPT-5.6 Sol, GPT-6 Sol, GPT-6.1 Sol (Ultra). డిసెంబర్ 2026 ఆంగ్ల పాఠానికి అనుగుణం: GPT-6 Astra (ChatGPT Pro మోడ్), Gemini 4 Neon (Google, effort extra high). ప్రస్తుత అమరిక: Claude Opus 5.5 (Anthropic, effort max). పాత సంచికలు, వాటి గమనికలు, రికార్డులు [archive/edition-2026-12](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/tree/archive/edition-2026-12) శాఖలోను, [విడుదలలలోను](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/releases) ఉన్నాయి. 21 డిసెంబర్ 2026న Gemini 4 Neon (Google, effort extra high) అనువాదాన్ని ఆంగ్ల పాఠంతో (రివిజన్ `0c87d6b9`) పోల్చి, ఆంగ్ల పాఠానికి మేము ప్రతిపాదించిన సవరణలను అనువాదం నుంచి తొలగించింది; దీంతో అనువాదం మళ్లీ ఆంగ్ల పాఠాన్నే అనుసరిస్తుంది. Claude Opus 5.5 (Anthropic, effort max) దాన్ని తనిఖీ చేసి విలీనం చేసింది. 22 డిసెంబర్ 2026న Claude Opus 5.5 (Anthropic, effort xhigh) ప్రతి ఫైలును Richard Zach ఆంగ్ల పాఠంతో (రివిజన్ `e96cf52b`) వాక్యం వాక్యంగా, సూత్రం సూత్రంగా పోల్చి చదివింది; దాని వల్ల జరిగిన మార్పులు [records](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/tree/main/records)లో నమోదయ్యాయి. 23 డిసెంబర్ 2026న Claude Opus 5.5 (Anthropic, effort xhigh) పారిభాషిక పదాలను ఏకరూపం చేసింది: ఆంగ్లంలోని ప్రతి అర్థానికి ఒకే రూపం, ఆ రూపాన్ని తీసుకున్న మూలంతో సహా; ఇదీ records లో నమోదైంది. అదే రోజు తర్వాత Claude Opus 5.5 (Anthropic, effort max) Richard Zach తన పాఠంలో కొత్తగా చేర్చిన #478, #471, #500, #474 సవరణలను (రివిజన్ `1e06e297`) అనువాదంలోకి తెచ్చింది; #474లో మారిన సూత్రాలను ఒక ప్రోగ్రామ్ ఆయన పాఠం నుంచి తీసుకుంది, ఆయన పదాలు మారిన చోట కొత్త వాక్యాలను Claude Opus 5.5 (Anthropic, effort xhigh) అనువదించింది. 27 డిసెంబర్ 2026న Claude Opus 5.6 (Anthropic, effort high) Richard Zach తన పాఠంలో కొత్తగా చేసిన సవరణలను (రివిజన్ `b7816c38`) అనువాదంలోకి తెచ్చింది; Claude Opus 5.6 (Anthropic, effort medium) వాటిలో ప్రతిదాన్నీ ఆంగ్ల పాఠంతో పోల్చి చదివింది. 30 డిసెంబర్ 2026న GPT-6.2 Sol (OpenAI, reasoning effort max) ఆ తర్వాత ఆంగ్ల పాఠంలో `f7981a64` రివిజన్ వరకు జరిగిన మార్పులను అనువదించింది; GPT-6.3 Astra (OpenAI, reasoning effort max) వాటిని అనువాదంలో చేర్చి తనిఖీ చేసింది; Claude Opus 5.6 (Anthropic, effort max) వాటిని ఆంగ్ల పాఠంతో పోల్చి చదివింది.
++అనువాదం, పునఃపరిశీలన, అక్షరకూర్పు కృత్రిమ మేధ చేసినవి (KokunoYumeto సంకలనం); ఏ మనిషీ సమీక్షించలేదు. అనువాదం: OpenAI Codexలో GPT-5.6 Sol, GPT-6 Sol, GPT-6.1 Sol (Ultra). డిసెంబర్ 2026 ఆంగ్ల పాఠానికి అనుగుణం: GPT-6 Astra (ChatGPT Pro మోడ్), Gemini 4 Neon (Google, effort extra high). ప్రస్తుత అమరిక: Claude Opus 5.5 (Anthropic, effort max). పాత సంచికలు, వాటి గమనికలు, రికార్డులు [archive/edition-2026-12](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/tree/archive/edition-2026-12) శాఖలోను, [విడుదలలలోను](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/releases) ఉన్నాయి. 21 డిసెంబర్ 2026న Gemini 4 Neon (Google, effort extra high) అనువాదాన్ని ఆంగ్ల పాఠంతో (రివిజన్ `0c87d6b9`) పోల్చి, ఆంగ్ల పాఠానికి మేము ప్రతిపాదించిన సవరణలను అనువాదం నుంచి తొలగించింది; దీంతో అనువాదం మళ్లీ ఆంగ్ల పాఠాన్నే అనుసరిస్తుంది. Claude Opus 5.5 (Anthropic, effort max) దాన్ని తనిఖీ చేసి విలీనం చేసింది. 22 డిసెంబర్ 2026న Claude Opus 5.5 (Anthropic, effort xhigh) ప్రతి ఫైలును Richard Zach ఆంగ్ల పాఠంతో (రివిజన్ `e96cf52b`) వాక్యం వాక్యంగా, సూత్రం సూత్రంగా పోల్చి చదివింది; దాని వల్ల జరిగిన మార్పులు [records](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/tree/main/records)లో నమోదయ్యాయి. 23 డిసెంబర్ 2026న Claude Opus 5.5 (Anthropic, effort xhigh) పారిభాషిక పదాలను ఏకరూపం చేసింది: ఆంగ్లంలోని ప్రతి అర్థానికి ఒకే రూపం, ఆ రూపాన్ని తీసుకున్న మూలంతో సహా; ఇదీ records లో నమోదైంది. అదే రోజు తర్వాత Claude Opus 5.5 (Anthropic, effort max) Richard Zach తన పాఠంలో కొత్తగా చేర్చిన #478, #471, #500, #474 సవరణలను (రివిజన్ `1e06e297`) అనువాదంలోకి తెచ్చింది; #474లో మారిన సూత్రాలను ఒక ప్రోగ్రామ్ ఆయన పాఠం నుంచి తీసుకుంది, ఆయన పదాలు మారిన చోట కొత్త వాక్యాలను Claude Opus 5.5 (Anthropic, effort xhigh) అనువదించింది. 27 డిసెంబర్ 2026న Claude Opus 5.6 (Anthropic, effort high) Richard Zach తన పాఠంలో కొత్తగా చేసిన సవరణలను (రివిజన్ `b7816c38`) అనువాదంలోకి తెచ్చింది; Claude Opus 5.6 (Anthropic, effort medium) వాటిలో ప్రతిదాన్నీ ఆంగ్ల పాఠంతో పోల్చి చదివింది. 30 డిసెంబర్ 2026న GPT-6.2 Sol (OpenAI, reasoning effort max) ఆ తర్వాత ఆంగ్ల పాఠంలో `f7981a64` రివిజన్ వరకు జరిగిన మార్పులను అనువదించింది; GPT-6.3 Astra (OpenAI, reasoning effort max) వాటిని అనువాదంలో చేర్చి తనిఖీ చేసింది; Claude Opus 5.6 (Anthropic, effort max) వాటిని ఆంగ్ల పాఠంతో పోల్చి చదివింది. 31 డిసెంబర్ 2026న Gemini 4 Carbon (Google, effort high) ఆ రోజు ఆంగ్ల పాఠంలో `38dc3088` రివిజన్ వరకు జరిగిన మార్పులను అనువదించింది; మరో Gemini 4 Carbon వాటిని ఆంగ్ల పాఠంతో పోల్చి చదివింది; Claude Opus 5.6 (Anthropic, effort max) వాటిని అనువాదంలో చేర్చి, తనిఖీ చేసి, ఆంగ్ల పాఠంతో పోల్చి చదివింది.
+ 
+ ఈ పాఠం [క్రియేటివ్ కామన్స్ అట్రిబ్యూషన్ 4.0 అంతర్జాతీయ అనుమతి](https://creativecommons.org/licenses/by/4.0/deed.te) కింద లభిస్తుంది. [ఛాయాచిత్రాలకు](https://github.com/OpenLogicProject/photos) వేరే షరతులు ఉన్నాయి; అవి పుస్తకం చివర ఛాయాచిత్రాల మూలాలలో ఉన్నాయి. ఫాంట్లు SIL Open Font License కింద ఉన్నాయి (`fonts/OFL.txt`).
+ 
+diff --git a/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex b/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
+index afd0714..20b0693 100644
+--- a/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
++++ b/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{కాలిక తర్క అర్థవిచారం}
+ 
++కాలిక తర్కానికి అర్థవిచారాన్ని ఇవ్వాలంటే, మనం సూత్రాల సమితిని, కాలిక నమూనా
++అంటే ఏమిటో, ఇంకా కాలిక నమూనాలో కాల బిందువు~$t$ వద్ద !!a{formula} సత్యం అనే
++భావనను ఔపచారికంగా నిర్దేశించాలి.
++
+ \begin{defn}
+ కాలిక తర్కపు ప్రాథమిక భాషలో ఇవి ఉంటాయి:
+ \begin{enumerate}
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index e04e48c..6de46f5 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -12,6 +12,10 @@
+ 
+ \olsection[సంయోజకాల స్వీకృతాలు, నియమాలు]{ప్రతిజ్ఞావాక్య సంయోజకాల స్వీకృతాలు, నియమాలు}
+ 
++వ్యుత్పత్తులకు ప్రారంభ బిందువుగా మనం తీసుకోగల విభిన్న స్వీకృతాల సమితులు ఎన్నో
++ఉన్నాయి. మనం ఉపయోగించే సమితి ఇదే. ఈ స్వీకృతాలు ప్రతిజ్ఞావాక్య సంయోజకాలను
++మాత్రమే ప్రస్తావిస్తాయి.
++
+ \begin{defn}[స్వీకృతాలు]
+ ప్రతిజ్ఞావాక్య సంయోజకాల \emph{స్వీకృతాల} సమితి~$\PAx$ కింది
+ రూపాల్లో ఉన్న సూత్రాలన్నిటినీ కలిగి ఉంటుంది:
+@@ -33,6 +37,8 @@
+ \end{align}
+ \end{defn}
+ 
++ప్రతిజ్ఞావాక్య సంయోజకాలకు సంబంధించినంత వరకు, మనకు ఒకే ఒక నిగమన నియమం అవసరం:
++
+ \begin{defn}[మోడస్ పోనెన్స్]
+   ఒక వ్యుత్పత్తిలో $!B$, $!B \lif !A$ అంతకు ముందే వచ్చి ఉంటే,
+   $!A$ ఒక సరైన నిగమన దశ.
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
+index 3bf1159..00b80e6 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{పరిమాణీకరణికాల స్వీకృతాలు, నియమాలు}
+ 
++పరిమాణీకరణికాలతో వ్యవహరించడానికి, మనకు రెండు అదనపు స్వీకృతాలు, రెండు అదనపు నిగమన నియమాలు అవసరం.
++
+ \begin{defn}[పరిమాణీకరణికాల స్వీకృతాలు]
+ పరిమాణీకరణికాలకు సంబంధించిన \emph{స్వీకృతాలు} కింది రూపాల
+ దృష్టాంతాలన్నీ:
+diff --git a/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex b/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
+index efcee8f..7e5f2e2 100644
+--- a/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
++++ b/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
+@@ -36,8 +36,8 @@ $!A \Proves !B$ అయితే $\Gamma \Proves !B$ అని
+ \begin{proof}
+   $\{!A, !A \lif !B\} \Proves !B$ అని మనకు తెలుసు:
+   \begin{derivation}
+-    1. & $!A$ & పరికల్పన\\
+-    2. & $!A \lif !B$ & పరికల్పన\\
++    1. & $!A$ & పరికల్పన\\*
++    2. & $!A \lif !B$ & పరికల్పన\\*
+     3. & $!B$ & 1, 2, MP
+   \end{derivation}
+   \olref[ptn]{prop:transitivity} వల్ల, $\Gamma \Proves !B$.
+diff --git a/content/first-order-logic/axiomatic-deduction/provability-propositional.tex b/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
+index f7f4274..d37bc84 100644
+--- a/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
+@@ -71,8 +71,8 @@
+   \begin{enumerate}
+   \item మనం ఇలా వ్యుత్పాదించవచ్చు:
+     \begin{derivation}
+-      1. & $!A$ & \Hyp\\
+-      2. & $!A \lif !B$ & \Hyp\\
++      1. & $!A$ & \Hyp\\*
++      2. & $!A \lif !B$ & \Hyp\\*
+       3. & $!B$ & 1, 2, \MP
+     \end{derivation}
+ 
+diff --git a/content/first-order-logic/axiomatic-deduction/provability.tex b/content/first-order-logic/axiomatic-deduction/provability.tex
+index 627519c..c4cac76 100644
+--- a/content/first-order-logic/axiomatic-deduction/provability.tex
++++ b/content/first-order-logic/axiomatic-deduction/provability.tex
+@@ -60,8 +60,8 @@
+ \item $\Gamma_0 \cup \{!A\} \Proves \lfalse$ అని అనుకుందాం.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & పరికల్పన \\
+-2. & $\Gamma_1 \Proves !A$ & పరికల్పన \\
++1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & పరికల్పన \\*
++2. & $\Gamma_1 \Proves !A$ & పరికల్పన \\*
+ 3. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & కట్ \\
+ \end{derivation}
+ 
+@@ -70,20 +70,20 @@ $\Gamma_0 \subseteq \Gamma$, $\Gamma_1 \subseteq \Gamma$ కాబట్టి $
+ \item $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ అని అనుకుందాం.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & పరికల్పన \\
++1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & పరికల్పన \\*
+ 2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & నిగమన సిద్ధాంతం \\
+-3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0 \\
++3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0 \\*
+ 4. & $\Gamma_0 \Proves !A$ & MP 2, 3 \\
+ \end{derivation}
+ 
+ \item $\Gamma \cup \{ !A \} \Proves \lfalse$, $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$ అని అనుకుందాం.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & పరికల్పన \\
++1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & పరికల్పన \\*
+ 2. & $\Gamma_0 \Proves !A \lif \lfalse$ & నిగమన సిద్ధాంతం \\
+ 3. & $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$ & పరికల్పన \\
+ 4. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0 \\
+-5. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 4 \\
++5. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 4 \\*
+ 6. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & కట్ 3, 5 \\
+ \end{derivation}
+ 
+@@ -98,8 +98,8 @@ $\Gamma_0 \subseteq \Gamma$, $\Gamma_1 \subseteq \Gamma$ కనుక $\Gamma_0
+ $\Gamma_0 \Proves !A$ అని అనుకుందాం.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves !A$ & పరికల్పన \\
+-2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0 \\
++1. & $\Gamma_0 \Proves !A$ & పరికల్పన \\*
++2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0 \\*
+ 3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+ \end{derivation}
+ 
+@@ -111,8 +111,8 @@ $\Gamma_0 \Proves !A$ అని అనుకుందాం.
+ $\Gamma_0 \Proves !A \land !B$ అని అనుకుందాం.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves !A \land !B$ & పరికల్పన \\
+-2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0 \\
++1. & $\Gamma_0 \Proves !A \land !B$ & పరికల్పన \\*
++2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0 \\*
+ 3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+ \end{derivation}
+ 
+@@ -125,8 +125,8 @@ $\Gamma_0 \Proves !A \land !B$ అని అనుకుందాం.
+ \tagitem{defIf}{}{ \iftag{probIf}{అభ్యాసం.}{మనం $\Gamma_0 \Proves !A$, $\Gamma_0 \Proves !A \lif !B $ రెండూ అనుకుందాం.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves !A$ & పరికల్పన \\
+-2. & $\Gamma_0 \Proves !A \lif !B $ & పరికల్పన \\
++1. & $\Gamma_0 \Proves !A$ & పరికల్పన \\*
++2. & $\Gamma_0 \Proves !A \lif !B $ & పరికల్పన \\*
+ 3. & $\Gamma_0 \Proves !B$ & MP 1, 2 \\
+ \end{derivation}
+ 
+@@ -136,16 +136,16 @@ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$ కాబట్టి $\Gamma \Proves
+ \tagitem{defIf}{}{\iftag{probIf}{అభ్యాసం.}{మొదట $\Gamma \Proves \lnot !A$ అని అనుకుందాం.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves \lnot !A$ & పరికల్పన \\
+-2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B) $ & Ax0 \\
++1. & $\Gamma_0 \Proves \lnot !A$ & పరికల్పన \\*
++2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B) $ & Ax0 \\*
+ 3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1,
+ 2\\ \end{derivation}
+ 
+ $\Gamma \Proves !B$ అనే సందర్భాన్నీ ఇదే విధంగా నిరూపించవచ్చు:
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves !B$ & పరికల్పన \\
+-2. & $\Gamma_0 \Proves !B \lif (!A \lif !B) $ & Ax0 \\
++1. & $\Gamma_0 \Proves !B$ & పరికల్పన \\*
++2. & $\Gamma_0 \Proves !B \lif (!A \lif !B) $ & Ax0 \\*
+ 3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1, 2 \\
+ \end{derivation}}}
+ 
+@@ -235,8 +235,8 @@ $\Gamma \Proves !A$ కాగా $c$, $\Gamma$లో లేదు కనుక 
+ \tagitem{prvAll} {$\Gamma_0 \Proves \lforall[x][!A(x)]$ అని అనుకుందాం.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & పరికల్పన \\
+-2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\
++1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & పరికల్పన \\*
++2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\*
+ 3. & $\Gamma_0 \Proves \Subst{!A}{t}{x}$ & MP 1, 2 \\
+ \end{derivation}}{}
+ 
+diff --git a/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex b/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
+index 702f068..e929de1 100644
+--- a/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
++++ b/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{పరిమాణీకరణలతో \usetoken{P}{derivation}}
+ 
++పరిమాణీకరణికాలతో కూడిన !!{derivation}s అదనపు స్వీకృతాలను, నిగమన నియమాలను
++ఉపయోగిస్తాయి. అవి వచ్చే ఒక ఉదాహరణను చూద్దాం.
++
+ \begin{ex}
+ $(\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
+ \lforall[x][(!A(x) \land !B(x))]$కు ఒక వ్యుత్పత్తిని ఇద్దాం.
+diff --git a/content/first-order-logic/axiomatic-deduction/proving-things.tex b/content/first-order-logic/axiomatic-deduction/proving-things.tex
+index 960ead2..4e3fb19 100644
+--- a/content/first-order-logic/axiomatic-deduction/proving-things.tex
++++ b/content/first-order-logic/axiomatic-deduction/proving-things.tex
+@@ -12,6 +12,9 @@
+ 
+ \olsection{\usetoken{S}{derivation} ఉదాహరణలు}
+ 
++స్వీకృతాధారిత వ్యుత్పత్తులను కనుక్కోవడం చాలా కష్టమన్న విషయం బాగా తెలిసిందే.
++తిరుగులేని సిద్ధ పద్ధతులేవీ లేవు, కానీ కొన్ని ఉదాహరణలను చూద్దాం.
++
+ 
+ \begin{ex}
+ మనం $(\lnot !D \lor !E) \lif (!D \lif !E)$ను నిరూపించాలని
+@@ -31,11 +34,11 @@ $!C$ను $!D \lif !E$గా తీసుకోవడం ఒక మార్గ
+ \olref[prp]{ax:lif1} రూపమని సులభంగా చూడవచ్చు. కాబట్టి మన
+ !!{derivation} ఇదే:
+ \begin{derivation}
+-  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
+-  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
++  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\*
++  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\*
+   &\qquad $((!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E)))$ & \olref[prp]{ax:lor3}\\
+   3. & $(!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E))$ & 1, 2, \MP\\
+-  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\
++  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\*
+   5. & $(\lnot !D \lor !E) \lif (!D \lif !E)$ & 3, 4, \MP
+ \end{derivation}
+ \end{ex}
+@@ -72,11 +75,11 @@ $!D \lif !B$—రెండూ కూడా వ్యుత్పాదించ
+ $!D \lif !B$ కూడా \olref[prp]{ax:lif1} యొక్క మరొక రూపం అవుతుంది.
+ కాబట్టి మన !!{derivation} ఇదే:
+ \begin{derivation}
+-  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
+-  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
++  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\*
++  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\*
+   & \qquad $((!D \lif (!D \lif !D)) \lif (!D \lif !D))$ & \olref[prp]{ax:lif2}\\
+   3. & $(!D \lif (!D \lif !D)) \lif (!D \lif !D)$ & 1, 2, \MP\\
+-  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\
++  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\*
+   5. & $!D \lif !D$ & 3, 4, \MP
+ \end{derivation}
+ \end{ex}
+@@ -87,13 +90,13 @@ $!D \lif !B$ కూడా \olref[prp]{ax:lif1} యొక్క మరొక ర
+ $\Gamma = \{!A \lif !B, !B \lif !C\}$ నుంచి $!A \lif !C$ను
+ వ్యుత్పాదించగలమని చూపుదాం.
+ \begin{derivation}
+-  1. & $!A \lif !B$ & \Hyp\\
++  1. & $!A \lif !B$ & \Hyp\\*
+   2. & $!B \lif !C$ & \Hyp\\
+   3. & $(!B \lif !C) \lif (!A \lif (!B \lif !C))$ & \olref[prp]{ax:lif1} \\
+   4. & $!A \lif (!B \lif !C)$ & 2, 3, \MP\\
+-  5. & $(!A \lif (!B \lif !C)) \lif {}$\\
++  5. & $(!A \lif (!B \lif !C)) \lif {}$\\*
+   & \qquad $((!A \lif !B) \lif (!A \lif !C))$ & \olref[prp]{ax:lif2}\\
+-  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\
++  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\*
+   7. & $!A \lif !C$ & 1, 6, \MP
+ \end{derivation}
+ ``\Hyp'' (``పరికల్పన''కు సంకేతం) అని గుర్తించిన పంక్తులు, ఆ పంక్తిలోని
+diff --git a/content/first-order-logic/completeness/complete-consistent-sets.tex b/content/first-order-logic/completeness/complete-consistent-sets.tex
+index f094d2d..e290249 100644
+--- a/content/first-order-logic/completeness/complete-consistent-sets.tex
++++ b/content/first-order-logic/completeness/complete-consistent-sets.tex
+@@ -16,6 +16,8 @@
+ 
+ \olsection{వాక్యాల సంపూర్ణ అవిరుద్ధ సమితులు}
+ 
++మొదట వాక్యాల సంపూర్ణ అవిరుద్ధ సమితుల ధర్మాలను పరిశీలిద్దాం. ఒక నిర్వచనంతో ప్రారంభిద్దాం.
++
+ \begin{defn}[సంపూర్ణ సమితి]
+ \ollabel{def:complete-set} వాక్యాల సమితి~$\Gamma$ను
+ \emph{సంపూర్ణమైనది} అనడానికి అవసరమైన మరియు సరిపడే షరతు:
+diff --git a/content/first-order-logic/completeness/maximally-consistent-sets.tex b/content/first-order-logic/completeness/maximally-consistent-sets.tex
+index 12f36eb..adeef99 100644
+--- a/content/first-order-logic/completeness/maximally-consistent-sets.tex
++++ b/content/first-order-logic/completeness/maximally-consistent-sets.tex
+@@ -13,6 +13,8 @@
+ \olfileid[te]{fol}{com}{mcs}
+ \olsection{వాక్యాల గరిష్ఠ అవిరుద్ధ సమితులు}
+ 
++మొదట వాక్యాల గరిష్ఠ అవిరుద్ధ సమితుల ధర్మాలను పరిశీలిద్దాం. ఒక నిర్వచనంతో ప్రారంభిద్దాం.
++
+ \begin{defn}[గరిష్ఠ అవిరుద్ధ సమితి]
+ \ollabel{mcs}
+ వాక్యాల సమితి~$\Gamma$ \emph{గరిష్ఠ అవిరుద్ధమైనది} కావడానికి కింది రెండు షరతులూ అవసరం. రెండూ కలిపి సరిపోతాయి.
+diff --git a/content/first-order-logic/proof-systems/axiomatic-deduction.tex b/content/first-order-logic/proof-systems/axiomatic-deduction.tex
+index c698027..b95a132 100644
+--- a/content/first-order-logic/proof-systems/axiomatic-deduction.tex
++++ b/content/first-order-logic/proof-systems/axiomatic-deduction.tex
+@@ -54,8 +54,8 @@ $\Gamma$కు చెందాలి. $\Gamma$ శూన్యంగా ఉం
+ ఉదాహరణకు, $\Proves !A \lif (!B \lif (!B \lor !A))$ అని చూపే
+ ఒక !!{derivation} ఇది:
+ \begin{derivation}
+-  1. & $!B \lif (!B \lor !A)$ \\
+-  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
++  1. & $!B \lif (!B \lor !A)$ \\*
++  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\*
+   3. & $!A  \lif (!B \lif (!B \lor !A))$
+ \end{derivation}
+ 1వ పంక్తిలోని !!{sentence}, $!A \lif (!A \lor !B)$ అనే స్వీకృత
+diff --git a/content/first-order-logic/syntax-and-semantics/formation-sequences.tex b/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
+index 53ed75c..4adcb77 100644
+--- a/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
++++ b/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
+@@ -77,6 +77,7 @@ $!A$కు \emph{నిర్మాణ క్రమం} కావడం అం
+ \end{defn}
+ 
+ \begin{ex}
++సూత్రాల క్రమం
+ \[
+ \tuple{
+     \Atom{\Obj A^1_0}{\Obj v_0},
+diff --git a/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex b/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
+index 74289e1..6a6bcdf 100644
+--- a/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
++++ b/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
+@@ -10,6 +10,13 @@
+ 
+ \olsection{స్వేచ్ఛా \printtoken{P}{variable}, \printtoken{P}{sentence}}
+ 
++సూత్రాల నిర్వచనంలో, మనం పరమాణు సూత్రాలతో ప్రారంభించి, ఆపై సంయోజకాలు,
++పరిమాణీకరణికాలను ఉపయోగించి వాటిని కలుపుతాం. ఒక సూత్రానికి ముందు
++పరిమాణీకరణికాన్ని చేర్చినప్పుడు, ఆ పరిమాణీకరణికం తనకు అనుగుణమైన చరాన్ని
++\emph{బంధిస్తుంది}. కాబట్టి సూత్రాల్లో కనిపించే !!{variable}s కొన్నిసార్లు
++పరిమాణీకరణికంతో బద్ధమై ఉంటాయి; లేకపోతే అవి \emph{స్వేచ్ఛగా} ఉంటాయి. దీన్ని
++మరింత కచ్చితంగా చెబుదాం.
++
+ \begin{defn}[!!a{variable} స్వేచ్ఛగా కనిపించే స్థానాలు]
+ \ollabel{defn:free-occ}
+ ఒక సూత్రంలో !!{variable} \emph{స్వేచ్ఛగా} కనిపించే స్థానాలను కింది
+diff --git a/content/first-order-logic/syntax-and-semantics/main-operator.tex b/content/first-order-logic/syntax-and-semantics/main-operator.tex
+index bab40f5..3eefaa8 100644
+--- a/content/first-order-logic/syntax-and-semantics/main-operator.tex
++++ b/content/first-order-logic/syntax-and-semantics/main-operator.tex
+@@ -74,7 +74,7 @@ $!A$లో !!{main operator} కనిపించే స్థానం ఒక
+ ఒక సూత్రానికి ప్రధాన తార్కిక సంకేతాలు కాలేవు. కాబట్టి అన్ని సూత్రాల
+ గురించిన నిరూపణల్లో వాటిని విడిగా పరిశీలించాల్సిన అవసరం లేదు.}{}
+ 
+-\begin{table}[!h]
++\begin{table}
+ \centering
+ \begin{tabular}{c | c | c}
+ !!{main operator} & !!{formula} రకం & ఉదాహరణ\\
+diff --git a/content/first-order-logic/syntax-and-semantics/substitution.tex b/content/first-order-logic/syntax-and-semantics/substitution.tex
+index df3cda9..f86a826 100644
+--- a/content/first-order-logic/syntax-and-semantics/substitution.tex
++++ b/content/first-order-logic/syntax-and-semantics/substitution.tex
+@@ -10,6 +10,14 @@
+ 
+ \olsection{ప్రతిస్థాపన}
+ 
++!!{variable}s, పదాలు రెండూ వస్తువులను సూచిస్తాయి; కాబట్టి చరాల స్థానంలో పదాలను
++ఉంచడం గురించి ఆలోచించడం సహజమే. కానీ మనం జాగ్రత్తగా ఉండాలి: ఒక సూత్రంలో
++కనిపించే ప్రతి చరం స్థానంలోనూ ఏ పదాన్నంటే ఆ పదాన్ని నేరుగా ఉంచడం కుదరదు.
++స్పష్టంగానే, చరాలు స్వేచ్ఛగా కనిపించే స్థానాలను మాత్రమే భర్తీ చేయాలి. అంతేకాక,
++బదులుగా ఉంచే పదంలోని !!a{variable}, ఆ పదాన్ని మనం ప్రవేశపెడుతున్న సూత్రంలోని
++పరిమాణీకరణికంతో బద్ధమయ్యే పరిస్థితిని కూడా నివారించాలి. ఇలా జరగకుండా ఒక
++సూత్రంలోని ఒక చరాన్ని (జాగ్రత్తగా) భర్తీ చేయడాన్ని \emph{ప్రతిస్థాపన} అంటాం.
++
+ \begin{defn}[పదంలో ప్రతిస్థాపన]
+ $\Subst{s}{t}{x}$ను---అంటే $s$లో~$x$ కనిపించే ప్రతి చోటా దాని బదులు $t$ను
+ \emph{ప్రతిస్థాపించిన} ఫలితాన్ని---పునరావృత్తంగా కింది విధంగా
+diff --git a/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex b/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
+index b9af526..e4b9a8b 100644
+--- a/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
++++ b/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
+@@ -30,8 +30,8 @@ $\delta$ అనేది $!A_1$, \dots, $!A_n$ అనే
+ \begin{ex}
+   ఈ అతి సరళమైన వ్యుత్పత్తిని పరిగణించండి:
+   \begin{derivation}
+-  1. & $!B \lif (!B \lor !A)$ \\
+-  2. & $(!B \lif (!B \lor !A)) \lif (!A \lif (!B \lif (!B \lor !A)))$\\
++  1. & $!B \lif (!B \lor !A)$ \\*
++  2. & $(!B \lif (!B \lor !A)) \lif (!A \lif (!B \lif (!B \lor !A)))$\\*
+   3. & $!A \lif (!B \lif (!B \lor !A))$
+   \end{derivation}
+   ఈ !!{derivation} గోడెల్ సంఖ్య
+diff --git a/content/incompleteness/arithmetization-syntax/substitution.tex b/content/incompleteness/arithmetization-syntax/substitution.tex
+index 45b687d..418a742 100644
+--- a/content/incompleteness/arithmetization-syntax/substitution.tex
++++ b/content/incompleteness/arithmetization-syntax/substitution.tex
+@@ -17,7 +17,7 @@ $\Subst{!A}{t}{u}$ అని రాస్తాం. చరాల,
+ ఆదిమ పునరావృత్తం.
+ 
+ \begin{prop}\ollabel{prop:subst-primrec}
+-కింది ధర్మం గల ఆదిమ పునరావృత్త ప్రమేయం $\fn{Subst}(x,y,z)$ ఉంది:
++కింది ధర్మం గల ప్రమేయం $\fn{Subst}(x,y,z)$ ఆదిమ పునరావృత్తం:
+ \[
+ \fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
+ \]
+diff --git a/content/incompleteness/representability-in-q/comp-representable.tex b/content/incompleteness/representability-in-q/comp-representable.tex
+index 2c868ae..79769a9 100644
+--- a/content/incompleteness/representability-in-q/comp-representable.tex
++++ b/content/incompleteness/representability-in-q/comp-representable.tex
+@@ -9,13 +9,16 @@
+ \olfileid[te]{inc}{req}{crq}
+ \olsection{గణనీయ ప్రమేయాలు~$\Th{Q}$లో ప్రాతినిధ్యం చేయదగినవి}
+ 
++గణనీయ ప్రమేయాలన్నీ~$\Th{Q}$లో ప్రాతినిధ్యం చేయదగినవని చూపడానికి, ఒక నిర్దిష్ట
++గణనా నమూనాకు, ఉదాహరణకు సామాన్య పునరావృత్త ప్రమేయం అనే భావనకు, ఈ ఫలితాన్ని
++నిరూపించాలి. అప్పుడు ప్రతి సామాన్య పునరావృత్త ప్రమేయమూ~$\Th{Q}$లో ప్రాతినిధ్యం
++చేయదగినదని చూపితే సరిపోతుంది.
++
+ \begin{thm}
+ ప్రతి గణనీయ ప్రమేయమూ~$\Th{Q}$లో ప్రాతినిధ్యం చేయదగినది.
+ \end{thm}
+ 
+ \begin{proof}
+-నిర్దిష్టత కోసం, చర్చ్--ట్యూరింగ్ సిద్ధాంతప్రతిపాదన ఆధారంగా, ఒక ప్రమేయం సామాన్య
+-పునరావృత్త ప్రమేయమైతే, అప్పుడే మాత్రమే దాన్ని గణనీయమని తీసుకుందాం.
+ సామాన్య పునరావృత్త ప్రమేయాలు అంటే శూన్య ప్రమేయం~$\Zero$, ఉత్తరవర్తి
+ ప్రమేయం~$\Succ$, ప్రక్షేప ప్రమేయం~$\Proj{n}{i}$ల నుంచి సంయుక్తం, ఆదిమ
+ పునరావృత్తి, సక్రమ కనిష్ఠీకరణలను వాడి నిర్వచించగలిగిన ప్రమేయాలు.
+diff --git a/content/intuitionistic-logic/tableaux/proofs.tex b/content/intuitionistic-logic/tableaux/proofs.tex
+index 1a7a83d..84ed013 100644
+--- a/content/intuitionistic-logic/tableaux/proofs.tex
++++ b/content/intuitionistic-logic/tableaux/proofs.tex
+@@ -10,9 +10,12 @@
+ 
+ \olsection{అంతఃప్రజ్ఞావాద తర్కానికి \usetoken{P}{tableau}}
+ 
++అంతఃప్రజ్ఞావాద తర్కంలో !!{tableau}ను ఉపయోగించి !!a{formula} నుంచి మరొక
++సూత్రానికి !!{derivation} ఇచ్చే ఒక ఉదాహరణ ఇద్దాం.
++
+ \begin{ex}
+   $(!A \land !B) \lif !C \Proves
+-  !A \lif (!B \lif !C)$ అని కింద ఇచ్చిన సంవృత టాబ్లో చూపుతుంది.
++  !A \lif (!B \lif !C)$ అని కింద ఇచ్చిన సంవృత !!{tableau} చూపుతుంది.
+   \begin{oltableau}
+     [\pFmla{\True}{(\formula{A} \land \formula{B}) \lif \formula{C}}{1},
+       just =\TAss
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index a433c32..125bd2c 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{$\beta$-తగ్గింపు}
+ 
++(సమాంతరం కాని) $\beta$-తగ్గింపుకు చర్చ్--రోసర్ లక్షణం ఉందని చూపడానికి,
++$M \bred M'$ కావడానికి అవసరమైన మరియు సరిపడే షరతు $M \bredpar M'$ అని చూపుతాం.
++
+ \begin{lem}\ollabel{lem:one-par}
+   $M \bredone M'$ అయితే $M \bredpar M'$.
+ \end{lem}
+diff --git a/content/lambda-calculus/introduction/church-rosser.tex b/content/lambda-calculus/introduction/church-rosser.tex
+index 18249a7..0fc89b4 100644
+--- a/content/lambda-calculus/introduction/church-rosser.tex
++++ b/content/lambda-calculus/introduction/church-rosser.tex
+@@ -9,6 +9,10 @@
+ \olfileid[te]{lam}{int}{cr}
+ \olsection{చర్చ్--రోసర్ లక్షణం}
+ 
++ఒక పదం~$M$ను రెండు విధాలుగా $N_1$,~$N_2$లకు తగ్గించగలిగితే, $N_1$,~$N_2$ రెండూ
++ఒకే పదానికి తగ్గుతాయని చర్చ్--రోసర్ లక్షణం చెబుతుంది. దీనికి ఒక ముఖ్యమైన
++పర్యవసానం ఉంది: ఒక పదానికి అత్యధికంగా ఒకే సాధారణ రూపం ఉంటుంది.
++
+ \begin{thm}
+ \ollabel{thm:church-rosser}
+ $M$, $N_1$, $N_2$ పదాలు అనుకుందాం. $M \red N_1$, $M \red N_2$ అయితే,
+diff --git a/content/many-valued-logic/syntax-and-semantics/formulas.tex b/content/many-valued-logic/syntax-and-semantics/formulas.tex
+index 5eebe10..b19b818 100644
+--- a/content/many-valued-logic/syntax-and-semantics/formulas.tex
++++ b/content/many-valued-logic/syntax-and-semantics/formulas.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{\usetoken{P}{formula}}
+ 
++ప్రతిజ్ఞావాక్య తర్కంలో మాదిరిగానే బహుమూల్య తర్కాల సూత్రాలను కూడా ఆగమన పద్ధతిలో
++నిర్వచిస్తాం. ఏవైనా బహుమూల్య తర్కాలకు సాధారణ రీతిలో వీటిని నిర్వచిస్తున్నాం
++కనుక, అవసరమైన షరతులన్నిటినీ స్పష్టంగా జాబితా చేయలేం.
++
+ \begin{defn}[సూత్రం]
+ \ollabel{defn:formulas}
+ ప్రతిజ్ఞావాక్య భాష~$\Lang L$లోని \emph{సూత్రాల}
+diff --git a/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex b/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
+index b6556da..d2a7311 100644
+--- a/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
++++ b/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
+@@ -10,6 +10,12 @@
+ 
+ \olsection{\usetoken{P}{valuation} మరియు సంతృప్తి}
+ 
++(ద్విమూల్య) ప్రతిజ్ఞావాక్య తర్కంలో, ఒక సూత్రపు సంతృప్తి అనే భావనను సత్య
++షరతులను ఇవ్వడం ద్వారా నిర్వచించవచ్చు. బహుమూల్య తర్కాల కోసం మనకు మరికొంత
++సాధారణమైన విధానం అవసరం: సత్యమూల్య కేటాయింపులు ప్రతిజ్ఞావాక్య చరాలను అందుబాటులో
++ఉన్న సత్యమూల్యాలకు ప్రతిచిత్రిస్తాయి; ఆపై సంయోజకాల సత్య పట్టికలను ఉపయోగించి ఈ
++ప్రతిచిత్రణాన్ని అన్ని సూత్రాలకూ విస్తరించవచ్చు.
++
+ \begin{defn}[!!{valuation}s]
+ $V$ సత్యమూల్యాల సమితి అనుకుందాం. $\Lang{L}$ భాషకు
+ విలువలను~$V$ నుంచి తీసుకునే \emph{!!{valuation}}
+diff --git a/content/methods/proofs/example-2.tex b/content/methods/proofs/example-2.tex
+index 7e0ed6e..e934376 100644
+--- a/content/methods/proofs/example-2.tex
++++ b/content/methods/proofs/example-2.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{మరో ఉదాహరణ}
+ 
++మరో ఉదాహరణగా, కిందిదాన్ని చూపుదాం:
++
+ \begin{prop}
+ $A \subseteq C$ అయితే $A \cup (C \setminus A) = C$.
+ \end{prop}
+diff --git a/content/model-theory/interpolation/separation.tex b/content/model-theory/interpolation/separation.tex
+index faf5b8e..1b01fb9 100644
+--- a/content/model-theory/interpolation/separation.tex
++++ b/content/model-theory/interpolation/separation.tex
+@@ -28,9 +28,9 @@ $\Gamma \Entails !C$, $\Delta \Entails \lnot !C$ రెండూ నెరవే
+ ఏదీ లేకపోతే $\Gamma$, $\Delta$లు \emph{వేరుపరచలేనివి}.
+ \end{defn}
+ 
+-$\Gamma$, $\Delta$, $!C$ల నమూనాల తరగతుల మధ్య సమావేష సంబంధాలను
+-కింద చూపించాం:
+-\begin{figure}[h]
++$\Gamma$, $\Delta$, $!C$ల నమూనాల తరగతుల మధ్య సమావేష సంబంధాలను \olref{fig:sep}లో చూపించాం:
++
++\begin{figure}
+   \centering
+   \begin{tikzpicture}[node distance=2cm, auto, thick]
+     \draw [rounded corners] (0,0) -- (6,0) -- (6,3) -- (0,3) --  cycle;
+diff --git a/content/model-theory/lindstrom/ls-property.tex b/content/model-theory/lindstrom/ls-property.tex
+index 4e60ac8..fdb5824 100644
+--- a/content/model-theory/lindstrom/ls-property.tex
++++ b/content/model-theory/lindstrom/ls-property.tex
+@@ -90,7 +90,7 @@ $\Domain{N}*$ వ్యక్తి క్షేత్రాలను సూచ
+ విధేయాలు గల భాషలో
+ ఉండే !!{structure} $\Struct{M}$ అనుకుందాం.
+ 
+-\begin{figure}[h]
++\begin{figure}
+   \centering
+   \begin{tikzpicture}[node distance=2cm, auto, thick, >=stealth']
+     \draw [rounded corners] (0,0) -- (8,0) -- (8,4) -- (0,4) --  cycle;
+diff --git a/content/normal-modal-logic/axioms-systems/derived-rules.tex b/content/normal-modal-logic/axioms-systems/derived-rules.tex
+index 9363fe6..e2de445 100644
+--- a/content/normal-modal-logic/axioms-systems/derived-rules.tex
++++ b/content/normal-modal-logic/axioms-systems/derived-rules.tex
+@@ -69,9 +69,11 @@ $\Box !A \lif \Box !B$ను తరచుగా రాబట్టాల్స
+ \end{prop}
+ 
+ \begin{proof}
++కిందిది వ్యుత్పన్న నియమాలను ఉపయోగిస్తుంది కనుక, సాంకేతికంగా ఇది వ్యుత్పత్తి
++కాదు. పంక్తి ప్రారంభంలో $\Log{K} \Proves$ ఉంచడం ద్వారా దీన్ని సూచిస్తాం.
+   \begin{derivation}
+-    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\
+-    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\
++    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\*
++    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\*
+     3. & $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \PL, 2
+   \end{derivation}
+ \end{proof}
+@@ -100,8 +102,8 @@ $!C(!B)$గా తిరిగి రాసినప్పుడు,
+ ``$!A$ స్థానంలో $!B$'' అని సూచిస్తాం.
+ మరో మాటలో, ``$!A$ స్థానంలో $!B$'' అనేది దీని సంక్షిప్త రూపం:
+   \begin{derivation}
+-    & $\Proves !C(!A)$ \\
+-    & $\Proves !A \liff !B$\\
++    & $\Proves !C(!A)$ \\*
++    & $\Proves !A \liff !B$\\*
+     & $\Proves !C(!B)$ & \olref{prop:rewriting} ప్రకారం
+   \end{derivation}
+ ఉదాహరణకు:
+@@ -111,16 +113,17 @@ $!C(!B)$గా తిరిగి రాసినప్పుడు,
+ \end{prop}
+ 
+ \begin{proof}
++  మనం మళ్లీ వ్యుత్పన్న నియమాలను ఉపయోగిస్తాం:
+   \iftag{prvDiamond}{% Diamond is primitive
+   \begin{derivation}
+     1. & $\Log{K} \Proves \Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ &
+-    \Dual\\
+-    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\
++    \Dual\\*
++    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\*
+     3. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $\lnot\lnot p$ స్థానంలో $p$\\
+   \end{derivation}
+   }{% Diamond is defined
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\
++    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\*
+     2. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $\lnot\lnot p$ స్థానంలో $p$\\
+   \end{derivation}
+   $1$వ పంక్తిలోని సూత్రం, $q$ స్థానంలో $\Box\lnot\lnot p$ను
+@@ -133,8 +136,8 @@ $!C(!B)$గా తిరిగి రాసినప్పుడు,
+ ``$\lnot\lnot p$ స్థానంలో $p$'' అనేది దీని సంక్షిప్త రూపం:
+   \begin{derivation}
+     & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
+-    p$\\
+-    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
++    p$\\*
++    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\*
+     & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & \olref{prop:rewriting} ప్రకారం
+   \end{derivation}
+ ఇక్కడ \olref{prop:rewriting}లోని $!C(q)$, $!A$, $!B$లకు
+diff --git a/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex b/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
+index eee70d9..22031bb 100644
+--- a/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
++++ b/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
+@@ -19,9 +19,9 @@
+   !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+ \begin{derivation}
+-1. & $\Log{K} \Proves (!A \lif !B) \lif (\lnot !B \lif \lnot !A)$ & \PL \\
++1. & $\Log{K} \Proves (!A \lif !B) \lif (\lnot !B \lif \lnot !A)$ & \PL \\*
+ 2. &  $\Log{K} \Proves \Box(!A \lif !B) \lif (\Box\lnot!B \lif \Box\lnot!A)$ & \RK, 1 \\
+ 3. & $\Log{K} \Proves (\Box\lnot!B \lif \Box\lnot!A) \lif (\lnot
+ \Box\lnot!A \lif \lnot\Box\lnot!B)$ & \Taut\\
+@@ -36,13 +36,13 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   \Diamond !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-  1. & $\Log{K} \Proves !A \lif (\lnot!B \lif \lnot (!A \lif !B))$ & \Taut \\
++  1. & $\Log{K} \Proves !A \lif (\lnot!B \lif \lnot (!A \lif !B))$ & \Taut \\*
+   2. & $\Log{K} \Proves \Box!A \lif  (\Box\lnot!B \lif \Box\lnot (!A\lif !B))$ &
+   \RK, 1 \\
+   3. &  $\Log{K} \Proves \Box!A \lif (\lnot \Box\lnot (!A\lif !B) \lif \lnot
+-  \Box\lnot!B)$ & \PL, 2 \\
++  \Box\lnot!B)$ & \PL, 2 \\*
+   4. & $\Log{K} \Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   \Diamond !B)$ & $\lnot\Box\lnot$ స్థానంలో $\Diamond$.
+   \end{derivation}
+@@ -52,15 +52,15 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   $\Log{K} \Proves (\Diamond!A \lor \Diamond!B) \lif \Diamond(!A \lor !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot(!A \lor !B) \lif \lnot!A$ & \Taut \\
++    1. & $\Log{K} \Proves \lnot(!A \lor !B) \lif \lnot!A$ & \Taut \\*
+     2. & $\Log{K} \Proves \Box\lnot(!A \lor !B) \lif \Box\lnot!A$ & \RK, 1 \\
+     3. & $\Log{K} \Proves \lnot\Box\lnot !A \lif \lnot\Box\lnot(!A \lor!B)$ &
+     \PL, 2\\
+     4. & $\Log{K} \Proves \Diamond!A \lif \Diamond(!A \lor !B)$ &
+     $\lnot\Box\lnot$ స్థానంలో $\Diamond$\\
+-    5. & $\Log{K} \Proves \Diamond!B \lif \Diamond(!A \lor !B)$ & అదే విధంగా\\
++    5. & $\Log{K} \Proves \Diamond!B \lif \Diamond(!A \lor !B)$ & అదే విధంగా\\*
+     6. & $\Log{K} \Proves (\Diamond!A \lor\Diamond!B) \lif \Diamond(!A \lor !B)$
+     & \PL, 4, 5.
+   \end{derivation}
+@@ -70,9 +70,9 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   $\Log{K} \Proves \Diamond(!A \lor!B) \lif (\Diamond!A \lor \Diamond!B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ & \Taut \\
++    1. & $\Log{K} \Proves \lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ & \Taut \\*
+     2. & $\Log{K} \Proves \Box\lnot !A \lif
+     (\Box\lnot!B \lif \Box \lnot (!A \lor !B))$ & \RK\\
+     3. & $\Log{K} \Proves \Box\lnot !A \lif (\lnot \Box \lnot (!A \lor!B)
+@@ -82,7 +82,7 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+     5. & $\Log{K} \Proves \lnot \Box \lnot(!A\lor!B) \lif (\lnot
+     \lnot\Box\lnot!B \lif \lnot\Box\lnot!A)$ & \PL, 4\\
+     6. & $\Log{K} \Proves \Diamond(!A \lor !B) \lif (\lnot
+-    \Diamond!B \lif \Diamond!A)$ & $\lnot\Box\lnot$ స్థానంలో $\Diamond$\\
++    \Diamond!B \lif \Diamond!A)$ & $\lnot\Box\lnot$ స్థానంలో $\Diamond$\\*
+     7. & $\Log{K} \Proves \Diamond(!A\lor!B) \lif (\Diamond!B \lor \Diamond!A)$ & \PL, 6.\\
+   \end{derivation}
+ \end{proof}
+diff --git a/content/normal-modal-logic/axioms-systems/proofs-in-K.tex b/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
+index c16ea28..e420f73 100644
+--- a/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
++++ b/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
+@@ -20,11 +20,12 @@
+ \end{prop}
+ 
+ \begin{proof}
++  ఒక వ్యుత్పత్తి ఇది:
+   \begin{derivation}
+-    1. & $!A \lif (!B \lif !A)$ & \Taut \\
++    1. & $!A \lif (!B \lif !A)$ & \Taut \\*
+     2. & $\Box(!A \lif (!B \lif !A))$ & \Nec, 1 \\
+     3. & $\Box(!A \lif (!B \lif !A)) \lif
+-    (\Box!A \lif \Box(!B \lif !A))$ & \Ax{K}\\
++    (\Box!A \lif \Box(!B \lif !A))$ & \Ax{K}\\*
+     4. & $\Box!A \lif \Box (!B\lif !A)$ & \MP, 2, 3
+   \end{derivation}
+ \end{proof}
+@@ -34,8 +35,9 @@
+ \end{prop}
+ 
+ \begin{proof}
++ఈ వ్యుత్పత్తి కొంచెం పొడవైనది:
+ \begin{derivation}
+-  1. & $(!A \land !B) \lif !A$ & \Taut \\
++  1. & $(!A \land !B) \lif !A$ & \Taut \\*
+   2. & $\Box((!A \land !B) \lif !A)$ & \Nec \\
+   3. & $\Box((!A \land !B) \lif !A) \lif (\Box(!A \land !B) \lif \Box!A)$
+   & \Ax{K} \\
+@@ -45,11 +47,11 @@
+   7. & $\Box((!A \land !B) \lif !B) \lif (\Box(!A \land !B) \lif \Box!B)$
+   & \Ax{K} \\
+   8. & $\Box(!A \land !B) \lif \Box!B$ & \MP, 6, 7 \\
+-  9. & $(\Box(!A \land !B) \lif \Box!A) \lif{}$ \\
+-  & \qquad $((\Box(!A \land !B) \lif \Box!B) \lif{}$ \\
++  9. & $(\Box(!A \land !B) \lif \Box!A) \lif{}$ \\*
++  & \qquad $((\Box(!A \land !B) \lif \Box!B) \lif{}$ \\*
+   & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B)))$ & \Taut\\
+-  10. &  $(\Box(!A \land !B) \lif \Box!B) \lif{}$ \\
+-  & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B))$ & \MP, 4, 9\\
++  10. &  $(\Box(!A \land !B) \lif \Box!B) \lif{}$ \\*
++  & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B))$ & \MP, 4, 9\\*
+   11. & $\Box(!A \land !B) \lif (\Box !A \land \Box!B)$ & \MP, 8, 10.
+ \end{derivation}
+ $9$వ పంక్తిలోని !!{formula} కింది సర్వసత్యానికి
+@@ -64,20 +66,21 @@ $9$వ పంక్తిలోని !!{formula} కింది సర్వ
+ \end{prop}
+ 
+ \begin{proof}
++  ఒక వ్యుత్పత్తి కింది విధంగా ఉంటుంది:
+   \begin{derivation}
+-    1. & $!A \lif (!B \lif (!A \land !B))$ & \Taut \\
++    1. & $!A \lif (!B \lif (!A \land !B))$ & \Taut \\*
+     2. & $\Box(!A \lif (!B \lif (!A \land !B)))$ & \Nec, 1 \\
+     3. & $\Box(!A \lif (!B \lif (!A \land !B))) \lif (\Box!A \lif \Box(!B \lif (!A \land !B)))$ & \Ax{K}\\
+     4. & $\Box!A \lif \Box(!B \lif (!A \land !B))$ & \MP, 2, 3\\
+     5. & $\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))$ & \Ax{K} \\
+-    6. & $(\Box!A \lif \Box(!B \lif (!A \land !B))) \lif {}$ \\
+-    & \qquad $((\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
++    6. & $(\Box!A \lif \Box(!B \lif (!A \land !B))) \lif {}$ \\*
++    & \qquad $((\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\*
+     & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))))$ & \Taut\\
+-    7. & $(\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
++    7. & $(\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\*
+     & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B)))$ & \MP, 4, 6\\
+     8. & $\Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \MP, 5, 7\\
+-    9. & $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))) \lif {}$\\
+-    & \qquad $((\Box!A \land \Box!B) \lif \Box(!A \land !B))$ & \Taut\\
++    9. & $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))) \lif {}$\\*
++    & \qquad $((\Box!A \land \Box!B) \lif \Box(!A \land !B))$ & \Taut\\*
+     10. & $(\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \MP, 8, 9
+   \end{derivation}
+   $6$వ, $9$వ పంక్తుల్లోని !!{formula}s
+@@ -94,10 +97,11 @@ $9$వ పంక్తిలోని !!{formula} కింది సర్వ
+ \end{prop}
+ 
+ \begin{proof}
++  మళ్లీ, ఒక వ్యుత్పత్తి ఇది:
+   \iftag{prvBox}{\iftag{prvDiamond}{% Box and Diamond are primitive
+   \begin{derivation}
+-    1. & $\Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ & \Dual\\
+-    2. & $(\Diamond \lnot p \liff \lnot\Box\lnot\lnot p) \lif {}$ \\
++    1. & $\Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ & \Dual\\*
++    2. & $(\Diamond \lnot p \liff \lnot\Box\lnot\lnot p) \lif {}$ \\*
+     & \qquad $(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p)$& \Taut\\
+     3. & $\lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \MP, 1, 2\\
+     4. & $\lnot\lnot p \lif p$ & \Taut\\
+@@ -106,9 +110,11 @@ $9$వ పంక్తిలోని !!{formula} కింది సర్వ
+     7. & $(\Box \lnot\lnot p \lif \Box p)$ & \MP, 5, 6\\
+     8. & $(\Box \lnot\lnot p \lif \Box p) \lif (\lnot \Box p \lif \lnot\Box\lnot\lnot p)$ & \Taut\\
+     9. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 7, 8\\
+-    10. & $(\lnot \Box p \lif \lnot\Box\lnot\lnot p) \lif {}$ \\
++    10. & $(\lnot \Box p \lif \lnot\Box\lnot\lnot p) \lif {}$ \\*
+     & \qquad $((\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p))$ & \Taut\\
+-    11. & $(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p)$ & \MP, 9, 10\\
++11. &
++$(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p)$
++& \MP, 9, 10\\*
+     12. & $\lnot\Box p \lif \Diamond \lnot p$ & \MP, 3, 11\\
+   \end{derivation}
+   $8$వ, $10$వ పంక్తుల్లోని !!{formula}s
+@@ -119,12 +125,12 @@ $9$వ పంక్తిలోని !!{formula} కింది సర్వ
+   \end{align*}
+   }{% Diamond is defined
+   \begin{derivation}
+-    1. & $\lnot\lnot p \lif p$ & \Taut\\
++    1. & $\lnot\lnot p \lif p$ & \Taut\\*
+     2. & $\Box(\lnot\lnot p \lif p)$ & \Nec, 1\\
+     3. & $\Box(\lnot\lnot p \lif p) \lif (\Box \lnot\lnot p \lif \Box p)$ & \Ax{K}\\
+     4. & $(\Box \lnot\lnot p \lif \Box p)$ & \MP, 2, 3\\
+     5. & $(\Box \lnot\lnot p \lif \Box p) \lif (\lnot \Box p \lif \lnot\Box\lnot\lnot p)$ & \Taut\\
+-    6. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 4, 5\\
++    6. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 4, 5\\*
+     & $\lnot\Box p \lif \Diamond \lnot p$
+   \end{derivation}
+   చివరి పంక్తిలో $\lnot \Box p \lif \Diamond\lnot p$ వస్తుంది.
+@@ -136,11 +142,11 @@ $9$వ పంక్తిలోని !!{formula} కింది సర్వ
+   \]
+   }}{% Box is defined
+   \begin{derivation}
+-    1. & $\Diamond  p \liff \lnot\Box\lnot p$ & \Dual\\
++    1. & $\Diamond  p \liff \lnot\Box\lnot p$ & \Dual\\*
+     2. & $(\Diamond p \liff \lnot\Box\lnot p) \lif
+     (\Diamond p \lif \lnot \Box \lnot p)$& \Taut\\
+     3. & $\Diamond p \lif \lnot \Box \lnot p$ & \MP, 1, 2\\
+-    4. & $(\Diamond p \lif \lnot \Box \lnot p) \lif (\Box\lnot p \lif \lnot\Diamond p)$ & \Taut\\
++    4. & $(\Diamond p \lif \lnot \Box \lnot p) \lif (\Box\lnot p \lif \lnot\Diamond p)$ & \Taut\\*
+     5. & $\Box\lnot p \lif \lnot\Diamond p$ & \MP, 3, 4
+   \end{derivation}
+   $4$వ పంక్తిలోని !!{formula}
+diff --git a/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex b/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
+index bafc9a4..6c0a5bd 100644
+--- a/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
++++ b/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
+@@ -26,57 +26,57 @@
+ \end{prop}
+ 
+ \begin{proof}
+-  ఒక్కొక్క ఫలితానికీ నిరూపణ ఇస్తాం.
++  ఒక్కొక్క ఫలితానికీ వ్యుత్పత్తిని ఇస్తాం.
+   \begin{enumerate}
+     \item $\Log{KT5} \Proves \Ax{B}$:
+       \begin{derivation}
+-        1. & $\Log{KT5} \Proves \Diamond!A \lif \Box\Diamond!A$ & \Ax{5}\\
+-        2. & $\Log{KT5} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$\\
++        1. & $\Log{KT5} \Proves \Diamond!A \lif \Box\Diamond!A$ & \Ax{5}\\*
++        2. & $\Log{KT5} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$\\*
+         3. & $\Log{KT5} \Proves !A \lif \Box\Diamond!A$ & \PL, 2, 1.
+       \end{derivation}
+     \item $\Log{KT5} \Proves \Ax{4}$:
+       \begin{derivation}
+         1. &$\Log{KT5} \Proves \Diamond\Box!A \lif \Box\Diamond\Box!A$ & \Ax{5}
+-        లో $p$ స్థానంలో $\Box!A$ను ఉంచి\\
++        లో $p$ స్థానంలో $\Box!A$ను ఉంచి\\*
+         2. & $\Log{KT5} \Proves \Box!A \lif \Diamond\Box!A$ & $\Ax{T_\Diamond}$
+         లో $p$ స్థానంలో $\Box!A$ను ఉంచి\\
+         3. & $\Log{KT5} \Proves \Box!A \lif \Box\Diamond\Box!A$ & \PL, 2, 1\\
+         4. & $\Log{KT5} \Proves \Diamond\Box!A \lif \Box!A$ & $\Ax{5_\Diamond}$\\
+-        5. & $\Log{KT5} \Proves \Box\Diamond\Box!A \lif \Box\Box!A$ & \RK{}, 4 \\
++        5. & $\Log{KT5} \Proves \Box\Diamond\Box!A \lif \Box\Box!A$ & \RK{}, 4 \\*
+         6. & $\Log{KT5} \Proves \Box!A \lif \Box\Box!A$ & \PL, 3, 5. \\
+       \end{derivation}
+     \item $\Log{KDB4} \Proves \Ax{T}$:
+       \begin{derivation}
+-        1. & $\Log{KDB4} \Proves \Diamond\Box!A \lif !A $ & $\Ax{B_\Diamond}$ \\
++        1. & $\Log{KDB4} \Proves \Diamond\Box!A \lif !A $ & $\Ax{B_\Diamond}$ \\*
+         2. & $\Log{KDB4} \Proves \Box\Box!A \lif \Diamond\Box!A$ & $\Ax{D}$
+         లో $p$ స్థానంలో $\Box!A$ను ఉంచి\\
+         3. & $\Log{KDB4} \Proves \Box\Box!A \lif !A$ & \PL, 1, 2\\
+-        4. & $\Log{KDB4} \Proves \Box!A \lif \Box\Box!A$ & \Ax{4} \\
++        4. & $\Log{KDB4} \Proves \Box!A \lif \Box\Box!A$ & \Ax{4} \\*
+         5. & $\Log{KDB4} \Proves \Box!A \lif !A$ & \PL, 4, 3. \\
+       \end{derivation}
+     \item $\Log{KB4} \Proves \Ax{5}$:
+       \begin{derivation}
+         1. & $\Log{KB4} \Proves \Diamond!A \lif \Box \Diamond\Diamond!A$ & \Ax{B}
+-        లో $p$ స్థానంలో $\Diamond!A$ను ఉంచి\\
++        లో $p$ స్థానంలో $\Diamond!A$ను ఉంచి\\*
+         2. & $\Log{KB4} \Proves \Diamond\Diamond !A \lif \Diamond !A$ &
+         $\Ax{4_\Diamond}$ \\
+         3. & $\Log{KB4} \Proves \Box\Diamond\Diamond !A \lif \Box \Diamond!A$ &
+-        \RK{}, 2 \\
++        \RK{}, 2 \\*
+         4. & $\Log{KB4} \Proves \Diamond!A \lif \Box\Diamond!A$ & \PL, 1, 3.
+       \end{derivation}
+     \item $\Log{KB5} \Proves \Ax{4}$:
+       \begin{derivation}
+         1. & $\Log{KB5} \Proves \Box!A \lif \Box\Diamond\Box !A$ & \Ax{B}లో
+-        $p$ స్థానంలో $\Box!A$ను ఉంచి \\
++        $p$ స్థానంలో $\Box!A$ను ఉంచి \\*
+         2. & $\Log{KB5} \Proves  \Diamond\Box!A \lif \Box !A$ &
+         $\Ax{5_\Diamond}$\\
+-        3. & $\Log{KB5} \Proves  \Box\Diamond\Box!A \lif \Box\Box !A$ & \RK{}, 2 \\
++        3. & $\Log{KB5} \Proves  \Box\Diamond\Box!A \lif \Box\Box !A$ & \RK{}, 2 \\*
+         4. & $\Log{KB5} \Proves  \Box!A \lif \Box\Box!A$ & \PL, 1, 3.
+       \end{derivation}
+     \item $\Log{KT} \Proves \Ax{D}$:
+       \begin{derivation}
+-        1. & $\Log{KT} \Proves \Box !A \lif !A$ & \Ax{T} \\
+-        2. & $\Log{KT} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$ \\
++        1. & $\Log{KT} \Proves \Box !A \lif !A$ & \Ax{T} \\*
++        2. & $\Log{KT} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$ \\*
+         3. & $\Log{KT} \Proves \Box !A \lif \Diamond !A$ &  \PL, 1, 2
+       \end{derivation}
+   \end{enumerate}
+diff --git a/content/normal-modal-logic/frame-definability/frames.tex b/content/normal-modal-logic/frame-definability/frames.tex
+index c6e0415..3be1f8f 100644
+--- a/content/normal-modal-logic/frame-definability/frames.tex
++++ b/content/normal-modal-logic/frame-definability/frames.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{చట్రాలు}
+ 
++మోడల్ \emph{చట్రం} అంటే సత్యమూల్య కేటాయింపు లేని మోడల్ నమూనా.
++
+ \begin{defn}
+   \emph{చట్రం} అంటే $\mModel{F} = \tuple{W,R}$ అనే జత.
+   ఇందులో $W$ ఖాళీ కాని లోకాల సమితి, $R$
+diff --git a/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex b/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
+index 9b7f9e3..d913e68 100644
+--- a/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
++++ b/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{మౌలిక మోడల్ తర్కపు భాష}
+ 
++ప్రతిజ్ఞావాక్య తర్కంలో మాదిరిగానే మౌలిక మోడల్ తర్కపు సూత్రాలను కూడా ఆగమన
++పద్ధతిలో నిర్వచిస్తాం. మనం అనుమతించే సంకేతాలు ఏవో మొదట కచ్చితంగా
++నిర్దేశిద్దాం.
++
+ \begin{defn}
+ మౌలిక మోడల్ తర్కపు భాషలో ఇవి ఉంటాయి:
+ \begin{enumerate}
+diff --git a/content/normal-modal-logic/syntax-and-semantics/schemas.tex b/content/normal-modal-logic/syntax-and-semantics/schemas.tex
+index bf75014..68a2183 100644
+--- a/content/normal-modal-logic/syntax-and-semantics/schemas.tex
++++ b/content/normal-modal-logic/syntax-and-semantics/schemas.tex
+@@ -10,6 +10,11 @@
+ 
+ \olsection{పథకాలు మరియు చెల్లుబాటుతనం}
+ 
++మోడల్ తర్కాలకు స్వీకృతాలను నిర్దేశించడానికి \emph{పథకం} అనే భావన కీలకమైనది.
++పథకం ఒక నిర్దిష్ట !!{formula} లాంటిదే; అయితే పరమాణు భాగాల స్థానంలో కేవలం
++ప్రతిజ్ఞావాక్య చరాలనే కాకుండా ఏ సూత్రాన్నైనా అనుమతిస్తాం. కింది నిర్వచనం ఈ
++భావనను కచ్చితంగా తెలియజేస్తుంది.
++
+ \begin{defn}
+   ఏదో ఒక మోడల్ !!{formula}~$!C$కు
+   ప్రతిస్థాపన నిదర్శనాలన్నీ, అవి మాత్రమే ఉన్న
+diff --git a/content/proof-theory/natural-deduction/translation-N2i.tex b/content/proof-theory/natural-deduction/translation-N2i.tex
+index 96513a5..ab2ada0 100644
+--- a/content/proof-theory/natural-deduction/translation-N2i.tex
++++ b/content/proof-theory/natural-deduction/translation-N2i.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{\Log{N2} నుంచి \Log{G2}కి అనువాదం}
+ 
++సహజ నిగమనంలోని ఏ నిరూపణనైనా సీక్వెంట్ కలనంలో దానికి అనురూపమైన నిరూపణగా
++మార్చవచ్చు. సాధారణంగా ఈ రూపాంతరానికి \Cut{} నియమం అవసరం.
++
+ \begin{prop}\ollabel{prop:N2-to-G2} $\Log{N2c}\ (\Log{N2i}) \Proves
+ \Gamma \Sequent !A$ అయితే $\Log{G2c}\ (\Log{N2i}) + \Cut \Proves \Gamma'
+ \Sequent \Delta$. ఇక్కడ~$\Gamma'$ అనేది~$\Gamma$లోని గుర్తులను తొలగిస్తే వచ్చే సూత్రాల బహుసమితి.~$!A$ అనేది~$\lfalse$ కాకపోతే $\Delta = \{!A\}$, అది అసత్య సూత్రమైతే $\Delta = \emptyset$.
+diff --git a/content/propositional-logic/syntax-and-semantics/preliminaries.tex b/content/propositional-logic/syntax-and-semantics/preliminaries.tex
+index 9b03a44..8c240f7 100644
+--- a/content/propositional-logic/syntax-and-semantics/preliminaries.tex
++++ b/content/propositional-logic/syntax-and-semantics/preliminaries.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{ప్రాథమిక ఫలితాలు}
+ 
++సూత్రాల గురించి మాట్లాడటానికీ, వాటి గురించిన విషయాలను నిరూపించడానికీ మనకు
++కొన్ని మూలసూత్రాలు, భావనలు అవసరం.
++
+ \begin{thm}[\emph{సూత్రాలపై ఆగమన సూత్రం}]
+   \ollabel{thm:induction}
+   ఏదైనా ధర్మం~$P$ అన్ని పరమాణు సూత్రాలకు ఉండి, అది కింది
+diff --git a/content/second-order-logic/sol-and-set-theory/comparing-sets.tex b/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
+index b6c6252..2602173 100644
+--- a/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
++++ b/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{సమితులను పోల్చడం}
+ 
++సమితులను నేరుగా పోల్చవచ్చు; అంటే తాదాత్మ్యం లేదా ఉపసమితి కావడం అనే సుపరిచిత
++సంబంధాలు మనకు ఉన్నాయి. మనం సమితుల పరిమాణాన్ని కూడా పోల్చవచ్చు. ఈ
++సంబంధాలన్నిటినీ ద్వితీయ-స్థాయి తర్కంలో వ్యక్తం చేయవచ్చు.
++
+ \begin{prop}
+ !!{formula} $\lforall[x][(X(x) \lif Y(x))]$ ఉపసమితి
+ సంబంధాన్ని నిర్వచిస్తుంది. అంటే
+diff --git a/content/sets-functions-relations/sets/important-sets.tex b/content/sets-functions-relations/sets/important-sets.tex
+index c691cca..975ebdc 100644
+--- a/content/sets-functions-relations/sets/important-sets.tex
++++ b/content/sets-functions-relations/sets/important-sets.tex
+@@ -9,6 +9,10 @@
+ \olfileid[te]{sfr}{set}{imp}
+ \olsection{కొన్ని ముఖ్యమైన సమితులు}
+ 
++ప్రాథమిక గణితంలోని పూర్ణ సంఖ్యలు, వాస్తవ సంఖ్యలు వంటి కొన్ని సమితుల ఉదాహరణలు
++మీకు బహుశా ఇప్పటికే పరిచయమై ఉంటాయి. ఈ సమితులను, అంతగా పరిచయం లేని మరికొన్ని
++సమితులను చూద్దాం.
++
+ \begin{ex}
+ మన పరిశీలనలో ఎక్కువగా గణిత వస్తువులు మూలకాలుగా గల సమితులే
+ ఉంటాయి. వాటిలో నాలుగు సమితులు ప్రత్యేక పేర్లతో పిలిచేంత ముఖ్యమైనవి:
+diff --git a/content/sets-functions-relations/sets/unions-and-intersections.tex b/content/sets-functions-relations/sets/unions-and-intersections.tex
+index bde1990..3e0f58f 100644
+--- a/content/sets-functions-relations/sets/unions-and-intersections.tex
++++ b/content/sets-functions-relations/sets/unions-and-intersections.tex
+@@ -131,7 +131,8 @@ $A$ అనేది సమితుల సమితి అయితే, $\bigcap
+ \end{defn}
+ 
+ \begin{ex}
+-$A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}$ అనుకుందాం.
++ఈ కింది సమితిని తీసుకుందాం:
++\[A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}.\]
+ అప్పుడు $\bigcup A = \{ a, b, d, e \}$, $\bigcap A = \{ a \}$.
+ \end{ex}
+ \begin{prob}
+diff --git a/content/turing-machines/undecidability/unsolvability-decision-problem.tex b/content/turing-machines/undecidability/unsolvability-decision-problem.tex
+index a88bd16..b1859cf 100644
+--- a/content/turing-machines/undecidability/unsolvability-decision-problem.tex
++++ b/content/turing-machines/undecidability/unsolvability-decision-problem.tex
+@@ -9,6 +9,9 @@
+ \olfileid[te]{tur}{und}{uns}
+ \olsection{నిర్ణయ సమస్య పరిష్కరించలేనిది}
+ 
++మొదటిస్థాయి విధేయ తర్కపు అనిర్ణయనీయతకు సంబంధించిన చర్చ్--ట్యూరింగ్
++సిద్ధాంతాన్ని ప్రతిపాదించి నిరూపించగల స్థితిలో ఇప్పుడు మనం ఉన్నాం.
++
+ \begin{thm}
+ \ollabel{thm:decision-prob}
+ నిర్ణయ సమస్యను పరిష్కరించలేం. మొదటిస్థాయి విధేయ తర్కంలోని
+diff --git a/open-logic-complete.tex b/open-logic-complete.tex
+index db893c3..453c0ef 100644
+--- a/open-logic-complete.tex
++++ b/open-logic-complete.tex
+@@ -274,8 +274,7 @@
+ 
+ \photocredits
+ 
+-\bibliographystyle{\olpath/bib/natbib-oup}
+-\bibliography{\olpath/bib/open-logic}
++\printbibliography
+ 
+ \end{document}
+ 
+diff --git a/open-logic-debug.tex b/open-logic-debug.tex
+index 37121f0..1017d0b 100644
+--- a/open-logic-debug.tex
++++ b/open-logic-debug.tex
+@@ -29,7 +29,7 @@
+ 
+ % all sections have filename & link to GitHub printed
+ 
+-\setsechook{\noindent
++\setsechook{\oldebugplainpath\noindent
+     \hrulefill\par{\hfill
+       \href{\OLTlinkname/blob/master/\olfilebase\olfilename.tex}{\texttt{\olfilebase\olfilename.tex}}}\par}
+ 

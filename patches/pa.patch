@@ -1,0 +1,1070 @@
+diff --git a/README.md b/README.md
+index e0e80e5..0a68d17 100644
+--- a/README.md
++++ b/README.md
+@@ -69,9 +69,10 @@ latexmk -r ../../../latexmkrc completeness
+ - ਟਾਈਪਸੈਟਿੰਗ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਹਿੰਦੀ ਐਡੀਸ਼ਨਾਂ ਤੋਂ ਆਈਆਂ ਹਨ: GPT-5.6 Sol (OpenAI, reasoning effort ultra), Claude Opus 5.5 ਅਤੇ Claude Opus 5.6 (Anthropic, effort max)।
+ - ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਵਿੱਚ Richard Zach ਦੀਆਂ 25 ਦਸੰਬਰ 2026 ਦੀਆਂ ਸੋਧਾਂ ਦਾ ਅਨੁਵਾਦ: Claude Opus 5.6 (Anthropic, effort high); ਅੰਗਰੇਜ਼ੀ ਨਾਲ ਮਿਲਾ ਕੇ ਪੜ੍ਹਿਆ: Claude Opus 5.6 (Anthropic, effort medium)।
+ - ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਵਿੱਚ 28 ਅਤੇ 29 ਦਸੰਬਰ 2026 ਦੀਆਂ ਸੋਧਾਂ ਦਾ ਅਨੁਵਾਦ: GPT-6.2 Sol (OpenAI, reasoning effort max); ਕਿਤਾਬ ਵਿੱਚ ਪਾਉਣਾ ਅਤੇ ਜਾਂਚਣਾ: GPT-6.3 Astra (OpenAI, reasoning effort max); ਅੰਗਰੇਜ਼ੀ ਨਾਲ ਮਿਲਾ ਕੇ ਪੜ੍ਹਿਆ: Claude Opus 5.6 (Anthropic, effort max)।
++- ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਵਿੱਚ 31 ਦਸੰਬਰ 2026 ਦੀਆਂ ਸੋਧਾਂ ਦਾ ਅਨੁਵਾਦ ਅਤੇ ਦੂਜੀ ਵਾਰ ਪੜ੍ਹਨਾ: Gemini 4 Carbon (Google, effort high); ਕਿਤਾਬ ਵਿੱਚ ਪਾਉਣਾ, ਜਾਂਚਣਾ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਨਾਲ ਮਿਲਾ ਕੇ ਪੜ੍ਹਨਾ: Claude Opus 5.6 (Anthropic, effort max)।
+ - ਤਾਲਮੇਲ: Floris Alderliefste।
+ 
+-ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਦਾ ਜੋ ਰੂਪ ਇੱਥੇ ਹੈ, ਉਹ revision `f7981a64` ਹੈ।
++ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਦਾ ਜੋ ਰੂਪ ਇੱਥੇ ਹੈ, ਉਹ revision `38dc3088` ਹੈ।
+ 
+ ਲਾਇਸੰਸ: [ਕ੍ਰੀਏਟਿਵ ਕਾਮਨਜ਼ ਐਟਰੀਬਿਊਸ਼ਨ 4.0 ਇੰਟਰਨੈਸ਼ਨਲ](https://creativecommons.org/licenses/by/4.0/)। [ਤਸਵੀਰਾਂ](https://github.com/OpenLogicProject/photos) ਦੀਆਂ ਆਪਣੀਆਂ ਸ਼ਰਤਾਂ ਹਨ; ਉਹ ਕਿਤਾਬ ਦੇ ਅਖੀਰ ਵਿੱਚ ਲਿਖੀਆਂ ਹਨ। ਫੌਂਟ SIL Open Font License ਹੇਠ ਹਨ (`fonts/OFL.txt`)।
+ 
+diff --git a/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex b/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
+index bb32a64..f6cbc83 100644
+--- a/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
++++ b/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{ਸਮੇਂ ਦੇ ਤਰਕ ਦੇ ਅਰਥ-ਨਿਯਮ}
+ 
++ਸਮੇਂ ਦੇ ਤਰਕ ਦੇ ਅਰਥ-ਨਿਯਮ ਦੇਣ ਲਈ ਸਾਨੂੰ ਰਸਮੀ ਤੌਰ 'ਤੇ ਦੱਸਣਾ ਪਵੇਗਾ ਕਿ
++!![obl]{formula}s ਦਾ ਸਮੂਹ ਕੀ ਹੈ, ਸਮੇਂ ਦਾ ਮਾਡਲ ਕੀ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਸਮੇਂ ਦੇ ਮਾਡਲ
++ਵਿੱਚ ਪਲ~$t$ 'ਤੇ !![obl]{formula} ਦੇ ਸੱਚ ਹੋਣ ਦਾ ਕੀ ਮਤਲਬ ਹੈ।
++
+ \begin{defn}
+ ਸਮੇਂ ਦੇ ਤਰਕ ਦੀ ਬੁਨਿਆਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਇਹ ਚੀਜ਼ਾਂ ਹਨ:
+ \begin{enumerate}
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index c60c1a6..bdfeaa3 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -12,6 +12,10 @@
+ 
+ \olsection[ਸੰਯੋਜਕਾਂ ਲਈ ਸਵੈ-ਸਿੱਧ ਅਤੇ ਨਿਯਮ]{ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕਾਂ ਲਈ ਸਵੈ-ਸਿੱਧ ਅਤੇ ਨਿਯਮ}
+ 
++ਸਵੈ-ਸਿੱਧਾਂ ਦੇ ਕਈ ਵੱਖ-ਵੱਖ ਸਮੂਹ ਹਨ ਜਿਹਨਾਂ ਨੂੰ ਅਸੀਂ !![obl]{derivation}s ਦੀ
++ਸ਼ੁਰੂਆਤ ਵਜੋਂ ਲੈ ਸਕਦੇ ਹਾਂ। ਅਸੀਂ ਜਿਹੜਾ ਸਮੂਹ ਵਰਤਾਂਗੇ, ਉਹ ਇਹ ਹੈ। ਇਹਨਾਂ ਸਵੈ-ਸਿੱਧਾਂ
++ਵਿੱਚ ਸਿਰਫ਼ ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕਾਂ ਦਾ ਜ਼ਿਕਰ ਹੈ।
++
+ \begin{defn}[ਸਵੈ-ਸਿੱਧ]
+ ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕਾਂ ਲਈ \emph{ਸਵੈ-ਸਿੱਧਾਂ} (axioms) ਦੇ ਸਮੂਹ $\PAx$ ਵਿੱਚ ਹੇਠਲੀਆਂ ਸ਼ਕਲਾਂ ਦੇ ਸਾਰੇ !!{formula}s ਹਨ:
+ \begin{align}
+@@ -32,6 +36,8 @@
+ \end{align}
+ \end{defn}
+ 
++ਜਿੱਥੋਂ ਤੱਕ ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕਾਂ ਦੀ ਗੱਲ ਹੈ, ਸਾਨੂੰ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਸਿਰਫ਼ ਇੱਕ ਨਿਯਮ ਦੀ ਲੋੜ ਹੈ:
++
+ \begin{defn}[ਮੋਡਸ ਪੋਨੈਂਸ]
+   ਜੇਕਰ $!B$ ਅਤੇ $!B \lif !A$ ਕਿਸੇ !![obl]{derivation} ਵਿੱਚ ਪਹਿਲਾਂ ਆ ਚੁੱਕੇ ਹਨ, ਤਾਂ $!A$ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਕਦਮ ਹੈ।
+ \end{defn}
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
+index dfcc0e3..a7f31bf 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{ਪਰਿਮਾਣਵਾਚਕਾਂ ਲਈ ਸਵੈ-ਸਿੱਧ ਅਤੇ ਨਿਯਮ}
+ 
++ਪਰਿਮਾਣਵਾਚਕਾਂ ਨਾਲ ਕੰਮ ਕਰਨ ਲਈ ਸਾਨੂੰ ਦੋ ਹੋਰ ਸਵੈ-ਸਿੱਧਾਂ ਅਤੇ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਦੋ ਹੋਰ ਨਿਯਮਾਂ ਦੀ ਲੋੜ ਹੈ।
++
+ \begin{defn}[ਪਰਿਮਾਣਵਾਚਕਾਂ ਲਈ ਸਵੈ-ਸਿੱਧ]
+ ਪਰਿਮਾਣਵਾਚਕਾਂ ਲਈ \emph{ਸਵੈ-ਸਿੱਧ} (axioms) ਹੇਠ ਲਿਖੀਆਂ ਸ਼ਕਲਾਂ ਦੇ ਸਾਰੇ ਨਮੂਨੇ ਹਨ। ਇੱਥੇ~$t$ ਕੋਈ ਵੀ ਬੰਦ ਪਦ ਹੋ ਸਕਦਾ ਹੈ:
+ \begin{align}
+diff --git a/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex b/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
+index 348b3ac..6c0e4d2 100644
+--- a/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
++++ b/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
+@@ -27,8 +27,8 @@
+ \begin{proof}
+   ਸਾਨੂੰ $\{!A, !A \lif !B\} \Proves !B$ ਮਿਲਦਾ ਹੈ:
+ \begin{derivation}
+-    1. & $!A$ & Hyp.\\
+-    2. & $!A \lif !B$ & Hyp.\\
++    1. & $!A$ & Hyp.\\*
++    2. & $!A \lif !B$ & Hyp.\\*
+     3. & $!B$ & 1, 2, MP
+   \end{derivation}
+   \olref[ptn]{prop:transitivity} ਤੋਂ $\Gamma \Proves !B$।
+diff --git a/content/first-order-logic/axiomatic-deduction/provability-propositional.tex b/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
+index 2ee1b15..3ff2e37 100644
+--- a/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
+@@ -63,8 +63,8 @@
+   \begin{enumerate}
+   \item ਅਸੀਂ ਇਸ ਤਰ੍ਹਾਂ ਕੱਢ ਸਕਦੇ ਹਾਂ:
+ \begin{derivation}
+-      1. & $!A$ & \Hyp\\
+-      2. & $!A \lif !B$ & \Hyp\\
++      1. & $!A$ & \Hyp\\*
++      2. & $!A \lif !B$ & \Hyp\\*
+       3. & $!B$ & 1, 2, \MP
+     \end{derivation}
+ 
+diff --git a/content/first-order-logic/axiomatic-deduction/provability.tex b/content/first-order-logic/axiomatic-deduction/provability.tex
+index e3450bd..b23f6e3 100644
+--- a/content/first-order-logic/axiomatic-deduction/provability.tex
++++ b/content/first-order-logic/axiomatic-deduction/provability.tex
+@@ -61,8 +61,8 @@ $\Gamma \Proves !B$।}{}
+ \item ਮੰਨ ਲਓ ਕਿ $\Gamma_0 \cup \{!A\} \Proves \lfalse$।
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & hyp. \\
+-2. & $\Gamma_1 \Proves !A$ & hyp.\\ 
++1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & hyp. \\*
++2. & $\Gamma_1 \Proves !A$ & hyp.\\*
+ 3. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & cut \\ 
+ \end{derivation}
+ 
+@@ -71,20 +71,20 @@ $\Gamma \Proves !B$।}{}
+ \item ਅਸੀਂ ਮੰਨ ਲੈਂਦੇ ਹਾਂ ਕਿ $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$।
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & hyp. \\ 
++1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & hyp. \\*
+ 2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ\\
+-3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0\\ 
++3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0\\*
+ 4. & $\Gamma_0 \Proves !A$ & MP 2, 3 \\ 
+ \end{derivation}
+ 
+ \item ਅਸੀਂ ਮੰਨ ਲੈਂਦੇ ਹਾਂ ਕਿ $\Gamma \cup \{ !A \} \Proves \lfalse$ ਅਤੇ $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$।
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & hyp. \\
++1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & hyp. \\*
+ 2. & $\Gamma_0 \Proves !A \lif \lfalse$ & ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ \\ 
+ 3. & $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$ & hyp\\ 
+ 4. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0\\ 
+-5. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 4\\ 
++5. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 4\\*
+ 6. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & Cut 3, 5 \\
+ \end{derivation}
+ 
+@@ -97,8 +97,8 @@ $\Gamma \Proves !B$।}{}
+ ਅਸੀਂ ਮੰਨ ਲੈਂਦੇ ਹਾਂ ਕਿ $\Gamma_0 \Proves !A$।
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves !A$ & hyp \\ 
+-2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0\\ 
++1. & $\Gamma_0 \Proves !A$ & hyp \\*
++2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0\\*
+ 3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+ \end{derivation}
+ 
+@@ -109,8 +109,8 @@ $\Gamma \Proves !B$।}{}
+ ਮੰਨ ਲਓ ਕਿ $\Gamma_0 \Proves !A \land !B$।
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves !A \land !B$ & hyp \\ 
+-2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0\\ 
++1. & $\Gamma_0 \Proves !A \land !B$ & hyp \\*
++2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0\\*
+ 3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+ \end{derivation}
+ 
+@@ -121,8 +121,8 @@ $\Gamma \Proves !B$।}{}
+ \tagitem{defIf}{}{\iftag{probIf}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਅਸੀਂ ਦੋਵੇਂ ਗੱਲਾਂ ਮੰਨ ਲੈਂਦੇ ਹਾਂ: $\Gamma_0 \Proves !A$ ਅਤੇ $\Gamma_0 \Proves !A \lif !B $।
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves !A$ & hyp \\ 
+-2. & $\Gamma_0 \Proves !A \lif !B $ & hyp\\ 
++1. & $\Gamma_0 \Proves !A$ & hyp \\*
++2. & $\Gamma_0 \Proves !A \lif !B $ & hyp\\*
+ 3. & $\Gamma_0 \Proves !B$ & MP 1, 2\\
+ \end{derivation}
+ 
+@@ -132,16 +132,16 @@ $\Gamma \Proves !B$।}{}
+ \tagitem{defIf}{}{\iftag{probIf}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਪਹਿਲਾਂ ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves \lnot !A$।
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves \lnot !A$ & hyp \\ 
+-2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B) $ & Ax0\\ 
++1. & $\Gamma_0 \Proves \lnot !A$ & hyp \\*
++2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B) $ & Ax0\\*
+ 3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1,
+ 2\\ \end{derivation}
+ 
+ ਜਦੋਂ $\Gamma \Proves !B$ ਹੋਵੇ, ਤਾਂ ਸਬੂਤ ਇਸੇ ਤਰ੍ਹਾਂ ਚੱਲਦਾ ਹੈ:
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves !B$ & hyp \\ 
+-2. & $\Gamma_0 \Proves !B \lif (!A \lif !B) $ & Ax0\\ 
++1. & $\Gamma_0 \Proves !B$ & hyp \\*
++2. & $\Gamma_0 \Proves !B \lif (!A \lif !B) $ & Ax0\\*
+ 3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1, 2\\
+ \end{derivation}
+ }}
+@@ -236,8 +236,8 @@ $\Gamma \Proves !B$।}{}
+ \tagitem{prvAll} {ਮੰਨ ਲਓ ਕਿ $\Gamma_0 \Proves \lforall[x][!A(x)]$।
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & hyp. \\
+-2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\ 
++1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & hyp. \\*
++2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\*
+ 3. & $\Gamma_0 \Proves \Subst{!A}{t}{x}$ & MP 1, 2 \\ 
+ \end{derivation}
+ }{}
+diff --git a/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex b/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
+index 3154624..425076e 100644
+--- a/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
++++ b/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{ਪਰਿਮਾਣਵਾਚਕਾਂ ਨਾਲ \usetoken{P}{derivation}}
+ 
++ਪਰਿਮਾਣਵਾਚਕਾਂ ਵਾਲੇ !![obl]{derivation}s ਵਿੱਚ ਹੋਰ ਸਵੈ-ਸਿੱਧ ਅਤੇ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਹੋਰ
++ਨਿਯਮ ਵਰਤੇ ਜਾਂਦੇ ਹਨ। ਆਓ, ਇਹਨਾਂ ਵਾਲੀ ਇੱਕ ਉਦਾਹਰਣ ਦੇਖੀਏ।
++
+ \begin{ex}
+ ਆਓ, $(\lforall[x][!A(x)] \land
+ \lforall[y][!B(y)]) \lif \lforall[x][(!A(x) \land !B(x))]$ ਦਾ !!{derivation} ਦੇਈਏ।
+diff --git a/content/first-order-logic/axiomatic-deduction/proving-things.tex b/content/first-order-logic/axiomatic-deduction/proving-things.tex
+index dc4fbca..d8e8444 100644
+--- a/content/first-order-logic/axiomatic-deduction/proving-things.tex
++++ b/content/first-order-logic/axiomatic-deduction/proving-things.tex
+@@ -12,6 +12,9 @@
+ 
+ \olsection{\usetoken{obl p}{derivation} ਦੀਆਂ ਉਦਾਹਰਣਾਂ}
+ 
++ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ !!{derivation}s ਲੱਭਣੇ ਬਹੁਤ ਔਖੇ ਮੰਨੇ ਜਾਂਦੇ ਹਨ। ਇਸਦਾ ਕੋਈ ਵੀ ਅਚੂਕ
++ਤਰੀਕਾ ਨਹੀਂ ਹੈ, ਪਰ ਅਸੀਂ ਕੁਝ ਉਦਾਹਰਣਾਂ ਦੇਖਾਂਗੇ।
++
+ 
+ \begin{ex}
+ ਮੰਨ ਲਓ ਅਸੀਂ $(\lnot !D \lor !E) \lif (!D \lif
+@@ -23,11 +26,11 @@
+ \]
+ ਕਿਉਂ? MP ਦੋ ਵਾਰ ਵਰਤੀਏ ਤਾਂ ਆਖ਼ਰੀ ਹਿੱਸਾ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਸਾਨੂੰ ਉਹੀ ਚਾਹੀਦਾ ਹੈ। ਅਤੇ ਇਹ ਦੇਖਣਾ ਸੌਖਾ ਹੈ ਕਿ $\lnot !D \lif (!D \lif !E)$, \olref[prp]{ax:lnot2} ਦਾ ਨਮੂਨਾ ਹੈ, ਅਤੇ $!E \lif (!D \lif !E)$, \olref[prp]{ax:lif1} ਦਾ। ਸੋ ਸਾਡਾ !!{derivation} ਇਹ ਹੈ:
+ \begin{derivation}
+-  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
+-  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
++  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\*
++  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\*
+   &\qquad $((!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E)))$ & \olref[prp]{ax:lor3}\\
+   3. & $(!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E))$ & 1, 2, \MP\\
+-  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\
++  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\*
+   5. & $(\lnot !D \lor !E) \lif (!D \lif !E)$ & 3, 4, \MP
+ \end{derivation}
+ \end{ex}
+@@ -47,11 +50,11 @@
+ \MP{} ਦੋ ਵਾਰ ਵਰਤ ਕੇ ਅਸੀਂ ਸਭ ਤੋਂ ਅੰਦਰਲੇ, ਆਖ਼ਰੀ ਸ਼ਰਤਬੱਧ ਕਥਨ ਤੱਕ ਪਹੁੰਚ ਸਕਦੇ ਹਾਂ। ਫਿਰ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਸਾਨੂੰ \olref[prp]{ax:lif2} ਦਾ ਅਜਿਹਾ ਨਮੂਨਾ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਵਿੱਚ $!A \lif !C$ ਉਹੀ !!{formula} $!D \lif !D$ ਹੋਵੇ ਜਿਸ ਤੱਕ ਅਸੀਂ ਪਹੁੰਚਣਾ ਚਾਹੁੰਦੇ ਹਾਂ। ਫਿਰ ਸਪਸ਼ਟ ਹੈ ਕਿ $!A$ ਅਤੇ $!C$ ਦੋਹਾਂ ਦੀ ਥਾਂ~$!D$ ਹੋਵੇਗਾ। ਹੁਣ~$!B$ ਕੀ ਲਈਏ ਕਿ $!A \lif (!B \lif !C)$ ਅਤੇ $!A \lif
+ !B$, ਭਾਵ ਸਾਡੀ ਸਥਿਤੀ ਵਿੱਚ $!D \lif (!B \lif !D)$ ਅਤੇ $!D \lif !B$, ਦੋਵੇਂ !!{derivable}s ਹੋਣ? ਦੇਖੋ, $!B$ ਦੀ ਥਾਂ ਜੋ ਮਰਜ਼ੀ ਲਈਏ, ਇਹਨਾਂ ਵਿੱਚੋਂ ਪਹਿਲਾ ਤਾਂ \olref[prp]{ax:lif1} ਦਾ ਨਮੂਨਾ ਹੈ ਹੀ। ਅਤੇ ਜੇ $!B$ ਦੀ ਥਾਂ $(!D \lif !D)$ ਲਈਏ, ਤਾਂ $!D \lif !B$ ਵੀ \olref[prp]{ax:lif1} ਦਾ ਇੱਕ ਹੋਰ ਨਮੂਨਾ ਹੋਵੇਗਾ। ਸੋ ਸਾਡਾ !!{derivation} ਇਹ ਹੈ:
+ \begin{derivation}
+-  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
+-  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
++  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\*
++  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\*
+   & \qquad $((!D \lif (!D \lif !D)) \lif (!D \lif !D))$ & \olref[prp]{ax:lif2}\\
+   3. & $(!D \lif (!D \lif !D)) \lif (!D \lif !D)$ & 1, 2, \MP\\
+-  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\
++  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\*
+   5. & $!D \lif !D$ & 3, 4, \MP
+ \end{derivation}
+ \end{ex}
+@@ -60,13 +63,13 @@
+ ਕਦੇ-ਕਦੇ ਅਸੀਂ ਦਿਖਾਉਣਾ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਕਿਸੇ !![obl]{formula} ਦਾ ਹੋਰ !![obl]{formula}s ਦੇ ਸਮੂਹ~$\Gamma$ ਤੋਂ !!{derivation} ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, ਆਓ ਦਿਖਾਈਏ ਕਿ ਅਸੀਂ $\Gamma = \{!A \lif !B,
+ !B \lif !C\}$ ਤੋਂ $!A \lif !C$ ਕੱਢ ਸਕਦੇ ਹਾਂ।
+ \begin{derivation}
+-  1. & $!A \lif !B$ & \Hyp\\
++  1. & $!A \lif !B$ & \Hyp\\*
+   2. & $!B \lif !C$ & \Hyp\\
+   3. & $(!B \lif !C) \lif (!A \lif (!B \lif !C))$ & \olref[prp]{ax:lif1} \\
+   4. & $!A \lif (!B \lif !C)$ & 2, 3, \MP\\
+-  5. & $(!A \lif (!B \lif !C)) \lif {}$\\
++  5. & $(!A \lif (!B \lif !C)) \lif {}$\\*
+   & \qquad $((!A \lif !B) \lif (!A \lif !C))$ & \olref[prp]{ax:lif2}\\
+-  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\
++  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\*
+   7. & $!A \lif !C$ & 1, 6, \MP
+ \end{derivation}
+ ਜਿਹੜੀਆਂ ਲਾਈਨਾਂ 'ਤੇ ``\Hyp'' (ਭਾਵ ``ਪਰਿਕਲਪਨਾ'') ਲਿਖਿਆ ਹੈ, ਉਹ ਦੱਸਦੀਆਂ ਹਨ ਕਿ ਉਸ ਲਾਈਨ ਦਾ !!{formula}~$\Gamma$ ਦਾ !!{element} ਹੈ।
+diff --git a/content/first-order-logic/completeness/complete-consistent-sets.tex b/content/first-order-logic/completeness/complete-consistent-sets.tex
+index 2e17050..68dab5e 100644
+--- a/content/first-order-logic/completeness/complete-consistent-sets.tex
++++ b/content/first-order-logic/completeness/complete-consistent-sets.tex
+@@ -16,6 +16,9 @@
+ 
+ \olsection{\usetoken{obl p}{sentence} ਦੇ ਪੂਰਨ ਅਵਿਰੋਧੀ ਸਮੂਹ}
+ 
++ਪਹਿਲਾਂ ਅਸੀਂ !![obl]{sentence}s ਦੇ ਪੂਰਨ ਅਵਿਰੋਧੀ ਸਮੂਹਾਂ ਦੇ ਗੁਣ ਦੇਖਦੇ ਹਾਂ। ਅਸੀਂ
++ਸ਼ੁਰੂਆਤ ਇੱਕ ਪਰਿਭਾਸ਼ਾ ਨਾਲ ਕਰਦੇ ਹਾਂ।
++
+ \begin{defn}[ਪੂਰਨ ਸਮੂਹ]
+ \ollabel{def:complete-set} !![obl]{sentence}s ਦਾ ਸਮੂਹ~$\Gamma$ \emph{!!{complete}} (complete) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ !![obl]{sentence}~$!A$ ਲਈ ਜਾਂ ਤਾਂ $!A \in
+ \Gamma$ ਜਾਂ $\lnot !A \in \Gamma$ ਹੋਵੇ।
+diff --git a/content/first-order-logic/completeness/maximally-consistent-sets.tex b/content/first-order-logic/completeness/maximally-consistent-sets.tex
+index 2f104fc..dff57ba 100644
+--- a/content/first-order-logic/completeness/maximally-consistent-sets.tex
++++ b/content/first-order-logic/completeness/maximally-consistent-sets.tex
+@@ -13,6 +13,9 @@
+ \olfileid[pa]{fol}{com}{mcs}
+ \olsection{\usetoken{obl p}{sentence} ਦੇ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਸਮੂਹ}
+ 
++ਪਹਿਲਾਂ ਅਸੀਂ !![obl]{sentence}s ਦੇ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਸਮੂਹਾਂ ਦੇ ਗੁਣ ਦੇਖਦੇ ਹਾਂ।
++ਅਸੀਂ ਸ਼ੁਰੂਆਤ ਇੱਕ ਪਰਿਭਾਸ਼ਾ ਨਾਲ ਕਰਦੇ ਹਾਂ।
++
+ \begin{defn}[ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਸਮੂਹ]
+ \ollabel{mcs}
+ !![obl]{sentence}s ਦਾ ਸਮੂਹ~$\Gamma$ \emph{ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ} (maximally consistent) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਦੋਵੇਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੋਣ:
+diff --git a/content/first-order-logic/proof-systems/axiomatic-deduction.tex b/content/first-order-logic/proof-systems/axiomatic-deduction.tex
+index c3e4781..bf8b573 100644
+--- a/content/first-order-logic/proof-systems/axiomatic-deduction.tex
++++ b/content/first-order-logic/proof-systems/axiomatic-deduction.tex
+@@ -30,8 +30,8 @@
+ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ !![obl]{derivation}s 'ਤੇ ਟਿਕੇ ਸੰਬੰਧ $\Proves$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ: $\Gamma \Proves !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ !!{derivation} ਹੋਵੇ ਜਿਸਦਾ ਆਖ਼ਰੀ ਫ਼ਾਰਮੂਲਾ !!{sentence}~$!A$ ਹੋਵੇ (ਅਤੇ ਉਸ !![obl]{derivation} ਦਾ ਹਰੇਕ ਅਜਿਹਾ !!{sentence}, ਜੋ ਉੱਪਰਲੀ ਸ਼ਰਤ~(2) ਕਰਕੇ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਹੈ, ਸਮੂਹ~$\Gamma$ ਵਿੱਚ ਹੋਵੇ)। ਜੇ ਵਾਕ~$!A$ ਦਾ ਅਜਿਹਾ !!{derivation} ਹੋਵੇ ਜਿਸ ਵਿੱਚ ਸਮੂਹ~$\Gamma$ ਖਾਲੀ ਹੋਵੇ, ਤਾਂ $!A$ ਥਿਊਰਮ ਹੈ। ਭਾਵ, !![obl]{derivation} ਦਾ ਹਰੇਕ !!{sentence} ਜਾਂ ਤਾਂ ਸ਼ਰਤ (1) ਕਰਕੇ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਹੈ ਜਾਂ~(3) ਕਰਕੇ। ਮਿਸਾਲ ਵਜੋਂ, ਇਹ !!{derivation} ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ $\Proves
+ !A  \lif (!B \lif (!B \lor !A))$:
+ \begin{derivation}
+-  1. & $!B \lif (!B \lor !A)$ \\
+-  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
++  1. & $!B \lif (!B \lor !A)$ \\*
++  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\*
+   3. & $!A  \lif (!B \lif (!B \lor !A))$
+ \end{derivation}
+ ਲਾਈਨ~1 ਦਾ !!{sentence} ਸਵੈ-ਸਿੱਧ $!A \lif (!A
+diff --git a/content/first-order-logic/syntax-and-semantics/formation-sequences.tex b/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
+index 53c8c67..8e1ae0f 100644
+--- a/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
++++ b/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
+@@ -78,6 +78,7 @@ f^2_0}{\Obj c_0, \Obj v_0}}$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹ
+ \end{defn}
+ 
+ \begin{ex}
++!![obl]{formula}s ਦਾ ਇਹ ਅਨੁਕ੍ਰਮ
+ \[
+ \tuple{
+     \Atom{\Obj A^1_0}{\Obj v_0},
+diff --git a/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex b/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
+index ca9fbfb..59b3204 100644
+--- a/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
++++ b/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
+@@ -10,6 +10,13 @@
+ 
+ \olsection{ਮੁਕਤ \printtoken{P}{variable} ਅਤੇ \printtoken{P}{sentence}}
+ 
++!![obl]{formula}s ਦੀ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਅਸੀਂ ਪਰਮਾਣੂ !![obl]{formula}s ਤੋਂ ਸ਼ੁਰੂ
++ਕਰਦੇ ਹਾਂ ਅਤੇ ਫਿਰ ਸੰਯੋਜਕਾਂ ਅਤੇ ਪਰਿਮਾਣਵਾਚਕਾਂ ਨਾਲ ਉਹਨਾਂ ਨੂੰ ਜੋੜਦੇ ਹਾਂ। ਜਦੋਂ ਅਸੀਂ
++ਇੱਕ !![obl]{formula} ਦੇ ਅੱਗੇ ਪਰਿਮਾਣਵਾਚਕ ਲਾਉਂਦੇ ਹਾਂ, ਤਾਂ ਉਹ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੇ
++!![obl]{variable} ਨੂੰ \emph{ਬੰਨ੍ਹਦਾ} ਹੈ। ਸੋ !![obl]{formula}s ਵਿੱਚ ਆਉਣ ਵਾਲੇ
++!!{variable}s ਕਦੇ-ਕਦੇ ਪਰਿਮਾਣਵਾਚਕ ਨਾਲ ਬੰਨ੍ਹੇ ਹੁੰਦੇ ਹਨ; ਜੇਕਰ ਨਹੀਂ, ਤਾਂ ਉਹ
++\emph{ਮੁਕਤ} ਹੁੰਦੇ ਹਨ। ਅਸੀਂ ਇਸ ਗੱਲ ਨੂੰ ਹੋਰ ਪੱਕੇ ਰੂਪ ਵਿੱਚ ਕਹਿੰਦੇ ਹਾਂ।
++
+ \begin{defn}[!![obl]{variable} ਦੀਆਂ ਮੁਕਤ ਥਾਵਾਂ]
+ \ollabel{defn:free-occ}
+ ਕਿਸੇ !![obl]{formula} ਵਿੱਚ !![obl]{variable} ਦੀਆਂ \emph{ਮੁਕਤ} ਥਾਵਾਂ
+diff --git a/content/first-order-logic/syntax-and-semantics/main-operator.tex b/content/first-order-logic/syntax-and-semantics/main-operator.tex
+index 7cadef6..3666825 100644
+--- a/content/first-order-logic/syntax-and-semantics/main-operator.tex
++++ b/content/first-order-logic/syntax-and-semantics/main-operator.tex
+@@ -46,7 +46,7 @@
+ ਅਸੀਂ !![obl]{formula}s ਨੂੰ \olref{tab:main-op} ਵਿੱਚ ਦਿੱਤੇ ਨਾਂ ਦਿੰਦੇ ਹਾਂ। ਨਾਂ ਇਸ ਗੱਲ 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ ਕਿ ਫ਼ਾਰਮੂਲੇ ਦਾ !!{main operator} ਕਿਹੜਾ ਚਿੰਨ੍ਹ ਹੈ।\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+ { ਪਰ ਯਾਦ ਕਰੋ ਕਿ ਪਰਿਭਾਸ਼ਿਤ ਸੰਯੋਜਕ ਰਸਮੀ ਤੌਰ 'ਤੇ !![obl]{formula}s ਵਿੱਚ ਨਹੀਂ ਆਉਂਦੇ। ਉਹ ਸਿਰਫ਼ ਛੋਟੇ ਰੂਪ ਹਨ, ਸੋ ਰਸਮੀ ਤੌਰ 'ਤੇ ਉਹ ਕਿਸੇ ਫ਼ਾਰਮੂਲੇ ਦਾ ਮੁੱਖ ਸੰਯੋਜਕ ਨਹੀਂ ਹੋ ਸਕਦੇ। ਇਸ ਲਈ ਹਰੇਕ !![obl]{formula} ਬਾਰੇ ਸਬੂਤਾਂ ਵਿੱਚ ਉਹਨਾਂ ਨੂੰ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਦੇਖਣ ਦੀ ਲੋੜ ਨਹੀਂ ਪੈਂਦੀ।}
+ 
+-\begin{table}[!h]
++\begin{table}
+ \centering
+ \begin{tabular}{c | c | c}
+ !!{main operator} & !![obl]{formula} ਦੀ ਕਿਸਮ & ਉਦਾਹਰਣ\\
+diff --git a/content/first-order-logic/syntax-and-semantics/substitution.tex b/content/first-order-logic/syntax-and-semantics/substitution.tex
+index 1b358db..bb724d2 100644
+--- a/content/first-order-logic/syntax-and-semantics/substitution.tex
++++ b/content/first-order-logic/syntax-and-semantics/substitution.tex
+@@ -10,6 +10,17 @@
+ 
+ \olsection{ਥਾਂ ਰੱਖਣਾ}
+ 
++!!{variable}s ਅਤੇ ਪਦ ਦੋਵੇਂ ਚੀਜ਼ਾਂ ਦੀ ਥਾਂ ਖੜ੍ਹੇ ਹੁੰਦੇ ਹਨ, ਇਸ ਲਈ
++!![obl]{variable}s ਦੀ ਥਾਂ ਪਦ ਰੱਖਣ ਬਾਰੇ ਸੋਚਣਾ ਕੁਦਰਤੀ ਹੈ। ਪਰ ਸਾਨੂੰ ਧਿਆਨ ਰੱਖਣਾ
++ਪਵੇਗਾ: ਅਸੀਂ ਇੰਝ ਨਹੀਂ ਕਰ ਸਕਦੇ ਕਿ ਇੱਕ !![obl]{formula} ਵਿੱਚ ਆਉਣ ਵਾਲੇ ਹਰੇਕ
++!![obl]{variable} ਦੀ ਥਾਂ ਜੋ ਮਰਜ਼ੀ ਪਦ ਰੱਖ ਦੇਈਏ। ਸਪਸ਼ਟ ਹੈ ਕਿ ਸਾਨੂੰ
++!![obl]{variable}s ਦੀਆਂ ਸਿਰਫ਼ ਮੁਕਤ ਥਾਵਾਂ 'ਤੇ ਹੀ ਪਦ ਰੱਖਣਾ ਚਾਹੀਦਾ ਹੈ। ਪਰ ਸਾਨੂੰ
++ਅਜਿਹੀ ਸਥਿਤੀ ਤੋਂ ਵੀ ਬਚਣਾ ਪਵੇਗਾ ਜਿਸ ਵਿੱਚ ਰੱਖੇ ਜਾਣ ਵਾਲੇ ਪਦ ਵਿਚਲਾ ਇੱਕ !!{variable}
++ਉਸ !![obl]{formula} ਦੇ ਕਿਸੇ ਪਰਿਮਾਣਵਾਚਕ ਨਾਲ ਬੰਨ੍ਹਿਆ ਜਾਵੇ ਜਿਸ ਵਿੱਚ ਅਸੀਂ ਉਹ ਪਦ
++ਰੱਖ ਰਹੇ ਹਾਂ। ਜਦੋਂ ਅਸੀਂ ਇੱਕ !![obl]{formula} ਵਿੱਚ !![obl]{variable} ਦੀ ਥਾਂ
++(ਧਿਆਨ ਨਾਲ) ਇਸ ਤਰ੍ਹਾਂ ਪਦ ਰੱਖਦੇ ਹਾਂ ਕਿ ਅਜਿਹਾ ਨਾ ਹੋਵੇ, ਤਾਂ ਇਸਨੂੰ \emph{ਥਾਂ ਰੱਖਣਾ}
++(substitution) ਕਹਿੰਦੇ ਹਨ।
++
+ \begin{defn}[ਪਦ ਵਿੱਚ ਥਾਂ ਰੱਖਣਾ]
+ ਪਦ $s$ ਵਿੱਚ ਚਲ~$x$ ਜਿੱਥੇ ਵੀ ਆਵੇ, ਉਸਦੀ ਥਾਂ ਪਦ $t$ \emph{ਰੱਖਣ} (substitution)
+ ਨਾਲ ਜੋ ਮਿਲਦਾ ਹੈ, ਉਸਨੂੰ $\Subst{s}{t}{x}$ ਲਿਖਦੇ ਹਾਂ। ਇਸਦੀ ਰਿਕਰਸਿਵ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+diff --git a/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex b/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
+index 180d362..7d4a801 100644
+--- a/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
++++ b/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
+@@ -23,8 +23,8 @@
+ \begin{ex}
+ ਇਹ ਬਹੁਤ ਸੌਖਾ !!{derivation} ਦੇਖੋ:
+ \begin{derivation}
+-  1. & $!B \lif (!B \lor !A)$ \\
+-  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
++  1. & $!B \lif (!B \lor !A)$ \\*
++  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\*
+   3. & $!A  \lif (!B \lif (!B \lor !A))$
+   \end{derivation}
+ ਇਸ !![obl]{derivation} ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਇਹ ਹੋਵੇਗੀ:
+diff --git a/content/incompleteness/arithmetization-syntax/substitution.tex b/content/incompleteness/arithmetization-syntax/substitution.tex
+index ea7d2db..bad012a 100644
+--- a/content/incompleteness/arithmetization-syntax/substitution.tex
++++ b/content/incompleteness/arithmetization-syntax/substitution.tex
+@@ -12,10 +12,11 @@
+ ਯਾਦ ਕਰੋ ਕਿ ਥਾਂ ਰੱਖਣ ਦੀ ਸੰਕਿਰਿਆ ਵਿੱਚ ਇੱਕ !![obl]{formula}~$!A$ ਅੰਦਰ !![obl]{variable}~$u$ ਦੀ ਹਰੇਕ ਮੁਕਤ ਥਾਂ 'ਤੇ ਪਦ~$t$ ਰੱਖਦੇ ਹਾਂ। ਇਸਨੂੰ $\Subst{!A}{t}{u}$ ਲਿਖਦੇ ਹਾਂ। ਜਦੋਂ ਅਸੀਂ ਇਹ ਸੰਕਿਰਿਆ !![obl]{variable}s, !![obl]{formula}s ਅਤੇ ਪਦਾਂ ਦੀਆਂ ਗੋਡਲ ਸੰਖਿਆਵਾਂ ਉੱਤੇ ਕਰਦੇ ਹਾਂ, ਤਾਂ ਇਹ ਮੁੱਢਲੀ ਰਿਕਰਸਿਵ ਸੰਕਿਰਿਆ ਹੈ।
+ 
+ \begin{prop}\ollabel{prop:subst-primrec}
+-ਅਜਿਹਾ ਇੱਕ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਫਲਨ $\fn{Subst}(x, y, z)$ ਹੈ ਜਿਸਦਾ ਇਹ ਗੁਣ ਹੈ:
++ਹੇਠਲੇ ਗੁਣ ਵਾਲਾ ਫਲਨ $\fn{Subst}(x, y, z)$
+ \[
+-\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
++\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}
+ \]
++ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ।
+ \end{prop}
+ 
+ \begin{proof}
+diff --git a/content/incompleteness/representability-in-q/comp-representable.tex b/content/incompleteness/representability-in-q/comp-representable.tex
+index 472b02a..a6d3caf 100644
+--- a/content/incompleteness/representability-in-q/comp-representable.tex
++++ b/content/incompleteness/representability-in-q/comp-representable.tex
+@@ -9,12 +9,26 @@
+ \olfileid[pa]{inc}{req}{crq}
+ \olsection{ਕੰਪਿਊਟੇਬਲ ਫਲਨ $\Th{Q}$ ਵਿੱਚ ਦਰਸਾਏ ਜਾ ਸਕਦੇ ਹਨ}
+ 
++ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਸਾਰੇ ਕੰਪਿਊਟੇਬਲ ਫਲਨ~$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਏ ਜਾ ਸਕਦੇ ਹਨ, ਸਾਨੂੰ ਇਹ
++ਨਤੀਜਾ ਹਿਸਾਬ ਦੇ ਇੱਕ ਖ਼ਾਸ ਮਾਡਲ ਲਈ ਸਿੱਧ ਕਰਨਾ ਪਵੇਗਾ, ਮਿਸਾਲ ਵਜੋਂ ਪੂਰੇ ਰਿਕਰਸਿਵ ਫਲਨ
++ਦੇ ਸੰਕਲਪ ਲਈ। ਫਿਰ ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ ਹਰੇਕ ਪੂਰਾ ਰਿਕਰਸਿਵ ਫਲਨ~$\Th{Q}$ ਵਿੱਚ
++ਦਰਸਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।
++
+ \begin{thm}
+ ਹਰੇਕ ਕੰਪਿਊਟੇਬਲ ਫਲਨ~$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।
+ \end{thm}
+ 
+ \begin{proof}
+-ਗੱਲ ਪੱਕੇ ਰੂਪ ਵਿੱਚ ਕਹਿਣ ਲਈ ਚਰਚ–ਟਿਊਰਿੰਗ ਥੀਸਿਸ ਵਰਤ ਕੇ ਮੰਨ ਲਈਏ ਕਿ ਕੋਈ ਫਲਨ ਕੰਪਿਊਟੇਬਲ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਹ ਪੂਰਾ ਰਿਕਰਸਿਵ ਹੈ। ਪੂਰੇ ਰਿਕਰਸਿਵ ਫਲਨ ਉਹ ਹਨ ਜਿਹਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਸਿਫ਼ਰ ਦੇਣ ਵਾਲੇ ਫਲਨ~$\Zero$, ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲੇ ਫਲਨ~$\Succ$ ਅਤੇ ਇੱਕ ਇਨਪੁੱਟ ਚੁਣਨ ਵਾਲੇ ਫਲਨ~$\Proj{n}{i}$ ਤੋਂ ਸੰਯੋਜਨ, ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ ਅਤੇ ਬਾਕਾਇਦਾ ਫਲਨਾਂ 'ਤੇ ਸਭ ਤੋਂ ਛੋਟੀ ਸੰਖਿਆ ਲੱਭਣ ਨਾਲ ਦਿੱਤੀ ਜਾ ਸਕੇ। \olref[pri]{lem:prim-rec} ਤੋਂ, ਜਿਹੜੇ ਵੀ ਫਲਨ~$h$ ਦੀ ਪਰਿਭਾਸ਼ਾ $f$ ਅਤੇ~$g$ ਤੋਂ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ, ਉਸਦੀ ਪਰਿਭਾਸ਼ਾ $f$, $g$ ਅਤੇ $\Zero$, $\Succ$, $\Proj{n}{i}$, $\Add$, $\Mult$, $\Char{=}$ ਤੋਂ ਸੰਯੋਜਨ ਅਤੇ ਬਾਕਾਇਦਾ ਫਲਨਾਂ 'ਤੇ ਸਭ ਤੋਂ ਛੋਟੀ ਸੰਖਿਆ ਲੱਭਣ ਨਾਲ ਵੀ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਇਸ ਲਈ ਇੱਕ ਫਲਨ ਪੂਰਾ ਰਿਕਰਸਿਵ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸਦੀ ਪਰਿਭਾਸ਼ਾ $\Zero$, $\Succ$, $\Proj{n}{i}$, $\Add$, $\Mult$, $\Char{=}$ ਤੋਂ ਸੰਯੋਜਨ ਅਤੇ ਬਾਕਾਇਦਾ ਫਲਨਾਂ 'ਤੇ ਸਭ ਤੋਂ ਛੋਟੀ ਸੰਖਿਆ ਲੱਭਣ ਨਾਲ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ।
++ਪੂਰੇ ਰਿਕਰਸਿਵ ਫਲਨ ਉਹ ਹਨ ਜਿਹਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਸਿਫ਼ਰ ਦੇਣ ਵਾਲੇ ਫਲਨ~$\Zero$, ਅਗਲੀ
++ਸੰਖਿਆ ਦੇਣ ਵਾਲੇ ਫਲਨ~$\Succ$ ਅਤੇ ਇੱਕ ਇਨਪੁੱਟ ਚੁਣਨ ਵਾਲੇ ਫਲਨ~$\Proj{n}{i}$ ਤੋਂ
++ਸੰਯੋਜਨ, ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ ਅਤੇ ਬਾਕਾਇਦਾ ਫਲਨਾਂ 'ਤੇ ਸਭ ਤੋਂ ਛੋਟੀ ਸੰਖਿਆ ਲੱਭਣ ਨਾਲ ਦਿੱਤੀ
++ਜਾ ਸਕੇ। \olref[pri]{lem:prim-rec} ਤੋਂ, ਜਿਹੜੇ ਵੀ ਫਲਨ~$h$ ਦੀ ਪਰਿਭਾਸ਼ਾ $f$
++ਅਤੇ~$g$ ਤੋਂ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ, ਉਸਦੀ ਪਰਿਭਾਸ਼ਾ $f$, $g$ ਅਤੇ $\Zero$, $\Succ$,
++$\Proj{n}{i}$, $\Add$, $\Mult$, $\Char{=}$ ਤੋਂ ਸੰਯੋਜਨ ਅਤੇ ਬਾਕਾਇਦਾ ਫਲਨਾਂ 'ਤੇ ਸਭ
++ਤੋਂ ਛੋਟੀ ਸੰਖਿਆ ਲੱਭਣ ਨਾਲ ਵੀ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਇਸ ਲਈ ਇੱਕ ਫਲਨ ਪੂਰਾ ਰਿਕਰਸਿਵ ਹੈ
++ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸਦੀ ਪਰਿਭਾਸ਼ਾ $\Zero$, $\Succ$, $\Proj{n}{i}$, $\Add$,
++$\Mult$, $\Char{=}$ ਤੋਂ ਸੰਯੋਜਨ ਅਤੇ ਬਾਕਾਇਦਾ ਫਲਨਾਂ 'ਤੇ ਸਭ ਤੋਂ ਛੋਟੀ ਸੰਖਿਆ ਲੱਭਣ
++ਨਾਲ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ।
+ 
+ ਇਸ ਤੋਂ ਇਲਾਵਾ, ਅਸੀਂ ਦਿਖਾਇਆ ਹੈ ਕਿ ਇਹ ਬੁਨਿਆਦੀ ਫਲਨ~$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਏ ਜਾ ਸਕਦੇ ਹਨ
+ (\zcref{inc:req:bre:prop:rep-zero,inc:req:bre:prop:rep-succ,inc:req:bre:prop:rep-proj,inc:req:bre:prop:rep-id,inc:req:bre:prop:rep-add,inc:req:bre:prop:rep-mult})।
+diff --git a/content/intuitionistic-logic/tableaux/proofs.tex b/content/intuitionistic-logic/tableaux/proofs.tex
+index 0cc06f5..9a6ac3c 100644
+--- a/content/intuitionistic-logic/tableaux/proofs.tex
++++ b/content/intuitionistic-logic/tableaux/proofs.tex
+@@ -10,8 +10,11 @@
+ 
+ \olsection{ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਲਈ \usetoken{P}{tableau}}
+ 
++ਆਓ, ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਵਿੱਚ ਇੱਕ !!{tableau} ਵਰਤ ਕੇ ਇੱਕ !![obl]{formula} ਤੋਂ
++ਦੂਜੇ ਦੇ !![obl]{derivation} ਦੀ ਉਦਾਹਰਣ ਦੇਈਏ।
++
+ \begin{ex}
+-  ਅਸੀਂ ਇੱਕ ਬੰਦ ਟੈਬਲੋ ਦਿੰਦੇ ਹਾਂ ਜੋ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ $(!A \land !B) \lif !C \Proves
++  ਅਸੀਂ ਇੱਕ ਬੰਦ !!{tableau} ਦਿੰਦੇ ਹਾਂ ਜੋ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ $(!A \land !B) \lif !C \Proves
+   !A \lif (!B \lif !C)$।
+ \begin{oltableau}
+     [\pFmla{\True}{(\formula{A} \land \formula{B}) \lif \formula{C}}{1},
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index 43ab2e1..3fefc4f 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{$\beta$-ਰਿਡਕਸ਼ਨ}
+ 
++ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ (ਗ਼ੈਰ-ਇਕੱਠੀ) $\beta$-ਰਿਡਕਸ਼ਨ ਵਿੱਚ ਚਰਚ–ਰੌਸਰ ਗੁਣ ਹੈ, ਅਸੀਂ
++ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ $M \bred M'$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $M \bredpar M'$ ਹੈ।
++
+ \begin{lem}\ollabel{lem:one-par}
+   ਜੇਕਰ $M \bredone M'$ ਹੈ, ਤਾਂ $M \bredpar M'$ ਹੈ।
+ \end{lem}
+diff --git a/content/lambda-calculus/introduction/church-rosser.tex b/content/lambda-calculus/introduction/church-rosser.tex
+index db4574d..bd4ba29 100644
+--- a/content/lambda-calculus/introduction/church-rosser.tex
++++ b/content/lambda-calculus/introduction/church-rosser.tex
+@@ -9,6 +9,11 @@
+ \olfileid[pa]{lam}{int}{cr}
+ \olsection{ਚਰਚ–ਰੌਸਰ ਗੁਣ}
+ 
++ਚਰਚ–ਰੌਸਰ ਗੁਣ ਕਹਿੰਦਾ ਹੈ ਕਿ ਜੇਕਰ ਪਦ~$M$ ਦੋ ਤਰੀਕਿਆਂ ਨਾਲ ਰਿਡਕਸ਼ਨ ਰਾਹੀਂ $N_1$
++ਅਤੇ~$N_2$ ਤੱਕ ਪਹੁੰਚ ਸਕਦਾ ਹੈ, ਤਾਂ $N_1$ ਅਤੇ~$N_2$ ਦੋਵੇਂ ਰਿਡਕਸ਼ਨ ਨਾਲ ਇੱਕੋ ਪਦ ਤੱਕ
++ਪਹੁੰਚਦੇ ਹਨ। ਇਸਦਾ ਇੱਕ ਅਹਿਮ ਨਤੀਜਾ ਇਹ ਹੈ: ਹਰੇਕ ਪਦ ਦਾ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ ਨਾਰਮਲ ਰੂਪ
++ਹੁੰਦਾ ਹੈ।
++
+ \begin{thm}
+ \ollabel{thm:church-rosser}
+ ਮੰਨ ਲਓ $M$, $N_1$ ਅਤੇ $N_2$ ਅਜਿਹੇ ਪਦ ਹਨ ਕਿ $M \red N_1$ ਅਤੇ $M \red
+diff --git a/content/many-valued-logic/syntax-and-semantics/formulas.tex b/content/many-valued-logic/syntax-and-semantics/formulas.tex
+index 13f3dcb..54527d8 100644
+--- a/content/many-valued-logic/syntax-and-semantics/formulas.tex
++++ b/content/many-valued-logic/syntax-and-semantics/formulas.tex
+@@ -10,6 +10,11 @@
+ 
+ \olsection{\usetoken{P}{formula}}
+ 
++ਕਈ ਮੁੱਲਾਂ ਵਾਲੇ ਤਰਕਾਂ ਦੇ !![obl]{formula}s ਦੀ ਪਰਿਭਾਸ਼ਾ ਵੀ ਬਿਲਕੁਲ ਕਥਨ-ਤਰਕ ਵਾਂਗ
++ਆਗਮਨ ਨਾਲ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ। ਕਿਉਂਕਿ ਅਸੀਂ ਇਹ ਪਰਿਭਾਸ਼ਾ ਵਿਆਪਕ ਰੂਪ ਵਿੱਚ ਕਈ ਮੁੱਲਾਂ ਵਾਲੇ
++ਕਿਸੇ ਵੀ ਤਰਕ ਲਈ ਦੇ ਰਹੇ ਹਾਂ, ਇਸ ਲਈ ਅਸੀਂ ਸਾਰੀਆਂ ਲੋੜੀਂਦੀਆਂ ਮੱਦਾਂ ਦੀ ਖੋਲ੍ਹ ਕੇ ਸੂਚੀ
++ਨਹੀਂ ਦੇ ਸਕਦੇ।
++
+ \begin{defn}[ਫ਼ਾਰਮੂਲਾ]
+ \ollabel{defn:formulas}
+ ਕਥਨ-ਤਰਕ ਦੀ ਭਾਸ਼ਾ~$\Lang L$ ਦੇ \emph{!![obl]{formula}s} (formulas) ਦੇ ਸਮੂਹ~$\Frm[L]$ ਦੀ
+diff --git a/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex b/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
+index 38aecb4..b053d38 100644
+--- a/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
++++ b/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
+@@ -10,6 +10,12 @@
+ 
+ \olsection{\usetoken{P}{valuation} ਅਤੇ ਸੰਤੁਸ਼ਟ ਕਰਨਾ}
+ 
++(ਦੋ ਮੁੱਲਾਂ ਵਾਲੇ) ਕਥਨ-ਤਰਕ ਵਿੱਚ ਇੱਕ !![obl]{formula} ਦੇ ਸੰਤੁਸ਼ਟ ਹੋਣ ਦੀ ਪਰਿਭਾਸ਼ਾ
++ਸੱਚ ਹੋਣ ਦੀਆਂ ਸ਼ਰਤਾਂ ਦੇ ਕੇ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਕਈ ਮੁੱਲਾਂ ਵਾਲੇ ਤਰਕਾਂ ਲਈ ਸਾਨੂੰ
++ਥੋੜ੍ਹੇ ਹੋਰ ਵਿਆਪਕ ਤਰੀਕੇ ਦੀ ਲੋੜ ਹੈ: ਮੁੱਲ-ਵੰਡਾਂ !![obl]{propositional variable}s
++ਨੂੰ ਸੱਚ-ਝੂਠ ਦੇ ਮੌਜੂਦ ਮੁੱਲ ਦਿੰਦੀਆਂ ਹਨ, ਅਤੇ ਫਿਰ ਸੰਯੋਜਕਾਂ ਦੀਆਂ ਸੱਚ-ਝੂਠ ਦੀਆਂ
++ਸਾਰਣੀਆਂ ਵਰਤ ਕੇ ਇਸ ਮੈਪਿੰਗ ਨੂੰ ਸਾਰੇ !![obl]{formula}s ਤੱਕ ਵਧਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।
++
+ \begin{defn}[!!{valuation}s]
+ ਮੰਨ ਲਓ $V$ ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਇੱਕ ਸਮੂਹ ਹੈ। ਭਾਸ਼ਾ $\Lang{L}$ ਲਈ ਸਮੂਹ~$V$ ਵਿੱਚ ਇੱਕ \emph{!!{valuation}} (valuation) ਅਜਿਹਾ ਫਲਨ~$\pAssign{v}$ ਹੈ ਜੋ ਭਾਸ਼ਾ ਦੇ
+ ਹਰੇਕ !![obl]{propositional variable} ਨੂੰ ਸਮੂਹ~$V$ ਦਾ ਇੱਕ !!{element} ਮੁੱਲ ਵਜੋਂ
+diff --git a/content/methods/proofs/example-2.tex b/content/methods/proofs/example-2.tex
+index e512259..36918a5 100644
+--- a/content/methods/proofs/example-2.tex
++++ b/content/methods/proofs/example-2.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{ਇੱਕ ਹੋਰ ਉਦਾਹਰਣ}
+ 
++ਇੱਕ ਹੋਰ ਉਦਾਹਰਣ ਵਜੋਂ, ਅਸੀਂ ਹੇਠਲੀ ਗੱਲ ਦਿਖਾਉਂਦੇ ਹਾਂ:
++
+ \begin{prop}
+ ਜੇਕਰ $A \subseteq C$, ਤਾਂ $A \cup (C \setminus A) = C$।
+ \end{prop}
+diff --git a/content/model-theory/interpolation/separation.tex b/content/model-theory/interpolation/separation.tex
+index 822cc75..91d84f2 100644
+--- a/content/model-theory/interpolation/separation.tex
++++ b/content/model-theory/interpolation/separation.tex
+@@ -18,8 +18,10 @@
+ \lnot !C$। ਜੇਕਰ ਅਜਿਹਾ ਕੋਈ !!{sentence} ਨਹੀਂ ਹੈ, ਤਾਂ ਸਮੂਹ $\Gamma$ ਅਤੇ $\Delta$ \emph{ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ} (inseparable)।
+ \end{defn}
+ 
+-ਸਮੂਹ $\Gamma$, ਸਮੂਹ $\Delta$ ਅਤੇ ਵਾਕ $!C$ ਦੇ ਮਾਡਲਾਂ ਦੀਆਂ ਸ਼੍ਰੇਣੀਆਂ ਵਿੱਚੋਂ ਕਿਹੜੀ ਕਿਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੈ, ਇਹ ਹੇਠਾਂ ਦਿਖਾਇਆ ਹੈ:
+-\begin{figure}[h]
++ਸਮੂਹ $\Gamma$, ਸਮੂਹ $\Delta$ ਅਤੇ ਵਾਕ $!C$ ਦੇ ਮਾਡਲਾਂ ਦੀਆਂ ਸ਼੍ਰੇਣੀਆਂ ਵਿੱਚੋਂ
++ਕਿਹੜੀ ਕਿਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੈ, ਇਹ \olref{fig:sep} ਵਿੱਚ ਦਿਖਾਇਆ ਹੈ:
++
++\begin{figure}
+   \centering
+ \begin{tikzpicture}[node distance=2cm, auto, thick]
+     \draw [rounded corners] (0,0) -- (6,0) -- (6,3) -- (0,3) --  cycle;
+diff --git a/content/model-theory/lindstrom/ls-property.tex b/content/model-theory/lindstrom/ls-property.tex
+index d602983..1eacb5f 100644
+--- a/content/model-theory/lindstrom/ls-property.tex
++++ b/content/model-theory/lindstrom/ls-property.tex
+@@ -42,7 +42,7 @@ a_1, \dots a_n$ ਅਤੇ $\mathbf{c} = a_1, \dots a_n, b$। ਨਵੇਂ ਤ
+ ਸਮੂਹ $\Domain{N}^{<\omega}$, ਸੰਬੰਧ $S'$ ਅਤੇ $T'$, ਵਿਧੇਅ-ਚਿੰਨ੍ਹ $P'$ ਅਤੇ $Q'$, ਅਤੇ ਬਣਤਰ $\Struct{N}^*$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸੇ ਤਰ੍ਹਾਂ ਦਿਓ। ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ, $\Struct{M} \simeq_p
+ \Struct{N}$ ਹੈ। ਇਸ ਲਈ ਸਮੂਹਾਂ $\Domain{M}^{<\omega}$ ਅਤੇ $\Domain{N}^{<\omega}$ ਵਿਚਕਾਰ ਇੱਕ ਸੰਬੰਧ $I$ ਹੈ, ਜਿਸ ਲਈ $I(\mathbf{a}, \mathbf{b})$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਨੁਕ੍ਰਮ $\mathbf{a}$ ਅਤੇ $\mathbf{b}$ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੋਣ ਅਤੇ \olref[bas][pis]{defn:partialisom} ਦੀ ਆਉਣ-ਜਾਣ ਵਾਲੀ ਸ਼ਰਤ ਪੂਰੀ ਕਰਦੇ ਹੋਣ। ਹੁਣ ਮੰਨ ਲਓ $\Struct{M}$ ਉਹ !!{structure} ਹੈ ਜਿਸਦੀ !!{domain}, ਬਣਤਰਾਂ $\Struct{M}^*$ ਅਤੇ $\Struct{N}^*$ ਦੀਆਂ !![obl]{domain}s ਦੀ ਸੰਘ ਹੈ। ਇਹ ਦੋਵੇਂ ਬਣਤਰਾਂ ਇਸਦੀਆਂ ਉਪ-!!{structure}s ਹਨ। ਇਸਦੀ !![obl]{language} ਵਿੱਚ ਇੱਕ ਵਾਧੂ ਦੋ ਥਾਵਾਂ ਵਾਲਾ !!{predicate}~$R$ ਹੈ ਜਿਸਦਾ ਅਰਥ ਸੰਬੰਧ~$I$ ਹੈ, ਅਤੇ ਉਹ !!{predicate}s ਹਨ ਜਿਹੜੇ !![obl]{domain}s $\Domain{M}^*$ ਅਤੇ~$\Domain{N}*$ ਨੂੰ ਦਰਸਾਉਂਦੇ ਹਨ।
+ 
+-\begin{figure}[h]
++\begin{figure}
+   \centering
+ \begin{tikzpicture}[node distance=2cm, auto, thick, >=stealth']
+     \draw [rounded corners] (0,0) -- (8,0) -- (8,4) -- (0,4) --  cycle;
+diff --git a/content/normal-modal-logic/axioms-systems/derived-rules.tex b/content/normal-modal-logic/axioms-systems/derived-rules.tex
+index f062d11..d250527 100644
+--- a/content/normal-modal-logic/axioms-systems/derived-rules.tex
++++ b/content/normal-modal-logic/axioms-systems/derived-rules.tex
+@@ -49,9 +49,12 @@
+ \end{prop}
+ 
+ \begin{proof}
++ਠੀਕ-ਠੀਕ ਕਹੀਏ ਤਾਂ ਜੋ ਹੇਠਾਂ ਦਿੱਤਾ ਹੈ, ਉਹ ਨਿਗਮਨ ਨਹੀਂ ਹੈ, ਕਿਉਂਕਿ ਉਸ ਵਿੱਚ ਕੱਢੇ ਹੋਏ
++ਨਿਯਮ ਵਰਤੇ ਗਏ ਹਨ। ਇਹ ਗੱਲ ਦੱਸਣ ਲਈ ਅਸੀਂ ਲਾਈਨ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ $\Log{K} \Proves$
++ਲਿਖਦੇ ਹਾਂ।
+ \begin{derivation}
+-    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\
+-    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\
++    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\*
++    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\*
+     3. & $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \PL, 2
+   \end{derivation}
+ \end{proof}
+@@ -71,8 +74,8 @@
+ 
+ ਇਹ ਸਾਧਯ ਖ਼ਾਸ ਕਰਕੇ ਉਦੋਂ ਕੰਮ ਆਉਂਦਾ ਹੈ ਜਦੋਂ ਅਸੀਂ $\Diamond$ ਨੂੰ $\Box$ ਵਿੱਚ (ਜਾਂ $\Box$ ਨੂੰ $\Diamond$ ਵਿੱਚ) ਬਦਲਣਾ ਚਾਹੁੰਦੇ ਹਾਂ, ਜਾਂ ਇੱਕ !![obl]{formula} ਦੇ ਅੰਦਰੋਂ ਦੋਹਰੇ ਖੰਡਨ ਹਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹਾਂ। ਅੱਗੇ ਜਦੋਂ ਵੀ ਅਸੀਂ $!C(!A)$ ਦੀ ਥਾਂ !!{formula}~$!C(!B)$ ਲਿਖਾਂਗੇ, ਤਾਂ \olref{prop:rewriting} ਦੀ ਵਰਤੋਂ ਲਈ ``$!A$ ਦੀ ਥਾਂ $!B$'' ਲਿਖਾਂਗੇ। ਭਾਵ, ਇਹਨਾਂ ਕਦਮਾਂ ਨੂੰ ਛੋਟਾ ਕਰਕੇ ``$!A$ ਦੀ ਥਾਂ $!B$'' ਲਿਖਦੇ ਹਾਂ:
+ \begin{derivation}
+-    & $\Proves !C(!A)$ \\
+-    & $\Proves !A \liff !B$\\
++    & $\Proves !C(!A)$ \\*
++    & $\Proves !A \liff !B$\\*
+     & $\Proves !C(!B)$ & \olref{prop:rewriting} ਤੋਂ
+   \end{derivation}
+ ਮਿਸਾਲ ਵਜੋਂ:
+@@ -82,16 +85,17 @@
+ \end{prop}
+ 
+ \begin{proof}
++  ਅਸੀਂ ਫਿਰ ਕੱਢੇ ਹੋਏ ਨਿਯਮ ਵਰਤਦੇ ਹਾਂ:
+   \iftag{prvDiamond}{%
+ \begin{derivation}
+     1. & $\Log{K} \Proves \Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ &
+-    \Dual\\
+-    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\
++    \Dual\\*
++    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\*
+     3. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $\lnot\lnot p$ ਦੀ ਥਾਂ $p$\\
+   \end{derivation}
+   }{%
+ \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\
++    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\*
+     2. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $\lnot\lnot p$ ਦੀ ਥਾਂ $p$\\
+   \end{derivation}
+   ਲਾਈਨ~$1$ ਵਿਚਲਾ ਫ਼ਾਰਮੂਲਾ $\lnot q \lif \lnot q$ ਦਾ ਨਮੂਨਾ ਹੈ, ਜੋ~$q$ ਦੀ ਥਾਂ $\Box\lnot\lnot p$ ਰੱਖਣ ਨਾਲ ਮਿਲਦਾ ਹੈ। $\Diamond\lnot p$ ਅਤੇ $\lnot\Box\lnot\lnot p$ ਹੂ-ਬ-ਹੂ ਇੱਕੋ ਹਨ, ਕਿਉਂਕਿ $\Diamond$ ਦੀ ਪਰਿਭਾਸ਼ਾ~$\lnot\Box\lnot$ ਹੈ।}
+@@ -100,8 +104,8 @@
+ ਉੱਪਰ ਦਿੱਤੇ !![obl]{derivation} ਦੇ ਇਹਨਾਂ ਕਦਮਾਂ ਨੂੰ ਛੋਟਾ ਕਰਕੇ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ ``$\lnot\lnot p$ ਦੀ ਥਾਂ $p$'' ਲਿਖਿਆ ਹੈ:
+ \begin{derivation}
+     & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
+-    p$\\
+-    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
++    p$\\*
++    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\*
+     & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & \olref{prop:rewriting} ਤੋਂ
+   \end{derivation}
+ \olref{prop:rewriting} ਵਿੱਚ $!C(q)$, $!A$ ਅਤੇ $!B$ ਦੀ ਭੂਮਿਕਾ ਇੱਥੇ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $\lnot \Box q \lif \Diamond \lnot p$, $\lnot\lnot p$ ਅਤੇ~$p$ ਨਿਭਾਉਂਦੇ ਹਨ।
+diff --git a/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex b/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
+index 541f094..be2bb98 100644
+--- a/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
++++ b/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
+@@ -17,9 +17,9 @@
+   !B)$।
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+ \begin{derivation}
+-1. & $\Log{K} \Proves (!A \lif !B) \lif (\lnot !B \lif \lnot !A)$ & \PL \\
++1. & $\Log{K} \Proves (!A \lif !B) \lif (\lnot !B \lif \lnot !A)$ & \PL \\*
+ 2. &  $\Log{K} \Proves \Box(!A \lif !B) \lif (\Box\lnot!B \lif \Box\lnot!A)$ & \RK, 1 \\
+ 3. & $\Log{K} \Proves (\Box\lnot!B \lif \Box\lnot!A) \lif (\lnot
+ \Box\lnot!A \lif \lnot\Box\lnot!B)$ & \Taut\\
+@@ -34,13 +34,13 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   \Diamond !B)$।
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+ \begin{derivation}
+-  1. & $\Log{K} \Proves !A \lif (\lnot!B \lif \lnot (!A \lif !B))$ & \Taut \\
++  1. & $\Log{K} \Proves !A \lif (\lnot!B \lif \lnot (!A \lif !B))$ & \Taut \\*
+   2. & $\Log{K} \Proves \Box!A \lif  (\Box\lnot!B \lif \Box\lnot (!A\lif !B))$ &
+   \RK, 1 \\
+   3. &  $\Log{K} \Proves \Box!A \lif (\lnot \Box\lnot (!A\lif !B) \lif \lnot
+-  \Box\lnot!B)$ & \PL, 2 \\
++  \Box\lnot!B)$ & \PL, 2 \\*
+   4. & $\Log{K} \Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   \Diamond !B)$ & $\lnot\Box\lnot$ ਦੀ ਥਾਂ $\Diamond$।
+   \end{derivation}
+@@ -50,15 +50,15 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   $\Log{K} \Proves (\Diamond!A \lor \Diamond!B) \lif \Diamond(!A \lor !B)$।
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+ \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot(!A \lor !B) \lif \lnot!A$ & \Taut \\
++    1. & $\Log{K} \Proves \lnot(!A \lor !B) \lif \lnot!A$ & \Taut \\*
+     2. & $\Log{K} \Proves \Box\lnot(!A \lor !B) \lif \Box\lnot!A$ & \RK, 1 \\
+     3. & $\Log{K} \Proves \lnot\Box\lnot !A \lif \lnot\Box\lnot(!A \lor!B)$ &
+     \PL, 2\\
+     4. & $\Log{K} \Proves \Diamond!A \lif \Diamond(!A \lor !B)$ &
+     $\lnot\Box\lnot$ ਦੀ ਥਾਂ $\Diamond$\\
+-    5. & $\Log{K} \Proves \Diamond!B \lif \Diamond(!A \lor !B)$ & ਇਸੇ ਤਰ੍ਹਾਂ\\
++    5. & $\Log{K} \Proves \Diamond!B \lif \Diamond(!A \lor !B)$ & ਇਸੇ ਤਰ੍ਹਾਂ\\*
+     6. & $\Log{K} \Proves (\Diamond!A \lor\Diamond!B) \lif \Diamond(!A \lor !B)$
+     & \PL, 4, 5।
+   \end{derivation}
+@@ -68,9 +68,9 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   $\Log{K} \Proves \Diamond(!A \lor!B) \lif (\Diamond!A \lor \Diamond!B)$।
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+ \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ & \Taut \\
++    1. & $\Log{K} \Proves \lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ & \Taut \\*
+     2. & $\Log{K} \Proves \Box\lnot !A \lif
+     (\Box\lnot!B \lif \Box \lnot (!A \lor !B))$ & \RK\\
+     3. & $\Log{K} \Proves \Box\lnot !A \lif (\lnot \Box \lnot (!A \lor!B)
+@@ -80,7 +80,7 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+     5. & $\Log{K} \Proves \lnot \Box \lnot(!A\lor!B) \lif (\lnot
+     \lnot\Box\lnot!B \lif \lnot\Box\lnot!A)$ & \PL, 4\\
+     6. & $\Log{K} \Proves \Diamond(!A \lor !B) \lif (\lnot
+-    \Diamond!B \lif \Diamond!A)$ & $\lnot\Box\lnot$ ਦੀ ਥਾਂ $\Diamond$\\
++    \Diamond!B \lif \Diamond!A)$ & $\lnot\Box\lnot$ ਦੀ ਥਾਂ $\Diamond$\\*
+     7. & $\Log{K} \Proves \Diamond(!A\lor!B) \lif (\Diamond!B \lor \Diamond!A)$ & \PL, 6। \\
+   \end{derivation}
+ \end{proof}
+diff --git a/content/normal-modal-logic/axioms-systems/proofs-in-K.tex b/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
+index febd335..45f399c 100644
+--- a/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
++++ b/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
+@@ -17,11 +17,12 @@
+ \end{prop}
+ 
+ \begin{proof}
++  ਇੱਕ ਨਿਗਮਨ ਇਹ ਹੈ:
+ \begin{derivation}
+-    1. & $!A \lif (!B \lif !A)$ & \Taut \\
++    1. & $!A \lif (!B \lif !A)$ & \Taut \\*
+     2. & $\Box(!A \lif (!B \lif !A))$ & \Nec, 1 \\
+     3. & $\Box(!A \lif (!B \lif !A)) \lif
+-    (\Box!A \lif \Box(!B \lif !A))$ & \Ax{K}\\
++    (\Box!A \lif \Box(!B \lif !A))$ & \Ax{K}\\*
+     4. & $\Box!A \lif \Box (!B\lif !A)$ & \MP, 2, 3
+   \end{derivation}
+ \end{proof}
+@@ -31,8 +32,9 @@
+ \end{prop}
+ 
+ \begin{proof}
++ਇਹ ਨਿਗਮਨ ਥੋੜ੍ਹਾ ਲੰਮਾ ਹੈ:
+ \begin{derivation}
+-  1. & $(!A \land !B) \lif !A$ & \Taut \\
++  1. & $(!A \land !B) \lif !A$ & \Taut \\*
+   2. & $\Box((!A \land !B) \lif !A)$ & \Nec \\
+   3. & $\Box((!A \land !B) \lif !A) \lif (\Box(!A \land !B) \lif \Box!A)$
+   & \Ax{K} \\
+@@ -42,11 +44,11 @@
+   7. & $\Box((!A \land !B) \lif !B) \lif (\Box(!A \land !B) \lif \Box!B)$
+   & \Ax{K} \\
+   8. & $\Box(!A \land !B) \lif \Box!B$ & \MP, 6, 7 \\
+-  9. & $(\Box(!A \land !B) \lif \Box!A) \lif{}$ \\
+-  & \qquad $((\Box(!A \land !B) \lif \Box!B) \lif{}$ \\
++  9. & $(\Box(!A \land !B) \lif \Box!A) \lif{}$ \\*
++  & \qquad $((\Box(!A \land !B) \lif \Box!B) \lif{}$ \\*
+   & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B)))$ & \Taut\\
+-  10. &  $(\Box(!A \land !B) \lif \Box!B) \lif{}$ \\
+-  & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B))$ & \MP, 4, 9\\
++  10. &  $(\Box(!A \land !B) \lif \Box!B) \lif{}$ \\*
++  & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B))$ & \MP, 4, 9\\*
+   11. & $\Box(!A \land !B) \lif (\Box !A \land \Box!B)$ & \MP, 8, 10.
+ \end{derivation}
+ ਧਿਆਨ ਦਿਓ ਕਿ ਲਾਈਨ~$9$ ਵਿਚਲਾ !!{formula} ਇਸ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਨਮੂਨਾ ਹੈ:
+@@ -60,20 +62,21 @@
+ \end{prop}
+ 
+ \begin{proof}
++  ਇੱਕ ਨਿਗਮਨ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+ \begin{derivation}
+-    1. & $!A \lif (!B \lif (!A \land !B))$ & \Taut \\
++    1. & $!A \lif (!B \lif (!A \land !B))$ & \Taut \\*
+     2. & $\Box(!A \lif (!B \lif (!A \land !B)))$ & \Nec, 1 \\
+     3. & $\Box(!A \lif (!B \lif (!A \land !B))) \lif (\Box!A \lif \Box(!B \lif (!A \land !B)))$ & \Ax{K}\\
+     4. & $\Box!A \lif \Box(!B \lif (!A \land !B))$ & \MP, 2, 3\\
+     5. & $\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))$ & \Ax{K} \\
+-    6. & $(\Box!A \lif \Box(!B \lif (!A \land !B))) \lif {}$ \\
+-    & \qquad $((\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
++    6. & $(\Box!A \lif \Box(!B \lif (!A \land !B))) \lif {}$ \\*
++    & \qquad $((\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\*
+     & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))))$ & \Taut\\
+-    7. & $(\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
++    7. & $(\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\*
+     & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B)))$ & \MP, 4, 6\\
+     8. & $\Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \MP, 5, 7\\
+-    9. & $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))) \lif {}$\\
+-    & \qquad $((\Box!A \land \Box!B) \lif \Box(!A \land !B))$ & \Taut\\
++    9. & $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))) \lif {}$\\*
++    & \qquad $((\Box!A \land \Box!B) \lif \Box(!A \land !B))$ & \Taut\\*
+     10. & $(\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \MP, 8, 9
+   \end{derivation}
+ ਲਾਈਨ $6$ ਅਤੇ ਲਾਈਨ $9$ ਵਿਚਲੇ !!{formula}s ਇਹਨਾਂ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਨਮੂਨੇ ਹਨ:
+@@ -89,10 +92,11 @@
+ \end{prop}
+ 
+ \begin{proof}
++  ਇੱਥੇ ਵੀ, ਇੱਕ ਨਿਗਮਨ ਇਹ ਹੈ:
+   \iftag{prvBox}{\iftag{prvDiamond}{%
+ \begin{derivation}
+-    1. & $\Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ & \Dual\\
+-    2. & $(\Diamond \lnot p \liff \lnot\Box\lnot\lnot p) \lif {}$ \\
++    1. & $\Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ & \Dual\\*
++    2. & $(\Diamond \lnot p \liff \lnot\Box\lnot\lnot p) \lif {}$ \\*
+     & \qquad $(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p)$& \Taut\\
+     3. & $\lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \MP, 1, 2\\
+     4. & $\lnot\lnot p \lif p$ & \Taut\\
+@@ -101,9 +105,11 @@
+     7. & $(\Box \lnot\lnot p \lif \Box p)$ & \MP, 5, 6\\
+     8. & $(\Box \lnot\lnot p \lif \Box p) \lif (\lnot \Box p \lif \lnot\Box\lnot\lnot p)$ & \Taut\\
+     9. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 7, 8\\
+-    10. & $(\lnot \Box p \lif \lnot\Box\lnot\lnot p) \lif {}$ \\
++    10. & $(\lnot \Box p \lif \lnot\Box\lnot\lnot p) \lif {}$ \\*
+     & \qquad $((\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p))$ & \Taut\\
+-    11. & $(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p)$ & \MP, 9, 10\\
++11. &
++$(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p)$
++& \MP, 9, 10\\*
+     12. & $\lnot\Box p \lif \Diamond \lnot p$ & \MP, 3, 11\\
+   \end{derivation}
+   ਲਾਈਨ $8$ ਅਤੇ ਲਾਈਨ $10$ ਵਿਚਲੇ !!{formula}s ਇਹਨਾਂ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਨਮੂਨੇ ਹਨ:
+@@ -113,12 +119,12 @@
+   \end{align*}
+   }{%
+ \begin{derivation}
+-    1. & $\lnot\lnot p \lif p$ & \Taut\\
++    1. & $\lnot\lnot p \lif p$ & \Taut\\*
+     2. & $\Box(\lnot\lnot p \lif p)$ & \Nec, 1\\
+     3. & $\Box(\lnot\lnot p \lif p) \lif (\Box \lnot\lnot p \lif \Box p)$ & \Ax{K}\\
+     4. & $(\Box \lnot\lnot p \lif \Box p)$ & \MP, 2, 3\\
+     5. & $(\Box \lnot\lnot p \lif \Box p) \lif (\lnot \Box p \lif \lnot\Box\lnot\lnot p)$ & \Taut\\
+-    6. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 4, 5\\
++    6. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 4, 5\\*
+     & $\lnot\Box p \lif \Diamond \lnot p$
+   \end{derivation}
+   ਆਖ਼ਰੀ ਲਾਈਨ $\lnot \Box p \lif \Diamond\lnot p$ ਹੈ, ਕਿਉਂਕਿ $\Diamond$ ਦੀ ਪਰਿਭਾਸ਼ਾ $\lnot\Box\lnot$ ਹੈ। ਲਾਈਨ~$5$ ਵਿਚਲਾ !!{formula} ਇਸ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਨਮੂਨਾ ਹੈ:
+@@ -127,11 +133,11 @@
+   \]
+   }}{%
+ \begin{derivation}
+-    1. & $\Diamond  p \liff \lnot\Box\lnot p$ & \Dual\\
++    1. & $\Diamond  p \liff \lnot\Box\lnot p$ & \Dual\\*
+     2. & $(\Diamond p \liff \lnot\Box\lnot p) \lif
+     (\Diamond p \lif \lnot \Box \lnot p)$& \Taut\\
+     3. & $\Diamond p \lif \lnot \Box \lnot p$ & \MP, 1, 2\\
+-    4. & $(\Diamond p \lif \lnot \Box \lnot p) \lif (\Box\lnot p \lif \lnot\Diamond p)$ & \Taut\\
++    4. & $(\Diamond p \lif \lnot \Box \lnot p) \lif (\Box\lnot p \lif \lnot\Diamond p)$ & \Taut\\*
+     5. & $\Box\lnot p \lif \lnot\Diamond p$ & \MP, 3, 4
+   \end{derivation}
+   ਲਾਈਨ~$4$ ਵਿਚਲਾ !!{formula} ਇਸ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਨਮੂਨਾ ਹੈ:
+diff --git a/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex b/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
+index 10cc14c..50ce4ee 100644
+--- a/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
++++ b/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
+@@ -29,53 +29,53 @@
+   \begin{enumerate}
+     \item $\Log{KT5} \Proves \Ax{B}$:
+ \begin{derivation}
+-        1. & $\Log{KT5} \Proves \Diamond!A \lif \Box\Diamond!A$ & \Ax{5}\\
+-        2. & $\Log{KT5} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$\\
++        1. & $\Log{KT5} \Proves \Diamond!A \lif \Box\Diamond!A$ & \Ax{5}\\*
++        2. & $\Log{KT5} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$\\*
+         3. & $\Log{KT5} \Proves !A \lif \Box\Diamond!A$ & \PL, 2, 1.
+       \end{derivation}
+     \item $\Log{KT5} \Proves \Ax{4}$:
+ \begin{derivation}
+         1. &$\Log{KT5} \Proves \Diamond\Box!A \lif \Box\Diamond\Box!A$ & \Ax{5},
+-        $p$ ਦੀ ਥਾਂ $\Box!A$\\
++        $p$ ਦੀ ਥਾਂ $\Box!A$\\*
+         2. & $\Log{KT5} \Proves \Box!A \lif \Diamond\Box!A$ & $\Ax{T_\Diamond}$,
+         $p$ ਦੀ ਥਾਂ $\Box!A$\\
+         3. & $\Log{KT5} \Proves \Box!A \lif \Box\Diamond\Box!A$ & \PL, 2, 1\\
+         4. & $\Log{KT5} \Proves \Diamond\Box!A \lif \Box!A$ & $\Ax{5_\Diamond}$\\
+-        5. & $\Log{KT5} \Proves \Box\Diamond\Box!A \lif \Box\Box!A$ & \RK{}, 4 \\
++        5. & $\Log{KT5} \Proves \Box\Diamond\Box!A \lif \Box\Box!A$ & \RK{}, 4 \\*
+         6. & $\Log{KT5} \Proves \Box!A \lif \Box\Box!A$ & \PL, 3, 5। \\
+       \end{derivation}
+     \item $\Log{KDB4} \Proves \Ax{T}$:
+ \begin{derivation}
+-        1. & $\Log{KDB4} \Proves \Diamond\Box!A \lif !A $ & $\Ax{B_\Diamond}$ \\
++        1. & $\Log{KDB4} \Proves \Diamond\Box!A \lif !A $ & $\Ax{B_\Diamond}$ \\*
+         2. & $\Log{KDB4} \Proves \Box\Box!A \lif \Diamond\Box!A$ & $\Ax{D}$,
+         $p$ ਦੀ ਥਾਂ $\Box!A$\\
+         3. & $\Log{KDB4} \Proves \Box\Box!A \lif !A$ & \PL, 1, 2\\
+-        4. & $\Log{KDB4} \Proves \Box!A \lif \Box\Box!A$ & \Ax{4} \\
++        4. & $\Log{KDB4} \Proves \Box!A \lif \Box\Box!A$ & \Ax{4} \\*
+         5. & $\Log{KDB4} \Proves \Box!A \lif !A$ & \PL, 4, 3। \\
+       \end{derivation}
+     \item $\Log{KB4} \Proves \Ax{5}$:
+ \begin{derivation}
+         1. & $\Log{KB4} \Proves \Diamond!A \lif \Box \Diamond\Diamond!A$ & \Ax{B},
+-        $p$ ਦੀ ਥਾਂ $\Diamond!A$\\
++        $p$ ਦੀ ਥਾਂ $\Diamond!A$\\*
+         2. & $\Log{KB4} \Proves \Diamond\Diamond !A \lif \Diamond !A$ &
+         $\Ax{4_\Diamond}$ \\
+         3. & $\Log{KB4} \Proves \Box\Diamond\Diamond !A \lif \Box \Diamond!A$ &
+-        \RK{}, 2 \\
++        \RK{}, 2 \\*
+         4. & $\Log{KB4} \Proves \Diamond!A \lif \Box\Diamond!A$ & \PL, 1, 3।
+       \end{derivation}
+     \item $\Log{KB5} \Proves \Ax{4}$:
+ \begin{derivation}
+         1. & $\Log{KB5} \Proves \Box!A \lif \Box\Diamond\Box !A$ & \Ax{B},
+-        $p$ ਦੀ ਥਾਂ $\Box!A$ \\
++        $p$ ਦੀ ਥਾਂ $\Box!A$ \\*
+         2. & $\Log{KB5} \Proves  \Diamond\Box!A \lif \Box !A$ &
+         $\Ax{5_\Diamond}$\\
+-        3. & $\Log{KB5} \Proves  \Box\Diamond\Box!A \lif \Box\Box !A$ & \RK{}, 2 \\
++        3. & $\Log{KB5} \Proves  \Box\Diamond\Box!A \lif \Box\Box !A$ & \RK{}, 2 \\*
+         4. & $\Log{KB5} \Proves  \Box!A \lif \Box\Box!A$ & \PL, 1, 3।
+       \end{derivation}
+     \item $\Log{KT} \Proves \Ax{D}$:
+ \begin{derivation}
+-        1. & $\Log{KT} \Proves \Box !A \lif !A$ & \Ax{T} \\
+-        2. & $\Log{KT} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$ \\
++        1. & $\Log{KT} \Proves \Box !A \lif !A$ & \Ax{T} \\*
++        2. & $\Log{KT} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$ \\*
+         3. & $\Log{KT} \Proves \Box !A \lif \Diamond !A$ &  \PL, 1, 2
+       \end{derivation}
+   \end{enumerate}
+diff --git a/content/normal-modal-logic/frame-definability/frames.tex b/content/normal-modal-logic/frame-definability/frames.tex
+index 7952a81..de6be42 100644
+--- a/content/normal-modal-logic/frame-definability/frames.tex
++++ b/content/normal-modal-logic/frame-definability/frames.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{ਫ਼ਰੇਮ}
+ 
++ਮੋਡੈਲਿਟੀ \emph{ਫ਼ਰੇਮ} ਮੁੱਲ-ਵੰਡ ਤੋਂ ਬਿਨਾਂ ਇੱਕ ਮੋਡੈਲਿਟੀ ਮਾਡਲ ਹੈ।
++
+ \begin{defn}
+   \emph{ਫ਼ਰੇਮ} (frame) ਇੱਕ ਜੋੜੀ $\mModel{F} = \tuple{W,R}$ ਹੈ, ਜਿੱਥੇ $W$ ਦੁਨੀਆਵਾਂ ਦਾ ਗ਼ੈਰ-ਖਾਲੀ ਸਮੂਹ ਹੈ ਅਤੇ $R$, ਸਮੂਹ~$W$ 'ਤੇ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਸੰਬੰਧ ਹੈ। ਮਾਡਲ $\mModel{M}$ ਫ਼ਰੇਮ $\mModel{F} = \tuple{W,R}$ \emph{'ਤੇ ਬਣਿਆ} (based on) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮੁੱਲ-ਵੰਡ $V$ ਲਈ $\mModel{M} = \tuple{W, R, V}$ ਹੈ।
+ \end{defn}
+diff --git a/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex b/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
+index 8486c56..93bc797 100644
+--- a/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
++++ b/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{ਬੁਨਿਆਦੀ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀ ਭਾਸ਼ਾ}
+ 
++ਬੁਨਿਆਦੀ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੇ !![obl]{formula}s ਦੀ ਪਰਿਭਾਸ਼ਾ ਵੀ ਬਿਲਕੁਲ ਕਥਨ-ਤਰਕ ਵਾਂਗ
++ਆਗਮਨ ਨਾਲ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ। ਆਓ, ਪਹਿਲਾਂ ਪੱਕੇ ਰੂਪ ਵਿੱਚ ਦੱਸੀਏ ਕਿ ਅਸੀਂ ਕਿਹੜੇ ਚਿੰਨ੍ਹਾਂ
++ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦੇ ਹਾਂ।
++
+ \begin{defn}
+ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀ ਬੁਨਿਆਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਇਹ ਹਨ:
+ \begin{enumerate}
+diff --git a/content/normal-modal-logic/syntax-and-semantics/schemas.tex b/content/normal-modal-logic/syntax-and-semantics/schemas.tex
+index 1e60e3d..cb2f764 100644
+--- a/content/normal-modal-logic/syntax-and-semantics/schemas.tex
++++ b/content/normal-modal-logic/syntax-and-semantics/schemas.tex
+@@ -10,6 +10,12 @@
+ 
+ \olsection{ਸਾਂਚੇ ਅਤੇ ਵੈਧਤਾ}
+ 
++ਮੋਡੈਲਿਟੀ ਤਰਕਾਂ ਦੇ ਸਵੈ-ਸਿੱਧ ਬਿਆਨ ਕਰਨ ਲਈ \emph{ਸਾਂਚੇ} ਦਾ ਸੰਕਲਪ ਬੜਾ ਅਹਿਮ ਹੈ।
++ਸਾਂਚਾ ਇੱਕ ਖ਼ਾਸ !![obl]{formula} ਵਰਗਾ ਹੁੰਦਾ ਹੈ, ਬੱਸ ਫ਼ਰਕ ਇਹ ਹੈ ਕਿ ਇਸਦੇ ਪਰਮਾਣੂ
++ਹਿੱਸਿਆਂ ਦੀ ਥਾਂ ਅਸੀਂ ਸਿਰਫ਼ !!{propositional variable}s ਹੀ ਨਹੀਂ, ਸਗੋਂ ਕੋਈ ਵੀ
++!!{formula} ਲੈਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦੇ ਹਾਂ। ਹੇਠਲੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਗੱਲ ਨੂੰ ਪੱਕੇ ਰੂਪ ਵਿੱਚ
++ਕਹਿੰਦੀ ਹੈ।
++
+ \begin{defn}
+   \emph{ਸਾਂਚਾ} (schema) !![obl]{formula}s ਦਾ ਉਹ ਸਮੂਹ ਹੈ ਜਿਸ ਵਿੱਚ ਮੋਡੈਲਿਟੀ ਵਾਲੇ ਕਿਸੇ ਇੱਕ !![obl]{formula}~$!C$ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਨਾਲ ਬਣੇ ਸਾਰੇ ਨਮੂਨੇ ਹਨ ਅਤੇ ਸਿਰਫ਼ ਉਹੀ ਹਨ, ਭਾਵ:
+ \[
+diff --git a/content/proof-theory/natural-deduction/translation-N2i.tex b/content/proof-theory/natural-deduction/translation-N2i.tex
+index 8cc1dd9..4c56291 100644
+--- a/content/proof-theory/natural-deduction/translation-N2i.tex
++++ b/content/proof-theory/natural-deduction/translation-N2i.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{\Log{N2} ਤੋਂ \Log{G2} ਵਿੱਚ ਅਨੁਵਾਦ}
+ 
++ਕੁਦਰਤੀ ਨਿਗਮਨ ਵਿੱਚ ਬਣੇ ਹਰੇਕ !![obl]{proof} ਨੂੰ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਵਿੱਚ ਉਸ ਨਾਲ ਮੇਲ
++ਖਾਂਦੇ !![obl]{proof} ਵਿੱਚ ਬਦਲਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਆਮ ਤੌਰ 'ਤੇ ਇਸ ਰੂਪਾਂਤਰਨ ਲਈ \Cut{}
++ਨਿਯਮ ਦੀ ਲੋੜ ਪੈਂਦੀ ਹੈ।
++
+ \begin{prop}\ollabel{prop:N2-to-G2}
+ ਜੇਕਰ $\Log{N2c}\ (\Log{N2i}) \Proves
+ \Gamma \Sequent !A$, ਤਾਂ $\Log{G2c}\ (\Log{N2i}) + \Cut \Proves \Gamma'
+diff --git a/content/propositional-logic/syntax-and-semantics/preliminaries.tex b/content/propositional-logic/syntax-and-semantics/preliminaries.tex
+index 5ca3292..214d228 100644
+--- a/content/propositional-logic/syntax-and-semantics/preliminaries.tex
++++ b/content/propositional-logic/syntax-and-semantics/preliminaries.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{ਕੁਝ ਮੁੱਢਲੀਆਂ ਗੱਲਾਂ}
+ 
++!![obl]{formula}s ਬਾਰੇ ਗੱਲ ਕਰਨ ਅਤੇ ਉਹਨਾਂ ਬਾਰੇ ਗੱਲਾਂ ਸਿੱਧ ਕਰਨ ਲਈ ਸਾਨੂੰ ਕੁਝ
++ਅਸੂਲਾਂ ਅਤੇ ਸੰਕਲਪਾਂ ਦੀ ਲੋੜ ਪਵੇਗੀ।
++
+ \begin{thm}[\emph{!![obl]{formula}s ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਦਾ ਅਸੂਲ}]
+   \ollabel{thm:induction}
+ ਜੇਕਰ ਕੋਈ ਗੁਣ~$P$ ਸਾਰੇ ਪਰਮਾਣੂ !![obl]{formula}s ਲਈ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਅਤੇ ਹੇਠਲੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ:
+diff --git a/content/second-order-logic/sol-and-set-theory/comparing-sets.tex b/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
+index 5853032..d809521 100644
+--- a/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
++++ b/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{ਸਮੂਹਾਂ ਦੀ ਤੁਲਨਾ}
+ 
++ਸਮੂਹਾਂ ਦੀ ਸਿੱਧੀ ਤੁਲਨਾ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ, ਭਾਵ ਸਾਡੇ ਕੋਲ ਇੱਕੋ ਸਮੂਹ ਹੋਣ ਜਾਂ ਉਪ-ਸਮੂਹ
++ਹੋਣ ਦੇ ਜਾਣੇ-ਪਛਾਣੇ ਸੰਬੰਧ ਹਨ। ਅਸੀਂ ਸਮੂਹਾਂ ਦੇ ਆਕਾਰ ਦੀ ਤੁਲਨਾ ਵੀ ਕਰ ਸਕਦੇ ਹਾਂ। ਇਹ
++ਸਾਰੇ ਸੰਬੰਧ ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਬਿਆਨ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ।
++
+ \begin{prop}
+ !!{formula} $\lforall[x][(X(x) \lif Y(x))]$ ਉਪ-ਸਮੂਹ ਹੋਣ ਦੇ ਸੰਬੰਧ (subset relation) ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ। ਭਾਵ, $\Sat{M}{\lforall[x][(X(x) \lif Y(x))]}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $s(X)
+ \subseteq s(Y)$।
+diff --git a/content/sets-functions-relations/sets/important-sets.tex b/content/sets-functions-relations/sets/important-sets.tex
+index 3a627a7..dcc686a 100644
+--- a/content/sets-functions-relations/sets/important-sets.tex
++++ b/content/sets-functions-relations/sets/important-sets.tex
+@@ -9,6 +9,10 @@
+ \olfileid[pa]{sfr}{set}{imp}
+ \olsection{ਕੁਝ ਖ਼ਾਸ ਸਮੂਹ}
+ 
++ਬੁਨਿਆਦੀ ਗਣਿਤ ਵਿੱਚੋਂ ਸਮੂਹਾਂ ਦੀਆਂ ਕੁਝ ਉਦਾਹਰਣਾਂ, ਜਿਵੇਂ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਅਤੇ
++ਵਾਸਤਵਿਕ ਸੰਖਿਆਵਾਂ, ਤੁਸੀਂ ਸ਼ਾਇਦ ਪਹਿਲਾਂ ਹੀ ਜਾਣਦੇ ਹੋਵੋਗੇ। ਆਓ, ਇਹਨਾਂ ਸਮੂਹਾਂ ਨੂੰ ਅਤੇ
++ਕੁਝ ਹੋਰ, ਘੱਟ ਜਾਣੇ-ਪਛਾਣੇ ਸਮੂਹਾਂ ਨੂੰ ਦੇਖੀਏ।
++
+ \begin{ex}
+ ਸਾਡਾ ਵਾਹ ਬਹੁਤਾ ਕਰਕੇ ਅਜਿਹੇ ਸਮੂਹਾਂ ਨਾਲ ਪਵੇਗਾ ਜਿਹਨਾਂ ਦੇ !!{element}s ਗਣਿਤ ਦੀਆਂ ਚੀਜ਼ਾਂ ਹਨ। ਇਹਨਾਂ ਵਿੱਚੋਂ ਚਾਰ ਸਮੂਹ
+ ਇੰਨੇ ਅਹਿਮ ਹਨ ਕਿ ਉਹਨਾਂ ਦੇ ਆਪਣੇ ਨਾਂ ਹਨ:
+diff --git a/content/sets-functions-relations/sets/unions-and-intersections.tex b/content/sets-functions-relations/sets/unions-and-intersections.tex
+index c910c4a..9df941c 100644
+--- a/content/sets-functions-relations/sets/unions-and-intersections.tex
++++ b/content/sets-functions-relations/sets/unions-and-intersections.tex
+@@ -111,7 +111,9 @@ A \cap B = \Setabs{x}{x \in A \land x \in B}
+ \end{defn}
+ 
+ \begin{ex}
+-ਮੰਨ ਲਓ $A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}$। ਤਾਂ $\bigcup A = \{ a, b, d, e \}$ ਅਤੇ $\bigcap A = \{ a
++ਮੰਨ ਲਓ
++\[A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}.\]
++ਤਾਂ $\bigcup A = \{ a, b, d, e \}$ ਅਤੇ $\bigcap A = \{ a
+ \}$।
+ \end{ex}
+ \begin{prob}
+diff --git a/content/turing-machines/undecidability/unsolvability-decision-problem.tex b/content/turing-machines/undecidability/unsolvability-decision-problem.tex
+index b0d214d..d42cc5e 100644
+--- a/content/turing-machines/undecidability/unsolvability-decision-problem.tex
++++ b/content/turing-machines/undecidability/unsolvability-decision-problem.tex
+@@ -9,6 +9,9 @@
+ \olfileid[pa]{tur}{und}{uns} 
+ \olsection{ਫ਼ੈਸਲੇ ਦਾ ਸਵਾਲ ਹੱਲ ਨਹੀਂ ਹੋ ਸਕਦਾ}
+ 
++ਹੁਣ ਅਸੀਂ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦੇ ਫ਼ੈਸਲਾਯੋਗ ਨਾ ਹੋਣ ਬਾਰੇ ਚਰਚ–ਟਿਊਰਿੰਗ ਥਿਊਰਮ ਬਿਆਨ ਕਰਨ
++ਅਤੇ ਸਿੱਧ ਕਰਨ ਦੀ ਸਥਿਤੀ ਵਿੱਚ ਹਾਂ।
++
+ \begin{thm}
+ \ollabel{thm:decision-prob}
+ ਫ਼ੈਸਲੇ ਦਾ ਸਵਾਲ ਹੱਲ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਅਜਿਹੀ ਕੋਈ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ~$D$ ਨਹੀਂ ਹੈ ਜਿਸਨੂੰ ਜੇਕਰ ਟੇਪ 'ਤੇ
+diff --git a/open-logic-complete.tex b/open-logic-complete.tex
+index 858d046..a852e76 100644
+--- a/open-logic-complete.tex
++++ b/open-logic-complete.tex
+@@ -274,8 +274,7 @@
+ 
+ \photocredits
+ 
+-\bibliographystyle{\olpath/bib/natbib-oup}
+-\bibliography{\olpath/bib/open-logic}
++\printbibliography
+ 
+ \end{document}
+ 
+diff --git a/open-logic-debug.tex b/open-logic-debug.tex
+index b1127da..0a142db 100644
+--- a/open-logic-debug.tex
++++ b/open-logic-debug.tex
+@@ -29,7 +29,7 @@
+ 
+ % all sections have filename & link to GitHub printed
+ 
+-\setsechook{\noindent
++\setsechook{\oldebugplainpath\noindent
+     \hrulefill\par{\hfill
+       \href{\OLTlinkname/blob/master/\olfilebase\olfilename.tex}{\texttt{\olfilebase\olfilename.tex}}}\par}
+ 

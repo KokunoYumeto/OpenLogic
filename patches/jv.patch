@@ -1,0 +1,1080 @@
+diff --git a/README.md b/README.md
+index 39636cc..ed37821 100644
+--- a/README.md
++++ b/README.md
+@@ -56,6 +56,7 @@ Terjemahan, panyuntingan, lan tata letaké digarap déning kacerdhasan gawéan (
+ - Nglebokaké owah-owahan tèks Inggris nganti 23 Desèmber 2026 (revisi `1e06e297`) ing terjemahan: Claude Opus 5.6 (Anthropic, effort max)
+ - Nglebokaké owah-owahan tèks Inggris nganti 27 Desèmber 2026 (revisi `b7816c38`) ing terjemahan: Claude Opus 5.6 (Anthropic, effort high); diwaca karo dicocogaké tèks Inggris: Claude Opus 5.6 (Anthropic, effort medium)
+ - Nerjemahaké owah-owahan tèks Inggris nganti 29 Desèmber 2026 (revisi `f7981a64`): GPT-6.2 Sol (OpenAI, reasoning effort max); nglebokaké ing terjemahan lan mriksa: GPT-6.3 Astra (OpenAI, reasoning effort max); diwaca karo dicocogaké tèks Inggris: Claude Opus 5.6 (Anthropic, effort max)
++- Nerjemahaké owah-owahan tèks Inggris tanggal 31 Desèmber 2026 (revisi `38dc3088`) lan maca kaping pindho: Gemini 4 Carbon (Google, effort high); nglebokaké ing terjemahan, mriksa, lan maca karo nyocogaké tèks Inggris: Claude Opus 5.6 (Anthropic, effort max)
+ - Tata letak saiki, kompilasi, lan pamriksan: Claude Opus 5.6 (Anthropic, effort max)
+ - Terbitan sadurungé, 21 Desèmber 2026: Gemini 4 Neon (Google, effort extra high)
+ - Koordinasi: Floris Alderliefste
+diff --git a/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex b/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex
+index 75ac069..b5330c8 100644
+--- a/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex
++++ b/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex
+@@ -15,7 +15,7 @@ Modèl relasional kanggo logika wara-wara umum padha karo modèl ing
+ logika epistemik. Nanging, semantik operator wara-wara umum iku anyar.
+ 
+ \begin{defn}\ollabel{defn:mmodels} \emph{Kabeneran !!a{formula}~$!A$
+-  ing~$w$} sajroning~$\mModel M = \tuple{W, R, V}$, kang dinotasikaké
++  ing~$w$} sajroning modèl $\mModel M = \tuple{W, R, V}$, kang dinotasikaké
+   $\mSat{M}{!A}[w]$, ditetepaké kanthi induksi kaya mangkéné:
+   \begin{enumerate}
+   \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[w]$ ora naté kelakon}.}{}
+diff --git a/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex b/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
+index aaf4aa8..3b77a96 100644
+--- a/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
++++ b/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
+@@ -11,6 +11,10 @@
+ 
+ \olsection{Semantik kanggo Logika Temporal}
+ 
++Kanggo mènèhi semantik kanggo logika temporal, kita kudu netepaké kanthi
++formal himpunan !!{formula}s, apa kang diarani modèl temporal, lan pangertèn
++kabeneran !!a{formula} ing wektu~$t$ sajroning modèl temporal.
++
+ \begin{defn}
+ Basa dhasar logika temporal ngemot
+ \begin{enumerate}
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index 6b26b00..1ab5f0b 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -12,6 +12,10 @@
+ 
+ \olsection[Aksioma lan Aturan kanggo Konektif]{Aksioma lan Aturan kanggo Konektif Proposisional}
+ 
++Ana akèh himpunan aksioma kang béda-béda kang bisa kita jupuk minangka titik
++wiwitan kanggo !!{derivation}s. Iki himpunan kang bakal kita gunakaké.
++Aksioma-aksioma iki mung nyebutaké konektif proposisional.
++
+ \begin{defn}[Aksioma]
+ Himpunan $\PAx$, yaiku himpunan \emph{aksioma} kanggo konektif
+ proposisional, ngemot kabèh !!{formula}s kanthi wujud-wujud iki:
+@@ -33,6 +37,8 @@ proposisional, ngemot kabèh !!{formula}s kanthi wujud-wujud iki:
+ \end{align}
+ \end{defn}
+ 
++Gegayutan karo konektif proposisional, kita mung mbutuhaké siji aturan inferènsi:
++
+ \begin{defn}[Modus ponens]
+   Yèn $!B$ lan $!B \lif !A$ muncul ing larik-larik sadurungé ing !!a{derivation}, mula
+   $!A$ dadi langkah inferènsi kang bener.
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
+index 06caba1..dcfed60 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{Aksioma lan Aturan kanggo Kuantor}
+ 
++Kanggo nangani kuantor, kita mbutuhaké rong aksioma tambahan lan rong aturan inferènsi tambahan.
++
+ \begin{defn}[Aksioma kanggo kuantor]
+ \emph{Aksioma} kang ngatur kuantor yaiku kabèh instansi saka wujud iki:
+ \begin{align}
+diff --git a/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex b/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
+index 8bed934..29a598a 100644
+--- a/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
++++ b/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
+@@ -36,8 +36,8 @@ prasaja liyané, yaiku vèrsi ``meta'' saka modus ponens:
+ \begin{proof}
+   Kita duwé $\{!A, !A \lif !B\} \Proves !B$:
+   \begin{derivation}
+-    1. & $!A$ & Hip.\\
+-    2. & $!A \lif !B$ & Hip.\\
++    1. & $!A$ & Hip.\\*
++    2. & $!A \lif !B$ & Hip.\\*
+     3. & $!B$ & 1, 2, MP
+   \end{derivation}
+   Miturut \olref[ptn]{prop:transitivity}, $\Gamma \Proves !B$.
+diff --git a/content/first-order-logic/axiomatic-deduction/provability-propositional.tex b/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
+index 775dd4f..002fe9b 100644
+--- a/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
+@@ -72,8 +72,8 @@
+   \begin{enumerate}
+   \item Kita bisa !!{derive}:
+     \begin{derivation}
+-      1. & $!A$ & \Hyp\\
+-      2. & $!A \lif !B$ & \Hyp\\
++      1. & $!A$ & \Hyp\\*
++      2. & $!A \lif !B$ & \Hyp\\*
+       3. & $!B$ & 1, 2, \MP
+     \end{derivation}
+     
+diff --git a/content/first-order-logic/axiomatic-deduction/provability.tex b/content/first-order-logic/axiomatic-deduction/provability.tex
+index 5035791..0f58b9d 100644
+--- a/content/first-order-logic/axiomatic-deduction/provability.tex
++++ b/content/first-order-logic/axiomatic-deduction/provability.tex
+@@ -68,8 +68,8 @@ $\Gamma \Proves !B$.}{}
+ \item Anggepen $\Gamma_0 \cup \{!A\} \Proves \lfalse$.
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & asumsi \\
+-2. & $\Gamma_1 \Proves !A$ & asumsi\\ 
++1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & asumsi \\*
++2. & $\Gamma_1 \Proves !A$ & asumsi\\*
+ 3. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & cut \\ 
+ \end{derivation}
+ 
+@@ -79,9 +79,9 @@ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, mula $\Gamma \Proves \lfalse$.
+ \item Anggepen $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$.
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & asumsi \\ 
++1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & asumsi \\*
+ 2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & Teorema Deduksi\\
+-3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0\\ 
++3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0\\*
+ 4. & $\Gamma_0 \Proves !A$ & MP 2, 3 \\ 
+ \end{derivation}
+ 
+@@ -89,11 +89,11 @@ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, mula $\Gamma \Proves \lfalse$.
+ $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$.
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & asumsi \\
++1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & asumsi \\*
+ 2. & $\Gamma_0 \Proves !A \lif \lfalse$ & Teorema Deduksi \\ 
+ 3. & $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$ & asumsi\\ 
+ 4. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0\\ 
+-5. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 4\\ 
++5. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 4\\*
+ 6. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & Cut 3, 5 \\
+ \end{derivation}
+ 
+@@ -109,8 +109,8 @@ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$. Mula $\Gamma \Proves \lfalse$.
+ Anggepen $\Gamma_0 \Proves !A$.
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves !A$ & asumsi \\ 
+-2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0\\ 
++1. & $\Gamma_0 \Proves !A$ & asumsi \\*
++2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0\\*
+ 3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+ \end{derivation}
+ 
+@@ -122,8 +122,8 @@ $\Gamma \Proves !B$ mèmper.}}
+ Anggepen $\Gamma_0 \Proves !A \land !B$
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves !A \land !B$ & asumsi \\ 
+-2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0\\ 
++1. & $\Gamma_0 \Proves !A \land !B$ & asumsi \\*
++2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0\\*
+ 3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\ 
+ \end{derivation}
+ 
+@@ -138,8 +138,8 @@ uga nuduhaké yèn $\Gamma \Proves !B$.}}
+ Anggepen $\Gamma_0 \Proves !A$ lan uga $\Gamma_0 \Proves !A \lif !B $.
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves !A$ & asumsi \\ 
+-2. & $\Gamma_0 \Proves !A \lif !B $ & asumsi\\ 
++1. & $\Gamma_0 \Proves !A$ & asumsi \\*
++2. & $\Gamma_0 \Proves !A \lif !B $ & asumsi\\*
+ 3. & $\Gamma_0 \Proves !B$ & MP 1, 2\\
+ \end{derivation}
+ 
+@@ -151,16 +151,16 @@ Amarga $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, iki ateges $\Gamma
+ anggepen $\Gamma \Proves \lnot !A$.
+     
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves \lnot !A$ & asumsi \\ 
+-2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B) $ & Ax0\\ 
++1. & $\Gamma_0 \Proves \lnot !A$ & asumsi \\*
++2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B) $ & Ax0\\*
+ 3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1,
+ 2\\ \end{derivation}
+ 
+ Bukti kanggo $\Gamma \Proves !B$ mèmper:
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves !B$ & asumsi \\ 
+-2. & $\Gamma_0 \Proves !B \lif (!A \lif !B) $ & Ax0\\ 
++1. & $\Gamma_0 \Proves !B$ & asumsi \\*
++2. & $\Gamma_0 \Proves !B \lif (!A \lif !B) $ & Ax0\\*
+ 3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1, 2\\
+ \end{derivation}}}
+ 
+@@ -314,8 +314,8 @@ $\Proves \lforall[x][\Subst{!A}{x}{c}] \equiv
+ \tagitem{prvAll} {Anggepen $\Gamma_0 \Proves \lforall[x][!A(x)]$.
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & asumsi \\
+-2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\ 
++1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & asumsi \\*
++2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\*
+ 3. & $\Gamma_0 \Proves \Subst{!A}{t}{x}$ & MP 1, 2 \\ 
+ \end{derivation}}{}
+ 
+diff --git a/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex b/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
+index daa1bbd..17fdcac 100644
+--- a/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
++++ b/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{\usetoken{P}{derivation} mawa Kuantor}
+ 
++!!^{derivation}s mawa kuantor nggunakaké aksioma lan aturan inferènsi
++tambahan. Ayo ndeleng tuladha kang migunakaké aksioma lan aturan kasebut.
++
+ \begin{ex}
+ Kita bakal nyuguhaké !!a{derivation} saka $(\lforall[x][!A(x)] \land
+ \lforall[y][!B(y)]) \lif \lforall[x][(!A(x) \land !B(x))]$.
+diff --git a/content/first-order-logic/axiomatic-deduction/proving-things.tex b/content/first-order-logic/axiomatic-deduction/proving-things.tex
+index dca87cc..2647c24 100644
+--- a/content/first-order-logic/axiomatic-deduction/proving-things.tex
++++ b/content/first-order-logic/axiomatic-deduction/proving-things.tex
+@@ -12,6 +12,9 @@
+ 
+ \olsection{Tuladha \usetoken{P}{derivation}}
+ 
++!!^{derivation}s aksiomatik wis kondhang angèl ditemokaké. Ora ana resèp kang
++mesthi kasil, nanging kita bakal ndeleng sawetara tuladha.
++
+ 
+ \begin{ex}
+ Upamakna kita arep mbuktèkaké $(\lnot !D \lor !E) \lif (!D \lif
+@@ -30,11 +33,11 @@ kang kita karepaké. Lan kita gampang weruh yèn $\lnot !D \lif (!D \lif
+ !E)$ iku instansi saka \olref[prp]{ax:lnot2}, déné $!E \lif (!D \lif !E)$
+ iku instansi saka \olref[prp]{ax:lif1}. Dadi, !!{derivation} kita yaiku:
+ \begin{derivation}
+-  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
+-  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
++  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\*
++  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\*
+   &\qquad $((!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E)))$ & \olref[prp]{ax:lor3}\\
+   3. & $(!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E))$ & 1, 2, \MP\\
+-  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\
++  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\*
+   5. & $(\lnot !D \lor !E) \lif (!D \lif !E)$ & 3, 4, \MP
+ \end{derivation}
+ \end{ex}
+@@ -73,11 +76,11 @@ saka \olref[prp]{ax:lif1}, apa waé kang dipilih dadi $!B$. Lan
+ $!D \lif !B$ bakal dadi instansi liyané saka \olref[prp]{ax:lif1} yèn
+ $!B$ yaiku $(!D \lif !D)$. Dadi, !!{derivation} kita yaiku:
+ \begin{derivation}
+-  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
+-  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
++  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\*
++  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\*
+   & \qquad $((!D \lif (!D \lif !D)) \lif (!D \lif !D))$ & \olref[prp]{ax:lif2}\\
+   3. & $(!D \lif (!D \lif !D)) \lif (!D \lif !D)$ & 1, 2, \MP\\
+-  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\
++  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\*
+   5. & $!D \lif !D$ & 3, 4, \MP
+ \end{derivation}
+ \end{ex}
+@@ -88,13 +91,13 @@ Upamané, kita bakal nuduhaké
+ yèn kita bisa !!{derive} $!A \lif !C$ saka $\Gamma = \{!A \lif !B,
+ !B \lif !C\}$.
+ \begin{derivation}
+-  1. & $!A \lif !B$ & \Hyp\\
++  1. & $!A \lif !B$ & \Hyp\\*
+   2. & $!B \lif !C$ & \Hyp\\
+   3. & $(!B \lif !C) \lif (!A \lif (!B \lif !C))$ & \olref[prp]{ax:lif1} \\
+   4. & $!A \lif (!B \lif !C)$ & 2, 3, \MP\\
+-  5. & $(!A \lif (!B \lif !C)) \lif {}$\\
++  5. & $(!A \lif (!B \lif !C)) \lif {}$\\*
+   & \qquad $((!A \lif !B) \lif (!A \lif !C))$ & \olref[prp]{ax:lif2}\\
+-  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\
++  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\*
+   7. & $!A \lif !C$ & 1, 6, \MP
+ \end{derivation}
+ Larik-larik kanthi labèl ``\Hyp'' (kanggo ``hipotesis'') nuduhaké yèn
+diff --git a/content/first-order-logic/completeness/complete-consistent-sets.tex b/content/first-order-logic/completeness/complete-consistent-sets.tex
+index eb34e3e..d59ecc5 100644
+--- a/content/first-order-logic/completeness/complete-consistent-sets.tex
++++ b/content/first-order-logic/completeness/complete-consistent-sets.tex
+@@ -16,6 +16,9 @@
+       
+ \olsection{Himpunan \usetoken{P}{sentence} kang Jangkep lan Konsistèn}
+ 
++Luwih dhisik kita nyinaoni sipat-sipat himpunan !!{sentence}s kang jangkep lan
++konsistèn. Kita miwiti kanthi sawijining definisi.
++
+ \begin{defn}[Himpunan jangkep]
+ \ollabel{def:complete-set} Himpunan~$\Gamma$ saka !!{sentence}s iku
+ \emph{!!{complete}} yèn lan mung yèn kanggo sembarang !!{sentence}~$!A$,
+diff --git a/content/first-order-logic/completeness/maximally-consistent-sets.tex b/content/first-order-logic/completeness/maximally-consistent-sets.tex
+index 7a8d87a..0aeb726 100644
+--- a/content/first-order-logic/completeness/maximally-consistent-sets.tex
++++ b/content/first-order-logic/completeness/maximally-consistent-sets.tex
+@@ -13,6 +13,9 @@
+ \olfileid[jv]{fol}{com}{mcs}
+ \olsection{Himpunan \usetoken{P}{sentence} kang Konsistèn Maksimal}
+ 
++Luwih dhisik kita nyinaoni sipat-sipat himpunan !!{sentence}s kang konsistèn
++maksimal. Kita miwiti kanthi sawijining definisi.
++
+ \begin{defn}[Himpunan konsistèn maksimal]
+ \ollabel{mcs}
+ Himpunan~$\Gamma$ saka !!{sentence}s iku
+diff --git a/content/first-order-logic/proof-systems/axiomatic-deduction.tex b/content/first-order-logic/proof-systems/axiomatic-deduction.tex
+index 19639e4..193c8f4 100644
+--- a/content/first-order-logic/proof-systems/axiomatic-deduction.tex
++++ b/content/first-order-logic/proof-systems/axiomatic-deduction.tex
+@@ -57,8 +57,8 @@ ing !!{derivation} nduwèni dhasar miturut (1) utawa~(3). Tuladhané, iki
+ !!a{derivation} kang nuduhaké yèn $\Proves
+ !A  \lif (!B \lif (!B \lor !A))$:
+ \begin{derivation}
+-  1. & $!B \lif (!B \lor !A)$ \\
+-  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
++  1. & $!B \lif (!B \lor !A)$ \\*
++  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\*
+   3. & $!A  \lif (!B \lif (!B \lor !A))$
+ \end{derivation}
+ !!{sentence} ing larik~1 nduwèni wujud aksioma $!A \lif (!A
+diff --git a/content/first-order-logic/syntax-and-semantics/formation-sequences.tex b/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
+index 968c6b1..749d8dc 100644
+--- a/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
++++ b/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
+@@ -81,6 +81,7 @@ formula minangka \emph{rerangkèn pambentukan formula}.
+ \end{defn}
+ 
+ \begin{ex}
++Rerangkèn !!{formula}s
+ \[
+ \tuple{
+     \Atom{\Obj A^1_0}{\Obj v_0},
+diff --git a/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex b/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
+index 78a99bb..8f0dbeb 100644
+--- a/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
++++ b/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
+@@ -10,6 +10,13 @@
+ 
+ \olsection{\printtoken{P}{variable} Bébas lan \printtoken{P}{sentence}}
+ 
++Ing definisi !!{formula}s, kita miwiti saka !!{formula}s atomik banjur
++nggabungaké formula-formula iku nganggo konektif lan kuantor. Nalika kita
++masang kuantor ing ngarepé !!a{formula}, kuantor iku \emph{ngiket}
++!!{variable} kang cocog. Mula !!{variable}s kang muncul ing !!{formula}s
++kadhangkala kaiket déning kuantor; yèn ora, variabèl-variabèl iku
++\emph{bébas}. Kita ngrumusaké bab iki kanthi luwih tliti.
++
+ \begin{defn}[Munculé !!{variable} Bébas]
+ \ollabel{defn:free-occ}
+ Munculé \emph{bébas} sawijining !!{variable} ing sawijining !!{formula}
+diff --git a/content/first-order-logic/syntax-and-semantics/main-operator.tex b/content/first-order-logic/syntax-and-semantics/main-operator.tex
+index 2c7193f..5e6ed0c 100644
+--- a/content/first-order-logic/syntax-and-semantics/main-operator.tex
++++ b/content/first-order-logic/syntax-and-semantics/main-operator.tex
+@@ -77,7 +77,7 @@ gumantung marang simbol kang dadi !!{main operator}.
+ bisa dadi operator utama sawijining formula. Mula, ing bukti ngenani
+ kabèh !!{formula}s, operator kasebut ora perlu ditangani dhéwé.}
+ 
+-\begin{table}[!h]
++\begin{table}
+ \centering
+ \begin{tabular}{c | c | c}
+ !!^{main operator} & Jinis !!{formula} & Tuladha\\
+diff --git a/content/first-order-logic/syntax-and-semantics/substitution.tex b/content/first-order-logic/syntax-and-semantics/substitution.tex
+index 0363905..2768931 100644
+--- a/content/first-order-logic/syntax-and-semantics/substitution.tex
++++ b/content/first-order-logic/syntax-and-semantics/substitution.tex
+@@ -10,6 +10,16 @@
+ 
+ \olsection{Substitusi}
+ 
++!!^{variable}s lan terma loro-loroné nglambangaké objèk, mula lumrah yèn kita
++mikiraké ngganti !!{variable}s nganggo terma. Nanging kita kudu ngati-ati:
++kita ora bisa langsung ngganti saben !!{variable} kang muncul ing !!a{formula}
++nganggo terma apa waé. Cetha yèn samesthiné kita mung ngganti munculé bébas
++saka !!{variable}s. Nanging kita uga kudu nyingkiri kahanan nalika
++!!a{variable} ing terma pangganti dadi kaiket déning kuantor ing !!{formula}
++papan kita nglebokaké terma kasebut. Panggantian (kanthi ngati-ati)
++!!a{variable} ing !!a{formula} supaya bab iki ora kedadéyan diarani
++\emph{substitusi}.
++
+ \begin{defn}[Substitusi ing terma]
+ Kita nemtokaké $\Subst{s}{t}{x}$, yaiku asil saka \emph{nyubstitusikaké}
+ $t$ kanggo saben munculé~$x$ ing $s$, kanthi rekursif:
+diff --git a/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex b/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
+index 9470d4f..6809dec 100644
+--- a/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
++++ b/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
+@@ -28,8 +28,8 @@ Yèn $\delta$ iku !!{derivation} aksiomatik kang dumadi saka
+ \begin{ex}
+   Gatèkna !!{derivation} kang prasaja banget iki:
+   \begin{derivation}
+-  1. & $!B \lif (!B \lor !A)$ \\
+-  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
++  1. & $!B \lif (!B \lor !A)$ \\*
++  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\*
+   3. & $!A  \lif (!B \lif (!B \lor !A))$
+   \end{derivation}
+   Wilangan G\"odel saka !!{derivation} iki yaiku
+diff --git a/content/incompleteness/arithmetization-syntax/substitution.tex b/content/incompleteness/arithmetization-syntax/substitution.tex
+index 4ddb955..8367995 100644
+--- a/content/incompleteness/arithmetization-syntax/substitution.tex
++++ b/content/incompleteness/arithmetization-syntax/substitution.tex
+@@ -16,11 +16,12 @@ wilangan G\"odel saka !!{variable}s, !!{formula}s, lan terma,
+ iku rekursif primitif.
+ 
+ \begin{prop}\ollabel{prop:subst-primrec}
+-Ana fungsi rekursif primitif $\fn{Subst}(x, y, z)$ kang nduwèni
++Fungsi $\fn{Subst}(x, y, z)$ kang nduwèni
+ sipat yèn
+ \[
+-\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
++\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}
+ \]
++iku rekursif primitif.
+ \end{prop}
+ 
+ \begin{proof}
+diff --git a/content/incompleteness/representability-in-q/comp-representable.tex b/content/incompleteness/representability-in-q/comp-representable.tex
+index a9224e4..f90a392 100644
+--- a/content/incompleteness/representability-in-q/comp-representable.tex
++++ b/content/incompleteness/representability-in-q/comp-representable.tex
+@@ -9,13 +9,17 @@
+ \olfileid[jv]{inc}{req}{crq}
+ \olsection{Fungsi Komputabèl Representabèl ing $\Th{Q}$}
+ 
++Kanggo nuduhaké yèn kabèh fungsi komputabèl iku representabèl ing~$\Th{Q}$,
++kita kudu mbuktèkaké asil iki kanggo sawijining modèl komputasi tartamtu,
++upamané pangertèn fungsi rekursif umum. Banjur cukup dituduhaké yèn saben
++fungsi rekursif umum iku representabèl ing~$\Th{Q}$.
++
+ \begin{thm}
+ Saben fungsi komputabèl representabèl ing~$\Th{Q}$.
+ \end{thm}
+ 
+ \begin{proof}
+-Supaya cetha, lan nganggo Tèsis Church--Turing, ayo kita tetepaké yèn
+-sawijining fungsi iku komputabèl yèn lan mung yèn rekursif umum. Fungsi
++Fungsi
+ rekursif umum yaiku fungsi kang bisa ditetepaké saka fungsi
+ nol~$\Zero$, fungsi panerus~$\Succ$, lan fungsi proyèksi~$\Proj{n}{i}$
+ nganggo komposisi, rekursi primitif, lan minimisasi
+diff --git a/content/intuitionistic-logic/tableaux/proofs.tex b/content/intuitionistic-logic/tableaux/proofs.tex
+index f293fb1..507a8e3 100644
+--- a/content/intuitionistic-logic/tableaux/proofs.tex
++++ b/content/intuitionistic-logic/tableaux/proofs.tex
+@@ -10,8 +10,11 @@
+ 
+ \olsection{\usetoken{P}{tableau} kanggo Logika Intuisionistik}
+ 
++Ayo mènèhi tuladha !!a{derivation} kanggo !!a{formula} saka formula liyané ing
++logika intuisionistik nganggo !!a{tableau}.
++
+ \begin{ex}
+-  Kita mènèhi tableau katutup kang nuduhaké
++  Kita mènèhi !!{tableau} katutup kang nuduhaké
+   $(!A \land !B) \lif !C \Proves !A \lif (!B \lif !C)$.
+   \begin{oltableau}
+     [\pFmla{\True}{(\formula{A} \land \formula{B}) \lif \formula{C}}{1},
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index ea22273..39aac1b 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{Reduksi-$\beta$}
+ 
++Kanggo nuduhaké yèn reduksi-$\beta$ (ora paralèl) nduwèni sipat
++Church--Rosser, kita nuduhaké yèn $M \bred M'$ yèn lan mung yèn
++$M \bredpar M'$.
++
+ \begin{lem}\ollabel{lem:one-par}
+   Yèn $M \bredone M'$, mula
+   $M \bredpar M'$.
+diff --git a/content/lambda-calculus/introduction/church-rosser.tex b/content/lambda-calculus/introduction/church-rosser.tex
+index 8b4ccd2..2ac3dc1 100644
+--- a/content/lambda-calculus/introduction/church-rosser.tex
++++ b/content/lambda-calculus/introduction/church-rosser.tex
+@@ -9,6 +9,11 @@
+ \olfileid[jv]{lam}{int}{cr}
+ \olsection{Sipat Church--Rosser}
+ 
++Sipat Church--Rosser nyatakaké yèn manawa sawijining terma~$M$ bisa direduksi
++kanthi rong cara dadi $N_1$ lan~$N_2$, mula $N_1$ lan~$N_2$ kaloroné bisa
++direduksi dadi siji terma kang padha. Sipat iki nduwèni akibat kang wigati:
++sawijining terma nduwèni paling akèh siji wujud normal.
++
+ \begin{thm}
+ \ollabel{thm:church-rosser}
+ Upamakna $M$, $N_1$, lan $N_2$ iku terma
+diff --git a/content/many-valued-logic/syntax-and-semantics/formulas.tex b/content/many-valued-logic/syntax-and-semantics/formulas.tex
+index 3ef61ca..cf1c15c 100644
+--- a/content/many-valued-logic/syntax-and-semantics/formulas.tex
++++ b/content/many-valued-logic/syntax-and-semantics/formulas.tex
+@@ -10,6 +10,11 @@
+ 
+ \olsection{\usetoken{P}{formula}}
+ 
++!!^{formula}s ing logika mawa akèh nilai ditetepaké kanthi induktif padha kaya
++ing logika proposisional. Amarga kita netepaké formula-formula iki kanthi umum
++kanggo sembarang logika mawa akèh nilai, kita ora bisa nyebutaké kabèh klausa
++kang dibutuhaké kanthi èksplisit.
++
+ \begin{defn}[Formula]
+ \ollabel{defn:formulas}
+ Himpunan~$\Frm[L]$ saka \emph{!!{formula}s} ing basa
+diff --git a/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex b/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
+index d034453..bbdb82d 100644
+--- a/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
++++ b/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
+@@ -10,6 +10,13 @@
+ 
+ \olsection{\usetoken{P}{valuation} lan Nyukupi}
+ 
++Ing logika proposisional (mawa rong nilai), pangertèn nyukupi kanggo
++!!a{formula} bisa ditetepaké kanthi mènèhi syarat-syarat kabeneran. Kanggo
++logika mawa akèh nilai, kita mbutuhaké cara kang rada luwih umum: valuasi
++masangaké !!{propositional variable}s menyang nilai-nilai kabeneran kang ana,
++lan pamasangan iki banjur bisa dijembaraké menyang kabèh !!{formula}s nganggo
++tabèl kabeneran saka konektif-konektifé.
++
+ \begin{defn}[!!^{valuation}s] 
+ Upamakna $V$ himpunan nilai kabeneran. \emph{!!{valuation}} kanggo
+ $\Lang{L}$ menyang~$V$ yaiku
+diff --git a/content/methods/proofs/example-2.tex b/content/methods/proofs/example-2.tex
+index cd2b7b7..486e750 100644
+--- a/content/methods/proofs/example-2.tex
++++ b/content/methods/proofs/example-2.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{Tuladha Liyané}
+ 
++Minangka tuladha liyané, kita nuduhaké pratélan ing ngisor iki:
++
+ \begin{prop}
+ Yèn $A \subseteq C$, mula $A \cup (C \setminus A) = C$.
+ \end{prop}
+diff --git a/content/model-theory/interpolation/separation.tex b/content/model-theory/interpolation/separation.tex
+index fae2b2d..c445bea 100644
+--- a/content/model-theory/interpolation/separation.tex
++++ b/content/model-theory/interpolation/separation.tex
+@@ -32,10 +32,10 @@ lan $\Delta \Entails \lnot !C$. Yèn ora ana
+ \emph{ora bisa dipisahaké}.
+ \end{defn}
+ 
+-Relasi inklusi antarané kelas-kelas
+-modèl saka $\Gamma$, $\Delta$ lan $!C$
+-digambaraké ing ngisor iki:
+-\begin{figure}[h]
++Relasi inklusi antarané kelas-kelas modèl saka $\Gamma$, $\Delta$ lan $!C$
++digambaraké ing \olref{fig:sep}:
++
++\begin{figure}
+   \centering
+   \begin{tikzpicture}[node distance=2cm, auto, thick]
+     \draw [rounded corners] (0,0) -- (6,0) -- (6,3) -- (0,3) --  cycle;
+diff --git a/content/model-theory/lindstrom/ls-property.tex b/content/model-theory/lindstrom/ls-property.tex
+index 40516ed..1ac911e 100644
+--- a/content/model-theory/lindstrom/ls-property.tex
++++ b/content/model-theory/lindstrom/ls-property.tex
+@@ -90,7 +90,7 @@ minangka sub!!{structure}s, ing !!{language} kanthi tambahan
+ lan !!{predicate}s kang nglambangaké !!{domain}s
+ $\Domain{M}^*$ lan~$\Domain{N}*$.
+ 
+-\begin{figure}[h]
++\begin{figure}
+   \centering
+   \begin{tikzpicture}[node distance=2cm, auto, thick, >=stealth']
+     \draw [rounded corners] (0,0) -- (8,0) -- (8,4) -- (0,4) --  cycle;
+diff --git a/content/normal-modal-logic/axioms-systems/derived-rules.tex b/content/normal-modal-logic/axioms-systems/derived-rules.tex
+index 0ec3818..f449ae5 100644
+--- a/content/normal-modal-logic/axioms-systems/derived-rules.tex
++++ b/content/normal-modal-logic/axioms-systems/derived-rules.tex
+@@ -66,9 +66,12 @@ asil-asil !!{derivability} kanthi luwih gampang.
+ \end{prop}
+ 
+ \begin{proof}
++  Ing ngisor iki sacara tèknis dudu derivasi, amarga nggunakaké
++  aturan turunan. Kita nuduhaké iki kanthi nyèlèhaké $\Log{K} \Proves$ ing
++  wiwitané larik.
+   \begin{derivation}
+-    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\
+-    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\
++    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\*
++    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\*
+     3. & $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \PL, 2
+   \end{derivation}
+ \end{proof}
+@@ -95,8 +98,8 @@ pindho ing njero !!a{formula}. Ing ngisor iki, kita nandhani panrapan
+ !!a{formula}~$!C(!B)$ minangka gantiné~$!C(!A)$. Kanthi tembung liya,
+ ``$!B$ kanggo $!A$'' iku cekakan saka:
+   \begin{derivation}
+-    & $\Proves !C(!A)$ \\
+-    & $\Proves !A \liff !B$\\
++    & $\Proves !C(!A)$ \\*
++    & $\Proves !A \liff !B$\\*
+     & $\Proves !C(!B)$ & miturut \olref{prop:rewriting}
+   \end{derivation}
+ Upamané:
+@@ -106,16 +109,17 @@ Upamané:
+ \end{prop}
+ 
+ \begin{proof}
++  Kita nggunakaké aturan turunan manèh:
+   \iftag{prvDiamond}{% Diamond iku primitif
+   \begin{derivation}
+     1. & $\Log{K} \Proves \Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ &
+-    \Dual\\
+-    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\
++    \Dual\\*
++    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\*
+     3. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ kanggo $\lnot\lnot p$\\
+   \end{derivation}
+   }{% Diamond didéfinisikake
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\
++    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\*
+     2. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ kanggo $\lnot\lnot p$\\
+   \end{derivation}
+   Formula ing larik~$1$ iku instansi saka $\lnot q \lif \lnot q$,
+@@ -128,8 +132,8 @@ Ing !!{derivation} ndhuwur, langkah pungkasan
+ ``$p$ kanggo $\lnot\lnot p$'' iku cekakan saka
+   \begin{derivation}
+     & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
+-    p$\\
+-    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
++    p$\\*
++    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\*
+     & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & miturut \olref{prop:rewriting}
+   \end{derivation}
+ Ing kéné peran $!C(q)$, $!A$, lan $!B$ ing \olref{prop:rewriting}
+diff --git a/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex b/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
+index 0e8a77f..9586095 100644
+--- a/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
++++ b/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
+@@ -19,9 +19,9 @@ ing~\Log{K}, saiki nganggo cara kang wis diprasajakaké lan dikenalaké ing
+   !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+ \begin{derivation}
+-1. & $\Log{K} \Proves (!A \lif !B) \lif (\lnot !B \lif \lnot !A)$ & \PL \\
++1. & $\Log{K} \Proves (!A \lif !B) \lif (\lnot !B \lif \lnot !A)$ & \PL \\*
+ 2. &  $\Log{K} \Proves \Box(!A \lif !B) \lif (\Box\lnot!B \lif \Box\lnot!A)$ & \RK, 1 \\
+ 3. & $\Log{K} \Proves (\Box\lnot!B \lif \Box\lnot!A) \lif (\lnot
+ \Box\lnot!A \lif \lnot\Box\lnot!B)$ & \Taut\\
+@@ -36,13 +36,13 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   \Diamond !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-  1. & $\Log{K} \Proves !A \lif (\lnot!B \lif \lnot (!A \lif !B))$ & \Taut \\
++  1. & $\Log{K} \Proves !A \lif (\lnot!B \lif \lnot (!A \lif !B))$ & \Taut \\*
+   2. & $\Log{K} \Proves \Box!A \lif  (\Box\lnot!B \lif \Box\lnot (!A\lif !B))$ &
+   \RK, 1 \\
+   3. &  $\Log{K} \Proves \Box!A \lif (\lnot \Box\lnot (!A\lif !B) \lif \lnot
+-  \Box\lnot!B)$ & \PL, 2 \\
++  \Box\lnot!B)$ & \PL, 2 \\*
+   4. & $\Log{K} \Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   \Diamond !B)$ & $\Diamond$ kanggo $\lnot\Box\lnot$.
+   \end{derivation}
+@@ -52,15 +52,15 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   $\Log{K} \Proves (\Diamond!A \lor \Diamond!B) \lif \Diamond(!A \lor !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot(!A \lor !B) \lif \lnot!A$ & \Taut \\
++    1. & $\Log{K} \Proves \lnot(!A \lor !B) \lif \lnot!A$ & \Taut \\*
+     2. & $\Log{K} \Proves \Box\lnot(!A \lor !B) \lif \Box\lnot!A$ & \RK, 1 \\
+     3. & $\Log{K} \Proves \lnot\Box\lnot !A \lif \lnot\Box\lnot(!A \lor!B)$ &
+     \PL, 2\\
+     4. & $\Log{K} \Proves \Diamond!A \lif \Diamond(!A \lor !B)$ &
+     $\Diamond$ kanggo $\lnot\Box\lnot$\\
+-    5. & $\Log{K} \Proves \Diamond!B \lif \Diamond(!A \lor !B)$ & semono uga\\
++    5. & $\Log{K} \Proves \Diamond!B \lif \Diamond(!A \lor !B)$ & semono uga\\*
+     6. & $\Log{K} \Proves (\Diamond!A \lor\Diamond!B) \lif \Diamond(!A \lor !B)$
+     & \PL, 4, 5.
+   \end{derivation}
+@@ -70,9 +70,9 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   $\Log{K} \Proves \Diamond(!A \lor!B) \lif (\Diamond!A \lor \Diamond!B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ & \Taut \\
++    1. & $\Log{K} \Proves \lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ & \Taut \\*
+     2. & $\Log{K} \Proves \Box\lnot !A \lif
+     (\Box\lnot!B \lif \Box \lnot (!A \lor !B))$ & \RK\\
+     3. & $\Log{K} \Proves \Box\lnot !A \lif (\lnot \Box \lnot (!A \lor!B)
+@@ -82,7 +82,7 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+     5. & $\Log{K} \Proves \lnot \Box \lnot(!A\lor!B) \lif (\lnot
+     \lnot\Box\lnot!B \lif \lnot\Box\lnot!A)$ & \PL, 4\\
+     6. & $\Log{K} \Proves \Diamond(!A \lor !B) \lif (\lnot
+-    \Diamond!B \lif \Diamond!A)$ & $\Diamond$ kanggo $\lnot\Box\lnot$\\
++    \Diamond!B \lif \Diamond!A)$ & $\Diamond$ kanggo $\lnot\Box\lnot$\\*
+     7. & $\Log{K} \Proves \Diamond(!A\lor!B) \lif (\Diamond!B \lor \Diamond!A)$ & \PL, 6. \\
+   \end{derivation}
+ \end{proof}
+diff --git a/content/normal-modal-logic/axioms-systems/proofs-in-K.tex b/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
+index 3f694be..4a0fb98 100644
+--- a/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
++++ b/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
+@@ -20,11 +20,12 @@ ing~\Log{K}.
+ \end{prop}
+ 
+ \begin{proof}
++  Iki sawijining derivasi:
+   \begin{derivation}
+-    1. & $!A \lif (!B \lif !A)$ & \Taut \\
++    1. & $!A \lif (!B \lif !A)$ & \Taut \\*
+     2. & $\Box(!A \lif (!B \lif !A))$ & \Nec, 1 \\
+     3. & $\Box(!A \lif (!B \lif !A)) \lif
+-    (\Box!A \lif \Box(!B \lif !A))$ & \Ax{K}\\
++    (\Box!A \lif \Box(!B \lif !A))$ & \Ax{K}\\*
+     4. & $\Box!A \lif \Box (!B\lif !A)$ & \MP, 2, 3
+   \end{derivation}
+ \end{proof}
+@@ -34,8 +35,9 @@ ing~\Log{K}.
+ \end{prop}
+ 
+ \begin{proof}
++Derivasi iki rada luwih dawa:
+ \begin{derivation}
+-  1. & $(!A \land !B) \lif !A$ & \Taut \\
++  1. & $(!A \land !B) \lif !A$ & \Taut \\*
+   2. & $\Box((!A \land !B) \lif !A)$ & \Nec \\
+   3. & $\Box((!A \land !B) \lif !A) \lif (\Box(!A \land !B) \lif \Box!A)$
+   & \Ax{K} \\
+@@ -45,11 +47,11 @@ ing~\Log{K}.
+   7. & $\Box((!A \land !B) \lif !B) \lif (\Box(!A \land !B) \lif \Box!B)$
+   & \Ax{K} \\
+   8. & $\Box(!A \land !B) \lif \Box!B$ & \MP, 6, 7 \\
+-  9. & $(\Box(!A \land !B) \lif \Box!A) \lif{}$ \\
+-  & \qquad $((\Box(!A \land !B) \lif \Box!B) \lif{}$ \\
++  9. & $(\Box(!A \land !B) \lif \Box!A) \lif{}$ \\*
++  & \qquad $((\Box(!A \land !B) \lif \Box!B) \lif{}$ \\*
+   & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B)))$ & \Taut\\
+-  10. &  $(\Box(!A \land !B) \lif \Box!B) \lif{}$ \\
+-  & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B))$ & \MP, 4, 9\\
++  10. &  $(\Box(!A \land !B) \lif \Box!B) \lif{}$ \\*
++  & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B))$ & \MP, 4, 9\\*
+   11. & $\Box(!A \land !B) \lif (\Box !A \land \Box!B)$ & \MP, 8, 10.
+ \end{derivation}
+ Gatèkna yèn !!{formula} ing larik~$9$ iku instansi saka tautologi
+@@ -63,20 +65,21 @@ Gatèkna yèn !!{formula} ing larik~$9$ iku instansi saka tautologi
+ \end{prop}
+ 
+ \begin{proof}
++  Sawijining derivasi diwènèhaké kaya mangkéné:
+   \begin{derivation}
+-    1. & $!A \lif (!B \lif (!A \land !B))$ & \Taut \\
++    1. & $!A \lif (!B \lif (!A \land !B))$ & \Taut \\*
+     2. & $\Box(!A \lif (!B \lif (!A \land !B)))$ & \Nec, 1 \\
+     3. & $\Box(!A \lif (!B \lif (!A \land !B))) \lif (\Box!A \lif \Box(!B \lif (!A \land !B)))$ & \Ax{K}\\
+     4. & $\Box!A \lif \Box(!B \lif (!A \land !B))$ & \MP, 2, 3\\
+     5. & $\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))$ & \Ax{K} \\
+-    6. & $(\Box!A \lif \Box(!B \lif (!A \land !B))) \lif {}$ \\
+-    & \qquad $((\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
++    6. & $(\Box!A \lif \Box(!B \lif (!A \land !B))) \lif {}$ \\*
++    & \qquad $((\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\*
+     & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))))$ & \Taut\\
+-    7. & $(\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
++    7. & $(\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\*
+     & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B)))$ & \MP, 4, 6\\
+     8. & $\Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \MP, 5, 7\\
+-    9. & $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))) \lif {}$\\
+-    & \qquad $((\Box!A \land \Box!B) \lif \Box(!A \land !B))$ & \Taut\\
++    9. & $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))) \lif {}$\\*
++    & \qquad $((\Box!A \land \Box!B) \lif \Box(!A \land !B))$ & \Taut\\*
+     10. & $(\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \MP, 8, 9
+   \end{derivation}
+   !!{formula}s ing larik $6$ lan $9$ iku instansi saka tautologi
+@@ -92,10 +95,11 @@ Gatèkna yèn !!{formula} ing larik~$9$ iku instansi saka tautologi
+ \end{prop}
+ 
+ \begin{proof}
++  Manèh, iki sawijining derivasi:
+   \iftag{prvBox}{\iftag{prvDiamond}{% Box lan Diamond iku primitif
+   \begin{derivation}
+-    1. & $\Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ & \Dual\\
+-    2. & $(\Diamond \lnot p \liff \lnot\Box\lnot\lnot p) \lif {}$ \\
++    1. & $\Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ & \Dual\\*
++    2. & $(\Diamond \lnot p \liff \lnot\Box\lnot\lnot p) \lif {}$ \\*
+     & \qquad $(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p)$& \Taut\\
+     3. & $\lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \MP, 1, 2\\
+     4. & $\lnot\lnot p \lif p$ & \Taut\\
+@@ -104,9 +108,11 @@ Gatèkna yèn !!{formula} ing larik~$9$ iku instansi saka tautologi
+     7. & $(\Box \lnot\lnot p \lif \Box p)$ & \MP, 5, 6\\
+     8. & $(\Box \lnot\lnot p \lif \Box p) \lif (\lnot \Box p \lif \lnot\Box\lnot\lnot p)$ & \Taut\\
+     9. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 7, 8\\
+-    10. & $(\lnot \Box p \lif \lnot\Box\lnot\lnot p) \lif {}$ \\
++    10. & $(\lnot \Box p \lif \lnot\Box\lnot\lnot p) \lif {}$ \\*
+     & \qquad $((\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p))$ & \Taut\\
+-    11. & $(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p)$ & \MP, 9, 10\\
++11. &
++$(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p)$
++& \MP, 9, 10\\*
+     12. & $\lnot\Box p \lif \Diamond \lnot p$ & \MP, 3, 11\\
+   \end{derivation}
+   !!{formula}s ing larik $8$ lan $10$ iku instansi saka tautologi
+@@ -116,12 +122,12 @@ Gatèkna yèn !!{formula} ing larik~$9$ iku instansi saka tautologi
+   \end{align*}
+   }{% Diamond didéfinisikake
+   \begin{derivation}
+-    1. & $\lnot\lnot p \lif p$ & \Taut\\
++    1. & $\lnot\lnot p \lif p$ & \Taut\\*
+     2. & $\Box(\lnot\lnot p \lif p)$ & \Nec, 1\\
+     3. & $\Box(\lnot\lnot p \lif p) \lif (\Box \lnot\lnot p \lif \Box p)$ & \Ax{K}\\
+     4. & $(\Box \lnot\lnot p \lif \Box p)$ & \MP, 2, 3\\
+     5. & $(\Box \lnot\lnot p \lif \Box p) \lif (\lnot \Box p \lif \lnot\Box\lnot\lnot p)$ & \Taut\\
+-    6. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 4, 5\\
++    6. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 4, 5\\*
+     & $\lnot\Box p \lif \Diamond \lnot p$
+   \end{derivation}
+   Larik pungkasan yaiku $\lnot \Box p \lif \Diamond\lnot p$, amarga
+@@ -132,11 +138,11 @@ Gatèkna yèn !!{formula} ing larik~$9$ iku instansi saka tautologi
+   \]
+   }}{% Box didéfinisikake
+   \begin{derivation}
+-    1. & $\Diamond  p \liff \lnot\Box\lnot p$ & \Dual\\
++    1. & $\Diamond  p \liff \lnot\Box\lnot p$ & \Dual\\*
+     2. & $(\Diamond p \liff \lnot\Box\lnot p) \lif
+     (\Diamond p \lif \lnot \Box \lnot p)$& \Taut\\
+     3. & $\Diamond p \lif \lnot \Box \lnot p$ & \MP, 1, 2\\
+-    4. & $(\Diamond p \lif \lnot \Box \lnot p) \lif (\Box\lnot p \lif \lnot\Diamond p)$ & \Taut\\
++    4. & $(\Diamond p \lif \lnot \Box \lnot p) \lif (\Box\lnot p \lif \lnot\Diamond p)$ & \Taut\\*
+     5. & $\Box\lnot p \lif \lnot\Diamond p$ & \MP, 3, 4
+   \end{derivation}
+   !!{formula} ing
+diff --git a/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex b/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
+index bc0fef1..ebfcfc5 100644
+--- a/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
++++ b/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
+@@ -25,57 +25,57 @@ Asil-asil provabilitas ing ngisor iki lumaku:
+ \end{prop}
+ 
+ \begin{proof}
+-  Kita tuduhaké bukti kanggo saben pratélan.
++  Kita tuduhaké derivasi kanggo saben pratélan.
+   \begin{enumerate}
+     \item $\Log{KT5} \Proves \Ax{B}$:
+       \begin{derivation}
+-        1. & $\Log{KT5} \Proves \Diamond!A \lif \Box\Diamond!A$ & \Ax{5}\\
+-        2. & $\Log{KT5} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$\\
++        1. & $\Log{KT5} \Proves \Diamond!A \lif \Box\Diamond!A$ & \Ax{5}\\*
++        2. & $\Log{KT5} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$\\*
+         3. & $\Log{KT5} \Proves !A \lif \Box\Diamond!A$ & \PL, 2, 1.
+       \end{derivation}
+     \item $\Log{KT5} \Proves \Ax{4}$:
+       \begin{derivation}
+         1. &$\Log{KT5} \Proves \Diamond\Box!A \lif \Box\Diamond\Box!A$ & \Ax{5}
+-        nganggo $\Box!A$ kanggo $p$\\
++        nganggo $\Box!A$ kanggo $p$\\*
+         2. & $\Log{KT5} \Proves \Box!A \lif \Diamond\Box!A$ & $\Ax{T_\Diamond}$
+         nganggo $\Box!A$ kanggo $p$\\
+         3. & $\Log{KT5} \Proves \Box!A \lif \Box\Diamond\Box!A$ & \PL, 2, 1\\
+         4. & $\Log{KT5} \Proves \Diamond\Box!A \lif \Box!A$ & $\Ax{5_\Diamond}$\\
+-        5. & $\Log{KT5} \Proves \Box\Diamond\Box!A \lif \Box\Box!A$ & \RK{}, 4 \\
++        5. & $\Log{KT5} \Proves \Box\Diamond\Box!A \lif \Box\Box!A$ & \RK{}, 4 \\*
+         6. & $\Log{KT5} \Proves \Box!A \lif \Box\Box!A$ & \PL, 3, 5. \\
+       \end{derivation}
+     \item $\Log{KDB4} \Proves \Ax{T}$:
+       \begin{derivation}
+-        1. & $\Log{KDB4} \Proves \Diamond\Box!A \lif !A $ & $\Ax{B_\Diamond}$ \\
++        1. & $\Log{KDB4} \Proves \Diamond\Box!A \lif !A $ & $\Ax{B_\Diamond}$ \\*
+         2. & $\Log{KDB4} \Proves \Box\Box!A \lif \Diamond\Box!A$ & $\Ax{D}$
+         nganggo $\Box!A$ kanggo $p$\\
+         3. & $\Log{KDB4} \Proves \Box\Box!A \lif !A$ & \PL, 1, 2\\
+-        4. & $\Log{KDB4} \Proves \Box!A \lif \Box\Box!A$ & \Ax{4} \\
++        4. & $\Log{KDB4} \Proves \Box!A \lif \Box\Box!A$ & \Ax{4} \\*
+         5. & $\Log{KDB4} \Proves \Box!A \lif !A$ & \PL, 4, 3. \\
+       \end{derivation}
+     \item $\Log{KB4} \Proves \Ax{5}$:
+       \begin{derivation}
+         1. & $\Log{KB4} \Proves \Diamond!A \lif \Box \Diamond\Diamond!A$ & \Ax{B}
+-        nganggo $\Diamond!A$ kanggo $p$\\
++        nganggo $\Diamond!A$ kanggo $p$\\*
+         2. & $\Log{KB4} \Proves \Diamond\Diamond !A \lif \Diamond !A$ &
+         $\Ax{4_\Diamond}$ \\
+         3. & $\Log{KB4} \Proves \Box\Diamond\Diamond !A \lif \Box \Diamond!A$ &
+-        \RK{}, 2 \\
++        \RK{}, 2 \\*
+         4. & $\Log{KB4} \Proves \Diamond!A \lif \Box\Diamond!A$ & \PL, 1, 3.
+       \end{derivation}
+     \item $\Log{KB5} \Proves \Ax{4}$:
+       \begin{derivation}
+         1. & $\Log{KB5} \Proves \Box!A \lif \Box\Diamond\Box !A$ & \Ax{B} nganggo
+-        $\Box!A$ kanggo $p$ \\
++        $\Box!A$ kanggo $p$ \\*
+         2. & $\Log{KB5} \Proves  \Diamond\Box!A \lif \Box !A$ &
+         $\Ax{5_\Diamond}$\\
+-        3. & $\Log{KB5} \Proves  \Box\Diamond\Box!A \lif \Box\Box !A$ & \RK{}, 2 \\
++        3. & $\Log{KB5} \Proves  \Box\Diamond\Box!A \lif \Box\Box !A$ & \RK{}, 2 \\*
+         4. & $\Log{KB5} \Proves  \Box!A \lif \Box\Box!A$ & \PL, 1, 3.
+       \end{derivation}
+     \item $\Log{KT} \Proves \Ax{D}$:
+       \begin{derivation}
+-        1. & $\Log{KT} \Proves \Box !A \lif !A$ & \Ax{T} \\
+-        2. & $\Log{KT} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$ \\
++        1. & $\Log{KT} \Proves \Box !A \lif !A$ & \Ax{T} \\*
++        2. & $\Log{KT} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$ \\*
+         3. & $\Log{KT} \Proves \Box !A \lif \Diamond !A$ &  \PL, 1, 2
+       \end{derivation}
+   \end{enumerate}
+diff --git a/content/normal-modal-logic/frame-definability/frames.tex b/content/normal-modal-logic/frame-definability/frames.tex
+index 35e4c81..dbb7167 100644
+--- a/content/normal-modal-logic/frame-definability/frames.tex
++++ b/content/normal-modal-logic/frame-definability/frames.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{Bingkai}
+ 
++Sawijining \emph{bingkai} modal yaiku modèl modal tanpa valuasi.
++
+ \begin{defn}
+   Sawijining \emph{bingkai} yaiku pasangan $\mModel{F} = \tuple{W,R}$,
+   ing ngendi $W$ himpunan donya kang ora kosong lan $R$ relasi binèr
+diff --git a/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex b/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
+index 82853ae..0e5d2b3 100644
+--- a/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
++++ b/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{Basa Logika Modal Dhasar}
+ 
++!!^{formula}s ing logika modal dhasar ditetepaké kanthi induksi padha kaya ing
++logika proposisional. Luwih dhisik, ayo kita tetepaké kanthi tliti
++simbol-simbol apa waé kang kita idinaké.
++
+ \begin{defn}
+ Basa dhasar logika modal ngemot
+ \begin{enumerate}
+diff --git a/content/normal-modal-logic/syntax-and-semantics/schemas.tex b/content/normal-modal-logic/syntax-and-semantics/schemas.tex
+index 6f45b79..b5e5016 100644
+--- a/content/normal-modal-logic/syntax-and-semantics/schemas.tex
++++ b/content/normal-modal-logic/syntax-and-semantics/schemas.tex
+@@ -10,6 +10,12 @@
+ 
+ \olsection{Skema lan Validitas}
+ 
++Kanggo netepaké aksioma kanggo logika modal, pangertèn \emph{skema} nduwèni
++peran pokok. Sawijining skema iku mèmper karo sawijining !!{formula} tartamtu,
++kajaba kanggo pérangan-pérangan atomiké kita ngidini sembarang !!{formula},
++ora mung !!{propositional variable}s. Definisi ing ngisor iki ngrumusaké
++gagasan kasebut kanthi tliti.
++
+ \begin{defn}
+   Sawijining \emph{skema} iku himpunan !!{formula}s kang ngemot kabèh
+   lan mung instansi substitusi saka sawijining !!{formula} modal~$!C$, yaiku
+diff --git a/content/proof-theory/natural-deduction/translation-N2i.tex b/content/proof-theory/natural-deduction/translation-N2i.tex
+index 57e5131..29fd479 100644
+--- a/content/proof-theory/natural-deduction/translation-N2i.tex
++++ b/content/proof-theory/natural-deduction/translation-N2i.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{Nerjemahaké saka \Log{N2} menyang \Log{G2}}
+ 
++Saben !!{proof} ing deduksi alami bisa diowahi dadi bukti kang cocog ing
++kalkulus sekuen. Umumé pangowahan iki mbutuhaké aturan \Cut{}.
++
+ \begin{prop}\ollabel{prop:N2-to-G2} Yèn $\Log{N2c}\ (\Log{N2i}) \Proves
+ \Gamma \Sequent !A$, mula $\Log{G2c}\ (\Log{N2i}) + \Cut \Proves \Gamma'
+ \Sequent \Delta$, kanthi $\Gamma'$ iku multiset !!{formula}s
+diff --git a/content/propositional-logic/syntax-and-semantics/preliminaries.tex b/content/propositional-logic/syntax-and-semantics/preliminaries.tex
+index 719e01c..1ab526d 100644
+--- a/content/propositional-logic/syntax-and-semantics/preliminaries.tex
++++ b/content/propositional-logic/syntax-and-semantics/preliminaries.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{Cecawis}
+ 
++Kita bakal mbutuhaké sawetara prinsip lan konsèp kanggo ngrembug !!{formula}s
++lan mbuktèkaké bab-bab ngenani formula kasebut.
++
+ \begin{thm}[\emph{Prinsip induksi ing !!{formula}s}]
+   \ollabel{thm:induction}  
+   Yèn sawijining sipat~$P$ lumaku tumrap kabèh !!{formula}s atomik lan
+diff --git a/content/second-order-logic/sol-and-set-theory/comparing-sets.tex b/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
+index 0499616..55c400d 100644
+--- a/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
++++ b/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
+@@ -10,6 +10,11 @@
+ 
+ \olsection{Mbandhingaké Himpunan}
+ 
++Himpunan bisa dibandhingaké kanthi langsung, yaiku kita nduwèni relasi kang
++wis lumrah kayata identik utawa dadi subhimpunan. Kita uga bisa mbandhingaké
++ukuran himpunan. Kabèh relasi iki bisa dinyatakaké ing logika tataran
++kapindho.
++
+ \begin{prop}
+ !!^{formula} $\lforall[x][(X(x) \lif Y(x))]$ netepaké relasi
+ subhimpunan, yaiku
+diff --git a/content/sets-functions-relations/sets/important-sets.tex b/content/sets-functions-relations/sets/important-sets.tex
+index b72878c..7bb07e7 100644
+--- a/content/sets-functions-relations/sets/important-sets.tex
++++ b/content/sets-functions-relations/sets/important-sets.tex
+@@ -9,6 +9,10 @@
+ \olfileid[jv]{sfr}{set}{imp}
+ \olsection{Sawetara Himpunan Wigati}
+ 
++Mbokmenawa sampeyan wis kulina karo sawetara tuladha himpunan saka matématika
++elemèntèr, kayata wilangan bulat lan wilangan real. Ayo ndeleng
++himpunan-himpunan iki lan sawetara himpunan liyané kang durung pati lumrah.
++
+ \begin{ex}
+ Umumé kita bakal ngrembug himpunan kang !!{element}sné arupa
+ objèk matématis. Ana papat himpunan kaya mangkono kang cukup
+diff --git a/content/sets-functions-relations/sets/unions-and-intersections.tex b/content/sets-functions-relations/sets/unions-and-intersections.tex
+index d0185a1..f495bc8 100644
+--- a/content/sets-functions-relations/sets/unions-and-intersections.tex
++++ b/content/sets-functions-relations/sets/unions-and-intersections.tex
+@@ -139,7 +139,8 @@ kabèh anggota~$A$:
+ \end{defn}
+ 
+ \begin{ex}
+-Upamakna $A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}$.
++Upamakna
++\[A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}.\]
+ Mula $\bigcup A = \{ a, b, d, e \}$ lan $\bigcap A = \{ a \}$.
+ \end{ex}
+ \begin{prob}
+diff --git a/content/turing-machines/undecidability/unsolvability-decision-problem.tex b/content/turing-machines/undecidability/unsolvability-decision-problem.tex
+index 51c7721..66f5383 100644
+--- a/content/turing-machines/undecidability/unsolvability-decision-problem.tex
++++ b/content/turing-machines/undecidability/unsolvability-decision-problem.tex
+@@ -9,6 +9,9 @@
+ \olfileid[jv]{tur}{und}{uns} 
+ \olsection{Masalah Putusan Ora Bisa Dirampungaké}
+ 
++Saiki kita wis bisa mratélakaké lan mbuktèkaké Teorema Church--Turing ngenani
++kasunyatan yèn logika tataran kapisan ora bisa diputusaké.
++
+ \begin{thm}
+ \ollabel{thm:decision-prob}
+ Masalah putusan ora bisa dirampungaké: Ora ana mesin Turing~$D$
+diff --git a/open-logic-complete.tex b/open-logic-complete.tex
+index 8b4ae85..5f64ac6 100644
+--- a/open-logic-complete.tex
++++ b/open-logic-complete.tex
+@@ -293,8 +293,7 @@ Revisi\gitRel: \gitAbbrevHash{} (\gitBranch)\\
+ 
+ \photocredits
+ 
+-\bibliographystyle{\olpath/bib/natbib-oup}
+-\bibliography{\olpath/bib/open-logic}
++\printbibliography
+ 
+ \end{document}
+ 
+diff --git a/open-logic-debug.tex b/open-logic-debug.tex
+index 4c1ba09..964b60d 100644
+--- a/open-logic-debug.tex
++++ b/open-logic-debug.tex
+@@ -28,7 +28,7 @@
+ 
+ % all sections have filename & link to GitHub printed
+ 
+-\setsechook{\noindent
++\setsechook{\oldebugplainpath\noindent
+     \hrulefill\par{\hfill
+       \href{\OLTlinkname/blob/master/\olfilebase\olfilename.tex}{\texttt{\olfilebase\olfilename.tex}}}\par}
+ 

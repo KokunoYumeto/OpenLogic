@@ -1,0 +1,1093 @@
+diff --git a/CITATION.cff b/CITATION.cff
+index 30381c4..92676b7 100644
+--- a/CITATION.cff
++++ b/CITATION.cff
+@@ -23,4 +23,4 @@ references:
+     authors:
+       - name: "Open Logic Project"
+     title: "Open Logic Text"
+-    url: "https://github.com/OpenLogicProject/OpenLogic/tree/f7981a64b8923d0691b83e169a9fcb7379ac2db8"
++    url: "https://github.com/OpenLogicProject/OpenLogic/tree/38dc3088cfa58cb5dc8164fd3fa092ce8c947596"
+diff --git a/README.md b/README.md
+index 2cfc0e4..3b86a96 100644
+--- a/README.md
++++ b/README.md
+@@ -42,7 +42,7 @@ Les deux manuels demandent la version d’OpenLogic qui utilise `zref-clever`. T
+ 
+ Le texte original est l’œuvre de l’Open Logic Project et de ses contributeurs. [Tim Button](https://www.nottub.com/) est l’auteur de [*Set Theory: An Open Introduction*](https://st.openlogicproject.org/), issu en grande partie de son *Open Set Theory*. [Richard Zach](https://richardzach.org/) est l’auteur de [*Sets, Logic, Computation*](https://slc.openlogicproject.org/). Le texte intégral comprend aussi des notes de Jeremy Avigad et d’Aldo Antonelli, la révision des notes sur l’incomplétude par Richard Zach et les chapitres de Zesen Qian sur le lambda-calcul.
+ 
+-La traduction française, la révision et la composition ont été produites par intelligence artificielle (collection KokunoYumeto). Le texte a été traduit en septembre 2026 avec Codex (OpenAI), à l’effort Ultra, de l’original anglais au [commit 9620cc73](https://github.com/OpenLogicProject/OpenLogic/tree/9620cc73f9c8e0ad003c514a5d3748f29611c4c0) : par GPT-6 Astra pour le début (ensembles, relations, fonctions), puis par GPT-5.6 Sol et, pour la plus grande partie, par GPT-6 Sol ; GPT-6.1 Sol l’a révisé jusqu’en novembre. Fin novembre, GPT-6.0 Astra (mode Pro de ChatGPT) y a reporté les modifications du texte anglais. En décembre, GPT-6.3 Astra (OpenAI, effort max) a traduit les textes propres à *Ensembles, logique et calcul* et à *Théorie des ensembles*, et Claude Opus 5.5 (Anthropic, effort xhigh) ceux des cinq autres manuels. Il suit aujourd’hui le texte anglais au [commit f7981a64](https://github.com/OpenLogicProject/OpenLogic/tree/f7981a64b8923d0691b83e169a9fcb7379ac2db8) du 29 décembre 2026 : ses parties, chapitres, sections et notes éditoriales sont ceux de ce commit. Les corrections que nous avions proposées pour le texte anglais ([demandes nº 470 à 484](https://github.com/OpenLogicProject/OpenLogic/pulls/KokunoYumeto) et autres) n’y figurent que là où Richard Zach les a intégrées à son texte, comme les demandes nº 478 et 471 le 23 décembre, puis nº 473, 475, 480 et 481 le 25 décembre et nº 470 le 28 décembre ; les autres, ainsi que nos reformulations, en ont été retirées et restent disponibles à part. Le 21 décembre 2026, Gemini 4 Neon (Google, effort extra high) a comparé la traduction au texte anglais au commit `0c87d6b9` et en a retiré ces corrections ; Claude Opus 5.5 (Anthropic, effort max) l’a vérifiée et intégrée. Le 22 décembre 2026, Claude Opus 5.5 (Anthropic, effort xhigh) a relu chaque fichier contre le texte anglais au commit `e96cf52b`, phrase par phrase et formule par formule ; les modifications qui en résultent sont décrites dans [records](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/records). Le 23 décembre 2026, Claude Opus 5.5 (Anthropic, effort max) y a reporté les demandes nº 478, 471, 500 et 474, que Richard Zach venait d’intégrer (commit `1e06e297`) ; pour la demande nº 474, qui corrige les systèmes de preuve, les formules ont été reprises par un programme et les phrases nouvelles traduites par Claude Opus 5.5 (Anthropic, effort xhigh). Le 27 décembre 2026, Claude Opus 5.6 (Anthropic, effort high) y a reporté les corrections que Richard Zach venait d’apporter à son texte (commit `b7816c38`), et Claude Opus 5.6 (Anthropic, effort medium) a relu chacune d’elles en regard de l’anglais. Le 30 décembre 2026, GPT-6.2 Sol (OpenAI, effort max) a traduit les modifications suivantes du texte anglais, jusqu’au commit `f7981a64`, GPT-6.3 Astra (OpenAI, effort max) les a intégrées et vérifiées, et Claude Opus 5.6 (Anthropic, effort max) les a relues en regard de l’anglais. Les entrées de la bibliographie propres à l’édition française sont expliquées dans [bib](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/bib).
++La traduction française, la révision et la composition ont été produites par intelligence artificielle (collection KokunoYumeto). Le texte a été traduit en septembre 2026 avec Codex (OpenAI), à l’effort Ultra, de l’original anglais au [commit 9620cc73](https://github.com/OpenLogicProject/OpenLogic/tree/9620cc73f9c8e0ad003c514a5d3748f29611c4c0) : par GPT-6 Astra pour le début (ensembles, relations, fonctions), puis par GPT-5.6 Sol et, pour la plus grande partie, par GPT-6 Sol ; GPT-6.1 Sol l’a révisé jusqu’en novembre. Fin novembre, GPT-6.0 Astra (mode Pro de ChatGPT) y a reporté les modifications du texte anglais. En décembre, GPT-6.3 Astra (OpenAI, effort max) a traduit les textes propres à *Ensembles, logique et calcul* et à *Théorie des ensembles*, et Claude Opus 5.5 (Anthropic, effort xhigh) ceux des cinq autres manuels. Il suit aujourd’hui le texte anglais au [commit 38dc3088](https://github.com/OpenLogicProject/OpenLogic/tree/38dc3088cfa58cb5dc8164fd3fa092ce8c947596) du 31 décembre 2026 : ses parties, chapitres, sections et notes éditoriales sont ceux de ce commit. Les corrections que nous avions proposées pour le texte anglais ([demandes nº 470 à 484](https://github.com/OpenLogicProject/OpenLogic/pulls/KokunoYumeto) et autres) n’y figurent que là où Richard Zach les a intégrées à son texte, comme les demandes nº 478 et 471 le 23 décembre, puis nº 473, 475, 480 et 481 le 25 décembre et nº 470 le 28 décembre ; les autres, ainsi que nos reformulations, en ont été retirées et restent disponibles à part. Le 21 décembre 2026, Gemini 4 Neon (Google, effort extra high) a comparé la traduction au texte anglais au commit `0c87d6b9` et en a retiré ces corrections ; Claude Opus 5.5 (Anthropic, effort max) l’a vérifiée et intégrée. Le 22 décembre 2026, Claude Opus 5.5 (Anthropic, effort xhigh) a relu chaque fichier contre le texte anglais au commit `e96cf52b`, phrase par phrase et formule par formule ; les modifications qui en résultent sont décrites dans [records](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/records). Le 23 décembre 2026, Claude Opus 5.5 (Anthropic, effort max) y a reporté les demandes nº 478, 471, 500 et 474, que Richard Zach venait d’intégrer (commit `1e06e297`) ; pour la demande nº 474, qui corrige les systèmes de preuve, les formules ont été reprises par un programme et les phrases nouvelles traduites par Claude Opus 5.5 (Anthropic, effort xhigh). Le 27 décembre 2026, Claude Opus 5.6 (Anthropic, effort high) y a reporté les corrections que Richard Zach venait d’apporter à son texte (commit `b7816c38`), et Claude Opus 5.6 (Anthropic, effort medium) a relu chacune d’elles en regard de l’anglais. Le 30 décembre 2026, GPT-6.2 Sol (OpenAI, effort max) a traduit les modifications suivantes du texte anglais, jusqu’au commit `f7981a64`, GPT-6.3 Astra (OpenAI, effort max) les a intégrées et vérifiées, et Claude Opus 5.6 (Anthropic, effort max) les a relues en regard de l’anglais. Le 31 décembre 2026, Gemini 4 Carbon (Google, effort high) a traduit les modifications faites ce jour-là dans le texte anglais, jusqu’au commit `38dc3088`, et un autre Gemini 4 Carbon les a relues en regard de l’anglais ; Claude Opus 5.6 (Anthropic, effort max) les a intégrées, vérifiées et relues en regard de l’anglais. Les entrées de la bibliographie propres à l’édition française sont expliquées dans [bib](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/bib).
+ 
+ Le texte est diffusé sous [licence Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Les [portraits de Matthew Leadbeater](https://github.com/OpenLogicProject/portraits), © 2016, sont sous [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Les [photographies](https://github.com/OpenLogicProject/photos) ont chacune leurs propres conditions, indiquées dans les crédits photographiques en fin de volume. Les exemplaires illustrés sont destinés à l’enseignement sans but commercial.
+ 
+diff --git a/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex b/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
+index 0f77588..f998470 100644
+--- a/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
++++ b/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{Sémantique de la logique temporelle}
+ 
++Pour donner une sémantique à la logique temporelle, nous devons spécifier
++formellement l'ensemble des !!{formula}s, ce qu'est un modèle temporel et la
++notion de vérité d'!!a{formula} à un instant~$t$ dans un modèle temporel.
++
+ \begin{defn}
+ Le langage de base de la logique temporelle contient
+ \begin{enumerate}
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index 92cba68..def7189 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -12,6 +12,11 @@
+ 
+ \olsection[Axiomes et règles des connecteurs]{Axiomes et règles pour les connecteurs propositionnels}
+ 
++Il existe de nombreux ensembles d'axiomes différents que nous pourrions
++prendre comme point de départ des !!{derivation}s. Voici celui que nous
++utiliserons. Ces axiomes ne font intervenir que les connecteurs
++propositionnels.
++
+ \begin{defn}[Axiomes]
+ L'ensemble~$\PAx$ des \emph{axiomes} pour les connecteurs
+ propositionnels comprend toutes les !!{formula}s des formes suivantes :
+@@ -33,6 +38,9 @@ propositionnels comprend toutes les !!{formula}s des formes suivantes :
+ \end{align}
+ \end{defn}
+ 
++En ce qui concerne les connecteurs propositionnels, nous n'avons besoin que
++d'une seule règle d'inférence :
++
+ \begin{defn}[Modus ponens]
+   Si $!B$ et $!B \lif !A$ figurent déjà dans une !!{derivation}, alors
+   $!A$ est une étape d'inférence correcte.
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
+index 888a865..a51650d 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{Axiomes et règles pour les quantificateurs}
+ 
++Pour traiter les quantificateurs, nous avons besoin de deux axiomes
++supplémentaires et de deux règles d'inférence supplémentaires.
++
+ \begin{defn}[Axiomes des quantificateurs]
+ Les \emph{axiomes} régissant les quantificateurs sont toutes les
+ instances des schémas suivants :
+diff --git a/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex b/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
+index 99a7d62..0f7fcb9 100644
+--- a/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
++++ b/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
+@@ -38,8 +38,8 @@ $\Gamma \Proves !B$.
+ \begin{proof}
+ Nous avons $\{!A, !A \lif !B\} \Proves !B$ :
+ \begin{derivation}
+-  1. & $!A$ & \Hyp\\
+-  2. & $!A \lif !B$ & \Hyp\\
++  1. & $!A$ & \Hyp\\*
++  2. & $!A \lif !B$ & \Hyp\\*
+   3. & $!B$ & 1, 2, \MP
+ \end{derivation}
+ La \olref[ptn]{prop:transitivity} donne alors
+diff --git a/content/first-order-logic/axiomatic-deduction/provability-propositional.tex b/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
+index 61394a8..c052e88 100644
+--- a/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
+@@ -77,8 +77,8 @@ nécessaires à la preuve du théorème de complétude.
+ \begin{enumerate}
+ \item Nous pouvons donner la !!{derivation} suivante :
+   \begin{derivation}
+-    1. & $!A$ & \Hyp\\
+-    2. & $!A \lif !B$ & \Hyp\\
++    1. & $!A$ & \Hyp\\*
++    2. & $!A \lif !B$ & \Hyp\\*
+     3. & $!B$ & 1, 2, \MP
+   \end{derivation}
+ 
+diff --git a/content/first-order-logic/axiomatic-deduction/provability.tex b/content/first-order-logic/axiomatic-deduction/provability.tex
+index 57513f3..3d0765c 100644
+--- a/content/first-order-logic/axiomatic-deduction/provability.tex
++++ b/content/first-order-logic/axiomatic-deduction/provability.tex
+@@ -77,8 +77,8 @@ $\Gamma \Proves !A \lif !B$.}{}
+ \item Supposons que $\Gamma_0 \cup \{!A\} \Proves \lfalse$.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & hyp. \\
+-2. & $\Gamma_1 \Proves !A$ & hyp. \\
++1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & hyp. \\*
++2. & $\Gamma_1 \Proves !A$ & hyp. \\*
+ 3. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & coupure \\
+ \end{derivation}
+ 
+@@ -89,9 +89,9 @@ $\Gamma \Proves \lfalse$.
+ \item Supposons que $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & hyp. \\
++1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & hyp. \\*
+ 2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & théorème de la déduction \\
+-3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0 \\
++3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0 \\*
+ 4. & $\Gamma_0 \Proves !A$ & MP 2, 3 \\
+ \end{derivation}
+ 
+@@ -99,11 +99,11 @@ $\Gamma \Proves \lfalse$.
+ et que $\Gamma_1 \cup \{\lnot !A\} \Proves \lfalse$.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & hyp. \\
++1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & hyp. \\*
+ 2. & $\Gamma_0 \Proves !A \lif \lfalse$ & théorème de la déduction \\
+ 3. & $\Gamma_1 \cup \{\lnot !A\} \Proves \lfalse$ & hyp. \\
+ 4. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0 \\
+-5. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 4 \\
++5. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 4 \\*
+ 6. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & coupure 3, 5 \\
+ \end{derivation}
+ 
+@@ -120,8 +120,8 @@ $\Gamma \Proves \lfalse$.
+ Supposons que $\Gamma_0 \Proves !A$.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves !A$ & hyp. \\
+-2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0 \\
++1. & $\Gamma_0 \Proves !A$ & hyp. \\*
++2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0 \\*
+ 3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+ \end{derivation}
+ 
+@@ -133,8 +133,8 @@ $\Gamma \Proves !B$ se traite de la même façon.}}
+ Supposons que $\Gamma_0 \Proves !A \land !B$.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves !A \land !B$ & hyp. \\
+-2. & $\Gamma_0 \Proves (!A\land !B) \lif !A$ & Ax0 \\
++1. & $\Gamma_0 \Proves !A \land !B$ & hyp. \\*
++2. & $\Gamma_0 \Proves (!A\land !B) \lif !A$ & Ax0 \\*
+ 3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+ \end{derivation}
+ 
+@@ -149,8 +149,8 @@ analogue établit $\Gamma \Proves !B$.}}
+ Supposons à la fois que $\Gamma_0 \Proves !A$ et $\Gamma_0 \Proves !A \lif !B$.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves !A$ & hyp. \\
+-2. & $\Gamma_0 \Proves !A \lif !B$ & hyp. \\
++1. & $\Gamma_0 \Proves !A$ & hyp. \\*
++2. & $\Gamma_0 \Proves !A \lif !B$ & hyp. \\*
+ 3. & $\Gamma_0 \Proves !B$ & MP 1, 2 \\
+ \end{derivation}
+ 
+@@ -162,16 +162,16 @@ $\Gamma \Proves !B$.}}
+ Supposons d'abord que $\Gamma \Proves \lnot !A$.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves \lnot !A$ & hyp. \\
+-2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B)$ & Ax0 \\
++1. & $\Gamma_0 \Proves \lnot !A$ & hyp. \\*
++2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B)$ & Ax0 \\*
+ 3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1, 2 \\
+ \end{derivation}
+ 
+ Le cas $\Gamma \Proves !B$ est analogue :
+ 
+ \begin{derivation}
+-1. & $\Gamma_0 \Proves !B$ & hyp. \\
+-2. & $\Gamma_0 \Proves !B \lif (!A \lif !B)$ & Ax0 \\
++1. & $\Gamma_0 \Proves !B$ & hyp. \\*
++2. & $\Gamma_0 \Proves !B \lif (!A \lif !B)$ & Ax0 \\*
+ 3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1, 2 \\
+ \end{derivation}}}
+ 
+@@ -358,8 +358,8 @@ alors $\Gamma\Proves !A(t)$.}{}
+ $\Gamma_0\Proves\lforall[x][!A(x)]$.
+ 
+ \begin{derivation}
+-1. & $\Gamma_0\Proves\lforall[x][!A(x)]$ & hyp. \\
+-2. & $\Gamma_0\Proves\lforall[x][!A(x)]\lif\Subst{!A}{t}{x}$ & Ax1 \\
++1. & $\Gamma_0\Proves\lforall[x][!A(x)]$ & hyp. \\*
++2. & $\Gamma_0\Proves\lforall[x][!A(x)]\lif\Subst{!A}{t}{x}$ & Ax1 \\*
+ 3. & $\Gamma_0\Proves\Subst{!A}{t}{x}$ & MP 1, 2 \\
+ \end{derivation}}{}
+ \end{tagenumerate}
+diff --git a/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex b/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
+index 1d28b72..908f3ca 100644
+--- a/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
++++ b/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{\usetoken{P}{derivation} avec quantificateurs}
+ 
++Les !!{derivation}s avec quantificateurs utilisent des axiomes et des règles
++d'inférence supplémentaires. Examinons un exemple qui les fait intervenir.
++
+ \begin{ex}
+ Donnons une !!{derivation} de
+ $(\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
+diff --git a/content/first-order-logic/axiomatic-deduction/proving-things.tex b/content/first-order-logic/axiomatic-deduction/proving-things.tex
+index 61d69b8..ca7b2ee 100644
+--- a/content/first-order-logic/axiomatic-deduction/proving-things.tex
++++ b/content/first-order-logic/axiomatic-deduction/proving-things.tex
+@@ -12,6 +12,10 @@
+ 
+ \olsection{Exemples de \usetoken{p}{derivation}}
+ 
++Les !!{derivation}s axiomatiques sont notoirement difficiles à trouver. Il
++n'existe pas de recette infaillible, mais nous allons examiner quelques
++exemples.
++
+ \begin{ex}
+ Supposons que nous voulions démontrer
+ $(\lnot !D \lor !E) \lif (!D \lif !E)$. Cette formule n'est
+@@ -31,11 +35,11 @@ $\lnot !D \lif (!D \lif !E)$ est manifestement une instance de
+ l'\olref[prp]{ax:lnot2}, et $!E \lif (!D \lif !E)$ une instance de
+ l'\olref[prp]{ax:lif1}. Nous obtenons donc la !!{derivation} suivante :
+ \begin{derivation}
+-  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
+-  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
++  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\*
++  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\*
+   &\qquad $((!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E)))$ & \olref[prp]{ax:lor3}\\
+   3. & $(!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E))$ & 1, 2, \MP\\
+-  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\
++  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\*
+   5. & $(\lnot !D \lor !E) \lif (!D \lif !E)$ & 3, 4, \MP
+ \end{derivation}
+ \end{ex}
+@@ -74,11 +78,11 @@ le choix de~$!B$. La seconde, $!D \lif !B$, serait également une
+ instance de l'\olref[prp]{ax:lif1} si $!B$ était $(!D \lif !D)$.
+ Nous obtenons donc :
+ \begin{derivation}
+-  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
+-  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
++  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\*
++  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\*
+   & \qquad $((!D \lif (!D \lif !D)) \lif (!D \lif !D))$ & \olref[prp]{ax:lif2}\\
+   3. & $(!D \lif (!D \lif !D)) \lif (!D \lif !D)$ & 1, 2, \MP\\
+-  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\
++  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\*
+   5. & $!D \lif !D$ & 3, 4, \MP
+ \end{derivation}
+ \end{ex}
+@@ -89,13 +93,13 @@ Nous voulons parfois montrer qu'une !!{formula} possède une
+ exemple, que $!A \lif !C$ est !!{derivable} à partir de
+ $\Gamma = \{!A \lif !B, !B \lif !C\}$.
+ \begin{derivation}
+-  1. & $!A \lif !B$ & \Hyp\\
++  1. & $!A \lif !B$ & \Hyp\\*
+   2. & $!B \lif !C$ & \Hyp\\
+   3. & $(!B \lif !C) \lif (!A \lif (!B \lif !C))$ & \olref[prp]{ax:lif1} \\
+   4. & $!A \lif (!B \lif !C)$ & 2, 3, \MP\\
+-  5. & $(!A \lif (!B \lif !C)) \lif {}$\\
++  5. & $(!A \lif (!B \lif !C)) \lif {}$\\*
+   & \qquad $((!A \lif !B) \lif (!A \lif !C))$ & \olref[prp]{ax:lif2}\\
+-  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\
++  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\*
+   7. & $!A \lif !C$ & 1, 6, \MP
+ \end{derivation}
+ Les lignes marquées « \Hyp{} » (pour « hypothèse ») indiquent que
+diff --git a/content/first-order-logic/completeness/complete-consistent-sets.tex b/content/first-order-logic/completeness/complete-consistent-sets.tex
+index 8163d92..0e5ec86 100644
+--- a/content/first-order-logic/completeness/complete-consistent-sets.tex
++++ b/content/first-order-logic/completeness/complete-consistent-sets.tex
+@@ -17,6 +17,9 @@
+ \Needspace{7\baselineskip}
+ \olsection{Ensembles cohérents et complets d'\usetoken{p}{sentence}}
+ 
++Nous étudions d'abord les propriétés des ensembles cohérents et complets
++d'!!{sentence}s. Commençons par une définition.
++
+ \begin{defn}[Ensemble complet]
+ \ollabel{def:complete-set} Un ensemble~$\Gamma$
+ d'!!{sentence}s est
+diff --git a/content/first-order-logic/completeness/maximally-consistent-sets.tex b/content/first-order-logic/completeness/maximally-consistent-sets.tex
+index 97ad1e6..8710710 100644
+--- a/content/first-order-logic/completeness/maximally-consistent-sets.tex
++++ b/content/first-order-logic/completeness/maximally-consistent-sets.tex
+@@ -9,6 +9,9 @@
+ \olfileid[fr]{fol}{com}{mcs}
+ \olsection{Ensembles maximalement cohérents d'\usetoken{p}{sentence}}
+ 
++Nous étudions d'abord les propriétés des ensembles maximalement cohérents
++d'!!{sentence}s. Commençons par une définition.
++
+ \begin{defn}[Ensemble maximalement cohérent]
+ \ollabel{mcs}
+ Un ensemble~$\Gamma$ d'!!{sentence}s est
+diff --git a/content/first-order-logic/proof-systems/axiomatic-deduction.tex b/content/first-order-logic/proof-systems/axiomatic-deduction.tex
+index 52a8395..bfae0da 100644
+--- a/content/first-order-logic/proof-systems/axiomatic-deduction.tex
++++ b/content/first-order-logic/proof-systems/axiomatic-deduction.tex
+@@ -54,8 +54,8 @@ ci-dessus appartient à~$\Gamma$). $!A$ est un théorème si~$!A$ admet une
+ une !!{derivation} qui établit que
+ $\Proves !A \lif (!B \lif (!B \lor !A))$ :
+ \begin{derivation}
+-  1. & $!B \lif (!B \lor !A)$ \\
+-  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
++  1. & $!B \lif (!B \lor !A)$ \\*
++  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\*
+   3. & $!A  \lif (!B \lif (!B \lor !A))$
+ \end{derivation}
+ L'!!{sentence} de la ligne~1 a la forme de l'axiome
+diff --git a/content/first-order-logic/syntax-and-semantics/formation-sequences.tex b/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
+index f5f6dac..800e532 100644
+--- a/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
++++ b/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
+@@ -82,6 +82,7 @@ formule} pour distinguer ce cas.
+ \end{defn}
+ 
+ \begin{ex}
++La suite de !!{formula}s
+ \[
+ \tuple{
+     \Atom{\Obj A^1_0}{\Obj v_0},
+diff --git a/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex b/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
+index a4b1051..fc9e0b1 100644
+--- a/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
++++ b/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
+@@ -10,6 +10,13 @@
+ 
+ \olsection{\printtoken{P}{variable} libres et \printtoken{p}{sentence}}
+ 
++Dans la définition des !!{formula}s, nous partons des !!{formula}s atomiques,
++puis nous les combinons à l'aide de connecteurs et de quantificateurs. Lorsque
++nous faisons précéder !!a{formula} d'un quantificateur, celui-ci \emph{lie} la
++!!{variable} correspondante. Ainsi, les !!{variable}s qui figurent dans des
++!!{formula}s sont parfois liées par un quantificateur ; sinon, elles sont
++\emph{libres}. Précisons cette notion.
++
+ \begin{defn}[Occurrences libres d'!!a{variable}]
+ \ollabel{defn:free-occ}
+ Les occurrences \emph{libres} d'!!a{variable} dans !!a{formula}
+diff --git a/content/first-order-logic/syntax-and-semantics/main-operator.tex b/content/first-order-logic/syntax-and-semantics/main-operator.tex
+index df10eb3..9fe42ce 100644
+--- a/content/first-order-logic/syntax-and-semantics/main-operator.tex
++++ b/content/first-order-logic/syntax-and-semantics/main-operator.tex
+@@ -74,7 +74,7 @@ d'une !!{formula}, et il n'est pas nécessaire de les traiter
+ séparément dans les démonstrations concernant toutes les
+ !!{formula}s.}
+ 
+-\begin{table}[!h]
++\begin{table}
+ \centering
+ \small\setlength{\tabcolsep}{3pt}\begin{tabular}{c | c | c}
+ \shortstack{Opérateur\\principal} & Type de !!{formula} & Exemple\\
+diff --git a/content/first-order-logic/syntax-and-semantics/substitution.tex b/content/first-order-logic/syntax-and-semantics/substitution.tex
+index bbe2680..2127afc 100644
+--- a/content/first-order-logic/syntax-and-semantics/substitution.tex
++++ b/content/first-order-logic/syntax-and-semantics/substitution.tex
+@@ -10,6 +10,16 @@
+ 
+ \olsection{Substitution}
+ 
++Les !!{variable}s et les termes désignent tous deux des objets ; il est donc
++naturel d'envisager de remplacer des !!{variable}s par des termes. Mais nous
++devons être prudents : nous ne pouvons pas remplacer n'importe quelle
++!!{variable} figurant dans !!a{formula} par n'importe quel terme. Évidemment,
++nous ne devons remplacer que les occurrences libres de !!{variable}s. Mais
++nous devons aussi éviter qu'!!a{variable} d'un terme introduit en remplacement
++ne soit liée par un quantificateur de la !!{formula} dans laquelle nous
++insérons ce terme. Le remplacement (prudent) d'!!a{variable} dans !!a{formula}
++effectué de sorte que cela ne se produise pas est appelé \emph{substitution}.
++
+ \begin{defn}[Substitution dans un terme]
+ Nous définissons récursivement $\Subst{s}{t}{x}$, le résultat de la
+ \emph{substitution} de~$t$ à chaque occurrence de~$x$ dans~$s$ :
+diff --git a/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex b/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
+index 6595f35..e1c3fc9 100644
+--- a/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
++++ b/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
+@@ -29,8 +29,8 @@ $\Gn{\delta}$ est
+ \begin{ex}
+   Considérons la !!{derivation} très simple :
+   \begin{derivation}
+-  1. & $!B \lif (!B \lor !A)$ \\
+-  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
++  1. & $!B \lif (!B \lor !A)$ \\*
++  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\*
+   3. & $!A  \lif (!B \lif (!B \lor !A))$
+   \end{derivation}
+   Le numéro de G\"odel de cette !!{derivation} est
+diff --git a/content/incompleteness/arithmetization-syntax/substitution.tex b/content/incompleteness/arithmetization-syntax/substitution.tex
+index 9af93e8..82050fe 100644
+--- a/content/incompleteness/arithmetization-syntax/substitution.tex
++++ b/content/incompleteness/arithmetization-syntax/substitution.tex
+@@ -16,11 +16,12 @@ opération, effectuée sur les numéros de G\"odel des !!{variable}s,
+ des !!{formula}s et des termes, est récursive primitive.
+ 
+ \begin{prop}\ollabel{prop:subst-primrec}
+-Il existe une fonction récursive primitive $\fn{Subst}(x, y, z)$
++La fonction $\fn{Subst}(x, y, z)$
+ telle que
+ \[
+-\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
++\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}
+ \]
++est récursive primitive.
+ \end{prop}
+ 
+ \begin{proof}
+diff --git a/content/incompleteness/representability-in-q/comp-representable.tex b/content/incompleteness/representability-in-q/comp-representable.tex
+index 7197fe0..97a4f97 100644
+--- a/content/incompleteness/representability-in-q/comp-representable.tex
++++ b/content/incompleteness/representability-in-q/comp-representable.tex
+@@ -9,14 +9,18 @@
+ \olfileid[fr]{inc}{req}{crq}
+ \olsection{Les fonctions calculables sont représentables dans $\Th{Q}$}
+ 
++Pour montrer que toutes les fonctions calculables sont représentables
++dans~$\Th{Q}$, nous devons démontrer ce résultat pour un modèle de calcul
++particulier, par exemple la notion de fonction récursive générale. Il suffit
++alors de montrer que toute fonction récursive générale est représentable
++dans~$\Th{Q}$.
++
+ \begin{thm}
+ Toute fonction calculable est représentable dans~$\Th{Q}$.
+ \end{thm}
+ 
+ \begin{proof}
+-Pour fixer les idées, et conformément à la thèse de
+-Church--Turing, disons qu'une fonction est calculable si et seulement si elle est
+-récursive générale. Celles-ci sont les fonctions que l'on peut obtenir à
++Les fonctions récursives générales sont celles que l'on peut obtenir à
+ partir de la fonction nulle~$\Zero$, du successeur~$\Succ$ et des
+ projections~$\Proj{n}{i}$ par composition, récurrence primitive
+ et minimisation régulière. D'après le
+diff --git a/content/intuitionistic-logic/tableaux/proofs.tex b/content/intuitionistic-logic/tableaux/proofs.tex
+index 10cf949..9c43342 100644
+--- a/content/intuitionistic-logic/tableaux/proofs.tex
++++ b/content/intuitionistic-logic/tableaux/proofs.tex
+@@ -10,8 +10,11 @@
+ 
+ \olsection{\usetoken{P}{tableau} pour la logique intuitionniste}
+ 
++Donnons un exemple de !!{derivation} d'!!a{formula} à partir d'une autre en
++logique intuitionniste à l'aide d'!!a{tableau}.
++
+ \begin{ex}
+-  Voici un tableau fermé qui démontre $(!A \land !B) \lif !C \Proves
++  Voici un !!{tableau} fermé qui démontre $(!A \land !B) \lif !C \Proves
+   !A \lif (!B \lif !C)$.
+   \begin{oltableau}
+     [\pFmla{\True}{(\formula{A} \land \formula{B}) \lif \formula{C}}{1},
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index 2ef90ce..d88e35f 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -9,6 +9,10 @@
+ \olfileid[fr]{lam}{cr}{b}
+ \olsection{\texorpdfstring{$\beta$}{β}-réduction}
+ 
++Pour montrer que la $\beta$-réduction (non parallèle) vérifie la propriété de
++Church--Rosser, nous montrons que $M \bred M'$ si et seulement si
++$M \bredpar M'$.
++
+ \begin{lem}\ollabel{lem:one-par}
+ Si $M \bredone M'$, alors $M \bredpar M'$.
+ \end{lem}
+diff --git a/content/lambda-calculus/introduction/church-rosser.tex b/content/lambda-calculus/introduction/church-rosser.tex
+index 6b20810..997a846 100644
+--- a/content/lambda-calculus/introduction/church-rosser.tex
++++ b/content/lambda-calculus/introduction/church-rosser.tex
+@@ -9,6 +9,11 @@
+ \olfileid[fr]{lam}{int}{cr}
+ \olsection{La propriété de Church--Rosser}
+ 
++La propriété de Church--Rosser affirme que, si un terme~$M$ peut se réduire de
++deux manières à $N_1$ et à~$N_2$, alors $N_1$ et~$N_2$ se réduisent tous deux
++à un même terme. Elle a une conséquence importante : un terme possède au plus
++une forme normale.
++
+ \begin{thm}
+ \ollabel{thm:church-rosser}
+ Soient $M$, $N_1$ et $N_2$ des termes tels
+diff --git a/content/many-valued-logic/syntax-and-semantics/formulas.tex b/content/many-valued-logic/syntax-and-semantics/formulas.tex
+index f6e4bad..a30cf94 100644
+--- a/content/many-valued-logic/syntax-and-semantics/formulas.tex
++++ b/content/many-valued-logic/syntax-and-semantics/formulas.tex
+@@ -10,6 +10,11 @@
+ 
+ \olsection{\usetoken{P}{formula}}
+ 
++Les !!{formula}s des logiques plurivalentes sont définies par induction, tout
++comme celles de la logique propositionnelle. Comme nous les définissons de
++manière générale pour des logiques plurivalentes quelconques, nous ne pouvons
++pas énumérer explicitement toutes les clauses nécessaires.
++
+ \begin{defn}[Formule]
+ \ollabel{defn:formulas}
+ L'ensemble~$\Frm[L]$ des
+diff --git a/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex b/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
+index d8f0939..b82b90f 100644
+--- a/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
++++ b/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
+@@ -10,6 +10,13 @@
+ 
+ \olsection{\usetoken{P}{valuation} et satisfaction}
+ 
++En logique propositionnelle (bivalente), la notion de satisfaction
++d'!!a{formula} peut être définie en donnant des conditions de vérité. Pour les
++logiques plurivalentes, il nous faut une approche un peu plus générale : les
++valuations envoient les !!{propositional variable}s dans l'ensemble des
++valeurs de vérité disponibles, et cette application peut ensuite être étendue
++à toutes les !!{formula}s à l'aide des tables de vérité des connecteurs.
++
+ \begin{defn}[!!^{valuation}s]
+ Soit~$V$ un ensemble de valeurs de
+ vérité. Une \emph{!!{valuation}} du
+diff --git a/content/methods/proofs/example-2.tex b/content/methods/proofs/example-2.tex
+index cc19b5a..6aa1e6b 100644
+--- a/content/methods/proofs/example-2.tex
++++ b/content/methods/proofs/example-2.tex
+@@ -9,6 +9,8 @@
+ 
+ \olsection{Un autre exemple}
+ 
++Comme autre exemple, montrons ce qui suit :
++
+ \begin{prop}
+ Si $A \subseteq C$, alors
+ $A \cup (C \setminus A) = C$.
+diff --git a/content/model-theory/interpolation/separation.tex b/content/model-theory/interpolation/separation.tex
+index b042a0d..4f6bb87 100644
+--- a/content/model-theory/interpolation/separation.tex
++++ b/content/model-theory/interpolation/separation.tex
+@@ -36,10 +36,10 @@ $\Gamma$ et~$\Delta$ sont
+ \emph{inséparables}.
+ \end{defn}
+ 
+-La figure suivante représente les
+-inclusions entre les classes de modèles
++La \olref{fig:sep} représente les inclusions entre les classes de modèles
+ de~$\Gamma$, de~$\Delta$ et de~$!C$ :
+-\begin{figure}[h]
++
++\begin{figure}
+   \centering
+   \begin{tikzpicture}[node distance=2cm, auto, thick]
+     \draw [rounded corners] (0,0) -- (6,0) -- (6,3) -- (0,3) -- cycle;
+diff --git a/content/model-theory/lindstrom/ls-property.tex b/content/model-theory/lindstrom/ls-property.tex
+index dd4c534..af6e345 100644
+--- a/content/model-theory/lindstrom/ls-property.tex
++++ b/content/model-theory/lindstrom/ls-property.tex
+@@ -105,7 +105,7 @@ muni d'un !!{predicate} binaire supplémentaire~$R$ interprété par
+ la relation~$I$ et de !!{predicate}s désignant les !!{domain}s
+ $\Domain{M}^*$ et~$\Domain{N}*$.
+ 
+-\begin{figure}[h]
++\begin{figure}
+   \centering
+   \begin{tikzpicture}[node distance=2cm, auto, thick, >=stealth']
+     \draw [rounded corners] (0,0) -- (8,0) -- (8,4) -- (0,4) -- cycle;
+diff --git a/content/normal-modal-logic/axioms-systems/derived-rules.tex b/content/normal-modal-logic/axioms-systems/derived-rules.tex
+index c6b5641..4e51239 100644
+--- a/content/normal-modal-logic/axioms-systems/derived-rules.tex
++++ b/content/normal-modal-logic/axioms-systems/derived-rules.tex
+@@ -65,9 +65,12 @@ ces résultats facilitent l'établissement de la !!{derivability}.
+ \end{prop}
+ 
+ \begin{proof}
++Ce qui suit n'est pas à proprement parler une dérivation, puisque nous y
++utilisons les règles dérivées. Nous l'indiquons en plaçant $\Log{K} \Proves$
++en début de ligne.
+   \begin{derivation}
+-    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\
+-    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\
++    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\*
++    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\*
+     3. & $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \PL, 2
+   \end{derivation}
+ \end{proof}
+@@ -96,8 +99,8 @@ signalerons les applications de la \olref{prop:rewriting} par
+ $!C(!A)$ par~$!C(!B)$. Autrement dit, « $!B$ à la place de $!A$ »
+ abrège :
+   \begin{derivation}
+-    & $\Proves !C(!A)$ \\
+-    & $\Proves !A \liff !B$\\
++    & $\Proves !C(!A)$ \\*
++    & $\Proves !A \liff !B$\\*
+     & $\Proves !C(!B)$ & par la \olref{prop:rewriting}
+   \end{derivation}
+ Par exemple :
+@@ -107,16 +110,17 @@ Par exemple :
+ \end{prop}
+ 
+ \begin{proof}
++  Nous utilisons de nouveau les règles dérivées :
+   \iftag{prvDiamond}{% Diamond est primitif
+   \begin{derivation}
+     1. & $\Log{K} \Proves \Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ &
+-    \Dual\\
+-    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\
++    \Dual\\*
++    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\*
+     3. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ à la place de $\lnot\lnot p$\\
+   \end{derivation}
+   }{% Diamond est défini
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\
++    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\*
+     2. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ à la place de $\lnot\lnot p$\\
+   \end{derivation}
+   La !!{formula} de la ligne~$1$ est une instance de
+@@ -130,8 +134,8 @@ Dans la !!{derivation} précédente, la dernière étape, « $p$ à la
+ place de $\lnot\lnot p$ », abrège
+   \begin{derivation}
+     & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
+-    p$\\
+-    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
++    p$\\*
++    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\*
+     & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & par la \olref{prop:rewriting}
+   \end{derivation}
+ Les rôles de $!C(q)$, $!A$ et $!B$ dans la \olref{prop:rewriting} sont
+diff --git a/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex b/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
+index 2bf76b7..aad9f94 100644
+--- a/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
++++ b/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
+@@ -19,9 +19,9 @@ la \olref[der]{sec}.
+   !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+ \begin{derivation}
+-1. & $\Log{K} \Proves (!A \lif !B) \lif (\lnot !B \lif \lnot !A)$ & \PL \\
++1. & $\Log{K} \Proves (!A \lif !B) \lif (\lnot !B \lif \lnot !A)$ & \PL \\*
+ 2. &  $\Log{K} \Proves \Box(!A \lif !B) \lif (\Box\lnot!B \lif \Box\lnot!A)$ & \RK, 1 \\
+ 3. & $\Log{K} \Proves (\Box\lnot!B \lif \Box\lnot!A) \lif (\lnot
+ \Box\lnot!A \lif \lnot\Box\lnot!B)$ & \Taut\\
+@@ -36,13 +36,13 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   \Diamond !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-  1. & $\Log{K} \Proves !A \lif (\lnot!B \lif \lnot (!A \lif !B))$ & \Taut \\
++  1. & $\Log{K} \Proves !A \lif (\lnot!B \lif \lnot (!A \lif !B))$ & \Taut \\*
+   2. & $\Log{K} \Proves \Box!A \lif  (\Box\lnot!B \lif \Box\lnot (!A\lif !B))$ &
+   \RK, 1 \\
+   3. &  $\Log{K} \Proves \Box!A \lif (\lnot \Box\lnot (!A\lif !B) \lif \lnot
+-  \Box\lnot!B)$ & \PL, 2 \\
++  \Box\lnot!B)$ & \PL, 2 \\*
+   4. & $\Log{K} \Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   \Diamond !B)$ & $\Diamond$ à la place de $\lnot\Box\lnot$.
+   \end{derivation}
+@@ -52,15 +52,15 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   $\Log{K} \Proves (\Diamond!A \lor \Diamond!B) \lif \Diamond(!A \lor !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot(!A \lor !B) \lif \lnot!A$ & \Taut \\
++    1. & $\Log{K} \Proves \lnot(!A \lor !B) \lif \lnot!A$ & \Taut \\*
+     2. & $\Log{K} \Proves \Box\lnot(!A \lor !B) \lif \Box\lnot!A$ & \RK, 1 \\
+     3. & $\Log{K} \Proves \lnot\Box\lnot !A \lif \lnot\Box\lnot(!A \lor!B)$ &
+     \PL, 2\\
+     4. & $\Log{K} \Proves \Diamond!A \lif \Diamond(!A \lor !B)$ &
+     $\Diamond$ à la place de $\lnot\Box\lnot$\\
+-    5. & $\Log{K} \Proves \Diamond!B \lif \Diamond(!A \lor !B)$ & de même\\
++    5. & $\Log{K} \Proves \Diamond!B \lif \Diamond(!A \lor !B)$ & de même\\*
+     6. & $\Log{K} \Proves (\Diamond!A \lor\Diamond!B) \lif \Diamond(!A \lor !B)$
+     & \PL, 4, 5.
+   \end{derivation}
+@@ -70,9 +70,9 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   $\Log{K} \Proves \Diamond(!A \lor!B) \lif (\Diamond!A \lor \Diamond!B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ & \Taut \\
++    1. & $\Log{K} \Proves \lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ & \Taut \\*
+     2. & $\Log{K} \Proves \Box\lnot !A \lif
+     (\Box\lnot!B \lif \Box \lnot (!A \lor !B))$ & \RK\\
+     3. & $\Log{K} \Proves \Box\lnot !A \lif (\lnot \Box \lnot (!A \lor!B)
+@@ -82,7 +82,7 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+     5. & $\Log{K} \Proves \lnot \Box \lnot(!A\lor!B) \lif (\lnot
+     \lnot\Box\lnot!B \lif \lnot\Box\lnot!A)$ & \PL, 4\\
+     6. & $\Log{K} \Proves \Diamond(!A \lor !B) \lif (\lnot
+-    \Diamond!B \lif \Diamond!A)$ & $\Diamond$ à la place de $\lnot\Box\lnot$\\
++    \Diamond!B \lif \Diamond!A)$ & $\Diamond$ à la place de $\lnot\Box\lnot$\\*
+     7. & $\Log{K} \Proves \Diamond(!A\lor!B) \lif (\Diamond!B \lor \Diamond!A)$ & \PL, 6.
+   \end{derivation}
+ \end{proof}
+diff --git a/content/normal-modal-logic/axioms-systems/proofs-in-K.tex b/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
+index be61afc..ee98018 100644
+--- a/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
++++ b/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
+@@ -20,11 +20,12 @@ démonstration dans~\Log{K}.
+ \end{prop}
+ 
+ \begin{proof}
++  Voici une dérivation :
+   \begin{derivation}
+-    1. & $!A \lif (!B \lif !A)$ & \Taut \\
++    1. & $!A \lif (!B \lif !A)$ & \Taut \\*
+     2. & $\Box(!A \lif (!B \lif !A))$ & \Nec, 1 \\
+     3. & $\Box(!A \lif (!B \lif !A)) \lif
+-    (\Box!A \lif \Box(!B \lif !A))$ & \Ax{K}\\
++    (\Box!A \lif \Box(!B \lif !A))$ & \Ax{K}\\*
+     4. & $\Box!A \lif \Box (!B\lif !A)$ & \MP, 2, 3
+   \end{derivation}
+ \end{proof}
+@@ -34,8 +35,9 @@ démonstration dans~\Log{K}.
+ \end{prop}
+ 
+ \begin{proof}
++Cette dérivation est un peu plus longue :
+ \begin{derivation}
+-  1. & $(!A \land !B) \lif !A$ & \Taut \\
++  1. & $(!A \land !B) \lif !A$ & \Taut \\*
+   2. & $\Box((!A \land !B) \lif !A)$ & \Nec \\
+   3. & $\Box((!A \land !B) \lif !A) \lif (\Box(!A \land !B) \lif \Box!A)$
+   & \Ax{K} \\
+@@ -45,11 +47,11 @@ démonstration dans~\Log{K}.
+   7. & $\Box((!A \land !B) \lif !B) \lif (\Box(!A \land !B) \lif \Box!B)$
+   & \Ax{K} \\
+   8. & $\Box(!A \land !B) \lif \Box!B$ & \MP, 6, 7 \\
+-  9. & $(\Box(!A \land !B) \lif \Box!A) \lif{}$ \\
+-  & \qquad $((\Box(!A \land !B) \lif \Box!B) \lif{}$ \\
++  9. & $(\Box(!A \land !B) \lif \Box!A) \lif{}$ \\*
++  & \qquad $((\Box(!A \land !B) \lif \Box!B) \lif{}$ \\*
+   & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B)))$ & \Taut\\
+-  10. &  $(\Box(!A \land !B) \lif \Box!B) \lif{}$ \\
+-  & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B))$ & \MP, 4, 9\\
++  10. &  $(\Box(!A \land !B) \lif \Box!B) \lif{}$ \\*
++  & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B))$ & \MP, 4, 9\\*
+   11. & $\Box(!A \land !B) \lif (\Box !A \land \Box!B)$ & \MP, 8, 10.
+ \end{derivation}
+ Notons que la !!{formula} de la ligne~$9$ est une instance de la tautologie
+@@ -63,20 +65,21 @@ Notons que la !!{formula} de la ligne~$9$ est une instance de la tautologie
+ \end{prop}
+ 
+ \begin{proof}
++  En voici une dérivation :
+   \begin{derivation}
+-    1. & $!A \lif (!B \lif (!A \land !B))$ & \Taut \\
++    1. & $!A \lif (!B \lif (!A \land !B))$ & \Taut \\*
+     2. & $\Box(!A \lif (!B \lif (!A \land !B)))$ & \Nec, 1 \\
+     3. & $\Box(!A \lif (!B \lif (!A \land !B))) \lif (\Box!A \lif \Box(!B \lif (!A \land !B)))$ & \Ax{K}\\
+     4. & $\Box!A \lif \Box(!B \lif (!A \land !B))$ & \MP, 2, 3\\
+     5. & $\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))$ & \Ax{K} \\
+-    6. & $(\Box!A \lif \Box(!B \lif (!A \land !B))) \lif {}$ \\
+-    & \qquad $((\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
++    6. & $(\Box!A \lif \Box(!B \lif (!A \land !B))) \lif {}$ \\*
++    & \qquad $((\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\*
+     & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))))$ & \Taut\\
+-    7. & $(\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
++    7. & $(\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\*
+     & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B)))$ & \MP, 4, 6\\
+     8. & $\Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \MP, 5, 7\\
+-    9. & $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))) \lif {}$\\
+-    & \qquad $((\Box!A \land \Box!B) \lif \Box(!A \land !B))$ & \Taut\\
++    9. & $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))) \lif {}$\\*
++    & \qquad $((\Box!A \land \Box!B) \lif \Box(!A \land !B))$ & \Taut\\*
+     10. & $(\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \MP, 8, 9
+   \end{derivation}
+   Les !!{formula}s des lignes $6$ et $9$ sont des instances des
+@@ -93,10 +96,11 @@ Notons que la !!{formula} de la ligne~$9$ est une instance de la tautologie
+ \end{prop}
+ 
+ \begin{proof}
++  Voici de nouveau une dérivation :
+   \iftag{prvBox}{\iftag{prvDiamond}{% Box et Diamond sont primitifs
+   \begin{derivation}
+-    1. & $\Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ & \Dual\\
+-    2. & $(\Diamond \lnot p \liff \lnot\Box\lnot\lnot p) \lif {}$ \\
++    1. & $\Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ & \Dual\\*
++    2. & $(\Diamond \lnot p \liff \lnot\Box\lnot\lnot p) \lif {}$ \\*
+     & \qquad $(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p)$& \Taut\\
+     3. & $\lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \MP, 1, 2\\
+     4. & $\lnot\lnot p \lif p$ & \Taut\\
+@@ -105,9 +109,11 @@ Notons que la !!{formula} de la ligne~$9$ est une instance de la tautologie
+     7. & $(\Box \lnot\lnot p \lif \Box p)$ & \MP, 5, 6\\
+     8. & $(\Box \lnot\lnot p \lif \Box p) \lif (\lnot \Box p \lif \lnot\Box\lnot\lnot p)$ & \Taut\\
+     9. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 7, 8\\
+-    10. & $(\lnot \Box p \lif \lnot\Box\lnot\lnot p) \lif {}$ \\
++    10. & $(\lnot \Box p \lif \lnot\Box\lnot\lnot p) \lif {}$ \\*
+     & \qquad $((\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p))$ & \Taut\\
+-    11. & $(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p)$ & \MP, 9, 10\\
++11. &
++$(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p)$
++& \MP, 9, 10\\*
+     12. & $\lnot\Box p \lif \Diamond \lnot p$ & \MP, 3, 11\\
+   \end{derivation}
+   Les !!{formula}s des lignes $8$ et $10$ sont des instances des
+@@ -118,12 +124,12 @@ Notons que la !!{formula} de la ligne~$9$ est une instance de la tautologie
+   \end{align*}
+   }{% Diamond est défini
+   \begin{derivation}
+-    1. & $\lnot\lnot p \lif p$ & \Taut\\
++    1. & $\lnot\lnot p \lif p$ & \Taut\\*
+     2. & $\Box(\lnot\lnot p \lif p)$ & \Nec, 1\\
+     3. & $\Box(\lnot\lnot p \lif p) \lif (\Box \lnot\lnot p \lif \Box p)$ & \Ax{K}\\
+     4. & $(\Box \lnot\lnot p \lif \Box p)$ & \MP, 2, 3\\
+     5. & $(\Box \lnot\lnot p \lif \Box p) \lif (\lnot \Box p \lif \lnot\Box\lnot\lnot p)$ & \Taut\\
+-    6. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 4, 5\\
++    6. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 4, 5\\*
+     & $\lnot\Box p \lif \Diamond \lnot p$
+   \end{derivation}
+   La dernière ligne est $\lnot \Box p \lif \Diamond\lnot p$, puisque
+@@ -134,11 +140,11 @@ Notons que la !!{formula} de la ligne~$9$ est une instance de la tautologie
+   \]
+   }}{% Box est défini
+   \begin{derivation}
+-    1. & $\Diamond  p \liff \lnot\Box\lnot p$ & \Dual\\
++    1. & $\Diamond  p \liff \lnot\Box\lnot p$ & \Dual\\*
+     2. & $(\Diamond p \liff \lnot\Box\lnot p) \lif
+     (\Diamond p \lif \lnot \Box \lnot p)$& \Taut\\
+     3. & $\Diamond p \lif \lnot \Box \lnot p$ & \MP, 1, 2\\
+-    4. & $(\Diamond p \lif \lnot \Box \lnot p) \lif (\Box\lnot p \lif \lnot\Diamond p)$ & \Taut\\
++    4. & $(\Diamond p \lif \lnot \Box \lnot p) \lif (\Box\lnot p \lif \lnot\Diamond p)$ & \Taut\\*
+     5. & $\Box\lnot p \lif \lnot\Diamond p$ & \MP, 3, 4
+   \end{derivation}
+   La !!{formula} de la ligne~$4$ est une instance de la tautologie
+diff --git a/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex b/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
+index 13dc800..cc48bfa 100644
+--- a/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
++++ b/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
+@@ -26,57 +26,57 @@ On a les résultats de !!{provability} suivants :
+ \end{prop}
+ 
+ \begin{proof}
+-  Démontrons chaque assertion.
++  Donnons une dérivation pour chaque assertion.
+   \begin{enumerate}
+     \item $\Log{KT5} \Proves \Ax{B}$ :
+       \begin{derivation}
+-        1. & $\Log{KT5} \Proves \Diamond!A \lif \Box\Diamond!A$ & \Ax{5}\\
+-        2. & $\Log{KT5} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$\\
++        1. & $\Log{KT5} \Proves \Diamond!A \lif \Box\Diamond!A$ & \Ax{5}\\*
++        2. & $\Log{KT5} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$\\*
+         3. & $\Log{KT5} \Proves !A \lif \Box\Diamond!A$ & \PL, 2, 1.
+       \end{derivation}
+     \item $\Log{KT5} \Proves \Ax{4}$ :
+       \begin{derivation}
+         1. &$\Log{KT5} \Proves \Diamond\Box!A \lif \Box\Diamond\Box!A$ & \Ax{5}
+-        avec $\Box!A$ à la place de $p$\\
++        avec $\Box!A$ à la place de $p$\\*
+         2. & $\Log{KT5} \Proves \Box!A \lif \Diamond\Box!A$ & $\Ax{T_\Diamond}$
+         avec $\Box!A$ à la place de $p$\\
+         3. & $\Log{KT5} \Proves \Box!A \lif \Box\Diamond\Box!A$ & \PL, 2, 1\\
+         4. & $\Log{KT5} \Proves \Diamond\Box!A \lif \Box!A$ & $\Ax{5_\Diamond}$\\
+-        5. & $\Log{KT5} \Proves \Box\Diamond\Box!A \lif \Box\Box!A$ & \RK{}, 4 \\
++        5. & $\Log{KT5} \Proves \Box\Diamond\Box!A \lif \Box\Box!A$ & \RK{}, 4 \\*
+         6. & $\Log{KT5} \Proves \Box!A \lif \Box\Box!A$ & \PL, 3, 5. \\
+       \end{derivation}
+     \item $\Log{KDB4} \Proves \Ax{T}$ :
+       \begin{derivation}
+-        1. & $\Log{KDB4} \Proves \Diamond\Box!A \lif !A $ & $\Ax{B_\Diamond}$ \\
++        1. & $\Log{KDB4} \Proves \Diamond\Box!A \lif !A $ & $\Ax{B_\Diamond}$ \\*
+         2. & $\Log{KDB4} \Proves \Box\Box!A \lif \Diamond\Box!A$ & $\Ax{D}$
+         avec $\Box!A$ à la place de $p$\\
+         3. & $\Log{KDB4} \Proves \Box\Box!A \lif !A$ & \PL, 1, 2\\
+-        4. & $\Log{KDB4} \Proves \Box!A \lif \Box\Box!A$ & \Ax{4} \\
++        4. & $\Log{KDB4} \Proves \Box!A \lif \Box\Box!A$ & \Ax{4} \\*
+         5. & $\Log{KDB4} \Proves \Box!A \lif !A$ & \PL, 4, 3. \\
+       \end{derivation}
+     \item $\Log{KB4} \Proves \Ax{5}$ :
+       \begin{derivation}
+         1. & $\Log{KB4} \Proves \Diamond!A \lif \Box \Diamond\Diamond!A$ & \Ax{B}
+-        avec $\Diamond!A$ à la place de $p$\\
++        avec $\Diamond!A$ à la place de $p$\\*
+         2. & $\Log{KB4} \Proves \Diamond\Diamond !A \lif \Diamond !A$ &
+         $\Ax{4_\Diamond}$ \\
+         3. & $\Log{KB4} \Proves \Box\Diamond\Diamond !A \lif \Box \Diamond!A$ &
+-        \RK{}, 2 \\
++        \RK{}, 2 \\*
+         4. & $\Log{KB4} \Proves \Diamond!A \lif \Box\Diamond!A$ & \PL, 1, 3.
+       \end{derivation}
+     \item $\Log{KB5} \Proves \Ax{4}$ :
+       \begin{derivation}
+         1. & $\Log{KB5} \Proves \Box!A \lif \Box\Diamond\Box !A$ & \Ax{B} avec
+-        $\Box!A$ à la place de $p$ \\
++        $\Box!A$ à la place de $p$ \\*
+         2. & $\Log{KB5} \Proves  \Diamond\Box!A \lif \Box !A$ &
+         $\Ax{5_\Diamond}$\\
+-        3. & $\Log{KB5} \Proves  \Box\Diamond\Box!A \lif \Box\Box !A$ & \RK{}, 2 \\
++        3. & $\Log{KB5} \Proves  \Box\Diamond\Box!A \lif \Box\Box !A$ & \RK{}, 2 \\*
+         4. & $\Log{KB5} \Proves  \Box!A \lif \Box\Box!A$ & \PL, 1, 3.
+       \end{derivation}
+     \item $\Log{KT} \Proves \Ax{D}$ :
+       \begin{derivation}
+-        1. & $\Log{KT} \Proves \Box !A \lif !A$ & \Ax{T} \\
+-        2. & $\Log{KT} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$ \\
++        1. & $\Log{KT} \Proves \Box !A \lif !A$ & \Ax{T} \\*
++        2. & $\Log{KT} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$ \\*
+         3. & $\Log{KT} \Proves \Box !A \lif \Diamond !A$ &  \PL, 1, 2
+       \end{derivation}
+   \end{enumerate}
+diff --git a/content/normal-modal-logic/frame-definability/frames.tex b/content/normal-modal-logic/frame-definability/frames.tex
+index 7a1398a..446c989 100644
+--- a/content/normal-modal-logic/frame-definability/frames.tex
++++ b/content/normal-modal-logic/frame-definability/frames.tex
+@@ -8,6 +8,8 @@
+ 
+ \olsection{Cadres}
+ 
++Un \emph{cadre} modal est un modèle modal sans valuation.
++
+ \begin{defn}
+   Un \emph{cadre} est une paire $\mModel{F} = \tuple{W,R}$,
+   où $W$ est un ensemble non vide de mondes et $R$ une relation
+diff --git a/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex b/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
+index 1aba466..96f8263 100644
+--- a/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
++++ b/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{Le langage de la logique modale de base}
+ 
++Les !!{formula}s de la logique modale de base sont définies par induction,
++tout comme celles de la logique propositionnelle. Précisons d'abord quels
++symboles nous autorisons.
++
+ \begin{defn}
+ Le langage de base de la logique modale comprend :
+ \begin{enumerate}
+diff --git a/content/normal-modal-logic/syntax-and-semantics/schemas.tex b/content/normal-modal-logic/syntax-and-semantics/schemas.tex
+index 33f534d..2b5df11 100644
+--- a/content/normal-modal-logic/syntax-and-semantics/schemas.tex
++++ b/content/normal-modal-logic/syntax-and-semantics/schemas.tex
+@@ -8,6 +8,12 @@
+ 
+ \olsection{Schémas et validité}
+ 
++Pour spécifier les axiomes des logiques modales, la notion de \emph{schéma}
++joue un rôle central. Un schéma ressemble à une !!{formula} particulière, à
++ceci près que, pour ses composantes atomiques, nous autorisons n'importe
++quelle !!{formula}, et pas seulement des !!{propositional variable}s. La
++définition suivante précise cette idée.
++
+ \begin{defn}
+   Un \emph{schéma} est un ensemble de !!{formula}s formé de
+   toutes les instances, et d'elles seules, obtenues par
+diff --git a/content/proof-theory/natural-deduction/translation-N2i.tex b/content/proof-theory/natural-deduction/translation-N2i.tex
+index e46ff96..5c76d95 100644
+--- a/content/proof-theory/natural-deduction/translation-N2i.tex
++++ b/content/proof-theory/natural-deduction/translation-N2i.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{Traduction de \Log{N2} vers \Log{G2}}
+ 
++Toute !!{proof} en déduction naturelle peut être transformée en une !!{proof}
++correspondante dans le calcul des séquents. En général, cette transformation
++requiert la règle \Cut{}.
++
+ \begin{prop}\ollabel{prop:N2-to-G2}
+ Si $\Log{N2c}\ (\Log{N2i}) \Proves \Gamma \Sequent !A$,
+ alors $\Log{G2c}\ (\Log{N2i}) + \Cut \Proves
+diff --git a/content/propositional-logic/syntax-and-semantics/preliminaries.tex b/content/propositional-logic/syntax-and-semantics/preliminaries.tex
+index 0a03941..4a6dad6 100644
+--- a/content/propositional-logic/syntax-and-semantics/preliminaries.tex
++++ b/content/propositional-logic/syntax-and-semantics/preliminaries.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{Préliminaires}
+ 
++Nous aurons besoin de quelques principes et notions pour parler des
++!!{formula}s et démontrer des résultats à leur sujet.
++
+ \begin{thm}[\emph{Principe d'induction sur les !!{formula}s}]
+   \ollabel{thm:induction}
+   Soit $P$ une propriété vérifiée par toutes les !!{formula}s atomiques
+diff --git a/content/second-order-logic/sol-and-set-theory/comparing-sets.tex b/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
+index 42e8aef..c1fad55 100644
+--- a/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
++++ b/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
+@@ -10,6 +10,11 @@
+ 
+ \olsection{Comparer les ensembles}
+ 
++Les ensembles peuvent être comparés directement, c'est-à-dire selon les
++relations familières d'égalité ou d'inclusion. Nous pouvons aussi comparer la
++taille des ensembles. Toutes ces relations peuvent être exprimées en logique
++du second ordre.
++
+ \begin{prop}
+ La !!{formula}~$\lforall[x][(X(x)\lif Y(x))]$
+ définit l'inclusion :
+diff --git a/content/sets-functions-relations/sets/important-sets.tex b/content/sets-functions-relations/sets/important-sets.tex
+index a25b0b5..1307a9d 100644
+--- a/content/sets-functions-relations/sets/important-sets.tex
++++ b/content/sets-functions-relations/sets/important-sets.tex
+@@ -9,6 +9,10 @@
+ \olfileid[fr]{sfr}{set}{imp}
+ \olsection{Quelques ensembles importants}
+ 
++Vous connaissez sans doute déjà certains exemples d'ensembles issus des
++mathématiques élémentaires, comme les entiers et les nombres réels. Examinons
++ces ensembles ainsi que quelques autres, moins familiers.
++
+ \begin{ex}
+ Nous étudierons surtout des ensembles dont les !!{element}s sont
+ des objets mathématiques. Quatre d'entre eux sont assez importants
+diff --git a/content/sets-functions-relations/sets/unions-and-intersections.tex b/content/sets-functions-relations/sets/unions-and-intersections.tex
+index bc10118..44b899a 100644
+--- a/content/sets-functions-relations/sets/unions-and-intersections.tex
++++ b/content/sets-functions-relations/sets/unions-and-intersections.tex
+@@ -143,7 +143,9 @@ l'ensemble des objets communs à tous les éléments de~$A$ :
+ %
+ 
+ \begin{ex}
+-Supposons que $A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}$. Alors $\bigcup A = \{ a, b, d, e \}$ et $\bigcap A = \{ a \}$.
++Supposons que
++\[A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}.\]
++Alors $\bigcup A = \{ a, b, d, e \}$ et $\bigcap A = \{ a \}$.
+ %
+ %
+ \end{ex}
+diff --git a/content/turing-machines/undecidability/unsolvability-decision-problem.tex b/content/turing-machines/undecidability/unsolvability-decision-problem.tex
+index ba5ef46..4556155 100644
+--- a/content/turing-machines/undecidability/unsolvability-decision-problem.tex
++++ b/content/turing-machines/undecidability/unsolvability-decision-problem.tex
+@@ -9,6 +9,9 @@
+ \olfileid[fr]{tur}{und}{uns}
+ \olsection{L'insolubilité du problème de la décision}
+ 
++Nous sommes maintenant en mesure d'énoncer et de démontrer le théorème de
++Church--Turing sur l'indécidabilité de la logique du premier ordre.
++
+ \begin{thm}
+ \ollabel{thm:decision-prob}
+ Le problème de la décision est insoluble : il n'existe aucune machine
+diff --git a/open-logic-complete.tex b/open-logic-complete.tex
+index 25eac39..d28b42c 100644
+--- a/open-logic-complete.tex
++++ b/open-logic-complete.tex
+@@ -169,7 +169,7 @@ Texte intégral
+ \textbf{\href{http://openlogicproject.org/}{\OLPname}}
+ \vskip 4ex
+ \Large
+-\href{https://github.com/OpenLogicProject/OpenLogic/tree/f7981a64b8923d0691b83e169a9fcb7379ac2db8}{Texte anglais f7981a64}\\
++\href{https://github.com/OpenLogicProject/OpenLogic/tree/38dc3088cfa58cb5dc8164fd3fa092ce8c947596}{Texte anglais 38dc3088}\\
+ Révision \gitAbbrevHash{} (\gitBranch)\\
+ \gitAuthorDate\\[1ex]
+ \large Traduction, révision et composition par IA
+diff --git a/open-logic-debug.tex b/open-logic-debug.tex
+index eecb441..fb75421 100644
+--- a/open-logic-debug.tex
++++ b/open-logic-debug.tex
+@@ -26,7 +26,7 @@
+ 
+ % all sections have filename & link to GitHub printed
+ 
+-\setsechook{\noindent
++\setsechook{\oldebugplainpath\noindent
+     \hrulefill\par{\hfill
+       \href{\OLTlinkname/blob/main/\olfilebase\olfilename.tex}{\texttt{\olfilebase\olfilename.tex}}}\par}
+ 
+@@ -55,7 +55,7 @@ Version de diagnostic
+ \textbf{\href{http://openlogicproject.org/}{\OLPname}}
+ \vskip 4ex
+ \Large
+-\href{https://github.com/OpenLogicProject/OpenLogic/tree/f7981a64b8923d0691b83e169a9fcb7379ac2db8}{Texte anglais f7981a64}\\
++\href{https://github.com/OpenLogicProject/OpenLogic/tree/38dc3088cfa58cb5dc8164fd3fa092ce8c947596}{Texte anglais 38dc3088}\\
+ Révision \gitAbbrevHash{} (\gitBranch)\\
+ \gitAuthorDate\\[1ex]
+ \large Traduction, révision et composition par IA

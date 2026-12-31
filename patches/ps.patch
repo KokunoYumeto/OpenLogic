@@ -1,0 +1,1065 @@
+diff --git a/README.md b/README.md
+index e14e635..1b3c07c 100644
+--- a/README.md
++++ b/README.md
+@@ -43,7 +43,7 @@ latexmk -r ../../../latexmkrc completeness
+ 
+ د انګرېزي متن ليکوالان د [Open Logic Project](https://openlogicproject.org/) ونډه‌وال دي. د هرې برخې سرچينه د `content/` په فايلونو کښې ښودل شوې ده.
+ 
+-ژباړه، بياکتنه او ليکدود د مصنوعي ځيرکتيا کار دے (د KokunoYumeto ټولګه)؛ هېڅ انسان ئې نۀ دي کتلي. د ۱–۳۱۱ واحدونو ژباړه GPT-5.6 Sol په OpenAI Codex کښې (reasoning effort ultra) کړې ده؛ د ۳۱۲–۶۰۸ واحدونو ژباړه GPT-6 Sol په OpenAI Codex کښې (reasoning effort ultra)؛ د ۶۰۹–۷۲۲ واحدونو ژباړه او د پخواني متن بياکتنه GPT-6.1 Sol په OpenAI Codex کښې (reasoning effort ultra). د ۲۰۲۶ کال د نومبر بدلونونه GPT-6 Astra (ChatGPT Pro mode) برابر کړي دي، او هماغه ماډل ژباړه له انګرېزي متن سره پرتله کړې او توپير لرونکې برخې ئې بېرته ورسره برابرې کړې دي. د انګرېزي متن `a699128f` بياکتنې ته لومړنے سمون Gemini 4 Neon (Google, effort extra high) چمتو کړے دے. د پخواني کار همغږي او کتنه Claude Opus 5.5 (Anthropic, effort max) کړې ده. د OpenLogic د ژباړو په جوړښت کښې اوسنۍ بڼه: Claude Opus 5.5 (Anthropic, effort max). پخوانۍ نسخې له يادښتونو او فايلونو سره د [archive/edition-2026-12](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/tree/archive/edition-2026-12) په څانګه او په [خپرونو](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases) کښې دي. د ۲۰۲۶ کال د ډسمبر په ۲۱مه Gemini 4 Neon (Google, effort extra high) ژباړه له انګرېزي متن (بياکتنه `0c87d6b9`) سره پرتله کړه او هغه سمونونه ئې ترې وايستل چې موږ د انګرېزي متن دپاره وړانديز کړي وو، نو ژباړه بيا د انګرېزي متن پسې ځي؛ Claude Opus 5.5 (Anthropic, effort max) دا وکتل او ورګډ ئې کړل۔ د ۲۰۲۶ کال د ډسمبر په ۲۲مه او ۲۳مه Claude Opus 5.5 (Anthropic, effort max) هر فايل د Richard Zach له انګرېزي متن (بياکتنه `e96cf52b`) سره جمله په جمله او فورمول په فورمول پرتله کړ او ولوست؛ هغه بدلونونه چې له دې کتنې راووتل په [records](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/tree/main/records) کښې ثبت دي. د ۲۰۲۶ کال د ډسمبر په ۲۳مه Claude Opus 5.5 (Anthropic, effort max) د اصطلاحاتو بڼې يو شان کړې: د انګرېزي د هرې مانا دپاره يوه بڼه، د هغې سرچينې سره چې بڼه ترې اخيستل شوې ده؛ دا هم په records کښې ثبت دي. بيا په همغه ورځ Claude Opus 5.5 (Anthropic, effort max) هغه #478، #471، #500 او #474 سمونونه ژباړې ته راوړل چې Richard Zach همدا اوس خپل متن ته ورګډ کړي وو (بياکتنه `1e06e297`)؛ د #474 فورمولونه يوه پروګرام ورلېږدول، او نوې جملې ئې Claude Opus 5.5 (Anthropic, effort xhigh) وژباړلې۔ د ۲۰۲۶ کال د ډسمبر په ۲۴مه Claude Opus 5.6 (Anthropic, effort max) هغه نومونه مغيره بڼې ته واړول چې جمله ئې غواړي، او د حوالو نومونه هم؛ دا هم په records کښې ثبت دي. د ۲۰۲۶ کال د ډسمبر په ۲۷مه Claude Opus 5.6 (Anthropic, effort high) هغه سمونونه ژباړې ته راوړل چې Richard Zach همدا اوس په خپل متن کښې کړي وو (بياکتنه `b7816c38`)؛ Claude Opus 5.6 (Anthropic, effort medium) هر يو ئې د انګرېزي متن سره پرتله کړ. د ۲۰۲۶ کال د ډسمبر په ۳۰مه GPT-6.2 Sol (OpenAI, reasoning effort max) په انګرېزي متن کښې وروستي بدلونونه، تر بياکتنې `f7981a64` پورې، وژباړل؛ GPT-6.3 Astra (OpenAI, reasoning effort max) هغه ژباړې ته راوړل او وکتل، او Claude Opus 5.6 (Anthropic, effort max) د انګرېزي متن سره پرتله کړل.
++ژباړه، بياکتنه او ليکدود د مصنوعي ځيرکتيا کار دے (د KokunoYumeto ټولګه)؛ هېڅ انسان ئې نۀ دي کتلي. د ۱–۳۱۱ واحدونو ژباړه GPT-5.6 Sol په OpenAI Codex کښې (reasoning effort ultra) کړې ده؛ د ۳۱۲–۶۰۸ واحدونو ژباړه GPT-6 Sol په OpenAI Codex کښې (reasoning effort ultra)؛ د ۶۰۹–۷۲۲ واحدونو ژباړه او د پخواني متن بياکتنه GPT-6.1 Sol په OpenAI Codex کښې (reasoning effort ultra). د ۲۰۲۶ کال د نومبر بدلونونه GPT-6 Astra (ChatGPT Pro mode) برابر کړي دي، او هماغه ماډل ژباړه له انګرېزي متن سره پرتله کړې او توپير لرونکې برخې ئې بېرته ورسره برابرې کړې دي. د انګرېزي متن `a699128f` بياکتنې ته لومړنے سمون Gemini 4 Neon (Google, effort extra high) چمتو کړے دے. د پخواني کار همغږي او کتنه Claude Opus 5.5 (Anthropic, effort max) کړې ده. د OpenLogic د ژباړو په جوړښت کښې اوسنۍ بڼه: Claude Opus 5.5 (Anthropic, effort max). پخوانۍ نسخې له يادښتونو او فايلونو سره د [archive/edition-2026-12](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/tree/archive/edition-2026-12) په څانګه او په [خپرونو](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases) کښې دي. د ۲۰۲۶ کال د ډسمبر په ۲۱مه Gemini 4 Neon (Google, effort extra high) ژباړه له انګرېزي متن (بياکتنه `0c87d6b9`) سره پرتله کړه او هغه سمونونه ئې ترې وايستل چې موږ د انګرېزي متن دپاره وړانديز کړي وو، نو ژباړه بيا د انګرېزي متن پسې ځي؛ Claude Opus 5.5 (Anthropic, effort max) دا وکتل او ورګډ ئې کړل۔ د ۲۰۲۶ کال د ډسمبر په ۲۲مه او ۲۳مه Claude Opus 5.5 (Anthropic, effort max) هر فايل د Richard Zach له انګرېزي متن (بياکتنه `e96cf52b`) سره جمله په جمله او فورمول په فورمول پرتله کړ او ولوست؛ هغه بدلونونه چې له دې کتنې راووتل په [records](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/tree/main/records) کښې ثبت دي. د ۲۰۲۶ کال د ډسمبر په ۲۳مه Claude Opus 5.5 (Anthropic, effort max) د اصطلاحاتو بڼې يو شان کړې: د انګرېزي د هرې مانا دپاره يوه بڼه، د هغې سرچينې سره چې بڼه ترې اخيستل شوې ده؛ دا هم په records کښې ثبت دي. بيا په همغه ورځ Claude Opus 5.5 (Anthropic, effort max) هغه #478، #471، #500 او #474 سمونونه ژباړې ته راوړل چې Richard Zach همدا اوس خپل متن ته ورګډ کړي وو (بياکتنه `1e06e297`)؛ د #474 فورمولونه يوه پروګرام ورلېږدول، او نوې جملې ئې Claude Opus 5.5 (Anthropic, effort xhigh) وژباړلې۔ د ۲۰۲۶ کال د ډسمبر په ۲۴مه Claude Opus 5.6 (Anthropic, effort max) هغه نومونه مغيره بڼې ته واړول چې جمله ئې غواړي، او د حوالو نومونه هم؛ دا هم په records کښې ثبت دي. د ۲۰۲۶ کال د ډسمبر په ۲۷مه Claude Opus 5.6 (Anthropic, effort high) هغه سمونونه ژباړې ته راوړل چې Richard Zach همدا اوس په خپل متن کښې کړي وو (بياکتنه `b7816c38`)؛ Claude Opus 5.6 (Anthropic, effort medium) هر يو ئې د انګرېزي متن سره پرتله کړ. د ۲۰۲۶ کال د ډسمبر په ۳۰مه GPT-6.2 Sol (OpenAI, reasoning effort max) په انګرېزي متن کښې وروستي بدلونونه، تر بياکتنې `f7981a64` پورې، وژباړل؛ GPT-6.3 Astra (OpenAI, reasoning effort max) هغه ژباړې ته راوړل او وکتل، او Claude Opus 5.6 (Anthropic, effort max) د انګرېزي متن سره پرتله کړل. د ۲۰۲۶ کال د ډسمبر په ۳۱مه Gemini 4 Carbon (Google, effort high) په انګرېزي متن کښې د هماغې ورځې بدلونونه، تر بياکتنې `38dc3088` پورې، وژباړل، او بل Gemini 4 Carbon هغه د انګرېزي متن سره پرتله کړل؛ Claude Opus 5.6 (Anthropic, effort max) هغه ژباړې ته راوړل، وکتل او د انګرېزي متن سره پرتله کړل.
+ 
+ دا متن د [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) جواز لاندې خپرېږي. [انځورونه](https://github.com/OpenLogicProject/photos) خپل شرطونه لري چې د کتاب په پاې کښې د انځورونو د سرچينو په برخه کښې راغلي دي.
+ 
+diff --git a/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex b/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex
+index e3ab6af..81c8667 100644
+--- a/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex
++++ b/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex
+@@ -13,7 +13,7 @@
+ د عام اعلان د منطق اړيکيز مدلونه د معرفتي منطق د مدلونو په شان
+ دي۔ خو د عام اعلان د عملګر معناپوهنه يو نوے شے دے۔
+ 
+-\begin{defn}\ollabel{defn:mmodels} په~$\mModel M = \tuple{W, R, V}$
++\begin{defn}\ollabel{defn:mmodels} په يوه مدل~$\mModel M = \tuple{W, R, V}$
+   کښې \emph{په~$w$ د !!a{formula}~$!A$ رښتياوالے}، چې په نښو
+   کښې ئې $\mSat{M}{!A}[w]$ ليکو، په استقرايي ډول داسې تعريفېږي:
+   \begin{enumerate}
+diff --git a/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex b/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
+index c44526f..b8dce64 100644
+--- a/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
++++ b/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{د زماني منطق معناپوهنه}
+ 
++زماني منطق ته د معناپوهنې د وړاندې کولو دپاره، بايد د \psOblique{!!{formula}s}
++سټ، دا چې زماني مدل څه دے، او په يوه زماني مدل کښې په وخت~$t$ د !!a{formula} د
++رښتياوالي مفهوم په صوري ډول وټاکو۔
++
+ \begin{defn}
+ د زماني منطق بنسټيزه ژبه دا توکي لري:
+ \begin{enumerate}
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+index b7cae36..4b70e68 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex
+@@ -12,6 +12,10 @@
+ 
+ \olsection[د نښلوونکو دپاره بديهي اصول او قاعدې]{د بياني نښلوونکو دپاره بديهي اصول او قاعدې}
+ 
++د بديهي اصولو ډېر بېلابېل سټونه شته چې د \psOblique{!!{derivation}s} د پيل د
++ټکي په توګه ئې اخيستلے شو۔ دا هغه سټ دے چې موږ به ئې کاروو۔ دا بديهي اصول
++يوازې بياني نښلوونکي يادوي۔
++
+ \begin{defn}[بديهي اصول]
+ د بياني نښلوونکو د بديهي اصولو سټ~$\PAx$ د لاندې ټولو بڼو
+ !!{formula}s لري:
+@@ -33,6 +37,8 @@
+ \end{align}
+ \end{defn}
+ 
++تر کومه ځايه چې په بياني نښلوونکو پورې اړه لري، موږ د استنتاج يوازې يوې قاعدې ته اړتيا لرو:
++
+ \begin{defn}[مودوس پوننس]
+   که $!B$ او $!B \lif !A$ له وړاندې په !!a{derivation} کښې راغلي
+   وي، نو $!A$ سم استنتاجي ګام دے۔
+diff --git a/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex b/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
+index 33c1623..6f9549f 100644
+--- a/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
++++ b/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{د سورونو دپاره بديهي اصول او قاعدې}
+ 
++د سورونو د سمبالولو دپاره، موږ دوو اضافي بديهي اصولو او د استنتاج دوو اضافي قاعدو ته اړتيا لرو۔
++
+ \begin{defn}[د سورونو بديهي اصول]
+ پر سورونو واکمن \emph{بديهي اصول} د لاندې ټولو بڼو بېلګې دي:
+ \begin{align}
+diff --git a/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex b/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
+index 29b1024..1dab7ae 100644
+--- a/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
++++ b/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex
+@@ -35,8 +35,8 @@ $!A \Proves !B$ وي، نو $\Gamma \Proves !B$۔ دا د مودوس پوننس
+ \begin{proof}
+   موږ $\{!A, !A \lif !B\} \Proves !B$ لرو:
+   \begin{derivation}
+-    1. & $!A$ & فرض\\
+-    2. & $!A \lif !B$ & فرض\\
++    1. & $!A$ & فرض\\*
++    2. & $!A \lif !B$ & فرض\\*
+     3. & $!B$ & 1, 2, مودوس پوننس
+   \end{derivation}
+   د \refcase{oblique}\olref[ptn]{prop:transitivity} له مخې $\Gamma \Proves !B$۔
+diff --git a/content/first-order-logic/axiomatic-deduction/provability-propositional.tex b/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
+index 508f4f4..997156e 100644
+--- a/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
++++ b/content/first-order-logic/axiomatic-deduction/provability-propositional.tex
+@@ -76,8 +76,8 @@
+   \begin{enumerate}
+   \item دا !!{derive} کولے شو:
+     \begin{derivation}
+-      1. & $!A$ & \Hyp\\
+-      2. & $!A \lif !B$ & \Hyp\\
++      1. & $!A$ & \Hyp\\*
++      2. & $!A \lif !B$ & \Hyp\\*
+       3. & $!B$ & 1, 2, \MP
+     \end{derivation}
+     
+diff --git a/content/first-order-logic/axiomatic-deduction/provability.tex b/content/first-order-logic/axiomatic-deduction/provability.tex
+index 67f4003..ae46ae4 100644
+--- a/content/first-order-logic/axiomatic-deduction/provability.tex
++++ b/content/first-order-logic/axiomatic-deduction/provability.tex
+@@ -61,8 +61,8 @@ $\Gamma \Proves !B$۔}{}
+ \item فرض کړئ چې $\Gamma_0 \cup \{!A\} \Proves \lfalse$۔
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & فرض \\
+-2. & $\Gamma_1 \Proves !A$ & فرض\\ 
++1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & فرض \\*
++2. & $\Gamma_1 \Proves !A$ & فرض\\*
+ 3. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & قطع \\ 
+ \end{derivation}
+ 
+@@ -71,20 +71,20 @@ $\Gamma \Proves !B$۔}{}
+ \item فرض کوو چې $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$۔
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & فرض \\ 
++1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & فرض \\*
+ 2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & د استنتاج قضيه\\
+-3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0\\ 
++3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0\\*
+ 4. & $\Gamma_0 \Proves !A$ & مودوس پوننس 2, 3 \\ 
+ \end{derivation}
+ 
+ \item فرض کوو چې $\Gamma \cup \{ !A \} \Proves \lfalse$ او $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$ دي۔
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & فرض \\
++1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & فرض \\*
+ 2. & $\Gamma_0 \Proves !A \lif \lfalse$ & د استنتاج قضيه \\ 
+ 3. & $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$ & فرض\\ 
+ 4. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0\\ 
+-5. & $\Gamma_0 \Proves \lnot !A$ & مودوس پوننس 2, 4\\ 
++5. & $\Gamma_0 \Proves \lnot !A$ & مودوس پوننس 2, 4\\*
+ 6. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & قطع 3, 5 \\
+ \end{derivation}
+ 
+@@ -99,8 +99,8 @@ $\Gamma \Proves !B$۔}{}
+ فرض کوو چې $\Gamma_0 \Proves !A$۔
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves !A$ & فرض \\ 
+-2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0\\ 
++1. & $\Gamma_0 \Proves !A$ & فرض \\*
++2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0\\*
+ 3. & $\Gamma_0 \Proves !A \lor !B$ & مودوس پوننس 1, 2 \\
+ \end{derivation}
+ 
+@@ -111,8 +111,8 @@ $\Gamma \Proves !B$۔}{}
+ فرض کړئ چې $\Gamma_0 \Proves !A \land !B$
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves !A \land !B$ & فرض \\ 
+-2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0\\ 
++1. & $\Gamma_0 \Proves !A \land !B$ & فرض \\*
++2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0\\*
+ 3. & $\Gamma_0 \Proves !A \lor !B$ & مودوس پوننس 1, 2 \\
+ \end{derivation}
+ 
+@@ -126,8 +126,8 @@ $\Gamma \Proves !B$۔}{}
+ \tagitem{defIf}{}{ \iftag{probIf}{تمرين۔}{ فرض کوو چې $\Gamma_0 \Proves !A$ او $\Gamma_0 \Proves !A \lif !B $ دواړه دي۔
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves !A$ & فرض \\ 
+-2. & $\Gamma_0 \Proves !A \lif !B $ & فرض\\ 
++1. & $\Gamma_0 \Proves !A$ & فرض \\*
++2. & $\Gamma_0 \Proves !A \lif !B $ & فرض\\*
+ 3. & $\Gamma_0 \Proves !B$ & مودوس پوننس 1, 2\\
+ \end{derivation}
+ 
+@@ -137,16 +137,16 @@ $\Gamma \Proves !B$۔}{}
+ \tagitem{defIf}{}{\iftag{probIf}{تمرين۔}{لومړے فرض کړئ چې $\Gamma \Proves \lnot !A$۔
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves \lnot !A$ & فرض \\ 
+-2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B) $ & Ax0\\ 
++1. & $\Gamma_0 \Proves \lnot !A$ & فرض \\*
++2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B) $ & Ax0\\*
+ 3. & $\Gamma_0 \Proves !A \lif !B$ & مودوس پوننس 1,
+ 2\\ \end{derivation}
+ 
+ د $\Gamma \Proves !B$ لپاره ثبوت دې ته ورته دے:
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves !B$ & فرض \\ 
+-2. & $\Gamma_0 \Proves !B \lif (!A \lif !B) $ & Ax0\\ 
++1. & $\Gamma_0 \Proves !B$ & فرض \\*
++2. & $\Gamma_0 \Proves !B \lif (!A \lif !B) $ & Ax0\\*
+ 3. & $\Gamma_0 \Proves !A \lif !B$ & مودوس پوننس 1, 2\\
+ \end{derivation}}}
+ 
+@@ -241,8 +241,8 @@ $\lforall[x][\Subst{!A}{x}{c}] \Proves \lforall[y][\Subst{!A}{y}{c}]$،
+ \tagitem{prvAll} {فرض کړئ چې $\Gamma_0 \Proves \lforall[x][!A(x)]$۔
+ 
+ \begin{derivation} 
+-1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & فرض \\
+-2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\ 
++1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & فرض \\*
++2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\*
+ 3. & $\Gamma_0 \Proves \Subst{!A}{t}{x}$ & مودوس پوننس 1, 2 \\ 
+ \end{derivation}}{}
+ 
+diff --git a/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex b/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
+index 78681cc..2b26242 100644
+--- a/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
++++ b/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{له سورونو سره \usetoken{P}{derivation}}
+ 
++له سورونو سره !!^{derivation}s اضافي بديهي اصول او استنتاجي قاعدې کاروي۔ راځئ
++يوه داسې بېلګه وګورو چې دغه پکښې راځي۔
++
+ \begin{ex}
+ راځئ د~$(\lforall[x][!A(x)] \land
+ \lforall[y][!B(y)]) \lif \lforall[x][(!A(x) \land !B(x))]$ يو
+diff --git a/content/first-order-logic/axiomatic-deduction/proving-things.tex b/content/first-order-logic/axiomatic-deduction/proving-things.tex
+index d708f3b..30ed84e 100644
+--- a/content/first-order-logic/axiomatic-deduction/proving-things.tex
++++ b/content/first-order-logic/axiomatic-deduction/proving-things.tex
+@@ -12,6 +12,9 @@
+ 
+ \olsection{د \usetoken{oblique plural}{derivation} بېلګې}
+ 
++د بديهي \psOblique{!!{derivation}s} موندل، لکه چې مشهوره ده، ډېر ګران دي۔ هېڅ
++بې‌خطا نسخې نشته، خو موږ به څو بېلګې وګورو۔
++
+ 
+ \begin{ex}
+ فرض کړئ غواړو $(\lnot !D \lor !E) \lif (!D \lif !E)$ ثابت کړو۔
+@@ -30,11 +33,11 @@
+ \refcase{oblique}\olref[prp]{ax:lnot2}، او $!E \lif (!D \lif !E)$ د
+ \refcase{oblique}\olref[prp]{ax:lif1} بېلګه ده۔ نو زموږ !!{derivation} دا دے:
+ \begin{derivation}
+-  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
+-  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
++  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\*
++  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\*
+   &\qquad $((!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E)))$ & \olref[prp]{ax:lor3}\\
+   3. & $(!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E))$ & 1, 2, \MP\\
+-  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\
++  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\*
+   5. & $(\lnot !D \lor !E) \lif (!D \lif !E)$ & 3, 4, \MP
+ \end{derivation}
+ \end{ex}
+@@ -68,11 +71,11 @@ $!D \lif (!B \lif !D)$ او $!D \lif !B$، هم !!{derivable} وي؟
+ ده۔ او که $!B$، $(!D \lif !D)$ وي، نو $!D \lif !B$ به هم د
+ \refcase{oblique}\olref[prp]{ax:lif1} بله بېلګه وي۔ نو زموږ !!{derivation} دا دے:
+ \begin{derivation}
+-  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
+-  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
++  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\*
++  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\*
+   & \qquad $((!D \lif (!D \lif !D)) \lif (!D \lif !D))$ & \olref[prp]{ax:lif2}\\
+   3. & $(!D \lif (!D \lif !D)) \lif (!D \lif !D)$ & 1, 2, \MP\\
+-  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\
++  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\*
+   5. & $!D \lif !D$ & 3, 4, \MP
+ \end{derivation}
+ \end{ex}
+@@ -83,13 +86,13 @@ $!D \lif (!B \lif !D)$ او $!D \lif !B$، هم !!{derivable} وي؟
+ $\Gamma = \{!A \lif !B, !B \lif !C\}$ څخه
+ $!A \lif !C$، !!{derive} کولے شو۔
+ \begin{derivation}
+-  1. & $!A \lif !B$ & \Hyp\\
++  1. & $!A \lif !B$ & \Hyp\\*
+   2. & $!B \lif !C$ & \Hyp\\
+   3. & $(!B \lif !C) \lif (!A \lif (!B \lif !C))$ & \olref[prp]{ax:lif1} \\
+   4. & $!A \lif (!B \lif !C)$ & 2, 3, \MP\\
+-  5. & $(!A \lif (!B \lif !C)) \lif {}$\\
++  5. & $(!A \lif (!B \lif !C)) \lif {}$\\*
+   & \qquad $((!A \lif !B) \lif (!A \lif !C))$ & \olref[prp]{ax:lif2}\\
+-  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\
++  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\*
+   7. & $!A \lif !C$ & 1, 6, \MP
+ \end{derivation}
+ هغه کرښې چې ``\Hyp'' (د ``فرض'' دپاره) پرې ليکل شوي دي، ښيي چې
+diff --git a/content/first-order-logic/completeness/complete-consistent-sets.tex b/content/first-order-logic/completeness/complete-consistent-sets.tex
+index 9686765..92390e6 100644
+--- a/content/first-order-logic/completeness/complete-consistent-sets.tex
++++ b/content/first-order-logic/completeness/complete-consistent-sets.tex
+@@ -16,6 +16,8 @@
+       
+ \olsection{د \usetoken{oblique plural}{sentence} بشپړ سازګار سټونه}
+ 
++لومړے د \psOblique{!!{sentence}s} د بشپړو سازګارو سټونو خاصيتونه څېړو۔ له يوه تعريف څخه پيل کوو۔
++
+ \begin{defn}[بشپړ سټ]
+ \ollabel{def:complete-set} د \psOblique{!!{sentence}s} يو سټ~$\Gamma$ هله او
+ يوازې هله \emph{!!{complete}} دے چې د هرې \psOblique{!!{sentence}}~$!A$
+diff --git a/content/first-order-logic/completeness/maximally-consistent-sets.tex b/content/first-order-logic/completeness/maximally-consistent-sets.tex
+index 30f823b..53ad847 100644
+--- a/content/first-order-logic/completeness/maximally-consistent-sets.tex
++++ b/content/first-order-logic/completeness/maximally-consistent-sets.tex
+@@ -13,6 +13,8 @@
+ \olfileid[ps]{fol}{com}{mcs}
+ \olsection{د \usetoken{oblique plural}{sentence} اعظمي سازګار سټونه}
+ 
++لومړے د \psOblique{!!{sentence}s} د اعظمي سازګارو سټونو خاصيتونه څېړو۔ له يوه تعريف څخه پيل کوو۔
++
+ \begin{defn}[اعظمي سازګار سټ]
+ \ollabel{mcs}
+ د \psOblique{!!{sentence}s} سټ~$\Gamma$ \emph{اعظمي سازګار} دے هله او يوازې هله چې
+diff --git a/content/first-order-logic/proof-systems/axiomatic-deduction.tex b/content/first-order-logic/proof-systems/axiomatic-deduction.tex
+index ce52106..5a26c4f 100644
+--- a/content/first-order-logic/proof-systems/axiomatic-deduction.tex
++++ b/content/first-order-logic/proof-systems/axiomatic-deduction.tex
+@@ -52,8 +52,8 @@ $\Gamma \Proves !A$ هله او يوازې هله چې داسې !!a{derivation}
+ !!{sentence} يا د (۱) له مخې توجيه شوې وي يا د~(۳) له مخې۔ مثلاً دا
+ !!a{derivation} ښيي چې $\Proves !A  \lif (!B \lif (!B \lor !A))$:
+ \begin{derivation}
+-  1. & $!B \lif (!B \lor !A)$ \\
+-  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
++  1. & $!B \lif (!B \lor !A)$ \\*
++  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\*
+   3. & $!A  \lif (!B \lif (!B \lor !A))$
+ \end{derivation}
+ په ۱مه کرښه !!{sentence} د بديهي اصل $!A \lif (!A \lor !B)$ بڼه
+diff --git a/content/first-order-logic/syntax-and-semantics/formation-sequences.tex b/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
+index e14f188..1599c0a 100644
+--- a/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
++++ b/content/first-order-logic/syntax-and-semantics/formation-sequences.tex
+@@ -76,6 +76,7 @@ n$ دپاره يا $t_i$ !!a{variable} يا !!a{constant} وي، او يا~$\Lan
+ \end{defn}
+ 
+ \begin{ex}
++د \psOblique{!!{formula}s} لړۍ
+ \[
+ \tuple{
+     \Atom{\Obj A^1_0}{\Obj v_0},
+diff --git a/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex b/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
+index 4f763f3..c40dfc4 100644
+--- a/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
++++ b/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex
+@@ -10,6 +10,12 @@
+ 
+ \olsection{ازاد \printtoken{P}{variable} او \printtoken{P}{sentence}}
+ 
++د \psOblique{!!{formula}s} په تعريف کښې، موږ له اټومي \psOblique{!!{formula}s}
++څخه پيل کوو او بيا ئې د نښلوونکو او سورونو په کارولو سره يوځاے کوو۔ کله چې د
++!!a{formula} مخې ته يو سور راوړو، نو هغه اړوند !!{variable} \emph{تړي}۔ نو هغه
++!!{variable}s چې په \psOblique{!!{formula}s} کښې راځي، کله کله د کوم سور له
++خوا تړل شوي وي؛ او که نۀ وي، نو \emph{ازاد} وي۔ موږ دا خبره نوره هم کره کوو۔
++
+ \begin{defn}[د !!a{variable} ازاد موردونه]
+ \ollabel{defn:free-occ}
+ په !!a{formula} کښې د !!a{variable} \emph{ازاد} موردونه په استقرايي
+diff --git a/content/first-order-logic/syntax-and-semantics/main-operator.tex b/content/first-order-logic/syntax-and-semantics/main-operator.tex
+index 2bd2589..90fb125 100644
+--- a/content/first-order-logic/syntax-and-semantics/main-operator.tex
++++ b/content/first-order-logic/syntax-and-semantics/main-operator.tex
+@@ -75,7 +75,7 @@
+ اصلي عملګر نۀ شي کېدے۔ له دې امله د ټولو \psOblique{!!{formula}s} په باب ثبوتونو کښې
+ جلا چلند ورسره پکار نۀ دے۔}
+ 
+-\begin{table}[!h]
++\begin{table}
+ \centering
+ \begin{tabular}{c | c | c}
+ !!^{main operator} & د !!{formula} ډول & بېلګه\\
+diff --git a/content/first-order-logic/syntax-and-semantics/substitution.tex b/content/first-order-logic/syntax-and-semantics/substitution.tex
+index 024b38b..94d3e45 100644
+--- a/content/first-order-logic/syntax-and-semantics/substitution.tex
++++ b/content/first-order-logic/syntax-and-semantics/substitution.tex
+@@ -10,6 +10,15 @@
+ 
+ \olsection{تعويض}
+ 
++!!^{variable}s او ترمونه دواړه د څيزونو استازيتوب کوي، نو دا طبيعي خبره ده چې
++د \psOblique{!!{variable}s} پر ځاے د ترمونو د اېښودلو فکر وکړو۔ خو بايد احتياط
++وکړو: موږ نۀ شو کولے چې په !!a{formula} کښې د راغلي هر !!{variable} پر ځاے هر
++ترم کېږدو۔ څرګنده ده چې يوازې د \psOblique{!!{variable}s} ازاد موردونه بايد
++بدل کړو۔ خو له داسې حالت څخه هم بايد ډډه وکړو چې په ځايناستي ترم کښې کوم
++!!a{variable} په هغه !!{formula} کښې چې ترم پکښې ننباسو، د کوم سور له خوا وتړل
++شي۔ په !!a{formula} کښې د !!a{variable} داسې (په احتياط) بدلول چې دا کار پېښ
++نۀ شي، \emph{تعويض} بلل کېږي۔
++
+ \begin{defn}[په ترم کښې تعويض]
+ $\Subst{s}{t}{x}$، يعنې په $s$ کښې د~$x$ د هر مورد پر ځاے د $t$
+ د \emph{تعويض} پايله، په بازګشتي ډول داسې تعريفوو:
+diff --git a/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex b/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
+index 63e0fc4..c01c910 100644
+--- a/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
++++ b/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex
+@@ -27,8 +27,8 @@ $!A_1$, \dots,~$!A_n$ څخه جوړ وي، نو $\Gn{\delta}$ دا دے:
+ \begin{ex}
+   دا ډېر ساده !!{derivation} وګورئ:
+   \begin{derivation}
+-  1. & $!B \lif (!B \lor !A)$ \\
+-  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
++  1. & $!B \lif (!B \lor !A)$ \\*
++  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\*
+   3. & $!A  \lif (!B \lif (!B \lor !A))$
+   \end{derivation}
+   د دې !!{derivation} ګوډل شمېره به دا وي:
+diff --git a/content/incompleteness/arithmetization-syntax/substitution.tex b/content/incompleteness/arithmetization-syntax/substitution.tex
+index b95e89e..bed1e9f 100644
+--- a/content/incompleteness/arithmetization-syntax/substitution.tex
++++ b/content/incompleteness/arithmetization-syntax/substitution.tex
+@@ -15,10 +15,11 @@ $\Subst{!A}{t}{u}$ ليکل کېږي۔ کله چې دا عمليه د \psOblique
+ \psOblique{!!{formula}s} او ترمونو پر ګوډل شمېرو ترسره شي، بنسټيزه بازګشتي ده۔
+ 
+ \begin{prop}\ollabel{prop:subst-primrec}
+-داسې بنسټيزه بازګشتي تابع $\fn{Subst}(x,y,z)$ شته چې دا خاصيت لري:
++هغه تابع $\fn{Subst}(x,y,z)$ چې دا خاصيت لري:
+ \[
+-\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
++\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}
+ \]
++بنسټيزه بازګشتي ده۔
+ \end{prop}
+ 
+ \begin{proof}
+diff --git a/content/incompleteness/representability-in-q/comp-representable.tex b/content/incompleteness/representability-in-q/comp-representable.tex
+index 7a98e05..dce6889 100644
+--- a/content/incompleteness/representability-in-q/comp-representable.tex
++++ b/content/incompleteness/representability-in-q/comp-representable.tex
+@@ -9,13 +9,16 @@
+ \olfileid[ps]{inc}{req}{crq}
+ \olsection{محاسبه کېدونکې تابعې په~$\Th{Q}$ کښې تمثيلېدونکې دي}
+ 
++د دې ښودلو دپاره چې ټولې محاسبه کېدونکې تابعې په~$\Th{Q}$ کښې تمثيلېدونکې دي،
++بايد دا پايله د محاسبې د يوه ځانګړي مدل، مثلاً د عمومي بازګشتي تابعې د مفهوم،
++دپاره ثابته کړو۔ بيا همدا بس ده چې وښيو هره عمومي بازګشتي تابعه په~$\Th{Q}$
++کښې تمثيلېدونکې ده۔
++
+ \begin{thm}
+ هره محاسبه کېدونکې تابعه په~$\Th{Q}$ کښې تمثيلېدونکې ده۔
+ \end{thm}
+ 
+ \begin{proof}
+-د کره والي دپاره، او د چرچ--ټورينګ د اصل په کارولو سره، ووايو چې
+-يوه تابعه هله او يوازې هله محاسبه کېدونکې ده چې عمومي بازګشتي وي۔
+ عمومي بازګشتي تابعې هغه دي چې له صفر تابع~$\Zero$، تالي
+ تابع~$\Succ$، او پروجکشن تابع~$\Proj{n}{i}$ څخه د ترکيب، بنسټيز
+ بازګښت، او منظم اقل موندلو په کارولو تعريفېدے شي۔ د
+diff --git a/content/intuitionistic-logic/tableaux/proofs.tex b/content/intuitionistic-logic/tableaux/proofs.tex
+index c30e2ba..55caf5d 100644
+--- a/content/intuitionistic-logic/tableaux/proofs.tex
++++ b/content/intuitionistic-logic/tableaux/proofs.tex
+@@ -10,8 +10,11 @@
+ 
+ \olsection{د شهودي منطق لپاره \usetoken{P}{tableau}}
+ 
++راځئ په شهودي منطق کښې د !!a{tableau} په کارولو سره له بل فارمول څخه د يوه
++!!a{formula} د !!a{derivation} يوه بېلګه وړاندې کړو۔
++
+ \begin{ex}
+-  داسې تړلے تابلو وړاندې کوو چې $(!A \land !B) \lif !C \Proves
++  داسې تړلے !!{tableau} وړاندې کوو چې $(!A \land !B) \lif !C \Proves
+   !A \lif (!B \lif !C)$ ښيي۔
+   \begin{oltableau}
+     [\pFmla{\True}{(\formula{A} \land \formula{B}) \lif \formula{C}}{1},
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index 77214aa..489b5aa 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{$\beta$-راکمول}
+ 
++د دې ښودلو دپاره چې (ناهممهاله) $\beta$-راکمول د چرچ--روسر خاصيت لري، ښيو چې
++$M \bred M'$ هله او يوازې هله وي چې $M \bredpar M'$ وي۔
++
+ \begin{lem}\ollabel{lem:one-par}
+   که $M \bredone M'$ وي، نو $M \bredpar M'$۔
+ \end{lem}
+diff --git a/content/lambda-calculus/introduction/church-rosser.tex b/content/lambda-calculus/introduction/church-rosser.tex
+index e16fbaa..333bef3 100644
+--- a/content/lambda-calculus/introduction/church-rosser.tex
++++ b/content/lambda-calculus/introduction/church-rosser.tex
+@@ -9,6 +9,10 @@
+ \olfileid[ps]{lam}{int}{cr}
+ \olsection{د چرچ--روسر خاصيت}
+ 
++د چرچ--روسر خاصيت وايي چې که يو ترم~$M$ په دوو لارو $N_1$ او~$N_2$ ته راکمېدے
++شي، نو $N_1$ او~$N_2$ دواړه يوه واحد ترم ته راکمېږي۔ دا يوه مهمه نتيجه لري: يو
++ترم تر ډېره يوه عادي بڼه لري۔
++
+ \begin{thm}
+ \ollabel{thm:church-rosser}
+ فرض کړئ $M$، $N_1$ او $N_2$ داسې ترمونه دي چې $M \red N_1$ او
+diff --git a/content/many-valued-logic/syntax-and-semantics/formulas.tex b/content/many-valued-logic/syntax-and-semantics/formulas.tex
+index 3154e25..da4d747 100644
+--- a/content/many-valued-logic/syntax-and-semantics/formulas.tex
++++ b/content/many-valued-logic/syntax-and-semantics/formulas.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{\usetoken{P}{formula}}
+ 
++د څو ارزښته منطقونو !!^{formula}s کټ مټ د بياني منطق په څېر په استقرايي ډول
++تعريفېږي۔ څرنګه چې موږ دا په عمومي ډول د خپلسرو څو ارزښته منطقونو دپاره
++تعريفوو، نو ټول اړين شرطونه په څرګند ډول په لړ کښې نۀ شو راوړلے۔
++
+ \begin{defn}[فارمول]
+ \ollabel{defn:formulas}
+ د بياني ژبې~$\Lang L$ د \emph{\psOblique{!!{formula}s}} سټ~$\Frm[L]$
+diff --git a/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex b/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
+index 2cfd71a..8aaa10b 100644
+--- a/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
++++ b/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex
+@@ -10,6 +10,12 @@
+ 
+ \olsection{\usetoken{P}{valuation} او صدق}
+ 
++په (دوه ارزښته) بياني منطق کښې، د !!a{formula} د صدق مفهوم د رښتياوالي د
++شرطونو په ورکولو سره تعريفېدے شي۔ د څو ارزښته منطقونو دپاره يو څه زياتې عمومي
++تګلارې ته اړتيا لرو: ارزښت ټاکنې !!{propositional variable}s د رښتياوالي شته
++قيمتونو ته نګاشت کوي، او دا نګاشت بيا د نښلوونکو د رښتياوالي د جدولونو په
++کارولو سره ټولو \psOblique{!!{formula}s} ته غځول کېدے شي۔
++
+ \begin{defn}[!!^{valuation}s]
+ فرض کړئ~$V$ د رښتياوالي د قيمتونو يو سټ وي۔ د~$\Lang{L}$
+ دپاره~$V$ ته يوه \emph{!!{valuation}} داسې
+diff --git a/content/methods/proofs/example-2.tex b/content/methods/proofs/example-2.tex
+index 4363e9a..b20f40a 100644
+--- a/content/methods/proofs/example-2.tex
++++ b/content/methods/proofs/example-2.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{بله بېلګه}
+ 
++د يوې بلې بېلګې په توګه، لاندې دعوه ښيو:
++
+ \begin{prop}
+ که $A \subseteq C$ وي، نو $A \cup (C \setminus A) = C$۔
+ \end{prop}  
+diff --git a/content/model-theory/interpolation/separation.tex b/content/model-theory/interpolation/separation.tex
+index e09f06d..ec0ddde 100644
+--- a/content/model-theory/interpolation/separation.tex
++++ b/content/model-theory/interpolation/separation.tex
+@@ -28,9 +28,10 @@ $\Delta \Entails \lnot !C$ وي۔ که داسې هېڅ !!{sentence} نۀ وي،
+ نو~$\Gamma$ او~$\Delta$ \emph{نه بېلېدونکي} دي۔
+ \end{defn}
+ 
+-د~$\Gamma$، $\Delta$ او~$!C$ د مدلونو د ټولګيو تر منځ د شاملېدو
+-اړيکې لاندې ښودل شوې دي:
+-\begin{figure}[h]
++د~$\Gamma$، $\Delta$ او~$!C$ د مدلونو د ټولګيو تر منځ د شاملېدو اړيکې په
++\olref{fig:sep} کښې ښودل شوې دي:
++
++\begin{figure}
+   \centering
+   \begin{tikzpicture}[node distance=2cm, auto, thick]
+     \draw [rounded corners] (0,0) -- (6,0) -- (6,3) -- (0,3) --  cycle;
+diff --git a/content/model-theory/lindstrom/ls-property.tex b/content/model-theory/lindstrom/ls-property.tex
+index a9a2a94..6742124 100644
+--- a/content/model-theory/lindstrom/ls-property.tex
++++ b/content/model-theory/lindstrom/ls-property.tex
+@@ -84,7 +84,7 @@ $\Struct{M}^*$ او~$\Struct{N}^*$ \psOblique{!!{domain}s} اتحاد
+ اړيکه~$I$ تفسيرېږي، او داسې !!{predicate}s هم ولري چې
+ !!{domain}s~$\Domain{M}^*$ او~$\Domain{N}*$ ټاکي۔
+ 
+-\begin{figure}[h]
++\begin{figure}
+   \centering
+   \begin{tikzpicture}[node distance=2cm, auto, thick, >=stealth']
+     \draw [rounded corners] (0,0) -- (8,0) -- (8,4) -- (0,4) --  cycle;
+diff --git a/content/normal-modal-logic/axioms-systems/derived-rules.tex b/content/normal-modal-logic/axioms-systems/derived-rules.tex
+index 03e4dab..372ce83 100644
+--- a/content/normal-modal-logic/axioms-systems/derived-rules.tex
++++ b/content/normal-modal-logic/axioms-systems/derived-rules.tex
+@@ -62,9 +62,11 @@ $\lnot\lnot !A$ په $!A$۔ نو د اصلي !!{derivation} د ټولو کرښو
+ \end{prop}
+ 
+ \begin{proof}
++دا لاندې له تخنيکي پلوه يو اشتقاق نۀ دے، ځکه چې مشتقې قاعدې کاروي۔ موږ دا خبره
++د کرښې په پيل کښې د $\Log{K} \Proves$ په اېښودلو سره ښيو۔
+   \begin{derivation}
+-    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\
+-    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\
++    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\*
++    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\*
+     3. & $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \PL, 2
+   \end{derivation}
+ \end{proof}
+@@ -91,8 +93,8 @@ $\Box$ (يا برعکس) واړوو، يا په !!a{formula} کښې دوه‌ګ
+ ځاے» نښه کوو۔ په بل عبارت، «$!B$ د $!A$ پر ځاے» د لاندې ګامونو
+ لنډيز دے:
+   \begin{derivation}
+-    & $\Proves !C(!A)$ \\
+-    & $\Proves !A \liff !B$\\
++    & $\Proves !C(!A)$ \\*
++    & $\Proves !A \liff !B$\\*
+     & $\Proves !C(!B)$ & د \refcase{oblique}\olref{prop:rewriting} له مخې
+   \end{derivation}
+ د بېلګې په توګه:
+@@ -102,16 +104,17 @@ $\Box$ (يا برعکس) واړوو، يا په !!a{formula} کښې دوه‌ګ
+ \end{prop}
+ 
+ \begin{proof}
++  موږ بيا هم مشتقې قاعدې کاروو:
+   \iftag{prvDiamond}{% Diamond is primitive
+   \begin{derivation}
+     1. & $\Log{K} \Proves \Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ &
+-    \Dual\\
+-    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\
++    \Dual\\*
++    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\*
+     3. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ د $\lnot\lnot p$ پر ځاے\\
+   \end{derivation}
+   }{% Diamond is defined
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\
++    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\*
+     2. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ د $\lnot\lnot p$ پر ځاے\\
+   \end{derivation}
+   د~$1$ کرښې فارمول د $\lnot q \lif \lnot q$ يو مثال دے، چې
+@@ -124,8 +127,8 @@ $\Box$ (يا برعکس) واړوو، يا په !!a{formula} کښې دوه‌ګ
+ د لاندې ګامونو لنډيز دے:
+   \begin{derivation}
+     & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
+-    p$\\
+-    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
++    p$\\*
++    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\*
+     & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & د \refcase{oblique}\olref{prop:rewriting} له مخې
+   \end{derivation}
+ په دې بېلګه کښې د \refcase{oblique}\olref{prop:rewriting} د $!C(q)$، $!A$ او $!B$
+diff --git a/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex b/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
+index 58794a0..4d95f7d 100644
+--- a/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
++++ b/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex
+@@ -18,9 +18,9 @@
+   !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+ \begin{derivation}
+-1. & $\Log{K} \Proves (!A \lif !B) \lif (\lnot !B \lif \lnot !A)$ & \PL \\
++1. & $\Log{K} \Proves (!A \lif !B) \lif (\lnot !B \lif \lnot !A)$ & \PL \\*
+ 2. &  $\Log{K} \Proves \Box(!A \lif !B) \lif (\Box\lnot!B \lif \Box\lnot!A)$ & \RK, 1 \\
+ 3. & $\Log{K} \Proves (\Box\lnot!B \lif \Box\lnot!A) \lif (\lnot
+ \Box\lnot!A \lif \lnot\Box\lnot!B)$ & \Taut\\
+@@ -35,13 +35,13 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   \Diamond !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-  1. & $\Log{K} \Proves !A \lif (\lnot!B \lif \lnot (!A \lif !B))$ & \Taut \\
++  1. & $\Log{K} \Proves !A \lif (\lnot!B \lif \lnot (!A \lif !B))$ & \Taut \\*
+   2. & $\Log{K} \Proves \Box!A \lif  (\Box\lnot!B \lif \Box\lnot (!A\lif !B))$ &
+   \RK, 1 \\
+   3. &  $\Log{K} \Proves \Box!A \lif (\lnot \Box\lnot (!A\lif !B) \lif \lnot
+-  \Box\lnot!B)$ & \PL, 2 \\
++  \Box\lnot!B)$ & \PL, 2 \\*
+   4. & $\Log{K} \Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   \Diamond !B)$ & $\Diamond$ د $\lnot\Box\lnot$ پر ځاے.
+   \end{derivation}
+@@ -51,15 +51,15 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   $\Log{K} \Proves (\Diamond!A \lor \Diamond!B) \lif \Diamond(!A \lor !B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot(!A \lor !B) \lif \lnot!A$ & \Taut \\
++    1. & $\Log{K} \Proves \lnot(!A \lor !B) \lif \lnot!A$ & \Taut \\*
+     2. & $\Log{K} \Proves \Box\lnot(!A \lor !B) \lif \Box\lnot!A$ & \RK, 1 \\
+     3. & $\Log{K} \Proves \lnot\Box\lnot !A \lif \lnot\Box\lnot(!A \lor!B)$ &
+     \PL, 2\\
+     4. & $\Log{K} \Proves \Diamond!A \lif \Diamond(!A \lor !B)$ &
+     $\Diamond$ د $\lnot\Box\lnot$ پر ځاے\\
+-    5. & $\Log{K} \Proves \Diamond!B \lif \Diamond(!A \lor !B)$ & په همدې ډول\\
++    5. & $\Log{K} \Proves \Diamond!B \lif \Diamond(!A \lor !B)$ & په همدې ډول\\*
+     6. & $\Log{K} \Proves (\Diamond!A \lor\Diamond!B) \lif \Diamond(!A \lor !B)$
+     & \PL, 4, 5.
+   \end{derivation}
+@@ -69,9 +69,9 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+   $\Log{K} \Proves \Diamond(!A \lor!B) \lif (\Diamond!A \lor \Diamond!B)$
+ \end{prop}
+ 
+-\begin{proof}
++\begin{proof}\quad
+   \begin{derivation}
+-    1. & $\Log{K} \Proves \lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ & \Taut \\
++    1. & $\Log{K} \Proves \lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ & \Taut \\*
+     2. & $\Log{K} \Proves \Box\lnot !A \lif
+     (\Box\lnot!B \lif \Box \lnot (!A \lor !B))$ & \RK, 1\\
+     3. & $\Log{K} \Proves \Box\lnot !A \lif (\lnot \Box \lnot (!A \lor!B)
+@@ -81,7 +81,7 @@ $\Log{K}\Proves \Box!A \lif (\Diamond(!A \lif !B) \lif
+     5. & $\Log{K} \Proves \lnot \Box \lnot(!A\lor!B) \lif (\lnot
+     \lnot\Box\lnot!B \lif \lnot\Box\lnot!A)$ & \PL, 4\\
+     6. & $\Log{K} \Proves \Diamond(!A \lor !B) \lif (\lnot
+-    \Diamond!B \lif \Diamond!A)$ & $\Diamond$ د $\lnot\Box\lnot$ پر ځاے\\
++    \Diamond!B \lif \Diamond!A)$ & $\Diamond$ د $\lnot\Box\lnot$ پر ځاے\\*
+     7. & $\Log{K} \Proves \Diamond(!A\lor!B) \lif (\Diamond!B \lor \Diamond!A)$ & \PL, 6. \\
+   \end{derivation}
+ \end{proof}
+diff --git a/content/normal-modal-logic/axioms-systems/proofs-in-K.tex b/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
+index 9e7f7ba..075abbd 100644
+--- a/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
++++ b/content/normal-modal-logic/axioms-systems/proofs-in-K.tex
+@@ -19,11 +19,12 @@
+ \end{prop}
+ 
+ \begin{proof}
++  يو اشتقاق دا دے:
+   \begin{derivation}
+-    1. & $!A \lif (!B \lif !A)$ & \Taut \\
++    1. & $!A \lif (!B \lif !A)$ & \Taut \\*
+     2. & $\Box(!A \lif (!B \lif !A))$ & \Nec, 1 \\
+     3. & $\Box(!A \lif (!B \lif !A)) \lif
+-    (\Box!A \lif \Box(!B \lif !A))$ & \Ax{K}\\
++    (\Box!A \lif \Box(!B \lif !A))$ & \Ax{K}\\*
+     4. & $\Box!A \lif \Box (!B\lif !A)$ & \MP, 2, 3
+   \end{derivation}
+ \end{proof}
+@@ -33,8 +34,9 @@
+ \end{prop}
+ 
+ \begin{proof}
++دا اشتقاق يو څه اوږد دے:
+ \begin{derivation}
+-  1. & $(!A \land !B) \lif !A$ & \Taut \\
++  1. & $(!A \land !B) \lif !A$ & \Taut \\*
+   2. & $\Box((!A \land !B) \lif !A)$ & \Nec, 1 \\
+   3. & $\Box((!A \land !B) \lif !A) \lif (\Box(!A \land !B) \lif \Box!A)$
+   & \Ax{K} \\
+@@ -44,11 +46,11 @@
+   7. & $\Box((!A \land !B) \lif !B) \lif (\Box(!A \land !B) \lif \Box!B)$
+   & \Ax{K} \\
+   8. & $\Box(!A \land !B) \lif \Box!B$ & \MP, 6, 7 \\
+-  9. & $(\Box(!A \land !B) \lif \Box!A) \lif{}$ \\
+-  & \qquad $((\Box(!A \land !B) \lif \Box!B) \lif{}$ \\
++  9. & $(\Box(!A \land !B) \lif \Box!A) \lif{}$ \\*
++  & \qquad $((\Box(!A \land !B) \lif \Box!B) \lif{}$ \\*
+   & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B)))$ & \Taut\\
+-  10. &  $(\Box(!A \land !B) \lif \Box!B) \lif{}$ \\
+-  & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B))$ & \MP, 4, 9\\
++  10. &  $(\Box(!A \land !B) \lif \Box!B) \lif{}$ \\*
++  & \qquad $(\Box(!A \land !B) \lif (\Box !A \land \Box!B))$ & \MP, 4, 9\\*
+   11. & $\Box(!A \land !B) \lif (\Box !A \land \Box!B)$ & \MP, 8, 10.
+ \end{derivation}
+ پام وکړئ چې د~$9$ کرښې !!{formula} د لاندې تاوتولوژۍ يو مثال دے:
+@@ -62,20 +64,21 @@
+ \end{prop}
+ 
+ \begin{proof}
++  يو اشتقاق په لاندې ډول دے:
+   \begin{derivation}
+-    1. & $!A \lif (!B \lif (!A \land !B))$ & \Taut \\
++    1. & $!A \lif (!B \lif (!A \land !B))$ & \Taut \\*
+     2. & $\Box(!A \lif (!B \lif (!A \land !B)))$ & \Nec, 1 \\
+     3. & $\Box(!A \lif (!B \lif (!A \land !B))) \lif (\Box!A \lif \Box(!B \lif (!A \land !B)))$ & \Ax{K}\\
+     4. & $\Box!A \lif \Box(!B \lif (!A \land !B))$ & \MP, 2, 3\\
+     5. & $\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))$ & \Ax{K} \\
+-    6. & $(\Box!A \lif \Box(!B \lif (!A \land !B))) \lif {}$ \\
+-    & \qquad $((\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
++    6. & $(\Box!A \lif \Box(!B \lif (!A \land !B))) \lif {}$ \\*
++    & \qquad $((\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\*
+     & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))))$ & \Taut\\
+-    7. & $(\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
++    7. & $(\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\*
+     & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B)))$ & \MP, 4, 6\\
+     8. & $\Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \MP, 5, 7\\
+-    9. & $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))) \lif {}$\\
+-    & \qquad $((\Box!A \land \Box!B) \lif \Box(!A \land !B))$ & \Taut\\
++    9. & $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))) \lif {}$\\*
++    & \qquad $((\Box!A \land \Box!B) \lif \Box(!A \land !B))$ & \Taut\\*
+     10. & $(\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \MP, 8, 9
+   \end{derivation}
+   د $6$ او $9$ کرښو !!{formula}s د لاندې تاوتولوژيو مثالونه دي:
+@@ -91,10 +94,11 @@
+ \end{prop}
+ 
+ \begin{proof}
++  بيا هم، يو اشتقاق دا دے:
+   \iftag{prvBox}{\iftag{prvDiamond}{% Box and Diamond are primitive
+   \begin{derivation}
+-    1. & $\Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ & \Dual\\
+-    2. & $(\Diamond \lnot p \liff \lnot\Box\lnot\lnot p) \lif {}$ \\
++    1. & $\Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ & \Dual\\*
++    2. & $(\Diamond \lnot p \liff \lnot\Box\lnot\lnot p) \lif {}$ \\*
+     & \qquad $(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p)$& \Taut\\
+     3. & $\lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \MP, 1, 2\\
+     4. & $\lnot\lnot p \lif p$ & \Taut\\
+@@ -103,9 +107,11 @@
+     7. & $(\Box \lnot\lnot p \lif \Box p)$ & \MP, 5, 6\\
+     8. & $(\Box \lnot\lnot p \lif \Box p) \lif (\lnot \Box p \lif \lnot\Box\lnot\lnot p)$ & \Taut\\
+     9. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 7, 8\\
+-    10. & $(\lnot \Box p \lif \lnot\Box\lnot\lnot p) \lif {}$ \\
++    10. & $(\lnot \Box p \lif \lnot\Box\lnot\lnot p) \lif {}$ \\*
+     & \qquad $((\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p))$ & \Taut\\
+-    11. & $(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p)$ & \MP, 9, 10\\
++11. &
++$(\lnot \Box \lnot\lnot p \lif \Diamond \lnot p) \lif (\lnot \Box p \lif \Diamond\lnot p)$
++& \MP, 9, 10\\*
+     12. & $\lnot\Box p \lif \Diamond \lnot p$ & \MP, 3, 11\\
+   \end{derivation}
+   د $8$ او $10$ کرښو !!{formula}s د لاندې تاوتولوژيو مثالونه دي:
+@@ -115,12 +121,12 @@
+   \end{align*}
+   }{% Diamond is defined
+   \begin{derivation}
+-    1. & $\lnot\lnot p \lif p$ & \Taut\\
++    1. & $\lnot\lnot p \lif p$ & \Taut\\*
+     2. & $\Box(\lnot\lnot p \lif p)$ & \Nec, 1\\
+     3. & $\Box(\lnot\lnot p \lif p) \lif (\Box \lnot\lnot p \lif \Box p)$ & \Ax{K}\\
+     4. & $(\Box \lnot\lnot p \lif \Box p)$ & \MP, 2, 3\\
+     5. & $(\Box \lnot\lnot p \lif \Box p) \lif (\lnot \Box p \lif \lnot\Box\lnot\lnot p)$ & \Taut\\
+-    6. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 4, 5\\
++    6. & $\lnot \Box p \lif \lnot\Box\lnot\lnot p$ & \MP, 4, 5\\*
+     & $\lnot\Box p \lif \Diamond \lnot p$
+   \end{derivation}
+   وروستۍ کرښه $\lnot \Box p \lif \Diamond\lnot p$ ده، ځکه چې
+@@ -131,11 +137,11 @@
+   \]
+   }}{% Box is defined
+   \begin{derivation}
+-    1. & $\Diamond  p \liff \lnot\Box\lnot p$ & \Dual\\
++    1. & $\Diamond  p \liff \lnot\Box\lnot p$ & \Dual\\*
+     2. & $(\Diamond p \liff \lnot\Box\lnot p) \lif
+     (\Diamond p \lif \lnot \Box \lnot p)$& \Taut\\
+     3. & $\Diamond p \lif \lnot \Box \lnot p$ & \MP, 1, 2\\
+-    4. & $(\Diamond p \lif \lnot \Box \lnot p) \lif (\Box\lnot p \lif \lnot\Diamond p)$ & \Taut\\
++    4. & $(\Diamond p \lif \lnot \Box \lnot p) \lif (\Box\lnot p \lif \lnot\Diamond p)$ & \Taut\\*
+     5. & $\Box\lnot p \lif \lnot\Diamond p$ & \MP, 3, 4
+   \end{derivation}
+   د $4$ کرښې !!{formula} د لاندې تاوتولوژۍ يو مثال دے:
+diff --git a/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex b/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
+index 27ed87c..8e27178 100644
+--- a/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
++++ b/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex
+@@ -25,57 +25,57 @@
+ \end{prop}
+ 
+ \begin{proof}
+-  د هرې ادعا ثبوت ښيو۔
++  د هرې ادعا اشتقاق ښيو۔
+   \begin{enumerate}
+     \item $\Log{KT5} \Proves \Ax{B}$:
+       \begin{derivation}
+-        1. & $\Log{KT5} \Proves \Diamond!A \lif \Box\Diamond!A$ & \Ax{5}\\
+-        2. & $\Log{KT5} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$\\
++        1. & $\Log{KT5} \Proves \Diamond!A \lif \Box\Diamond!A$ & \Ax{5}\\*
++        2. & $\Log{KT5} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$\\*
+         3. & $\Log{KT5} \Proves !A \lif \Box\Diamond!A$ & \PL, 2, 1.
+       \end{derivation}
+     \item $\Log{KT5} \Proves \Ax{4}$:
+       \begin{derivation}
+         1. &$\Log{KT5} \Proves \Diamond\Box!A \lif \Box\Diamond\Box!A$ & \Ax{5}
+-        چې $\Box!A$ د $p$ پر ځاے کارېدلے دے\\
++        چې $\Box!A$ د $p$ پر ځاے کارېدلے دے\\*
+         2. & $\Log{KT5} \Proves \Box!A \lif \Diamond\Box!A$ & $\Ax{T_\Diamond}$
+         چې $\Box!A$ د $p$ پر ځاے کارېدلے دے\\
+         3. & $\Log{KT5} \Proves \Box!A \lif \Box\Diamond\Box!A$ & \PL, 2, 1\\
+         4. & $\Log{KT5} \Proves \Diamond\Box!A \lif \Box!A$ & $\Ax{5_\Diamond}$\\
+-        5. & $\Log{KT5} \Proves \Box\Diamond\Box!A \lif \Box\Box!A$ & \RK{}, 4 \\
++        5. & $\Log{KT5} \Proves \Box\Diamond\Box!A \lif \Box\Box!A$ & \RK{}, 4 \\*
+         6. & $\Log{KT5} \Proves \Box!A \lif \Box\Box!A$ & \PL, 3, 5. \\
+       \end{derivation}
+     \item $\Log{KDB4} \Proves \Ax{T}$:
+       \begin{derivation}
+-        1. & $\Log{KDB4} \Proves \Diamond\Box!A \lif !A $ & $\Ax{B_\Diamond}$ \\
++        1. & $\Log{KDB4} \Proves \Diamond\Box!A \lif !A $ & $\Ax{B_\Diamond}$ \\*
+         2. & $\Log{KDB4} \Proves \Box\Box!A \lif \Diamond\Box!A$ & $\Ax{D}$
+         چې $\Box!A$ د $p$ پر ځاے کارېدلے دے\\
+         3. & $\Log{KDB4} \Proves \Box\Box!A \lif !A$ & \PL, 1, 2\\
+-        4. & $\Log{KDB4} \Proves \Box!A \lif \Box\Box!A$ & \Ax{4} \\
++        4. & $\Log{KDB4} \Proves \Box!A \lif \Box\Box!A$ & \Ax{4} \\*
+         5. & $\Log{KDB4} \Proves \Box!A \lif !A$ & \PL, 4, 3. \\
+       \end{derivation}
+     \item $\Log{KB4} \Proves \Ax{5}$:
+       \begin{derivation}
+         1. & $\Log{KB4} \Proves \Diamond!A \lif \Box \Diamond\Diamond!A$ & \Ax{B}
+-        چې $\Diamond!A$ د $p$ پر ځاے کارېدلے دے\\
++        چې $\Diamond!A$ د $p$ پر ځاے کارېدلے دے\\*
+         2. & $\Log{KB4} \Proves \Diamond\Diamond !A \lif \Diamond !A$ &
+         $\Ax{4_\Diamond}$ \\
+         3. & $\Log{KB4} \Proves \Box\Diamond\Diamond !A \lif \Box \Diamond!A$ &
+-        \RK{}, 2 \\
++        \RK{}, 2 \\*
+         4. & $\Log{KB4} \Proves \Diamond!A \lif \Box\Diamond!A$ & \PL, 1, 3.
+       \end{derivation}
+     \item $\Log{KB5} \Proves \Ax{4}$:
+       \begin{derivation}
+         1. & $\Log{KB5} \Proves \Box!A \lif \Box\Diamond\Box !A$ & \Ax{B}
+-        چې $\Box!A$ د $p$ پر ځاے کارېدلے دے \\
++        چې $\Box!A$ د $p$ پر ځاے کارېدلے دے \\*
+         2. & $\Log{KB5} \Proves  \Diamond\Box!A \lif \Box !A$ &
+         $\Ax{5_\Diamond}$\\
+-        3. & $\Log{KB5} \Proves  \Box\Diamond\Box!A \lif \Box\Box !A$ & \RK{}, 2 \\
++        3. & $\Log{KB5} \Proves  \Box\Diamond\Box!A \lif \Box\Box !A$ & \RK{}, 2 \\*
+         4. & $\Log{KB5} \Proves  \Box!A \lif \Box\Box!A$ & \PL, 1, 3.
+       \end{derivation}
+     \item $\Log{KT} \Proves \Ax{D}$:
+       \begin{derivation}
+-        1. & $\Log{KT} \Proves \Box !A \lif !A$ & \Ax{T} \\
+-        2. & $\Log{KT} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$ \\
++        1. & $\Log{KT} \Proves \Box !A \lif !A$ & \Ax{T} \\*
++        2. & $\Log{KT} \Proves !A \lif \Diamond!A$ & $\Ax{T_\Diamond}$ \\*
+         3. & $\Log{KT} \Proves \Box !A \lif \Diamond !A$ &  \PL, 1, 2
+       \end{derivation}
+   \end{enumerate}
+diff --git a/content/normal-modal-logic/frame-definability/frames.tex b/content/normal-modal-logic/frame-definability/frames.tex
+index 9d44136..161502f 100644
+--- a/content/normal-modal-logic/frame-definability/frames.tex
++++ b/content/normal-modal-logic/frame-definability/frames.tex
+@@ -10,6 +10,8 @@
+ 
+ \olsection{چوکاټونه}
+ 
++يو مودالي \emph{چوکاټ} له ارزښت ټاکنې پرته يو مودالي مدل دے۔
++
+ \begin{defn}
+   \emph{چوکاټ} يوه جوړه $\mModel{F} = \tuple{W,R}$ ده، چې $W$ د
+   نړۍو ناتش سټ او $R$ پر~$W$ يوه دوه‌ځاييزه اړيکه ده۔ مدل
+diff --git a/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex b/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
+index 2e76a75..a2fcce6 100644
+--- a/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
++++ b/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{د بنسټيز مودالي منطق ژبه}
+ 
++د بنسټيز مودالي منطق !!^{formula}s کټ مټ د بياني منطق په څېر په استقرايي ډول
++تعريفېږي۔ راځئ لومړے په کره ډول وټاکو چې کومو سمبولونو ته اجازه ورکوو۔
++
+ \begin{defn}
+ د مودالي منطق بنسټيزه ژبه دا توکي لري:
+ \begin{enumerate}
+diff --git a/content/normal-modal-logic/syntax-and-semantics/schemas.tex b/content/normal-modal-logic/syntax-and-semantics/schemas.tex
+index ae7f0f5..165ed50 100644
+--- a/content/normal-modal-logic/syntax-and-semantics/schemas.tex
++++ b/content/normal-modal-logic/syntax-and-semantics/schemas.tex
+@@ -10,6 +10,11 @@
+ 
+ \olsection{شېماوې او اعتبار}
+ 
++د مودالي منطقونو د بديهي اصولو د ټاکلو دپاره، د \emph{شېما} مفهوم مرکزي ځاے
++لري۔ يوه شېما د يوه ځانګړي !!{formula} په څېر ده، په دې توپير چې د اټومي برخو
++دپاره هر !!{formula} ته اجازه ورکوو، نۀ يوازې
++\psOblique{!!{propositional variable}s} ته۔ لاندې تعريف دا تصور کره کوي۔
++
+ \begin{defn}
+   يوه \emph{شېما} د \psOblique{!!{formula}s} داسې سټ دے چې د يوه مودالي
+   !!{formula}~$!C$ ټولې او يوازې هماغه تعويضي بېلګې لري؛ يعنې
+diff --git a/content/proof-theory/natural-deduction/translation-N2i.tex b/content/proof-theory/natural-deduction/translation-N2i.tex
+index d351540..9de478a 100644
+--- a/content/proof-theory/natural-deduction/translation-N2i.tex
++++ b/content/proof-theory/natural-deduction/translation-N2i.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{له \Log{N2} څخه \Log{G2} ته ژباړه}
+ 
++په طبيعي استنتاج کښې هر !!{proof} د سېکوېنټ په حساب کښې يوه اړوند اشتقاق ته
++اړول کېدے شي۔ په عمومي ډول دا اړونه د \Cut{} قاعدې ته اړتيا لري۔
++
+ \begin{prop}\ollabel{prop:N2-to-G2}
+ که $\Log{N2c}\ (\Log{N2i}) \Proves \Gamma \Sequent !A$ وي، نو
+ $\Log{G2c}\ (\Log{N2i}) + \Cut \Proves \Gamma' \Sequent \Delta$،
+diff --git a/content/propositional-logic/syntax-and-semantics/preliminaries.tex b/content/propositional-logic/syntax-and-semantics/preliminaries.tex
+index 7410919..165b341 100644
+--- a/content/propositional-logic/syntax-and-semantics/preliminaries.tex
++++ b/content/propositional-logic/syntax-and-semantics/preliminaries.tex
+@@ -10,6 +10,9 @@
+ 
+ \olsection{لومړنۍ پايلې}
+ 
++د \psOblique{!!{formula}s} په اړه د خبرو کولو او د هغو په باب د دعوو د ثابتولو
++دپاره به ځينو اصولو او مفاهيمو ته اړتيا ولرو۔
++
+ \begin{thm}[\emph{د \psOblique{!!{formula}s} دپاره د استقرا اصل}]
+   \ollabel{thm:induction}  
+   که کوم خاصيت~$P$ د ټولو اټومي \psOblique{!!{formula}s} دپاره صدق کوي او داسې
+diff --git a/content/second-order-logic/sol-and-set-theory/comparing-sets.tex b/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
+index 10c2338..470f75a 100644
+--- a/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
++++ b/content/second-order-logic/sol-and-set-theory/comparing-sets.tex
+@@ -10,6 +10,10 @@
+ 
+ \olsection{د سټونو پرتله کول}
+ 
++سټونه په مستقيم ډول پرتله کېدے شي؛ يعنې د يووالي يا د فرعي سټ کېدو اشنا اړيکې
++لرو۔ موږ د سټونو اندازه هم پرتله کولے شو۔ دا ټولې اړيکې د دويمې درجې په منطق
++کښې څرګندېدے شي۔
++
+ \begin{prop}
+ !!{formula} $\lforall[x][(X(x) \lif Y(x))]$ د فرعي سټ اړيکه
+ تعريفوي؛ يعنې $\Sat{M}{\lforall[x][(X(x) \lif Y(x))]}[s]$ هله او
+diff --git a/content/sets-functions-relations/sets/important-sets.tex b/content/sets-functions-relations/sets/important-sets.tex
+index ecda829..f90262e 100644
+--- a/content/sets-functions-relations/sets/important-sets.tex
++++ b/content/sets-functions-relations/sets/important-sets.tex
+@@ -9,6 +9,10 @@
+ \olfileid[ps]{sfr}{set}{imp}
+ \olsection{ځينې مهم سټونه}
+ 
++تاسو ښايي له وړاندې له لومړنيو رياضياتو څخه د سټونو له ځينو بېلګو سره اشنا
++ياست، لکه صحيح عددونه او حقيقي عددونه۔ راځئ دا سټونه او ځينې نور، لږ اشنا
++سټونه وګورو۔
++
+ \begin{ex}
+ مونږ به زياتره له هغو سټونو سره کار لرو چې !!{element}s ئې رياضيکي څيزونه وي۔ څلور داسې سټونه دومره مهم دي چې ځانګړي نومونه لري:
+ \begin{multline*}
+diff --git a/content/sets-functions-relations/sets/unions-and-intersections.tex b/content/sets-functions-relations/sets/unions-and-intersections.tex
+index 8a38451..0eaccfd 100644
+--- a/content/sets-functions-relations/sets/unions-and-intersections.tex
++++ b/content/sets-functions-relations/sets/unions-and-intersections.tex
+@@ -94,7 +94,9 @@ A \cap B = \Setabs{x}{x \in A \land x \in B}
+ \end{defn}
+ 
+ \begin{ex}
+-فرض کړئ چې $A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}$۔ بيا $\bigcup A = \{ a, b, d, e \}$ او $\bigcap A = \{ a \}$۔
++فرض کړئ چې
++\[A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}.\]
++بيا $\bigcup A = \{ a, b, d, e \}$ او $\bigcap A = \{ a \}$۔
+ \end{ex}
+ \begin{prob}
+ 	وښايئ چې که $A$ يو سټ وي او $A \in B$ وي، نو $A \subseteq \bigcup B$۔
+diff --git a/content/turing-machines/undecidability/unsolvability-decision-problem.tex b/content/turing-machines/undecidability/unsolvability-decision-problem.tex
+index 83e58c5..0c13677 100644
+--- a/content/turing-machines/undecidability/unsolvability-decision-problem.tex
++++ b/content/turing-machines/undecidability/unsolvability-decision-problem.tex
+@@ -9,6 +9,8 @@
+ \olfileid[ps]{tur}{und}{uns}
+ \olsection{د پرېکړې مسئله ناحل ده}
+ 
++اوس په دې حالت کښې يو چې د لومړۍ درجې منطق د ناپرېکړتيا په اړه د چرچ--ټورينګ قضيه بيان او ثابته کړو۔
++
+ \begin{thm}
+ \ollabel{thm:decision-prob}
+ د پرېکړې مسئله ناحل ده: داسې ټورينګ ماشين~$D$ نشته چې پر هغې پټې
+diff --git a/open-logic-complete.tex b/open-logic-complete.tex
+index fb0f643..bfd0e24 100644
+--- a/open-logic-complete.tex
++++ b/open-logic-complete.tex
+@@ -274,8 +274,7 @@
+ 
+ \photocredits
+ 
+-\bibliographystyle{\olpath/bib/natbib-oup}
+-\bibliography{\olpath/bib/open-logic}
++\printbibliography
+ 
+ \end{document}
+ 
+diff --git a/open-logic-debug.tex b/open-logic-debug.tex
+index 88b3236..fc6dbd1 100644
+--- a/open-logic-debug.tex
++++ b/open-logic-debug.tex
+@@ -29,7 +29,7 @@
+ 
+ % all sections have filename & link to GitHub printed
+ 
+-\setsechook{\noindent
++\setsechook{\oldebugplainpath\noindent
+     \hrulefill\par{\hfill
+       \href{\OLTlinkname/blob/master/\olfilebase\olfilename.tex}{\texttt{\olfilebase\olfilename.tex}}}\par}
+ 
