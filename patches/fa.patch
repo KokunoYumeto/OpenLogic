@@ -113,3 +113,19 @@ index 6bc9252..c55a834 100644
  مجموعه‌ای مانند~$A$ وجود دارد به‌طوری‌که~$\emptyset \in A$ و
  $(\forall x \in A)\{x\} \in A$ برقرار است.
  \end{defish}
+diff --git a/open-logic-locale.sty b/open-logic-locale.sty
+index 70ccfbf..589fb2b 100644
+--- a/open-logic-locale.sty
++++ b/open-logic-locale.sty
+@@ -294,6 +294,11 @@
+ 
+ % The right-to-left mark before the bracket keeps both brackets of a
+ % citation such as Dawson (1997) at the year.
++% An entry of the bibliography is not divided between two pages. Without this the list can change for ever from
++% one run to the next: biblatex prints the name of an author again only for the first entry of a page (otherwise a
++% dash), and with the name an entry can be one line longer, which moves it to the other page.
++\AtBeginBibliography{\interlinepenalty=10000\relax}
++
+ \DeclareDelimFormat[textcite]{nameyeardelim}{\addspace\ifdefstring{\languagename}{persian}{\char"200F }{}}
+ 
+ % Upstream Open Logic Text revision (fallback if olprevision.tex is not in cwd)
