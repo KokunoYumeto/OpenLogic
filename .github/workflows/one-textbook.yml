@@ -12,7 +12,7 @@ jobs:
       ID: fa
       BOOK: sets-logic-computation
       TARGET: slc-screen
-      PATCH: https://raw.githubusercontent.com/KokunoYumeto/OpenLogic/57b0ceb731824820bd76f196010d59c84f1285d7/patches/fa.patch
+      PATCH: https://raw.githubusercontent.com/KokunoYumeto/OpenLogic/test-translations-texlive/patches/fa.patch
       max_print_line: '10000'
     steps:
       - name: Get Open Logic and the translation
@@ -37,8 +37,8 @@ jobs:
           echo "RUN $n ended with $e: $(grep -a 'Output written' $TARGET-$ID.log | cut -c1-120)"
           exit $e
           SH
-          cd ol/locale/$ID/textbooks/$BOOK; s=$(date +%s)
-          latexmk -r ../../latexmkrc -e '$max_repeat=14;' -e '$lualatex="bash /tmp/run.sh %O %S";' $TARGET.tex > /tmp/build.txt 2>&1; echo "latexmk ended with $? after $(( ($(date +%s)-s)/60 )) min"
+          cd ol/locale/$ID/textbooks/$BOOK; s=$(date +%s); set +e
+          latexmk -r ../../latexmkrc -e '$lualatex="bash /tmp/run.sh %O %S";' $TARGET.tex > /tmp/build.txt 2>&1; echo "latexmk ended with $? after $(( ($(date +%s)-s)/60 )) min"
           grep -a -n -i 'RUN [0-9]* ended\|^Latexmk\|^Rule\|Changed files\|^ *.*\.\(aux\|toc\|out\|bbl\|gls\|ind\|idx\|prb\|lof\|thm\|luc\|bcf\|run\.xml\).*$' /tmp/build.txt | grep -v '^[0-9]*:(' | cut -c1-220 | tail -150
       - name: What changes from run to run
         if: always()
