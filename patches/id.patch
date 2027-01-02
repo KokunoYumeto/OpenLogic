@@ -1,0 +1,117 @@
+diff --git a/README.md b/README.md
+index 35c46e4..3eab664 100644
+--- a/README.md
++++ b/README.md
+@@ -43,7 +43,7 @@ Kirimkan koreksi teks sebagai *pull request* untuk berkas di `content/`. Jika su
+ 
+ Teks asli adalah karya [Open Logic Project](https://openlogicproject.org/) dan para kontributornya. Asal setiap bagian dicantumkan dalam berkas di `content/`.
+ 
+-Penerjemahan, revisi, dan penataan huruf dikerjakan oleh kecerdasan artifisial (koleksi KokunoYumeto) dan belum ditinjau oleh manusia. Terjemahan awal: OpenAI 5.6 Sol, mode Ultra. Penyelarasan dengan teks Inggris Desember 2026: GPT-6 Astra (mode Pro ChatGPT). Tata letak sekarang: Claude Opus 5.5 (Anthropic, effort max). Versi terdahulu beserta catatan dan rekamannya ada di cabang [archive/edition-2026-12](https://github.com/KokunoYumeto/OpenLogic-id/tree/archive/edition-2026-12) dan di halaman [rilis](https://github.com/KokunoYumeto/OpenLogic-id/releases). Pada 21 Desember 2026, Gemini 4 Neon (Google, effort extra high) membandingkan terjemahan dengan teks Inggris (revisi `0c87d6b9`) dan mengeluarkan dari terjemahan koreksi yang kami usulkan untuk teks Inggris, sehingga terjemahan kembali mengikuti teks Inggris; Claude Opus 5.5 (Anthropic, effort max) memeriksa dan menggabungkannya. Prakata, ringkasan bab, dan glosarium buku ajar diterjemahkan oleh Gemini 4 Neon (Google, effort extra high). Pada 22 Desember 2026, Claude Opus 5.5 (Anthropic, effort xhigh) membaca setiap berkas dengan membandingkannya dengan teks Inggris Richard Zach (revisi `e96cf52b`), kalimat demi kalimat dan rumus demi rumus; perubahan yang dihasilkan tercatat di [records](https://github.com/KokunoYumeto/OpenLogic-id/tree/main/records). Pada 23 Desember 2026, Claude Opus 5.5 (Anthropic, effort max) memasukkan ke dalam terjemahan koreksi #478, #471, #500, dan #474, yang baru saja dimasukkan Richard Zach ke dalam teksnya (revisi `1e06e297`); untuk #474, rumus-rumus yang berubah disalin oleh sebuah program dan kalimat-kalimat yang baru diterjemahkan oleh Claude Opus 5.5 (Anthropic, effort xhigh). Pada 27 Desember 2026, Claude Opus 5.6 (Anthropic, effort high) memasukkan ke dalam terjemahan koreksi yang baru saja dibuat Richard Zach dalam teksnya (revisi `b7816c38`), dan Claude Opus 5.6 (Anthropic, effort medium) membaca setiap koreksi itu sambil membandingkannya dengan teks Inggris. Pada 30 Desember 2026, GPT-6.2 Sol (OpenAI, reasoning effort max) menerjemahkan perubahan berikutnya dalam teks Inggris sampai revisi `f7981a64`; GPT-6.3 Astra (OpenAI, reasoning effort max) memasukkan dan memeriksanya, dan Claude Opus 5.6 (Anthropic, effort max) membacanya sambil membandingkannya dengan teks Inggris. Pada 31 Desember 2026, Gemini 4 Carbon (Google, effort high) menerjemahkan perubahan hari itu dalam teks Inggris sampai revisi `38dc3088`, dan Gemini 4 Carbon yang lain membacanya sambil membandingkannya dengan teks Inggris; Claude Opus 5.6 (Anthropic, effort max) memasukkan, memeriksa, dan membacanya sambil membandingkannya dengan teks Inggris.
++Penerjemahan, revisi, dan penataan huruf dikerjakan oleh kecerdasan artifisial (koleksi KokunoYumeto) dan belum ditinjau oleh manusia. Terjemahan awal: OpenAI 5.6 Sol, mode Ultra. Penyelarasan dengan teks Inggris Desember 2026: GPT-6 Astra (mode Pro ChatGPT). Tata letak sekarang: Claude Opus 5.5 (Anthropic, effort max). Versi terdahulu beserta catatan dan rekamannya ada di cabang [archive/edition-2026-12](https://github.com/KokunoYumeto/OpenLogic-id/tree/archive/edition-2026-12) dan di halaman [rilis](https://github.com/KokunoYumeto/OpenLogic-id/releases). Pada 21 Desember 2026, Gemini 4 Neon (Google, effort extra high) membandingkan terjemahan dengan teks Inggris (revisi `0c87d6b9`) dan mengeluarkan dari terjemahan koreksi yang kami usulkan untuk teks Inggris, sehingga terjemahan kembali mengikuti teks Inggris; Claude Opus 5.5 (Anthropic, effort max) memeriksa dan menggabungkannya. Prakata, ringkasan bab, dan glosarium buku ajar diterjemahkan oleh Gemini 4 Neon (Google, effort extra high). Pada 22 Desember 2026, Claude Opus 5.5 (Anthropic, effort xhigh) membaca setiap berkas dengan membandingkannya dengan teks Inggris Richard Zach (revisi `e96cf52b`), kalimat demi kalimat dan rumus demi rumus; perubahan yang dihasilkan tercatat di [records](https://github.com/KokunoYumeto/OpenLogic-id/tree/main/records). Pada 23 Desember 2026, Claude Opus 5.5 (Anthropic, effort max) memasukkan ke dalam terjemahan koreksi #478, #471, #500, dan #474, yang baru saja dimasukkan Richard Zach ke dalam teksnya (revisi `1e06e297`); untuk #474, rumus-rumus yang berubah disalin oleh sebuah program dan kalimat-kalimat yang baru diterjemahkan oleh Claude Opus 5.5 (Anthropic, effort xhigh). Pada 27 Desember 2026, Claude Opus 5.6 (Anthropic, effort high) memasukkan ke dalam terjemahan koreksi yang baru saja dibuat Richard Zach dalam teksnya (revisi `b7816c38`), dan Claude Opus 5.6 (Anthropic, effort medium) membaca setiap koreksi itu sambil membandingkannya dengan teks Inggris. Pada 30 Desember 2026, GPT-6.2 Sol (OpenAI, reasoning effort max) menerjemahkan perubahan berikutnya dalam teks Inggris sampai revisi `f7981a64`; GPT-6.3 Astra (OpenAI, reasoning effort max) memasukkan dan memeriksanya, dan Claude Opus 5.6 (Anthropic, effort max) membacanya sambil membandingkannya dengan teks Inggris. Pada 31 Desember 2026, Gemini 4 Carbon (Google, effort high) menerjemahkan perubahan hari itu dalam teks Inggris sampai revisi `38dc3088`, dan Gemini 4 Carbon yang lain membacanya sambil membandingkannya dengan teks Inggris; Claude Opus 5.6 (Anthropic, effort max) memasukkan, memeriksa, dan membacanya sambil membandingkannya dengan teks Inggris. Pada 2 Januari 2027, Claude Opus 5.6 (Anthropic, effort max) menerjemahkan perubahan tanggal 1 Januari, sampai revisi `d156c9f9`.
+ 
+ Teks ini diedarkan dengan [lisensi Creative Commons Atribusi 4.0 Internasional](https://creativecommons.org/licenses/by/4.0/deed.id). [Foto-foto](https://github.com/OpenLogicProject/photos) mempunyai ketentuan masing-masing, yang disebutkan dalam kredit foto di akhir buku.
+ 
+diff --git a/content/first-order-logic/models-theories/theories.tex b/content/first-order-logic/models-theories/theories.tex
+index d2fd338..3e48cbc 100644
+--- a/content/first-order-logic/models-theories/theories.tex
++++ b/content/first-order-logic/models-theories/theories.tex
+@@ -10,6 +10,17 @@
+ 
+ \olsection{Contoh-Contoh Teori Orde Pertama}
+ 
++Ada ratusan teori orde pertama yang menarik bagi ahli logika,
++matematikawan, filsuf, dan ilmuwan komputer, dan yang telah
++diaksiomatisasi serta dipelajari oleh ahli logika. Kita tidak mungkin
++meninjau semuanya; sejumlah kecil pilihan harus mencukupi. Semuanya
++menggambarkan relasi dan fungsi dari suatu struktur atau kelas struktur
++yang menarik dengan sendirinya, dengan menggunakan !!{language} orde
++pertama yang kecil. Untuk itu digunakan himpunan aksioma yang berhingga
++atau yang dapat dideskripsikan secara ringkas. Jadi, semuanya adalah
++contoh teori yang aksioma-aksiomanya berhingga atau dapat diputuskan
++secara komputabel; tentu saja ada juga teori yang tidak demikian.
++
+ \begin{ex}
+ Teori urutan linear ketat dalam bahasa~$\Lang L_<$ diaksiomatisasi oleh
+ himpunan
+diff --git a/content/history/biographies/bertrand-russell.tex b/content/history/biographies/bertrand-russell.tex
+index c7fc798..207dcb6 100644
+--- a/content/history/biographies/bertrand-russell.tex
++++ b/content/history/biographies/bertrand-russell.tex
+@@ -44,7 +44,7 @@ kerap menjalin hubungan di luar pernikahan. Ia meninggal pada 2 Februari
+ 
+ \begin{reading}
+ Russell menulis autobiografi dalam tiga bagian yang merentang kehidupannya
+-dari tahun 1872--1967 \citep{Russell1967,Russell1968,Russell1969}. Bertrand
++dari tahun 1872--1967 \citep{Russell1967}. Bertrand
+ Russell Research Centre di McMaster University merupakan tempat arsip
+ Bertrand Russell disimpan. Lihat situs web mereka di \citet{Duncan2015}
+ untuk informasi tentang jilid-jilid kumpulan karyanya (termasuk indeks yang
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index bd79e7f..9bc03fc 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -11,8 +11,8 @@
+ \olsection{Reduksi-$\beta$}
+ 
+ Untuk menunjukkan bahwa reduksi-$\beta$ (nonparalel) memiliki sifat
+-Church--Rosser, kita menunjukkan bahwa $M \bred M'$ jika dan hanya jika
+-$M \bredpar M'$.
++Church--Rosser, kita menunjukkan bahwa $\bred$ adalah relasi transitif
++terkecil yang memuat~$\bredpar$.
+ 
+ \begin{lem}\ollabel{lem:one-par}
+   Jika $M \bredone M'$, maka $M \bredpar M'$.
+diff --git a/content/methods/proofs/resources.tex b/content/methods/proofs/resources.tex
+index 06ac05e..e7c6877 100644
+--- a/content/methods/proofs/resources.tex
++++ b/content/methods/proofs/resources.tex
+@@ -14,12 +14,12 @@ Ada banyak buku mengenai cara menyusun bukti dalam matematika yang mungkin
+ berguna. Secara khusus, bacalah \emph{How to Read and do Proofs: An
+ Introduction to Mathematical Thought Processes} \citep{Solow2013} dan
+ \emph{How to Prove It: A Structured Approach} \citep{Velleman2019}.
+-\href{http://www.people.vcu.edu/~rhammack/BookOfProof/BookOfProof.pdf}{\emph{Book
++\href{https://richardhammack.github.io/BookOfProof/}{\emph{Book
+ of Proof}} \citep{Hammack2013} dan
+ \href{https://scholarworks.gvsu.edu/books/7/}{\emph{Mathematical
+ Reasoning}} \citep{Sandstrum2019} merupakan buku tentang bukti yang tersedia
+ secara bebas di internet. Para filsuf mungkin akan menganggap
+-\emph{More Precisely: The Math you need to do Philosophy}
++\emph{More Precisely: The Math You Need to Do Philosophy}
+ \citep{Steinhart2018} sebagai pengantar yang baik untuk penalaran matematis.
+ 
+ Berbagai panduan yang lebih singkat tentang bukti juga tersedia di internet;
+@@ -27,7 +27,7 @@ misalnya,
+ \href{https://math.berkeley.edu/~hutching/teach/proofs.pdf}{``Introduction
+   to Mathematical Arguments''} \citep{Hutchings2003} dan
+ \href{https://eugeniacheng.com/wp-content/uploads/2017/02/cheng-proofguide.pdf}{``How to
+-  write proofs''} \citep{Cheng2004}.
++  Write Proofs''} \citep{Cheng2004}.
+ 
+ \subsection{Video Motivasi}
+ 
+diff --git a/content/set-theory/z/milestone.tex b/content/set-theory/z/milestone.tex
+index 922bc2e..4aef43c 100644
+--- a/content/set-theory/z/milestone.tex
++++ b/content/set-theory/z/milestone.tex
+@@ -18,7 +18,7 @@ Pasangan, Himpunan Kuasa, Ketakhinggaan, dan semua instans skema Pemisahan.
+ Nama itu merupakan singkatan bagi teori himpunan \emph{Zermelo}
+ (\emph{minus} sesuatu yang akan kita jumpai kemudian). Zermelo layak menerima
+ kehormatan ini karena ia pada dasarnya merumuskan teori tersebut pada
+-\citeyear{Zermelo1908Untersuchungen}.\footnote{Untuk komentar menarik mengenai
++\citeyear{Zermelo1908}.\footnote{Untuk komentar menarik mengenai
+ sejarah dan rincian teknisnya, lihat \citet[Lampiran
+ A]{Potter2004}.}
+ 
+diff --git a/content/set-theory/z/nat.tex b/content/set-theory/z/nat.tex
+index c45a475..52f2aee 100644
+--- a/content/set-theory/z/nat.tex
++++ b/content/set-theory/z/nat.tex
+@@ -23,7 +23,7 @@ berikut aksioma lain yang dapat kita pilih sebagai gantinya:
+ 
+ \begin{defish}
+ \emph{Aksioma Ketakhinggaan Zermelo
+-\citeyear{Zermelo1908Untersuchungen}.} Terdapat himpunan~$A$ sedemikian
++\citeyear{Zermelo1908}.} Terdapat himpunan~$A$ sedemikian
+ sehingga $\emptyset\in A$ dan $(\forall x\in A)\{x\}\in A$.
+ \end{defish}
+ 

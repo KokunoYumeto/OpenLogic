@@ -1,0 +1,119 @@
+diff --git a/README.md b/README.md
+index 71ebabf..2af29ef 100644
+--- a/README.md
++++ b/README.md
+@@ -43,7 +43,7 @@ latexmk -r ../../../latexmkrc completeness
+ 
+ மூலநூல் [Open Logic Project](https://openlogicproject.org/) மற்றும் அதன் பங்களிப்பாளர்களின் படைப்பு. ஒவ்வொரு பகுதியின் மூலமும் `content/` கோப்புகளில் குறிப்பிடப்பட்டுள்ளது.
+ 
+-மொழிபெயர்ப்பு, மறுபார்வை, அச்சுக்கோப்பு ஆகியவை செயற்கை நுண்ணறிவால் செய்யப்பட்டவை (KokunoYumeto தொகுப்பு); எந்த மனிதரும் சரிபார்க்கவில்லை. மொழிபெயர்ப்பு: OpenAI Codex இல் GPT-5.6 Sol, GPT-6 Sol (Ultra). டிசம்பர் 2026 ஆங்கில உரைக்கு ஏற்ப: GPT-6 Astra (ChatGPT Pro முறை), Gemini 4 Neon (Google, effort extra high). தற்போதைய அமைப்பு: Claude Opus 5.5 (Anthropic, effort max). முந்தைய பதிப்புகளும் அவற்றின் குறிப்புகளும் பதிவுகளும் [archive/edition-2026-12](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/tree/archive/edition-2026-12) கிளையிலும் [வெளியீடுகளிலும்](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/releases) உள்ளன. 21 டிசம்பர் 2026 அன்று Gemini 4 Neon (Google, effort extra high) மொழிபெயர்ப்பை ஆங்கில உரையுடன் (திருத்தம் `0c87d6b9`) ஒப்பிட்டு, ஆங்கில உரைக்கு நாங்கள் முன்மொழிந்த திருத்தங்களை மொழிபெயர்ப்பிலிருந்து நீக்கியது; இதனால் மொழிபெயர்ப்பு மீண்டும் ஆங்கில உரையைப் பின்பற்றுகிறது. Claude Opus 5.5 (Anthropic, effort max) அதைச் சரிபார்த்து இணைத்தது. 22 டிசம்பர் 2026 அன்று Claude Opus 5.5 (Anthropic, effort xhigh) ஒவ்வொரு கோப்பையும் Richard Zach இன் ஆங்கில உரையுடன் (திருத்தம் `e96cf52b`) வாக்கியம் வாக்கியமாகவும் சூத்திரம் சூத்திரமாகவும் ஒப்பிட்டுப் படித்தது; அதனால் செய்யப்பட்ட மாற்றங்கள் [records](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/tree/main/records) இல் பதிவாகியுள்ளன. 23 டிசம்பர் 2026 அன்று Claude Opus 5.5 (Anthropic, effort xhigh) கலைச்சொற்களை ஒருமைப்படுத்தியது: ஆங்கிலத்தின் ஒவ்வொரு பொருளுக்கும் ஒரே வடிவம், அந்த வடிவம் எடுக்கப்பட்ட மூலத்துடன்; அதே நாளில் Claude Opus 5.5 (Anthropic, effort max) கலைச்சொற்களுக்குப் பின் தனிச் சொல்லாக நின்ற வேற்றுமை உருபுகளை அவற்றோடு இணைத்தது; இவையும் records இல் பதிவாகியுள்ளன. பின்னர் அதே நாளில் Claude Opus 5.5 (Anthropic, effort max), Richard Zach தம் உரையில் அண்மையில் சேர்த்த #478, #471, #500, #474 திருத்தங்களை (திருத்தம் `1e06e297`) மொழிபெயர்ப்பில் சேர்த்தது; #474 இல் மாறிய வாய்பாடுகளை ஒரு நிரல் அவரது உரையிலிருந்து எடுத்தது, அதன் புதிய வாக்கியங்களை Claude Opus 5.5 (Anthropic, effort xhigh) மொழிபெயர்த்தது. 24 டிசம்பர் 2026 அன்று Claude Opus 5.6 (Anthropic, effort max), வேற்றுமை உருபு தவறான வடிவத்தோடு அச்சிடப்பட்ட இடங்களைத் திருத்தியது; இதுவும் records இல் பதிவாகியுள்ளது. 27 டிசம்பர் 2026 அன்று Claude Opus 5.6 (Anthropic, effort high), Richard Zach தம் உரையில் அண்மையில் செய்த திருத்தங்களை (திருத்தம் `b7816c38`) மொழிபெயர்ப்பில் சேர்த்தது; Claude Opus 5.6 (Anthropic, effort medium) அவை ஒவ்வொன்றையும் ஆங்கில மூலத்துடன் ஒப்பிட்டுப் படித்தது. 30 டிசம்பர் 2026 அன்று GPT-6.2 Sol (OpenAI, reasoning effort max), ஆங்கில உரையில் அதன்பின் `f7981a64` திருத்தம் வரை செய்யப்பட்ட மாற்றங்களை மொழிபெயர்த்தது; GPT-6.3 Astra (OpenAI, reasoning effort max) அவற்றை மொழிபெயர்ப்பில் சேர்த்துச் சரிபார்த்தது; Claude Opus 5.6 (Anthropic, effort max) அவற்றை ஆங்கில மூலத்துடன் ஒப்பிட்டுப் படித்தது. 31 டிசம்பர் 2026 அன்று Gemini 4 Carbon (Google, effort high), ஆங்கில உரையில் அன்று `38dc3088` திருத்தம் வரை செய்யப்பட்ட மாற்றங்களை மொழிபெயர்த்தது; மற்றொரு Gemini 4 Carbon அவற்றை ஆங்கில மூலத்துடன் ஒப்பிட்டுப் படித்தது; Claude Opus 5.6 (Anthropic, effort max) அவற்றை மொழிபெயர்ப்பில் சேர்த்து, சரிபார்த்து, ஆங்கில மூலத்துடன் ஒப்பிட்டுப் படித்தது.
++மொழிபெயர்ப்பு, மறுபார்வை, அச்சுக்கோப்பு ஆகியவை செயற்கை நுண்ணறிவால் செய்யப்பட்டவை (KokunoYumeto தொகுப்பு); எந்த மனிதரும் சரிபார்க்கவில்லை. மொழிபெயர்ப்பு: OpenAI Codex இல் GPT-5.6 Sol, GPT-6 Sol (Ultra). டிசம்பர் 2026 ஆங்கில உரைக்கு ஏற்ப: GPT-6 Astra (ChatGPT Pro முறை), Gemini 4 Neon (Google, effort extra high). தற்போதைய அமைப்பு: Claude Opus 5.5 (Anthropic, effort max). முந்தைய பதிப்புகளும் அவற்றின் குறிப்புகளும் பதிவுகளும் [archive/edition-2026-12](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/tree/archive/edition-2026-12) கிளையிலும் [வெளியீடுகளிலும்](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/releases) உள்ளன. 21 டிசம்பர் 2026 அன்று Gemini 4 Neon (Google, effort extra high) மொழிபெயர்ப்பை ஆங்கில உரையுடன் (திருத்தம் `0c87d6b9`) ஒப்பிட்டு, ஆங்கில உரைக்கு நாங்கள் முன்மொழிந்த திருத்தங்களை மொழிபெயர்ப்பிலிருந்து நீக்கியது; இதனால் மொழிபெயர்ப்பு மீண்டும் ஆங்கில உரையைப் பின்பற்றுகிறது. Claude Opus 5.5 (Anthropic, effort max) அதைச் சரிபார்த்து இணைத்தது. 22 டிசம்பர் 2026 அன்று Claude Opus 5.5 (Anthropic, effort xhigh) ஒவ்வொரு கோப்பையும் Richard Zach இன் ஆங்கில உரையுடன் (திருத்தம் `e96cf52b`) வாக்கியம் வாக்கியமாகவும் சூத்திரம் சூத்திரமாகவும் ஒப்பிட்டுப் படித்தது; அதனால் செய்யப்பட்ட மாற்றங்கள் [records](https://github.com/KokunoYumeto/OpenLogic-ta-Taml-IN/tree/main/records) இல் பதிவாகியுள்ளன. 23 டிசம்பர் 2026 அன்று Claude Opus 5.5 (Anthropic, effort xhigh) கலைச்சொற்களை ஒருமைப்படுத்தியது: ஆங்கிலத்தின் ஒவ்வொரு பொருளுக்கும் ஒரே வடிவம், அந்த வடிவம் எடுக்கப்பட்ட மூலத்துடன்; அதே நாளில் Claude Opus 5.5 (Anthropic, effort max) கலைச்சொற்களுக்குப் பின் தனிச் சொல்லாக நின்ற வேற்றுமை உருபுகளை அவற்றோடு இணைத்தது; இவையும் records இல் பதிவாகியுள்ளன. பின்னர் அதே நாளில் Claude Opus 5.5 (Anthropic, effort max), Richard Zach தம் உரையில் அண்மையில் சேர்த்த #478, #471, #500, #474 திருத்தங்களை (திருத்தம் `1e06e297`) மொழிபெயர்ப்பில் சேர்த்தது; #474 இல் மாறிய வாய்பாடுகளை ஒரு நிரல் அவரது உரையிலிருந்து எடுத்தது, அதன் புதிய வாக்கியங்களை Claude Opus 5.5 (Anthropic, effort xhigh) மொழிபெயர்த்தது. 24 டிசம்பர் 2026 அன்று Claude Opus 5.6 (Anthropic, effort max), வேற்றுமை உருபு தவறான வடிவத்தோடு அச்சிடப்பட்ட இடங்களைத் திருத்தியது; இதுவும் records இல் பதிவாகியுள்ளது. 27 டிசம்பர் 2026 அன்று Claude Opus 5.6 (Anthropic, effort high), Richard Zach தம் உரையில் அண்மையில் செய்த திருத்தங்களை (திருத்தம் `b7816c38`) மொழிபெயர்ப்பில் சேர்த்தது; Claude Opus 5.6 (Anthropic, effort medium) அவை ஒவ்வொன்றையும் ஆங்கில மூலத்துடன் ஒப்பிட்டுப் படித்தது. 30 டிசம்பர் 2026 அன்று GPT-6.2 Sol (OpenAI, reasoning effort max), ஆங்கில உரையில் அதன்பின் `f7981a64` திருத்தம் வரை செய்யப்பட்ட மாற்றங்களை மொழிபெயர்த்தது; GPT-6.3 Astra (OpenAI, reasoning effort max) அவற்றை மொழிபெயர்ப்பில் சேர்த்துச் சரிபார்த்தது; Claude Opus 5.6 (Anthropic, effort max) அவற்றை ஆங்கில மூலத்துடன் ஒப்பிட்டுப் படித்தது. 31 டிசம்பர் 2026 அன்று Gemini 4 Carbon (Google, effort high), ஆங்கில உரையில் அன்று `38dc3088` திருத்தம் வரை செய்யப்பட்ட மாற்றங்களை மொழிபெயர்த்தது; மற்றொரு Gemini 4 Carbon அவற்றை ஆங்கில மூலத்துடன் ஒப்பிட்டுப் படித்தது; Claude Opus 5.6 (Anthropic, effort max) அவற்றை மொழிபெயர்ப்பில் சேர்த்து, சரிபார்த்து, ஆங்கில மூலத்துடன் ஒப்பிட்டுப் படித்தது. 2027 ஜனவரி 2 அன்று Claude Opus 5.6 (Anthropic, effort max), ஜனவரி 1 இன் மாற்றங்களை `d156c9f9` திருத்தம் வரை மொழிபெயர்த்தது.
+ 
+ இந்த உரை [கிரியேட்டிவ் காமன்ஸ் பெயர்சுட்டுதல் 4.0 பன்னாட்டு உரிமத்தின்](https://creativecommons.org/licenses/by/4.0/deed.ta) கீழ் வழங்கப்படுகிறது. [நிழற்படங்களுக்குத்](https://github.com/OpenLogicProject/photos) தனி விதிமுறைகள் உள்ளன; அவை நூலின் இறுதியில் உள்ள படங்களுக்கான நன்றியுரையில் தரப்பட்டுள்ளன. எழுத்துருக்கள் SIL Open Font License இன் கீழ் உள்ளன (`fonts/NOTO-LICENSE.txt`).
+ 
+diff --git a/content/first-order-logic/models-theories/theories.tex b/content/first-order-logic/models-theories/theories.tex
+index ed4feec..1fa6098 100644
+--- a/content/first-order-logic/models-theories/theories.tex
++++ b/content/first-order-logic/models-theories/theories.tex
+@@ -11,6 +11,16 @@
+ 
+ \olsection{முதல்தரக் கோட்பாடுகளின் எடுத்துக்காட்டுகள்}
+ 
++தருக்கவியலாளர்கள், கணிதவியலாளர்கள், மெய்யியலாளர்கள், கணினி அறிவியலாளர்கள்
++ஆகியோருக்கு ஆர்வமூட்டும் நூற்றுக்கணக்கான முதல்தரக் கோட்பாடுகள் உள்ளன; தருக்கவியலாளர்கள்
++அவற்றை அடிகோளாக்கி ஆய்வு செய்துள்ளனர். அவை அனைத்தையும் நம்மால் ஆராய இயலாது; ஒரு சிறிய
++தேர்வே போதுமானதாக இருக்க வேண்டும். இவை அனைத்தும், தம்மளவிலேயே ஆர்வத்துக்குரிய ஒரு
++கட்டமைப்பின் அல்லது கட்டமைப்புகளின் வகுப்பின் தொடர்புகளையும் சார்புகளையும் ஒரு சிறிய முதல்தர
++மொழியைப் பயன்படுத்தி விவரிக்கின்றன. இதற்கு அவை முடிவுறு அடிகோள் கணங்களையோ சுருக்கமாக
++விவரிக்கக்கூடிய அடிகோள் கணங்களையோ பயன்படுத்துகின்றன. ஆகவே இவை அனைத்தும், முடிவுறு
++எண்ணிக்கையிலான அல்லது கணிக்கத்தக்கவாறு தீர்மானிக்கத்தக்க அடிகோள்களைக் கொண்ட கோட்பாடுகளின்
++எடுத்துக்காட்டுகள்; அவ்வாறில்லாத கோட்பாடுகளும் நிச்சயமாக உள்ளன.
++
+ \begin{ex}
+ மொழி~$\Lang L_<$ இல் கண்டிப்பான நேரியல் வரிசைகளின் கோட்பாடு பின்வரும்
+ கணத்தால் அடிகோளாக்கப்படுகிறது:
+diff --git a/content/history/biographies/bertrand-russell.tex b/content/history/biographies/bertrand-russell.tex
+index 036ef10..d83c9bf 100644
+--- a/content/history/biographies/bertrand-russell.tex
++++ b/content/history/biographies/bertrand-russell.tex
+@@ -53,7 +53,7 @@
+ 
+ \begin{reading}
+ 1872 முதல் 1967 வரையிலான தமது வாழ்க்கையை உள்ளடக்கிய மூன்று பகுதிச்
+-சுயசரிதையை ரஸ்ஸல் எழுதினார் \citep{Russell1967,Russell1968,Russell1969}.
++சுயசரிதையை ரஸ்ஸல் எழுதினார் \citep{Russell1967}.
+ மேக்மாஸ்டர் பல்கலைக்கழகத்தில் உள்ள பெர்ட்ரண்டு ரஸ்ஸல் ஆராய்ச்சி
+ மையத்தில் அவருடைய ஆவணக்காப்பகம் உள்ளது. தேடத்தக்க சுட்டியுடனான
+ தொகுக்கப்பட்ட படைப்புகள், ஆவணக்காப்புத் திட்டங்கள் பற்றிய தகவலுக்கு
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index d4f4f95..1be0b0c 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -10,9 +10,8 @@
+ 
+ \olsection{$\beta$-குறைத்தல்}
+ 
+-(இணைநிலையல்லாத) $\beta$-குறைத்தல் சர்ச்--ரோசர் பண்பைக் கொண்டுள்ளது என்று
+-காட்ட, $M \bred M'$ அப்போதும் அப்போது மட்டுமே $M \bredpar M'$ என்று
+-காட்டுகிறோம்.
++(இணைநிலையல்லாத) $\beta$-குறைத்தல் சர்ச்--ரோசர் பண்பைக் கொண்டுள்ளது என்று காட்ட, $\bred$
++என்பது $\bredpar$ ஐக் கொண்டிருக்கும் மிகச்சிறிய கடப்புத் தொடர்பு என்று காட்டுகிறோம்.
+ 
+ \begin{lem}\ollabel{lem:one-par}
+   $M \bredone M'$ எனில், $M \bredpar M'$.
+diff --git a/content/methods/proofs/resources.tex b/content/methods/proofs/resources.tex
+index 258c21c..3ab5c9f 100644
+--- a/content/methods/proofs/resources.tex
++++ b/content/methods/proofs/resources.tex
+@@ -15,21 +15,21 @@
+ Mathematical Thought Processes} \citep{Solow2013},
+ \emph{How to Prove It: A Structured Approach}
+ \citep{Velleman2019} ஆகியவற்றைப் பாருங்கள்.
+-\href{http://www.people.vcu.edu/~rhammack/BookOfProof/BookOfProof.pdf}{\emph{Book
++\href{https://richardhammack.github.io/BookOfProof/}{\emph{Book
+ of Proof}} \citep{Hammack2013},
+ \href{https://scholarworks.gvsu.edu/books/7/}{\emph{Mathematical
+ Reasoning}} \citep{Sandstrum2019} ஆகிய நிறுவல்
+ நூல்களை இணையத்தில் இலவசமாகப் பெறலாம்.
+ மெய்யியலில் ஆர்வமுள்ளவர்களுக்கு, கணித நியாயித்தலை
+-அறிமுகப்படுத்தும் \emph{More Precisely: The Math you
+-need to do Philosophy} \citep{Steinhart2018} பயனாகலாம்.
++அறிமுகப்படுத்தும் \emph{More Precisely: The Math You
++Need to Do Philosophy} \citep{Steinhart2018} பயனாகலாம்.
+ 
+ நிறுவல்கள் பற்றிய சுருக்கமான வழிகாட்டிகளும்
+ இணையத்தில் கிடைக்கின்றன. எடுத்துக்காட்டாக,
+ \href{https://math.berkeley.edu/~hutching/teach/proofs.pdf}{``Introduction
+   to Mathematical Arguments''} \citep{Hutchings2003},
+ \href{https://eugeniacheng.com/wp-content/uploads/2017/02/cheng-proofguide.pdf}{``How to
+-  write proofs''} \citep{Cheng2004} ஆகியவற்றைப்
++  Write Proofs''} \citep{Cheng2004} ஆகியவற்றைப்
+ பார்க்கலாம்.
+ 
+ \subsection{ஊக்கம் தரும் காணொளிகள்}
+diff --git a/content/set-theory/z/milestone.tex b/content/set-theory/z/milestone.tex
+index f52c043..1698f7d 100644
+--- a/content/set-theory/z/milestone.tex
++++ b/content/set-theory/z/milestone.tex
+@@ -22,7 +22,7 @@ $\Zminus$ கோட்பாடு பின்வரும் அடிகோ
+ 
+ இப்பெயர் (பின்னர் நாம் காணவிருக்கும் ஏதோவொன்று \emph{நீக்கப்பட்ட})
+ \emph{செர்மேலோ} கணக் கோட்பாட்டைக் குறிக்கிறது. செர்மேலோ இப்பெருமைக்குத்
+-தகுதியானவர்; ஏனெனில் அவர் தமது \citeyear{Zermelo1908Untersuchungen} ஆம்
++தகுதியானவர்; ஏனெனில் அவர் தமது \citeyear{Zermelo1908} ஆம்
+ ஆண்டுப் படைப்பில் அடிப்படையில் இக்கோட்பாட்டையே வகுத்தார்.\footnote{இதன்
+ வரலாறும் தொழில்நுட்ப விவரங்களும் பற்றிய சுவையான குறிப்புகளுக்கு
+ \citet[Appendix A]{Potter2004} ஐப் பார்க்கவும்.}
+diff --git a/content/set-theory/z/nat.tex b/content/set-theory/z/nat.tex
+index 2fa2dbf..eb3905a 100644
+--- a/content/set-theory/z/nat.tex
++++ b/content/set-theory/z/nat.tex
+@@ -25,7 +25,7 @@
+ அதற்குப் பதிலாக நாம் ஏற்றிருக்கக்கூடிய வேறோர் அடிகோள் இதோ:
+ 
+ \begin{defish}
+-\emph{செர்மேலோவின் \citeyear{Zermelo1908Untersuchungen} ஆம் ஆண்டு
++\emph{செர்மேலோவின் \citeyear{Zermelo1908} ஆம் ஆண்டு
+ முடிவிலி அடிகோள்.} $\emptyset \in A$ ஆகவும்
+ $(\forall x \in A)\{x\} \in A$ ஆகவும் உள்ள ஒரு கணம் $A$ உள்ளது.
+ \end{defish}

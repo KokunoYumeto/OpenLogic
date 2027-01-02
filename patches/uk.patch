@@ -1,0 +1,118 @@
+diff --git a/README.md b/README.md
+index 0610de2..8554992 100644
+--- a/README.md
++++ b/README.md
+@@ -68,9 +68,10 @@ latexmk -r ../../../latexmkrc completeness
+ - Виправлення, які Richard Zach вніс до англійського тексту 25 грудня 2026 року: переклад — GPT-6.2 Sol (OpenAI, reasoning effort high), звірка з англійським текстом — Claude Opus 5.6 (Anthropic, effort medium).
+ - Зміни в англійському тексті від 28 і 29 грудня 2026 року: переклад — GPT-6.2 Sol (OpenAI, reasoning effort max), внесення й перевірка — GPT-6.3 Astra (OpenAI, reasoning effort max), звірка з англійським текстом — Claude Opus 5.6 (Anthropic, effort max).
+ - Зміни в англійському тексті від 31 грудня 2026 року: переклад і друге читання — Gemini 4 Carbon (Google, effort high), внесення, перевірка та звірка з англійським текстом — Claude Opus 5.6 (Anthropic, effort max).
++- Зміни в англійському тексті від 1 січня 2027 року: переклад — Claude Opus 5.6 (Anthropic, effort max).
+ - Координація: Floris Alderliefste.
+ 
+-Переклад відповідає редакції `38dc3088` англійського тексту.
++Переклад відповідає редакції `d156c9f9` англійського тексту.
+ 
+ Ліцензія: [Creative Commons Із зазначенням авторства 4.0 Міжнародна](https://creativecommons.org/licenses/by/4.0/deed.uk). [Фотографії](https://github.com/OpenLogicProject/photos) мають власні умови, їх наведено наприкінці кожної книжки. Шрифти поширюються за SIL Open Font License (`fonts/OFL.txt`).
+ 
+diff --git a/content/first-order-logic/models-theories/theories.tex b/content/first-order-logic/models-theories/theories.tex
+index 4121f38..9db5050 100644
+--- a/content/first-order-logic/models-theories/theories.tex
++++ b/content/first-order-logic/models-theories/theories.tex
+@@ -10,6 +10,16 @@
+ 
+ \olsection{Приклади теорій першого порядку}
+ 
++Є сотні теорій першого порядку, які цікавлять логіків, математиків,
++філософів та інформатиків і які логіки аксіоматизували й дослідили.
++Розглянути їх усі годі й сподіватися, тож доведеться обмежитися невеликою
++добіркою. Усі вони описують відношення та функції якоїсь структури чи
++класу структур, які цікаві самі по собі, за допомогою невеликої мови
++першого порядку. Для цього вони використовують множини аксіом, які
++скінченні або які можна стисло описати. Отже, усе це приклади теорій,
++аксіоми яких утворюють скінченну або обчислювано розв’язну множину;
++звісно, є й теорії, для яких це не так.
++
+ \begin{ex}
+ Теорію строгих лінійних порядків у мові~$\Lang L_<$ аксіоматизовано множиною
+ \begin{align*}
+diff --git a/content/history/biographies/bertrand-russell.tex b/content/history/biographies/bertrand-russell.tex
+index f2e9d2b..d7e9be4 100644
+--- a/content/history/biographies/bertrand-russell.tex
++++ b/content/history/biographies/bertrand-russell.tex
+@@ -21,7 +21,7 @@
+ Рассел з головою поринув у політику й громадську діяльність. Під час Першої світової війни його заарештували й ув’язнили на шість місяців за пацифістську діяльність і протести. У в’язниці він міг писати й читати і, за його словами, цей досвід був «цілком приємним». Він і далі виступав за мир, і 1961 року його знову ув’язнили~--- за участь у мітингу за ядерне роззброєння. Він також пережив авіакатастрофу 1948 року, в якій вижили лише ті, хто сидів у салоні для курців. Тому Рассел твердив, що завдячує життям курінню. Він був одружений чотири рази, але мав славу людини, схильної до позашлюбних романів. Рассел помер 2 лютого 1970 року у віці 97 років у Пенріндейдрайті, в Уельсі.
+ 
+ \begin{reading}
+-Рассел написав автобіографію у трьох частинах, яка охоплює його життя в 1872--1967 роках \citep{Russell1967,Russell1968,Russell1969}. Архіви Бертрана Рассела зберігаються в Дослідницькому центрі Бертрана Рассела при Університеті Макмастера. Відомості про томи зібрання його праць (зокрема про покажчики з можливістю пошуку) й архівні проєкти див. на сайті центру \citet{Duncan2015}. Стаття Рассела \emph{On Denoting} \citep{Russell1905}~--- класика аналітичної філософії 20-го століття.
++Рассел написав автобіографію у трьох частинах, яка охоплює його життя в 1872--1967 роках \citep{Russell1967}. Архіви Бертрана Рассела зберігаються в Дослідницькому центрі Бертрана Рассела при Університеті Макмастера. Відомості про томи зібрання його праць (зокрема про покажчики з можливістю пошуку) й архівні проєкти див. на сайті центру \citet{Duncan2015}. Стаття Рассела \emph{On Denoting} \citep{Russell1905}~--- класика аналітичної філософії 20-го століття.
+ 
+ У статті про Рассела в Стенфордській енциклопедії філософії \citep{Irvine2015} є аудіоуривки, в яких він говорить про бажання й політичну теорію. В інтернеті доступно багато відеоінтерв’ю з Расселом. Побачити, як він розповідає про куріння й про те, як потрапив в авіакатастрофу, можна, наприклад, у \citet{RussellND}. Деякі праці Рассела, зокрема його \emph{Introduction to Mathematical Philosophy}, доступні як безплатні аудіокнижки на \citet{LibriVoxND}.
+ \end{reading}
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index 847decb..ef07c5c 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -11,8 +11,8 @@
+ \olsection{$\beta$-редукція}
+ 
+ Щоб довести, що (непаралельна) $\beta$-редукція має властивість
+-Черча--Россера, покажемо, що $M \bred M'$ тоді й лише тоді, коли
+-$M \bredpar M'$.
++Черча--Россера, покажемо, що $\bred$~--- найменше транзитивне відношення,
++що містить~$\bredpar$.
+ 
+ \begin{lem}\ollabel{lem:one-par}
+   Якщо $M \bredone M'$, то $M \bredpar M'$.
+diff --git a/content/methods/proofs/resources.tex b/content/methods/proofs/resources.tex
+index 989e932..bf3c226 100644
+--- a/content/methods/proofs/resources.tex
++++ b/content/methods/proofs/resources.tex
+@@ -15,19 +15,19 @@
+ Mathematical Thought Processes} \citep{Solow2013} і \emph{How to
+ Prove It: A Structured Approach} \citep{Velleman2019}.
+ Підручники з доведень
+-\href{http://www.people.vcu.edu/~rhammack/BookOfProof/BookOfProof.pdf}{\emph{Book
++\href{https://richardhammack.github.io/BookOfProof/}{\emph{Book
+ of Proof}} \citep{Hammack2013} і
+ \href{https://scholarworks.gvsu.edu/books/7/}{\emph{Mathematical
+ Reasoning}} \citep{Sandstrum2019} є у вільному доступі в інтернеті.
+ Для філософів добрим вступом до математичних міркувань може стати
+ \emph{More
+-Precisely: The Math you need to do Philosophy} \citep{Steinhart2018}.
++Precisely: The Math You Need to Do Philosophy} \citep{Steinhart2018}.
+ 
+ В інтернеті є також різні коротші посібники з доведень, наприклад,
+ \href{https://math.berkeley.edu/~hutching/teach/proofs.pdf}{«Introduction
+   to Mathematical Arguments»} \citep{Hutchings2003} і
+ \href{https://eugeniacheng.com/wp-content/uploads/2017/02/cheng-proofguide.pdf}{«How to
+-  write proofs»} \citep{Cheng2004}.
++  Write Proofs»} \citep{Cheng2004}.
+ 
+ \subsection{Відео для мотивації}
+ 
+diff --git a/content/set-theory/z/milestone.tex b/content/set-theory/z/milestone.tex
+index bd2b1f9..b25822a 100644
+--- a/content/set-theory/z/milestone.tex
++++ b/content/set-theory/z/milestone.tex
+@@ -11,7 +11,7 @@
+ Теорія $\Zminus$ має аксіоми об’ємності, об’єднання, пари, булеана, нескінченності й усі окремі випадки схеми виділення.
+ \end{defn}
+ 
+-Назва означає теорію множин \emph{Цермело} (\emph{мінус} дещо, про що йтиметься далі). Цермело заслужив цю честь, бо, по суті, сформулював цю теорію у своїй праці \citeyear{Zermelo1908Untersuchungen} року.\footnote{Цікаві зауваження про історію й технічні подробиці див. \citet[Додаток
++Назва означає теорію множин \emph{Цермело} (\emph{мінус} дещо, про що йтиметься далі). Цермело заслужив цю честь, бо, по суті, сформулював цю теорію у своїй праці \citeyear{Zermelo1908} року.\footnote{Цікаві зауваження про історію й технічні подробиці див. \citet[Додаток
+ A]{Potter2004}.}
+ 
+ Ця теорія досить потужна, щоб охопити величезний обсяг математики. Зокрема, вам \emph{варто} ще раз переглянути \refcase{a}\olref[sfr][][]{part} і переконатися, що все, що ми робили наївно, можна зробити формальніше в межах~$\Zminus$. (Трохи попрацювавши над цим, ви, можливо, захочете перескочити до \refcase{g}\olref[sth][z][arbintersections]{sec}.) Тож відтепер, уже без окремих застережень, вважатимемо, що працюємо в теорії $\Zminus$ (принаймні в ній).
+diff --git a/content/set-theory/z/nat.tex b/content/set-theory/z/nat.tex
+index 4325cea..81755d0 100644
+--- a/content/set-theory/z/nat.tex
++++ b/content/set-theory/z/nat.tex
+@@ -10,7 +10,7 @@
+ Нашу аксіому нескінченності ми сформулювали слідом за \citet{VonNeumann1925}. Але ось інша аксіома, яку можна було б натомість прийняти:
+ 
+ \begin{defish}
+-\emph{Аксіома нескінченності Цермело (\citeyear{Zermelo1908Untersuchungen}).} Існує така множина $A$, що $\emptyset \in A$ і $(\forall x \in A)\{x\} \in A$.
++\emph{Аксіома нескінченності Цермело (\citeyear{Zermelo1908}).} Існує така множина $A$, що $\emptyset \in A$ і $(\forall x \in A)\{x\} \in A$.
+ \end{defish}
+ 
+ Якби ми скористалися аксіомою Цермело замість нашої аксіоми нескінченності (навіяної фон Нейманом), то так само дістали б нескінченну за Дедекіндом множину, а отже, й алгебру Дедекінда. За підходом Цермело виділеним елементом нашої алгебри знову була б порожня множина $\emptyset$ (наш замінник числа $0$), але ін’єкцію задавало б відображення $x \mapsto \{x\}$, а не $x \mapsto x \cup \{x\}$. Найпростіший наслідок такий: Цермело розглядає число $2$ як $\{\{\emptyset\}\}$, тоді як ми (разом із фон Нейманом) розглядаємо число $2$ як $\{\emptyset, \{\emptyset\}\}$.

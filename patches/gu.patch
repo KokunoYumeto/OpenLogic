@@ -1,0 +1,115 @@
+diff --git a/README.md b/README.md
+index 3fe9beb..8b46aa6 100644
+--- a/README.md
++++ b/README.md
+@@ -59,6 +59,7 @@ latexmk -r ../../../latexmkrc completeness
+ - અંગ્રેજી પાઠની `b7816c380` આવૃત્તિ (27 ડિસેમ્બર 2026)ના ફેરફારોનો અનુવાદ: Claude Opus 5.6 (Anthropic, effort high); અંગ્રેજી સાથે મેળવીને વાંચન: Claude Opus 5.6 (Anthropic, effort medium)
+ - અંગ્રેજી પાઠની `f7981a64b` આવૃત્તિ (29 ડિસેમ્બર 2026)ના ફેરફારોનો અનુવાદ: GPT-6.2 Sol (OpenAI, reasoning effort max); અનુવાદમાં ઉમેરવું અને ચકાસવું: GPT-6.3 Astra (OpenAI, reasoning effort max); અંગ્રેજી સાથે મેળવીને વાંચન: Claude Opus 5.6 (Anthropic, effort max)
+ - અંગ્રેજી પાઠની `38dc3088c` આવૃત્તિ (31 ડિસેમ્બર 2026)ના ફેરફારોનો અનુવાદ અને બીજું વાંચન: Gemini 4 Carbon (Google, effort high); અનુવાદમાં ઉમેરવું, ચકાસવું અને અંગ્રેજી સાથે મેળવીને વાંચન: Claude Opus 5.6 (Anthropic, effort max)
++- અંગ્રેજી પાઠની `d156c9f9` આવૃત્તિ (1 જાન્યુઆરી 2027)ના ફેરફારોનો અનુવાદ: Claude Opus 5.6 (Anthropic, effort max)
+ - *Sets, Logic, Computation*નાં પોતાનાં લખાણો: OpenAI Codex (GPT-6.1 Sol અને GPT-6 Astra, reasoning effort ultra; GPT-6.3 Astra, reasoning effort max), હાલના અંગ્રેજી પાઠ સાથે સરખામણી: Claude Opus 5.6 (Anthropic, effort high); બીજાં છ પાઠ્યપુસ્તકોનાં પોતાનાં લખાણો: Claude Opus 5.6 (Anthropic, effort max), અંશતઃ Gemini 4 Neonના (Google, effort extra high) મુસદ્દા પરથી
+ - હાલની ગોઠવણી, સંકલન અને ચકાસણી: Claude Opus 5.6 (Anthropic, effort max)
+ - 21 ડિસેમ્બર 2026નું અગાઉનું પ્રકાશન: Gemini 4 Neon (Google, effort extra high)
+diff --git a/content/first-order-logic/models-theories/theories.tex b/content/first-order-logic/models-theories/theories.tex
+index ca66368..df09b07 100644
+--- a/content/first-order-logic/models-theories/theories.tex
++++ b/content/first-order-logic/models-theories/theories.tex
+@@ -10,6 +10,14 @@
+ 
+ \olsection{પ્રથમ-ક્રમ સિદ્ધાંતોનાં ઉદાહરણો}
+ 
++એવા સેંકડો પ્રથમ-ક્રમ સિદ્ધાંતો છે જેમાં તર્કશાસ્ત્રીઓ, ગણિતશાસ્ત્રીઓ, તત્ત્વચિંતકો અને કમ્પ્યુટર વિજ્ઞાનીઓને
++રસ છે અને જેમને તર્કશાસ્ત્રીઓએ સ્વયંસિદ્ધીકૃત કરીને તેમનો અભ્યાસ કર્યો છે. તે બધાનું અવલોકન કરવાની આશા
++આપણે રાખી શકીએ નહીં; એક નાની પસંદગીથી ચલાવવું પડશે. આ બધા સિદ્ધાંતો એક નાની પ્રથમ-ક્રમ ભાષા વડે એવી
++કોઈ સંરચનાના, અથવા સંરચનાઓના એવા કોઈ વર્ગના, સંબંધો અને ફલનોનું વર્ણન કરે છે જે પોતે જ રસપ્રદ હોય. તે
++માટે સ્વયંસિદ્ધિઓના એવા ગણો વપરાય છે જે સાન્ત હોય, અથવા જેમનું ટૂંકમાં વર્ણન થઈ શકે. આમ, આ બધા એવા
++સિદ્ધાંતોનાં ઉદાહરણો છે જેમની સ્વયંસિદ્ધિઓ સંખ્યામાં સાન્ત અથવા સંગણનીય રીતે નિર્ણેય છે; અલબત્ત, એવા
++સિદ્ધાંતો પણ છે જેમાં આમ નથી.
++
+ \begin{ex}
+ ભાષા~$\Lang L_<$માં કડક રેખીય ક્રમોનો સિદ્ધાંત નીચેના ગણ વડે
+ સ્વયંસિદ્ધીકૃત થાય છે:
+diff --git a/content/history/biographies/bertrand-russell.tex b/content/history/biographies/bertrand-russell.tex
+index 7a0cd15..79a0b7b 100644
+--- a/content/history/biographies/bertrand-russell.tex
++++ b/content/history/biographies/bertrand-russell.tex
+@@ -124,7 +124,7 @@
+ આવરી લેતી ત્રણ
+ ભાગની આત્મકથા
+ લખી હતી
+-\citep{Russell1967,Russell1968,Russell1969}.
++\citep{Russell1967}.
+ મૅકમાસ્ટર યુનિવર્સિટીમાં
+ બર્ટ્રાન્ડ રસેલ સંશોધન
+ કેન્દ્ર તેમની દસ્તાવેજી
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index 4dc1302..1e29aed 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -10,8 +10,8 @@
+ 
+ \olsection{$\beta$-લઘુકરણ}
+ 
+-(બિનસમાંતર) $\beta$-લઘુકરણ ચર્ચ--રોસર ગુણધર્મ ધરાવે છે તે બતાવવા માટે, આપણે
+-બતાવીએ છીએ કે $M \bred M'$ જો અને માત્ર જો $M \bredpar M'$.
++(બિનસમાંતર) $\beta$-લઘુકરણ ચર્ચ--રોસર ગુણધર્મ ધરાવે છે તે બતાવવા માટે, આપણે બતાવીએ છીએ કે $\bred$ એ
++$\bredpar$ને સમાવતો સૌથી નાનો પરંપરિત સંબંધ છે.
+ 
+ \begin{lem}\ollabel{lem:one-par}
+   $M \bredone M'$ હોય તો $M \bredpar M'$.
+diff --git a/content/methods/proofs/resources.tex b/content/methods/proofs/resources.tex
+index fe42b3f..40ecb49 100644
+--- a/content/methods/proofs/resources.tex
++++ b/content/methods/proofs/resources.tex
+@@ -14,14 +14,14 @@
+ છે. ખાસ કરીને \emph{How to Read and do Proofs: An Introduction to
+ Mathematical Thought Processes} \citep{Solow2013} અને \emph{How to
+ Prove It: A Structured Approach} \citep{Velleman2019} જુઓ.
+-\href{http://www.people.vcu.edu/~rhammack/BookOfProof/BookOfProof.pdf}{\emph{Book
++\href{https://richardhammack.github.io/BookOfProof/}{\emph{Book
+ of Proof}} \citep{Hammack2013} અને
+ \href{https://scholarworks.gvsu.edu/books/7/}{\emph{Mathematical
+ Reasoning}} \citep{Sandstrum2019} એ સાબિતી અંગેનાં પુસ્તકો
+ ઑનલાઇન નિઃશુલ્ક ઉપલબ્ધ છે. તત્ત્વચિંતકોને ગાણિતિક તર્કવિચારના
+ પ્રારંભિક પરિચય માટે
+ \emph{More
+-Precisely: The Math you need to do Philosophy} \citep{Steinhart2018}
++Precisely: The Math You Need to Do Philosophy} \citep{Steinhart2018}
+ ઉપયોગી લાગી શકે.
+ 
+ ઇન્ટરનેટ પર સાબિતી અંગે ટૂંકી માર્ગદર્શિકાઓ પણ છે;
+@@ -29,7 +29,7 @@ Precisely: The Math you need to do Philosophy} \citep{Steinhart2018}
+ \href{https://math.berkeley.edu/~hutching/teach/proofs.pdf}{``Introduction
+   to Mathematical Arguments''} \citep{Hutchings2003} અને
+ \href{https://eugeniacheng.com/wp-content/uploads/2017/02/cheng-proofguide.pdf}{``How to
+-  write proofs''} \citep{Cheng2004}.
++  Write Proofs''} \citep{Cheng2004}.
+ 
+ \subsection{પ્રેરક વિડિયો}
+ 
+diff --git a/content/set-theory/z/milestone.tex b/content/set-theory/z/milestone.tex
+index 401327f..c5004a0 100644
+--- a/content/set-theory/z/milestone.tex
++++ b/content/set-theory/z/milestone.tex
+@@ -17,7 +17,7 @@ $\Zminus$ માટે જરૂરી બધી સ્વયંસિદ્ધ
+ 
+ આ નામ \emph{ઝર્મેલો} ગણસિદ્ધાંત (કશુંક \emph{બાદ કરેલો};
+ તેની વાત આગળ આવશે) માટે છે. ઝર્મેલોને આ માન મળવું યોગ્ય છે,
+-કારણ કે તેમણે પોતાની \citeyear{Zermelo1908Untersuchungen}ની
++કારણ કે તેમણે પોતાની \citeyear{Zermelo1908}ની
+ કૃતિમાં મૂળભૂત રીતે આ સિદ્ધાંત ઘડ્યો હતો.\footnote{ઇતિહાસ અને
+ તકનીકી વિગતો વિશે રસપ્રદ ચર્ચા માટે \citet[પરિશિષ્ટ A]{Potter2004} જુઓ.}
+ 
+diff --git a/content/set-theory/z/nat.tex b/content/set-theory/z/nat.tex
+index b126abe..8795657 100644
+--- a/content/set-theory/z/nat.tex
++++ b/content/set-theory/z/nat.tex
+@@ -21,7 +21,7 @@
+ પણ તેના બદલે સ્વીકારી શક્યા હોત એવી બીજી સ્વયંસિદ્ધિ આ છે:
+ 
+ \begin{defish}
+-\emph{ઝર્મેલોની \citeyear{Zermelo1908Untersuchungen}ની અનંતતાની
++\emph{ઝર્મેલોની \citeyear{Zermelo1908}ની અનંતતાની
+ સ્વયંસિદ્ધિ.} એવો ગણ $A$ છે કે $\emptyset \in A$ અને
+ $(\forall x \in A)\{x\} \in A$.
+ \end{defish}

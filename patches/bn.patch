@@ -1,0 +1,129 @@
+diff --git a/README.md b/README.md
+index 6a70e78..f339469 100644
+--- a/README.md
++++ b/README.md
+@@ -58,6 +58,7 @@ latexmk -r ../../../latexmkrc completeness
+ - ইংরেজি পাঠের 27 ডিসেম্বর 2026 পর্যন্ত পরিবর্তনগুলি (সংস্করণ `b7816c38`) অনুবাদে আনা: Claude Opus 5.6 (Anthropic, effort high); ইংরেজির সঙ্গে মিলিয়ে পড়া: Claude Opus 5.6 (Anthropic, effort medium)
+ - ইংরেজি পাঠের 29 ডিসেম্বর 2026 পর্যন্ত পরিবর্তনগুলির (সংস্করণ `f7981a64`) অনুবাদ: GPT-6.2 Sol (OpenAI, reasoning effort max); অনুবাদে আনা ও যাচাই: GPT-6.3 Astra (OpenAI, reasoning effort max); ইংরেজির সঙ্গে মিলিয়ে পড়া: Claude Opus 5.6 (Anthropic, effort max)
+ - ইংরেজি পাঠের 31 ডিসেম্বর 2026-এর পরিবর্তনগুলির (সংস্করণ `38dc3088`) অনুবাদ ও দ্বিতীয় পাঠ: Gemini 4 Carbon (Google, effort high); অনুবাদে আনা, যাচাই ও ইংরেজির সঙ্গে মিলিয়ে পড়া: Claude Opus 5.6 (Anthropic, effort max)
++- ইংরেজি পাঠের 1 জানুয়ারি 2027-এর পরিবর্তনগুলির (সংস্করণ `d156c9f9`) অনুবাদ: Claude Opus 5.6 (Anthropic, effort max)
+ - বর্তমান বিন্যাস, সংকলন ও পরীক্ষা: Claude Opus 5.6 (Anthropic, effort max)
+ - 2026 সালের 21 ডিসেম্বরের আগের প্রকাশনা: Gemini 4 Neon (Google, effort extra high)
+ - সমন্বয়: Floris Alderliefste
+diff --git a/content/first-order-logic/models-theories/theories.tex b/content/first-order-logic/models-theories/theories.tex
+index 1757401..171fd04 100644
+--- a/content/first-order-logic/models-theories/theories.tex
++++ b/content/first-order-logic/models-theories/theories.tex
+@@ -10,6 +10,14 @@
+ 
+ \olsection{প্রথম-ক্রমের তত্ত্বের উদাহরণ}
+ 
++যুক্তিবিদ, গণিতবিদ, দার্শনিক ও কম্পিউটারবিজ্ঞানীদের আগ্রহের বিষয়, এমন শত শত প্রথম-ক্রমের
++তত্ত্ব আছে, যেগুলিকে যুক্তিবিদেরা স্বতঃসিদ্ধায়িত করেছেন এবং বিচার করেছেন। সবগুলি আলোচনা করার
++আশা আমরা করতে পারি না; ছোট একটি বাছাই দিয়েই কাজ চালাতে হবে। এগুলির প্রতিটি ছোট একটি
++প্রথম-ক্রমের !!{language} ব্যবহার করে এমন কোনো গঠনের, বা গঠনের এমন কোনো শ্রেণির, সম্পর্ক ও
++অপেক্ষকগুলি বর্ণনা করে যা নিজগুণেই আগ্রহের বিষয়। এর জন্য স্বতঃসিদ্ধের এমন সব সেট ব্যবহার করা হয়
++যেগুলি সসীম, বা যেগুলি সংক্ষেপে বর্ণনা করা যায়। তাই এগুলি সবই এমন তত্ত্বের উদাহরণ যাদের
++স্বতঃসিদ্ধ সংখ্যায় সসীম বা গণনাযোগ্যভাবে নির্ণেয়; অবশ্যই এমন তত্ত্বও আছে যাদের বেলায় তা নয়।
++
+ \begin{ex}
+ ভাষা~$\Lang L_<$-এ কঠোর রৈখিক ক্রমের তত্ত্বটি নিচের সেট দ্বারা
+ স্বতঃসিদ্ধায়িত:
+diff --git a/content/history/biographies/bertrand-russell.tex b/content/history/biographies/bertrand-russell.tex
+index 1d9d7f9..0a9e5a6 100644
+--- a/content/history/biographies/bertrand-russell.tex
++++ b/content/history/biographies/bertrand-russell.tex
+@@ -69,7 +69,7 @@
+ \begin{reading}
+ 1872--1967 সালের জীবন নিয়ে রাসেল
+ তিন খণ্ডে আত্মজীবনী লিখেছিলেন
+-\citep{Russell1967,Russell1968,Russell1969}।
++\citep{Russell1967}।
+ ম্যাকমাস্টার বিশ্ববিদ্যালয়ের বার্ট্রান্ড রাসেল
+ গবেষণাকেন্দ্রে তাঁর আর্কাইভ রয়েছে।
+ তাঁর সংকলিত রচনার খণ্ডগুলি (অনুসন্ধানযোগ্য
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index 614402c..5eec0f1 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -10,8 +10,8 @@
+ 
+ \olsection{$\beta$-হ্রাস}
+ 
+-(অ-সমান্তরাল) $\beta$-হ্রাস যে চার্চ--রসার ধর্ম পূরণ করে তা দেখাতে আমরা দেখাই
+-যে, $M \bred M'$ যদি এবং কেবল যদি $M \bredpar M'$।
++(অ-সমান্তরাল) $\beta$-হ্রাস যে চার্চ--রসার ধর্ম পূরণ করে তা দেখাতে আমরা দেখাই যে,
++$\bredpar$-কে ধারণকারী ক্ষুদ্রতম পরিযায়ী সম্পর্ক হলো~$\bred$।
+ 
+ \begin{lem}\ollabel{lem:one-par}
+   $M \bredone M'$ হলে $M \bredpar M'$।
+diff --git a/content/methods/proofs/resources.tex b/content/methods/proofs/resources.tex
+index 235d7de..63c1ff3 100644
+--- a/content/methods/proofs/resources.tex
++++ b/content/methods/proofs/resources.tex
+@@ -15,14 +15,14 @@
+ Introduction to Mathematical Thought Processes}
+ \citep{Solow2013} এবং \emph{How to Prove It: A
+ Structured Approach} \citep{Velleman2019} দেখো।
+-\href{http://www.people.vcu.edu/~rhammack/BookOfProof/BookOfProof.pdf}{\emph{Book
++\href{https://richardhammack.github.io/BookOfProof/}{\emph{Book
+ of Proof}} \citep{Hammack2013} এবং
+ \href{https://scholarworks.gvsu.edu/books/7/}{\emph{Mathematical
+ Reasoning}} \citep{Sandstrum2019} প্রমাণের উপর
+ লেখা বই; অনলাইনে বিনা মূল্যে পাওয়া যায়।
+ দার্শনিকদের কাছে গাণিতিক যুক্তিচর্চার
+ প্রাথমিক পাঠ হিসেবে \emph{More
+-Precisely: The Math you need to do Philosophy}
++Precisely: The Math You Need to Do Philosophy}
+ \citep{Steinhart2018} উপযোগী হতে পারে।
+ 
+ ইন্টারনেটেও প্রমাণ নিয়ে নানা সংক্ষিপ্ত নির্দেশিকা
+@@ -30,7 +30,7 @@ Precisely: The Math you need to do Philosophy}
+ \href{https://math.berkeley.edu/~hutching/teach/proofs.pdf}{``Introduction
+   to Mathematical Arguments''} \citep{Hutchings2003} এবং
+ \href{https://eugeniacheng.com/wp-content/uploads/2017/02/cheng-proofguide.pdf}{``How to
+-  write proofs''} \citep{Cheng2004}।
++  Write Proofs''} \citep{Cheng2004}।
+ 
+ \subsection{উৎসাহ জোগানোর ভিডিও}
+ 
+diff --git a/content/set-theory/z/milestone.tex b/content/set-theory/z/milestone.tex
+index ed19b2c..8c38d3d 100644
+--- a/content/set-theory/z/milestone.tex
++++ b/content/set-theory/z/milestone.tex
+@@ -22,7 +22,7 @@ $\Zminus$ তত্ত্বের স্বতঃসিদ্ধগুলি 
+ 
+ নামটি \emph{জার্মেলো} সেটতত্ত্ব বোঝায় (পরে আলোচ্য
+ কিছু একটি \emph{বাদ দিয়ে})। জার্মেলোর নামেই এর পরিচয়
+-যথার্থ, কারণ তিনি তাঁর \citeyear{Zermelo1908Untersuchungen}-এর
++যথার্থ, কারণ তিনি তাঁর \citeyear{Zermelo1908}-এর
+ কাজে মূলত এই তত্ত্বটি প্রণয়ন করেছিলেন।\footnote{ইতিহাস
+ ও কারিগরি দিক নিয়ে আকর্ষণীয় মন্তব্যের জন্য
+ \citet[Appendix
+diff --git a/content/set-theory/z/nat.tex b/content/set-theory/z/nat.tex
+index 0285f31..177408f 100644
+--- a/content/set-theory/z/nat.tex
++++ b/content/set-theory/z/nat.tex
+@@ -27,7 +27,7 @@
+ নিতে পারতাম:
+ 
+ \begin{defish}
+-\emph{জার্মেলোর \citeyear{Zermelo1908Untersuchungen}-এর
++\emph{জার্মেলোর \citeyear{Zermelo1908}-এর
+ অসীমতার স্বতঃসিদ্ধ।} এমন একটি সেট $A$ আছে, যাতে
+ $\emptyset \in A$ এবং $(\forall x \in A)\{x\} \in A$।
+ \end{defish}
+diff --git a/open-logic-locale.sty b/open-logic-locale.sty
+index e8341a1..49a761b 100644
+--- a/open-logic-locale.sty
++++ b/open-logic-locale.sty
+@@ -292,6 +292,9 @@
+ % Works that have been translated into this language: the translation is printed
+ % together with the original (bib/open-logic-bn.bib)
+ \DeclareSourcemap{\maps[datatype=bibtex]{%
++  \map{% one entry for the three volumes in English since 1 January 2027
++    \step[fieldsource=entrykey, match=\regexp{\ARussell1967\Z}, final]
++    \step[fieldset=related, fieldvalue={Russell1967-bn,Russell1968-bn,Russell1969-bn}]}
+   \map{
+     \step[fieldsource=entrykey, match=\regexp{\A(Russell1967|Russell1968|Russell1969)\Z}, final]
+     \step[fieldset=related, fieldvalue={$1-bn}]

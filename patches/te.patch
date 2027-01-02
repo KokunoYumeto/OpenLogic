@@ -1,0 +1,102 @@
+diff --git a/README.md b/README.md
+index 346fda3..7a0de8f 100644
+--- a/README.md
++++ b/README.md
+@@ -43,7 +43,7 @@ latexmk -r ../../../latexmkrc completeness
+ 
+ మూలగ్రంథం [Open Logic Project](https://openlogicproject.org/), దాని సహకారుల రచన. ప్రతి భాగపు మూలం `content/`లోని ఫైళ్లలో ఉంది.
+ 
+-అనువాదం, పునఃపరిశీలన, అక్షరకూర్పు కృత్రిమ మేధ చేసినవి (KokunoYumeto సంకలనం); ఏ మనిషీ సమీక్షించలేదు. అనువాదం: OpenAI Codexలో GPT-5.6 Sol, GPT-6 Sol, GPT-6.1 Sol (Ultra). డిసెంబర్ 2026 ఆంగ్ల పాఠానికి అనుగుణం: GPT-6 Astra (ChatGPT Pro మోడ్), Gemini 4 Neon (Google, effort extra high). ప్రస్తుత అమరిక: Claude Opus 5.5 (Anthropic, effort max). పాత సంచికలు, వాటి గమనికలు, రికార్డులు [archive/edition-2026-12](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/tree/archive/edition-2026-12) శాఖలోను, [విడుదలలలోను](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/releases) ఉన్నాయి. 21 డిసెంబర్ 2026న Gemini 4 Neon (Google, effort extra high) అనువాదాన్ని ఆంగ్ల పాఠంతో (రివిజన్ `0c87d6b9`) పోల్చి, ఆంగ్ల పాఠానికి మేము ప్రతిపాదించిన సవరణలను అనువాదం నుంచి తొలగించింది; దీంతో అనువాదం మళ్లీ ఆంగ్ల పాఠాన్నే అనుసరిస్తుంది. Claude Opus 5.5 (Anthropic, effort max) దాన్ని తనిఖీ చేసి విలీనం చేసింది. 22 డిసెంబర్ 2026న Claude Opus 5.5 (Anthropic, effort xhigh) ప్రతి ఫైలును Richard Zach ఆంగ్ల పాఠంతో (రివిజన్ `e96cf52b`) వాక్యం వాక్యంగా, సూత్రం సూత్రంగా పోల్చి చదివింది; దాని వల్ల జరిగిన మార్పులు [records](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/tree/main/records)లో నమోదయ్యాయి. 23 డిసెంబర్ 2026న Claude Opus 5.5 (Anthropic, effort xhigh) పారిభాషిక పదాలను ఏకరూపం చేసింది: ఆంగ్లంలోని ప్రతి అర్థానికి ఒకే రూపం, ఆ రూపాన్ని తీసుకున్న మూలంతో సహా; ఇదీ records లో నమోదైంది. అదే రోజు తర్వాత Claude Opus 5.5 (Anthropic, effort max) Richard Zach తన పాఠంలో కొత్తగా చేర్చిన #478, #471, #500, #474 సవరణలను (రివిజన్ `1e06e297`) అనువాదంలోకి తెచ్చింది; #474లో మారిన సూత్రాలను ఒక ప్రోగ్రామ్ ఆయన పాఠం నుంచి తీసుకుంది, ఆయన పదాలు మారిన చోట కొత్త వాక్యాలను Claude Opus 5.5 (Anthropic, effort xhigh) అనువదించింది. 27 డిసెంబర్ 2026న Claude Opus 5.6 (Anthropic, effort high) Richard Zach తన పాఠంలో కొత్తగా చేసిన సవరణలను (రివిజన్ `b7816c38`) అనువాదంలోకి తెచ్చింది; Claude Opus 5.6 (Anthropic, effort medium) వాటిలో ప్రతిదాన్నీ ఆంగ్ల పాఠంతో పోల్చి చదివింది. 30 డిసెంబర్ 2026న GPT-6.2 Sol (OpenAI, reasoning effort max) ఆ తర్వాత ఆంగ్ల పాఠంలో `f7981a64` రివిజన్ వరకు జరిగిన మార్పులను అనువదించింది; GPT-6.3 Astra (OpenAI, reasoning effort max) వాటిని అనువాదంలో చేర్చి తనిఖీ చేసింది; Claude Opus 5.6 (Anthropic, effort max) వాటిని ఆంగ్ల పాఠంతో పోల్చి చదివింది. 31 డిసెంబర్ 2026న Gemini 4 Carbon (Google, effort high) ఆ రోజు ఆంగ్ల పాఠంలో `38dc3088` రివిజన్ వరకు జరిగిన మార్పులను అనువదించింది; మరో Gemini 4 Carbon వాటిని ఆంగ్ల పాఠంతో పోల్చి చదివింది; Claude Opus 5.6 (Anthropic, effort max) వాటిని అనువాదంలో చేర్చి, తనిఖీ చేసి, ఆంగ్ల పాఠంతో పోల్చి చదివింది.
++అనువాదం, పునఃపరిశీలన, అక్షరకూర్పు కృత్రిమ మేధ చేసినవి (KokunoYumeto సంకలనం); ఏ మనిషీ సమీక్షించలేదు. అనువాదం: OpenAI Codexలో GPT-5.6 Sol, GPT-6 Sol, GPT-6.1 Sol (Ultra). డిసెంబర్ 2026 ఆంగ్ల పాఠానికి అనుగుణం: GPT-6 Astra (ChatGPT Pro మోడ్), Gemini 4 Neon (Google, effort extra high). ప్రస్తుత అమరిక: Claude Opus 5.5 (Anthropic, effort max). పాత సంచికలు, వాటి గమనికలు, రికార్డులు [archive/edition-2026-12](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/tree/archive/edition-2026-12) శాఖలోను, [విడుదలలలోను](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/releases) ఉన్నాయి. 21 డిసెంబర్ 2026న Gemini 4 Neon (Google, effort extra high) అనువాదాన్ని ఆంగ్ల పాఠంతో (రివిజన్ `0c87d6b9`) పోల్చి, ఆంగ్ల పాఠానికి మేము ప్రతిపాదించిన సవరణలను అనువాదం నుంచి తొలగించింది; దీంతో అనువాదం మళ్లీ ఆంగ్ల పాఠాన్నే అనుసరిస్తుంది. Claude Opus 5.5 (Anthropic, effort max) దాన్ని తనిఖీ చేసి విలీనం చేసింది. 22 డిసెంబర్ 2026న Claude Opus 5.5 (Anthropic, effort xhigh) ప్రతి ఫైలును Richard Zach ఆంగ్ల పాఠంతో (రివిజన్ `e96cf52b`) వాక్యం వాక్యంగా, సూత్రం సూత్రంగా పోల్చి చదివింది; దాని వల్ల జరిగిన మార్పులు [records](https://github.com/KokunoYumeto/OpenLogic-te-Telu-IN/tree/main/records)లో నమోదయ్యాయి. 23 డిసెంబర్ 2026న Claude Opus 5.5 (Anthropic, effort xhigh) పారిభాషిక పదాలను ఏకరూపం చేసింది: ఆంగ్లంలోని ప్రతి అర్థానికి ఒకే రూపం, ఆ రూపాన్ని తీసుకున్న మూలంతో సహా; ఇదీ records లో నమోదైంది. అదే రోజు తర్వాత Claude Opus 5.5 (Anthropic, effort max) Richard Zach తన పాఠంలో కొత్తగా చేర్చిన #478, #471, #500, #474 సవరణలను (రివిజన్ `1e06e297`) అనువాదంలోకి తెచ్చింది; #474లో మారిన సూత్రాలను ఒక ప్రోగ్రామ్ ఆయన పాఠం నుంచి తీసుకుంది, ఆయన పదాలు మారిన చోట కొత్త వాక్యాలను Claude Opus 5.5 (Anthropic, effort xhigh) అనువదించింది. 27 డిసెంబర్ 2026న Claude Opus 5.6 (Anthropic, effort high) Richard Zach తన పాఠంలో కొత్తగా చేసిన సవరణలను (రివిజన్ `b7816c38`) అనువాదంలోకి తెచ్చింది; Claude Opus 5.6 (Anthropic, effort medium) వాటిలో ప్రతిదాన్నీ ఆంగ్ల పాఠంతో పోల్చి చదివింది. 30 డిసెంబర్ 2026న GPT-6.2 Sol (OpenAI, reasoning effort max) ఆ తర్వాత ఆంగ్ల పాఠంలో `f7981a64` రివిజన్ వరకు జరిగిన మార్పులను అనువదించింది; GPT-6.3 Astra (OpenAI, reasoning effort max) వాటిని అనువాదంలో చేర్చి తనిఖీ చేసింది; Claude Opus 5.6 (Anthropic, effort max) వాటిని ఆంగ్ల పాఠంతో పోల్చి చదివింది. 31 డిసెంబర్ 2026న Gemini 4 Carbon (Google, effort high) ఆ రోజు ఆంగ్ల పాఠంలో `38dc3088` రివిజన్ వరకు జరిగిన మార్పులను అనువదించింది; మరో Gemini 4 Carbon వాటిని ఆంగ్ల పాఠంతో పోల్చి చదివింది; Claude Opus 5.6 (Anthropic, effort max) వాటిని అనువాదంలో చేర్చి, తనిఖీ చేసి, ఆంగ్ల పాఠంతో పోల్చి చదివింది. 2027 జనవరి 2న Claude Opus 5.6 (Anthropic, effort max), జనవరి 1 నాటి మార్పులను `d156c9f9` రివిజన్ వరకు అనువదించింది.
+ 
+ ఈ పాఠం [క్రియేటివ్ కామన్స్ అట్రిబ్యూషన్ 4.0 అంతర్జాతీయ అనుమతి](https://creativecommons.org/licenses/by/4.0/deed.te) కింద లభిస్తుంది. [ఛాయాచిత్రాలకు](https://github.com/OpenLogicProject/photos) వేరే షరతులు ఉన్నాయి; అవి పుస్తకం చివర ఛాయాచిత్రాల మూలాలలో ఉన్నాయి. ఫాంట్లు SIL Open Font License కింద ఉన్నాయి (`fonts/OFL.txt`).
+ 
+diff --git a/content/first-order-logic/models-theories/theories.tex b/content/first-order-logic/models-theories/theories.tex
+index 78c495b..0593b40 100644
+--- a/content/first-order-logic/models-theories/theories.tex
++++ b/content/first-order-logic/models-theories/theories.tex
+@@ -10,6 +10,14 @@
+ 
+ \olsection{మొదటిస్థాయి సిద్ధాంతాల ఉదాహరణలు}
+ 
++తర్కవేత్తలకు, గణితవేత్తలకు, తత్వవేత్తలకు, కంప్యూటర్ శాస్త్రవేత్తలకు ఆసక్తి కలిగించే మొదటిస్థాయి
++సిద్ధాంతాలు వందల సంఖ్యలో ఉన్నాయి; తర్కవేత్తలు వాటిని స్వీకృతీకరించి అధ్యయనం చేశారు. వాటన్నిటినీ
++పరిశీలించగలమని ఆశించలేం; ఒక చిన్న ఎంపికతో సరిపెట్టుకోవాలి. ఇవన్నీ, స్వతహాగా ఆసక్తికరమైన ఏదో ఒక
++నిర్మాణంలోని లేదా నిర్మాణాల వర్గంలోని సంబంధాలను, ప్రమేయాలను ఒక చిన్న మొదటిస్థాయి భాషతో
++వర్ణిస్తాయి. ఇందుకు అవి పరిమితమైన లేదా క్లుప్తంగా వర్ణించగలిగే స్వీకృతాల సమితులను ఉపయోగిస్తాయి.
++కాబట్టి ఇవన్నీ, స్వీకృతాలు పరిమిత సంఖ్యలో ఉన్న లేదా గణనీయంగా నిర్ణయించదగినవైన సిద్ధాంతాలకు
++ఉదాహరణలు; అలా కాని సిద్ధాంతాలు కూడా తప్పకుండా ఉన్నాయి.
++
+ \begin{ex}
+ భాష~$\Lang L_<$లో కఠిన రేఖీయ క్రమాల సిద్ధాంతానికి కింది వాక్యాల
+ సమితి స్వీకృత వ్యవస్థ.
+diff --git a/content/history/biographies/bertrand-russell.tex b/content/history/biographies/bertrand-russell.tex
+index 84af7ca..e8d1d3e 100644
+--- a/content/history/biographies/bertrand-russell.tex
++++ b/content/history/biographies/bertrand-russell.tex
+@@ -21,7 +21,7 @@
+ రాజకీయాల్లోనూ సామాజిక ఉద్యమాల్లోనూ రస్సెల్ లోతుగా నిమగ్నమయ్యారు. మొదటి ప్రపంచ యుద్ధం సమయంలో యుద్ధ వ్యతిరేక కార్యకలాపాలు, నిరసనల కారణంగా ఆయనను అరెస్టు చేసి ఆరు నెలలు జైలుకు పంపారు. జైలులో ఉన్నప్పుడు చదువుకోవడానికీ రాయడానికీ అవకాశం దొరికింది. ఆ అనుభవం ``చాలా ఆహ్లాదకరంగా'' అనిపించిందని చెప్పారు. శాంతి ఉద్యమాల్లో ఆయన పాల్గొనడం కొనసాగింది; 1961లో అణు నిరాయుధీకరణ సభకు హాజరైనందుకు మళ్లీ కారాగారంలో ఉంచారు. 1948లో జరిగిన విమాన ప్రమాదం నుంచి కూడా బయటపడ్డారు; ఆ ప్రమాదంలో ధూమపాన విభాగంలో కూర్చున్నవారే బతికారు. అందుచేత ధూమపానమే తన ప్రాణాలను కాపాడిందని రస్సెల్ చెప్పుకున్నారు. రస్సెల్ నాలుగుసార్లు వివాహం చేసుకున్నారు. వివాహేతర సంబంధాలు కొనసాగించేవారనే పేరూ ఆయనకు ఉంది. 1970 ఫిబ్రవరి 2న వేల్స్‌లోని పెన్‌రిన్‌డెయుడ్రెత్‌లో 97 ఏళ్ల వయసులో మరణించారు.
+ 
+ \begin{reading}
+-రస్సెల్ 1872--1967 మధ్య తన జీవితాన్ని వివరించే ఆత్మకథను మూడు భాగాలుగా రాశారు \citep{Russell1967,Russell1968,Russell1969}. మెక్‌మాస్టర్ విశ్వవిద్యాలయంలోని బెర్ట్రాండ్ రస్సెల్ పరిశోధనా కేంద్రంలో రస్సెల్ ఆర్కైవ్ ఉంది. ఆయన రచనల సంకలన సంపుటాల (వెతకగలిగే సూచికలతో సహా), ఆర్కైవ్ ప్రాజెక్టుల వివరాలకు ఆ కేంద్రం వెబ్‌సైట్ \citet{Duncan2015} చూడండి. రస్సెల్ రాసిన \emph{On
++రస్సెల్ 1872--1967 మధ్య తన జీవితాన్ని వివరించే ఆత్మకథను మూడు భాగాలుగా రాశారు \citep{Russell1967}. మెక్‌మాస్టర్ విశ్వవిద్యాలయంలోని బెర్ట్రాండ్ రస్సెల్ పరిశోధనా కేంద్రంలో రస్సెల్ ఆర్కైవ్ ఉంది. ఆయన రచనల సంకలన సంపుటాల (వెతకగలిగే సూచికలతో సహా), ఆర్కైవ్ ప్రాజెక్టుల వివరాలకు ఆ కేంద్రం వెబ్‌సైట్ \citet{Duncan2015} చూడండి. రస్సెల్ రాసిన \emph{On
+   Denoting} \citep{Russell1905} ఇరవయ్యో శతాబ్దపు విశ్లేషణాత్మక తత్వశాస్త్రంలో క్లాసిక్ వ్యాసం.
+ 
+ స్టాన్‌ఫర్డ్ ఎన్‌సైక్లోపీడియా ఆఫ్ ఫిలాసఫీలో రస్సెల్ గురించిన వ్యాసంలో \citep{Irvine2015} కోరిక, రాజకీయ సిద్ధాంతం గురించి ఆయన మాట్లాడిన చిన్న ధ్వని రికార్డింగులు ఉన్నాయి. ఆయనతో జరిగిన అనేక వీడియో ముఖాముఖిలు ఆన్‌లైన్‌లో లభిస్తాయి. ఉదాహరణకు ఆయన ధూమపానం గురించీ తనకు ఎదురైన విమాన ప్రమాదం గురించీ మాట్లాడిన వీడియో కోసం \citet{RussellND} చూడండి. \emph{Introduction to Mathematical Philosophy} సహా ఆయన కొన్ని రచనలు \citet{LibriVoxND}లో ఉచిత ఆడియో పుస్తకాలుగా అందుబాటులో ఉన్నాయి.
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index 125bd2c..a36416d 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -10,8 +10,8 @@
+ 
+ \olsection{$\beta$-తగ్గింపు}
+ 
+-(సమాంతరం కాని) $\beta$-తగ్గింపుకు చర్చ్--రోసర్ లక్షణం ఉందని చూపడానికి,
+-$M \bred M'$ కావడానికి అవసరమైన మరియు సరిపడే షరతు $M \bredpar M'$ అని చూపుతాం.
++(సమాంతరం కాని) $\beta$-తగ్గింపుకు చర్చ్--రోసర్ లక్షణం ఉందని చూపడానికి, $\bredpar$ను కలిగిన
++సంక్రామక సంబంధాలన్నిటిలో $\bred$ కనిష్ఠమైనదని చూపుతాం.
+ 
+ \begin{lem}\ollabel{lem:one-par}
+   $M \bredone M'$ అయితే $M \bredpar M'$.
+diff --git a/content/methods/proofs/resources.tex b/content/methods/proofs/resources.tex
+index 75e1962..fbdea63 100644
+--- a/content/methods/proofs/resources.tex
++++ b/content/methods/proofs/resources.tex
+@@ -10,9 +10,9 @@
+ 
+ \olsection{ఇతర వనరులు}
+ 
+-గణిత నిరూపణలు ఎలా చేయాలో తెలిపే పుస్తకాలు చాలా ఉన్నాయి. వాటిలో కొన్ని మీకు ఉపయోగపడవచ్చు. ముఖ్యంగా \emph{How to Read and do Proofs: An Introduction to Mathematical Thought Processes} \citep{Solow2013}, \emph{How to Prove It: A Structured Approach} \citep{Velleman2019} చూడండి. \href{http://www.people.vcu.edu/~rhammack/BookOfProof/BookOfProof.pdf}{\emph{Book of Proof}} \citep{Hammack2013}, \href{https://scholarworks.gvsu.edu/books/7/}{\emph{Mathematical Reasoning}} \citep{Sandstrum2019} అనే రెండు పుస్తకాలు నిరూపణల గురించి వివరిస్తాయి. అవి అంతర్జాలంలో ఉచితంగా లభిస్తాయి. తత్వశాస్త్రం చదివేవారికి గణితపరంగా తర్కించే పద్ధతిని పరిచయం చేయడానికి \emph{More Precisely: The Math you need to do Philosophy} \citep{Steinhart2018} ఉపయోగపడవచ్చు.
++గణిత నిరూపణలు ఎలా చేయాలో తెలిపే పుస్తకాలు చాలా ఉన్నాయి. వాటిలో కొన్ని మీకు ఉపయోగపడవచ్చు. ముఖ్యంగా \emph{How to Read and do Proofs: An Introduction to Mathematical Thought Processes} \citep{Solow2013}, \emph{How to Prove It: A Structured Approach} \citep{Velleman2019} చూడండి. \href{https://richardhammack.github.io/BookOfProof/}{\emph{Book of Proof}} \citep{Hammack2013}, \href{https://scholarworks.gvsu.edu/books/7/}{\emph{Mathematical Reasoning}} \citep{Sandstrum2019} అనే రెండు పుస్తకాలు నిరూపణల గురించి వివరిస్తాయి. అవి అంతర్జాలంలో ఉచితంగా లభిస్తాయి. తత్వశాస్త్రం చదివేవారికి గణితపరంగా తర్కించే పద్ధతిని పరిచయం చేయడానికి \emph{More Precisely: The Math You Need to Do Philosophy} \citep{Steinhart2018} ఉపయోగపడవచ్చు.
+ 
+-అంతర్జాలంలో నిరూపణలపై మరికొన్ని సంక్షిప్త మార్గదర్శకాలు కూడా ఉన్నాయి. ఉదాహరణకు \href{https://math.berkeley.edu/~hutching/teach/proofs.pdf}{``Introduction to Mathematical Arguments''} \citep{Hutchings2003}, \href{https://eugeniacheng.com/wp-content/uploads/2017/02/cheng-proofguide.pdf}{``How to write proofs''} \citep{Cheng2004}.
++అంతర్జాలంలో నిరూపణలపై మరికొన్ని సంక్షిప్త మార్గదర్శకాలు కూడా ఉన్నాయి. ఉదాహరణకు \href{https://math.berkeley.edu/~hutching/teach/proofs.pdf}{``Introduction to Mathematical Arguments''} \citep{Hutchings2003}, \href{https://eugeniacheng.com/wp-content/uploads/2017/02/cheng-proofguide.pdf}{``How to Write Proofs''} \citep{Cheng2004}.
+ 
+ \subsection{ప్రేరణనిచ్చే వీడియోలు}
+ 
+diff --git a/content/set-theory/z/milestone.tex b/content/set-theory/z/milestone.tex
+index 1c01cc5..70b2127 100644
+--- a/content/set-theory/z/milestone.tex
++++ b/content/set-theory/z/milestone.tex
+@@ -31,7 +31,7 @@ $\Zminus$ సిద్ధాంతంలో ఈ
+ చర్చించబోయే ఒక అంశాన్ని
+ \emph{తీసివేశాం}.)
+ ఈ గౌరవానికి సెర్మెలో అర్హులు. ఆయన
+-\citeyear{Zermelo1908Untersuchungen}లో
++\citeyear{Zermelo1908}లో
+ దాదాపు ఇదే సిద్ధాంతాన్ని రూపొందించారు.\footnote{చరిత్ర,
+ సాంకేతిక విషయాలపై
+ ఆసక్తికర వ్యాఖ్యల కోసం
+diff --git a/content/set-theory/z/nat.tex b/content/set-theory/z/nat.tex
+index 3c66efd..189f8d3 100644
+--- a/content/set-theory/z/nat.tex
++++ b/content/set-theory/z/nat.tex
+@@ -33,7 +33,7 @@
+ ఎంచుకోవచ్చు:
+ 
+ \begin{defish}
+-\emph{సెర్మెలో \citeyear{Zermelo1908Untersuchungen}
++\emph{సెర్మెలో \citeyear{Zermelo1908}
+ అనంతత్వ స్వీకృతం.}
+ $\emptyset \in A$ ఉండి,
+ $(\forall x \in A)\{x\} \in A$

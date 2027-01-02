@@ -1,0 +1,114 @@
+diff --git a/README.md b/README.md
+index 58ca112..d26bb2d 100644
+--- a/README.md
++++ b/README.md
+@@ -85,9 +85,10 @@ latexmk -r ../../../latexmkrc completeness
+ - अंग्रेज़ी टेक्स्ट में 25 दिसंबर 2026 को हुए सुधारों का अनुवाद: Claude Opus 5.6 (Anthropic, effort high); अंग्रेज़ी के साथ मिलाकर पढ़ना: Claude Opus 5.6 (Anthropic, effort medium)।
+ - अंग्रेज़ी टेक्स्ट में 28 और 29 दिसंबर 2026 को हुए बदलावों का अनुवाद: GPT-6.2 Sol (OpenAI, reasoning effort max); किताब में डालना और जाँचना: GPT-6.3 Astra (OpenAI, reasoning effort max); अंग्रेज़ी के साथ मिलाकर पढ़ना: Claude Opus 5.6 (Anthropic, effort max)।
+ - अंग्रेज़ी टेक्स्ट में 31 दिसंबर 2026 को हुए बदलावों का अनुवाद और दूसरी बार पढ़ना: Gemini 4 Carbon (Google, effort high); किताब में डालना, जाँचना और अंग्रेज़ी के साथ मिलाकर पढ़ना: Claude Opus 5.6 (Anthropic, effort max)।
++- अंग्रेज़ी टेक्स्ट में 1 जनवरी 2027 को हुए बदलावों का अनुवाद: Claude Opus 5.6 (Anthropic, effort max)।
+ - तालमेल: Floris Alderliefste।
+ 
+-अंग्रेज़ी टेक्स्ट का जो रूप यहाँ है, वह revision `38dc3088` है।
++अंग्रेज़ी टेक्स्ट का जो रूप यहाँ है, वह revision `d156c9f9` है।
+ 
+ लाइसेंस: [क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0 इंटरनेशनल](https://creativecommons.org/licenses/by/4.0/deed.hi)। [तस्वीरों](https://github.com/OpenLogicProject/photos) की अपनी शर्तें हैं; वे किताब के आखिर में लिखी हैं। फॉन्ट SIL Open Font License के तहत हैं (`fonts/OFL.txt`)।
+ 
+diff --git a/content/first-order-logic/models-theories/theories.tex b/content/first-order-logic/models-theories/theories.tex
+index 4949137..dbaaa0b 100644
+--- a/content/first-order-logic/models-theories/theories.tex
++++ b/content/first-order-logic/models-theories/theories.tex
+@@ -10,6 +10,15 @@
+ 
+ \olsection{फर्स्ट-ऑर्डर थ्योरियों के उदाहरण}
+ 
++ऐसी सैकड़ों फर्स्ट-ऑर्डर थ्योरियाँ हैं जिनमें लॉजिक वालों, गणितज्ञों, फिलॉसफरों और कंप्यूटर साइंस
++वालों की दिलचस्पी है, और जिन्हें लॉजिक वालों ने एक्सियमों से बनाया और परखा है। हम इन सबको देख लें,
++यह तो मुमकिन नहीं; थोड़ी-सी चुनी हुई थ्योरियों से काम चलाना पड़ेगा। इनमें से हर थ्योरी ऐसे किसी
++स्ट्रक्चर के, या स्ट्रक्चरों की ऐसी किसी क्लास के, रिलेशन और फंक्शन बयान करती है जो अपने आप में
++दिलचस्प है, और इसके लिए उसे बस एक छोटी-सी फर्स्ट-ऑर्डर भाषा चाहिए। यह काम एक्सियमों के ऐसे सेट से
++होता है जो फाइनाइट है, या जिसे थोड़े शब्दों में बताया जा सकता है। यानी ये सब ऐसी थ्योरियों की मिसालें हैं
++जिनके एक्सियम फाइनाइट हैं या कंप्यूटेबल तरीके से डिसाइडेबल हैं; ज़ाहिर है, ऐसी थ्योरियाँ भी हैं जिनमें ऐसा
++नहीं है।
++
+ \begin{ex}
+ भाषा~$\Lang L_<$ में स्ट्रिक्ट लीनियर ऑर्डरों की थ्योरी इस सेट के एक्सियमों से बनी है:
+ \begin{align*}
+diff --git a/content/history/biographies/bertrand-russell.tex b/content/history/biographies/bertrand-russell.tex
+index cbde2b7..3911a05 100644
+--- a/content/history/biographies/bertrand-russell.tex
++++ b/content/history/biographies/bertrand-russell.tex
+@@ -29,7 +29,7 @@
+ हैं। रसेल ने चार शादियाँ कीं, लेकिन शादी के बाहर के इश्क के लिए भी उनका नाम था। 2 फरवरी 1970 को, 97 साल की उम्र में, वेल्स के पेनरिनडाइद्राइथ में वे चल बसे।
+ 
+ \begin{reading}
+-रसेल ने तीन हिस्सों में आत्मकथा लिखी, जिसमें 1872 से 1967 तक की उनकी ज़िंदगी है \citep{Russell1967,Russell1968,Russell1969}। बर्ट्रैंड रसेल के कागज़ात मैकमास्टर यूनिवर्सिटी के बर्ट्रैंड
++रसेल ने तीन हिस्सों में आत्मकथा लिखी, जिसमें 1872 से 1967 तक की उनकी ज़िंदगी है \citep{Russell1967}। बर्ट्रैंड रसेल के कागज़ात मैकमास्टर यूनिवर्सिटी के बर्ट्रैंड
+ रसेल रिसर्च सेंटर में रखे हैं। उनकी इकट्ठी रचनाओं के खंडों के बारे में (और उनकी उन विषय-सूचियों के बारे में जिनमें कंप्यूटर से शब्द ढूँढे जा सकते हैं), और कागज़ात पर चल रहे कामों के बारे में जानना हो,
+ तो सेंटर की वेबसाइट \citet{Duncan2015} देखिए। रसेल का लेख \emph{On Denoting} \citep{Russell1905} 20वीं सदी की एनालिटिक फिलॉसफी का एक क्लासिक है।
+ 
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index 2ad387e..6b862c8 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -10,8 +10,8 @@
+ 
+ \olsection{$\beta$-रिडक्शन}
+ 
+-यह दिखाने के लिए कि (नॉन-पैरेलल) $\beta$-रिडक्शन में चर्च--रॉसर गुण है, हम
+-दिखाते हैं कि $M \bred M'$ तभी और सिर्फ तभी जब $M \bredpar M'$।
++यह दिखाने के लिए कि (नॉन-पैरेलल) $\beta$-रिडक्शन में चर्च--रॉसर गुण है, हम दिखाते हैं कि $\bred$
++वह सबसे छोटा ट्रांज़िटिव रिलेशन है जिसमें $\bredpar$ शामिल है।
+ 
+ \begin{lem}\ollabel{lem:one-par}
+   अगर $M \bredone M'$, तो $M \bredpar M'$।
+diff --git a/content/methods/proofs/resources.tex b/content/methods/proofs/resources.tex
+index 640edaf..31689bf 100644
+--- a/content/methods/proofs/resources.tex
++++ b/content/methods/proofs/resources.tex
+@@ -13,16 +13,16 @@
+ गणित में सबूत कैसे दें, इस पर बहुत-सी किताबें हैं जो काम आ सकती हैं। खास तौर पर ये दो देखिए: \emph{How to Read and do Proofs: An
+ Introduction to Mathematical Thought Processes} \citep{Solow2013} और \emph{How to Prove It: A Structured Approach}
+ \citep{Velleman2019}।
+-\href{http://www.people.vcu.edu/~rhammack/BookOfProof/BookOfProof.pdf}{\emph{Book of Proof}} \citep{Hammack2013} और
++\href{https://richardhammack.github.io/BookOfProof/}{\emph{Book of Proof}} \citep{Hammack2013} और
+ \href{https://scholarworks.gvsu.edu/books/7/}{\emph{Mathematical Reasoning}} \citep{Sandstrum2019} सबूतों पर ऐसी किताबें हैं जो
+-इंटरनेट पर मुफ्त मिल जाती हैं। फिलॉसफी वालों को गणित की तरह सोचने की शुरुआत के लिए \emph{More Precisely: The Math you need to do
++इंटरनेट पर मुफ्त मिल जाती हैं। फिलॉसफी वालों को गणित की तरह सोचने की शुरुआत के लिए \emph{More Precisely: The Math You Need to Do
+ Philosophy} \citep{Steinhart2018} शायद अच्छी लगे।
+ 
+ इंटरनेट पर सबूतों के बारे में कई छोटी गाइड भी मिलती हैं; जैसे,
+ \href{https://math.berkeley.edu/~hutching/teach/proofs.pdf}{``Introduction
+   to Mathematical Arguments''} \citep{Hutchings2003} और
+ \href{https://eugeniacheng.com/wp-content/uploads/2017/02/cheng-proofguide.pdf}{``How to
+-  write proofs''} \citep{Cheng2004}।
++  Write Proofs''} \citep{Cheng2004}।
+ 
+ \subsection{हौसला बढ़ाने वाले वीडियो}
+ 
+diff --git a/content/set-theory/z/milestone.tex b/content/set-theory/z/milestone.tex
+index 0624616..97ba4dc 100644
+--- a/content/set-theory/z/milestone.tex
++++ b/content/set-theory/z/milestone.tex
+@@ -13,7 +13,7 @@
+ \end{defn}
+ 
+ यह नाम \emph{ज़र्मेलो} की सेट थ्योरी का है (उसमें से एक चीज़ \emph{घटाकर}, जिस पर हम आगे आएँगे)। ज़र्मेलो इस सम्मान के हकदार हैं,
+-क्योंकि \citeyear{Zermelo1908Untersuchungen} में उन्होंने असल में यही थ्योरी लिखी थी।\footnote{इसके इतिहास और तकनीकी बारीकियों पर
++क्योंकि \citeyear{Zermelo1908} में उन्होंने असल में यही थ्योरी लिखी थी।\footnote{इसके इतिहास और तकनीकी बारीकियों पर
+ दिलचस्प बातें \citet[Appendix A]{Potter2004} में हैं।}
+ 
+ इस थ्योरी में इतना दम है कि इसमें बहुत सारा गणित किया जा सकता है। खास तौर पर, आपको \olref[sfr][][]{part} पर पीछे मुड़कर नज़र
+diff --git a/content/set-theory/z/nat.tex b/content/set-theory/z/nat.tex
+index 8555851..d47c608 100644
+--- a/content/set-theory/z/nat.tex
++++ b/content/set-theory/z/nat.tex
+@@ -14,7 +14,7 @@
+ हमारा अनंत का एक्सियम \citet{VonNeumann1925} वाला ही है। लेकिन यह रहा एक और एक्सियम, जिसे हम उसकी जगह ले सकते थे:
+ 
+ \begin{defish}
+-\emph{ज़र्मेलो का \citeyear{Zermelo1908Untersuchungen} वाला अनंत का एक्सियम।} ऐसा एक सेट $A$ है कि $\emptyset \in A$
++\emph{ज़र्मेलो का \citeyear{Zermelo1908} वाला अनंत का एक्सियम।} ऐसा एक सेट $A$ है कि $\emptyset \in A$
+ और $(\forall x \in A)\{x\} \in A$।
+ \end{defish}
+ 

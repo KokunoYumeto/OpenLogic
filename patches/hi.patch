@@ -1,0 +1,115 @@
+diff --git a/README.md b/README.md
+index 9e97b6e..e767b8f 100644
+--- a/README.md
++++ b/README.md
+@@ -45,7 +45,7 @@ latexmk -r ../../../latexmkrc completeness
+ 
+ मूल पाठ [Open Logic Project](https://openlogicproject.org/) और उसके योगदानकर्ताओं की कृति है। हर भाग का स्रोत `content/` की फ़ाइलों में दिया है।
+ 
+-अनुवाद, पुनरीक्षण और अक्षर-संयोजन कृत्रिम बुद्धिमत्ता ने किया है (KokunoYumeto संग्रह); किसी मनुष्य ने इसकी समीक्षा नहीं की है। अनुवाद: OpenAI Codex, GPT-5.6 Sol (Ultra)। दिसंबर 2026 के अंग्रेज़ी पाठ से मिलान: GPT-6 Astra (ChatGPT का Pro मोड)। वर्तमान व्यवस्था: Claude Opus 5.5 (Anthropic, effort max)। पहले के संस्करण, उनकी टिप्पणियाँ और अभिलेख [archive/edition-2026-12](https://github.com/KokunoYumeto/open-logic-hi/tree/archive/edition-2026-12) शाखा और [प्रकाशनों](https://github.com/KokunoYumeto/open-logic-hi/releases) में हैं। 21 दिसंबर 2026 को Gemini 4 Neon (Google, effort extra high) ने अनुवाद की अंग्रेज़ी पाठ (संशोधन `0c87d6b9`) से तुलना की और अंग्रेज़ी पाठ के लिए हमारे प्रस्तावित सुधार अनुवाद से हटा दिए, जिससे अनुवाद फिर से अंग्रेज़ी पाठ का अनुसरण करता है; Claude Opus 5.5 (Anthropic, effort max) ने इसकी जाँच की और इसे मिलाया। 22 दिसंबर 2026 को Claude Opus 5.5 (Anthropic, effort xhigh) ने हर फ़ाइल को Richard Zach के अंग्रेज़ी पाठ (संशोधन `e96cf52b`) से वाक्य-दर-वाक्य और सूत्र-दर-सूत्र मिलाकर पढ़ा; इससे हुए बदलाव [records](https://github.com/KokunoYumeto/open-logic-hi/tree/main/records) में दर्ज हैं। 23 दिसंबर 2026 को Claude Opus 5.5 (Anthropic, effort xhigh) ने पारिभाषिक शब्दों को एकरूप किया: अंग्रेज़ी के हर अर्थ के लिए एक ही रूप, उस कृति के हवाले के साथ जिससे वह रूप लिया गया; यह भी records में दर्ज है। उसी दिन बाद में Claude Opus 5.5 (Anthropic, effort max) ने Richard Zach द्वारा अभी-अभी अपने पाठ में शामिल किए गए सुधार #478, #471, #500 और #474 (संशोधन `1e06e297`) अनुवाद में जोड़े; #474 में बदले हुए सूत्र एक प्रोग्राम ने उनके पाठ से लिए, और जहाँ उनके शब्द बदले, वहाँ के वाक्य Claude Opus 5.5 (Anthropic, effort xhigh) ने अनूदित किए। 24 दिसंबर 2026 को Claude Opus 5.6 (Anthropic, effort max) ने वे स्थान ठीक किए जहाँ शब्द-कोड बहुवचन का ग़लत कारक-रूप छापते थे; यह भी records में दर्ज है। 27 दिसंबर 2026 को Claude Opus 5.6 (Anthropic, effort high) ने वे सुधार अनुवाद में जोड़े जो Richard Zach ने अभी-अभी अपने पाठ में किए थे (संशोधन `b7816c38`); Claude Opus 5.6 (Anthropic, effort medium) ने उनमें से हर एक को अंग्रेज़ी पाठ से मिलाकर पढ़ा। 30 दिसंबर 2026 को GPT-6.2 Sol (OpenAI, reasoning effort max) ने अंग्रेज़ी पाठ में इसके बाद संशोधन `f7981a64` तक हुए बदलावों का अनुवाद किया; GPT-6.3 Astra (OpenAI, reasoning effort max) ने उन्हें अनुवाद में जोड़ा और जाँचा, और Claude Opus 5.6 (Anthropic, effort max) ने उन्हें अंग्रेज़ी पाठ से मिलाकर पढ़ा। 31 दिसंबर 2026 को Gemini 4 Carbon (Google, effort high) ने अंग्रेज़ी पाठ में उस दिन संशोधन `38dc3088` तक हुए बदलावों का अनुवाद किया और एक दूसरे Gemini 4 Carbon ने उन्हें अंग्रेज़ी पाठ से मिलाकर पढ़ा; Claude Opus 5.6 (Anthropic, effort max) ने उन्हें अनुवाद में जोड़ा, जाँचा और अंग्रेज़ी पाठ से मिलाकर पढ़ा।
++अनुवाद, पुनरीक्षण और अक्षर-संयोजन कृत्रिम बुद्धिमत्ता ने किया है (KokunoYumeto संग्रह); किसी मनुष्य ने इसकी समीक्षा नहीं की है। अनुवाद: OpenAI Codex, GPT-5.6 Sol (Ultra)। दिसंबर 2026 के अंग्रेज़ी पाठ से मिलान: GPT-6 Astra (ChatGPT का Pro मोड)। वर्तमान व्यवस्था: Claude Opus 5.5 (Anthropic, effort max)। पहले के संस्करण, उनकी टिप्पणियाँ और अभिलेख [archive/edition-2026-12](https://github.com/KokunoYumeto/open-logic-hi/tree/archive/edition-2026-12) शाखा और [प्रकाशनों](https://github.com/KokunoYumeto/open-logic-hi/releases) में हैं। 21 दिसंबर 2026 को Gemini 4 Neon (Google, effort extra high) ने अनुवाद की अंग्रेज़ी पाठ (संशोधन `0c87d6b9`) से तुलना की और अंग्रेज़ी पाठ के लिए हमारे प्रस्तावित सुधार अनुवाद से हटा दिए, जिससे अनुवाद फिर से अंग्रेज़ी पाठ का अनुसरण करता है; Claude Opus 5.5 (Anthropic, effort max) ने इसकी जाँच की और इसे मिलाया। 22 दिसंबर 2026 को Claude Opus 5.5 (Anthropic, effort xhigh) ने हर फ़ाइल को Richard Zach के अंग्रेज़ी पाठ (संशोधन `e96cf52b`) से वाक्य-दर-वाक्य और सूत्र-दर-सूत्र मिलाकर पढ़ा; इससे हुए बदलाव [records](https://github.com/KokunoYumeto/open-logic-hi/tree/main/records) में दर्ज हैं। 23 दिसंबर 2026 को Claude Opus 5.5 (Anthropic, effort xhigh) ने पारिभाषिक शब्दों को एकरूप किया: अंग्रेज़ी के हर अर्थ के लिए एक ही रूप, उस कृति के हवाले के साथ जिससे वह रूप लिया गया; यह भी records में दर्ज है। उसी दिन बाद में Claude Opus 5.5 (Anthropic, effort max) ने Richard Zach द्वारा अभी-अभी अपने पाठ में शामिल किए गए सुधार #478, #471, #500 और #474 (संशोधन `1e06e297`) अनुवाद में जोड़े; #474 में बदले हुए सूत्र एक प्रोग्राम ने उनके पाठ से लिए, और जहाँ उनके शब्द बदले, वहाँ के वाक्य Claude Opus 5.5 (Anthropic, effort xhigh) ने अनूदित किए। 24 दिसंबर 2026 को Claude Opus 5.6 (Anthropic, effort max) ने वे स्थान ठीक किए जहाँ शब्द-कोड बहुवचन का ग़लत कारक-रूप छापते थे; यह भी records में दर्ज है। 27 दिसंबर 2026 को Claude Opus 5.6 (Anthropic, effort high) ने वे सुधार अनुवाद में जोड़े जो Richard Zach ने अभी-अभी अपने पाठ में किए थे (संशोधन `b7816c38`); Claude Opus 5.6 (Anthropic, effort medium) ने उनमें से हर एक को अंग्रेज़ी पाठ से मिलाकर पढ़ा। 30 दिसंबर 2026 को GPT-6.2 Sol (OpenAI, reasoning effort max) ने अंग्रेज़ी पाठ में इसके बाद संशोधन `f7981a64` तक हुए बदलावों का अनुवाद किया; GPT-6.3 Astra (OpenAI, reasoning effort max) ने उन्हें अनुवाद में जोड़ा और जाँचा, और Claude Opus 5.6 (Anthropic, effort max) ने उन्हें अंग्रेज़ी पाठ से मिलाकर पढ़ा। 31 दिसंबर 2026 को Gemini 4 Carbon (Google, effort high) ने अंग्रेज़ी पाठ में उस दिन संशोधन `38dc3088` तक हुए बदलावों का अनुवाद किया और एक दूसरे Gemini 4 Carbon ने उन्हें अंग्रेज़ी पाठ से मिलाकर पढ़ा; Claude Opus 5.6 (Anthropic, effort max) ने उन्हें अनुवाद में जोड़ा, जाँचा और अंग्रेज़ी पाठ से मिलाकर पढ़ा। 2 जनवरी 2027 को Claude Opus 5.6 (Anthropic, effort max) ने 1 जनवरी के बदलावों का, संशोधन `d156c9f9` तक, अनुवाद किया।
+ 
+ यह पाठ [क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0 अंतरराष्ट्रीय लाइसेंस](https://creativecommons.org/licenses/by/4.0/deed.hi) के अधीन है। [चित्रों](https://github.com/OpenLogicProject/photos) की अपनी शर्तें हैं, जो पुस्तक के अंत में चित्र-श्रेय में दी गई हैं। फ़ॉन्ट SIL Open Font License के अधीन हैं (`fonts/OFL.txt`)।
+ 
+diff --git a/content/first-order-logic/models-theories/theories.tex b/content/first-order-logic/models-theories/theories.tex
+index db9c18c..641a3d4 100644
+--- a/content/first-order-logic/models-theories/theories.tex
++++ b/content/first-order-logic/models-theories/theories.tex
+@@ -10,6 +10,15 @@
+ 
+ \olsection{प्रथम-कोटि सिद्धांतों के उदाहरण}
+ 
++ऐसे सैकड़ों प्रथम-कोटि सिद्धांत हैं जिनमें तर्कशास्त्रियों, गणितज्ञों, दार्शनिकों और संगणक
++वैज्ञानिकों की रुचि है और जिन्हें तर्कशास्त्रियों ने अभिगृहीतीकृत करके उनका अध्ययन किया है। हम
++उन सबका विवेचन करने की आशा नहीं कर सकते; एक छोटे चयन से ही काम चलाना होगा। इनमें से
++प्रत्येक सिद्धांत एक छोटी प्रथम-कोटि !!{language} के द्वारा ऐसी किसी संरचना अथवा संरचनाओं के
++ऐसे किसी वर्ग के संबंधों और फलनों का वर्णन करता है जो अपने आप में रोचक है। इसके लिए
++अभिगृहीतों के ऐसे समुच्चयों का प्रयोग होता है जो परिमित हैं अथवा जिनका संक्षेप में वर्णन किया जा
++सकता है। अतः ये सभी ऐसे सिद्धांतों के उदाहरण हैं जिनके अभिगृहीत संख्या में परिमित अथवा
++संगणनीयतः निर्णेय हैं; निस्संदेह ऐसे सिद्धांत भी हैं जिनमें ऐसा नहीं है।
++
+ \begin{ex}
+ भाषा~$\Lang L_<$ में प्रबल रैखिक क्रमों का सिद्धांत निम्न समुच्चय द्वारा
+ अभिगृहीतीकृत है:
+diff --git a/content/history/biographies/bertrand-russell.tex b/content/history/biographies/bertrand-russell.tex
+index 11adced..5347dd8 100644
+--- a/content/history/biographies/bertrand-russell.tex
++++ b/content/history/biographies/bertrand-russell.tex
+@@ -45,7 +45,7 @@
+ 
+ \begin{reading}
+ रसेल ने 1872--1967 के अपने जीवन को समेटती तीन भागों की आत्मकथा लिखी
+-\citep{Russell1967,Russell1968,Russell1969}। मैकमास्टर विश्वविद्यालय का
++\citep{Russell1967}। मैकमास्टर विश्वविद्यालय का
+ बर्ट्रैंड रसेल अनुसंधान केंद्र, बर्ट्रैंड रसेल अभिलेखागार का घर है। उनकी
+ संकलित रचनाओं के खंडों (खोज-योग्य अनुक्रमणिकाओं सहित) और अभिलेखीय
+ परियोजनाओं की जानकारी के लिए उनकी वेबसाइट \citet{Duncan2015} देखें। रसेल
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index 4067b6c..77b449a 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -10,8 +10,8 @@
+ 
+ \olsection{$\beta$-अपचयन}
+ 
+-यह दिखाने के लिए कि (असमांतर) $\beta$-अपचयन में चर्च--रॉसर गुण है, हम दिखाते
+-हैं कि $M \bred M'$ तभी और केवल तभी जब $M \bredpar M'$।
++यह दिखाने के लिए कि (असमांतर) $\beta$-अपचयन में चर्च--रॉसर गुण है, हम दिखाते हैं कि $\bred$
++वह सबसे छोटा संक्रामक संबंध है जिसमें $\bredpar$ समाहित है।
+ 
+ \begin{lem}\ollabel{lem:one-par}
+   यदि $M \bredone M'$, तो $M \bredpar M'$।
+diff --git a/content/methods/proofs/resources.tex b/content/methods/proofs/resources.tex
+index a8787bc..2d230d6 100644
+--- a/content/methods/proofs/resources.tex
++++ b/content/methods/proofs/resources.tex
+@@ -14,20 +14,20 @@
+ \emph{How to Read and do Proofs: An Introduction to Mathematical Thought
+ Processes} \citep{Solow2013} और \emph{How to Prove It: A Structured
+ Approach} \citep{Velleman2019} देखें।
+-\href{http://www.people.vcu.edu/~rhammack/BookOfProof/BookOfProof.pdf}{\emph{Book
++\href{https://richardhammack.github.io/BookOfProof/}{\emph{Book
+ of Proof}} \citep{Hammack2013} और
+ \href{https://scholarworks.gvsu.edu/books/7/}{\emph{Mathematical
+ Reasoning}} \citep{Sandstrum2019} प्रमाण पर ऐसी पुस्तकें हैं जो ऑनलाइन
+ निःशुल्क उपलब्ध हैं। दार्शनिकों को
+ \emph{More
+-Precisely: The Math you need to do Philosophy} \citep{Steinhart2018}
++Precisely: The Math You Need to Do Philosophy} \citep{Steinhart2018}
+ गणितीय तर्कणा की अच्छी प्रारंभिक पुस्तक लग सकती है।
+ 
+ इंटरनेट पर प्रमाणों की कई छोटी मार्गदर्शिकाएँ भी उपलब्ध हैं; उदाहरणतः,
+ \href{https://math.berkeley.edu/~hutching/teach/proofs.pdf}{``Introduction
+   to Mathematical Arguments''} \citep{Hutchings2003} और
+ \href{https://eugeniacheng.com/wp-content/uploads/2017/02/cheng-proofguide.pdf}{``How to
+-  write proofs''} \citep{Cheng2004}.
++  Write Proofs''} \citep{Cheng2004}.
+ 
+ \subsection{प्रेरक वीडियो}
+ 
+diff --git a/content/set-theory/z/milestone.tex b/content/set-theory/z/milestone.tex
+index 7343c4a..b3ccd26 100644
+--- a/content/set-theory/z/milestone.tex
++++ b/content/set-theory/z/milestone.tex
+@@ -17,7 +17,7 @@
+ यह नाम \emph{ज़ेर्मेलो} समुच्चय सिद्धांत को दर्शाता है (उसमें से कुछ
+ \emph{घटाकर}, जिस पर हम बाद में आएँगे)। ज़ेर्मेलो इस सम्मान के अधिकारी हैं,
+ क्योंकि उन्होंने मूलतः यह सिद्धांत अपने
+-\citeyear{Zermelo1908Untersuchungen} में सूत्रित किया था।\footnote{इतिहास और
++\citeyear{Zermelo1908} में सूत्रित किया था।\footnote{इतिहास और
+ तकनीकी पक्षों पर रोचक टिप्पणियों के लिए
+ \citet[Appendix A]{Potter2004} देखें।}
+ 
+diff --git a/content/set-theory/z/nat.tex b/content/set-theory/z/nat.tex
+index 70deec4..3ff0629 100644
+--- a/content/set-theory/z/nat.tex
++++ b/content/set-theory/z/nat.tex
+@@ -21,7 +21,7 @@
+ एक दूसरा अभिगृहीत है जिसे हम उसके स्थान पर अपना सकते थे:
+ 
+ \begin{defish}
+-\emph{ज़ेर्मेलो का \citeyear{Zermelo1908Untersuchungen} का अनंतता का
++\emph{ज़ेर्मेलो का \citeyear{Zermelo1908} का अनंतता का
+ अभिगृहीत।} ऐसा समुच्चय $A$ है कि $\emptyset \in A$ और
+ $(\forall x \in A)\{x\} \in A$।
+ \end{defish}

@@ -1,0 +1,128 @@
+diff --git a/README.md b/README.md
+index 9589f00..548001b 100644
+--- a/README.md
++++ b/README.md
+@@ -70,10 +70,11 @@ De vertaling is gemaakt door kunstmatige intelligentie (collectie KokunoYumeto)
+ - De inleidingen, de geschiedenis en de voorwoorden zijn daarna nog eens met het Engels vergeleken, ook op de toon van de schrijvers: Claude Opus 5.6 (Anthropic, effort extra high).
+ - Op 23 december 2026 is alles, ook de teksten van de studieboeken, zin voor zin naast het Engels gelezen en op ruim 1.500 plaatsen verbeterd: Claude Opus 5.6 (Anthropic, effort high en extra high).
+ - De woordenlijst: GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) en Claude Opus 5.6 (Anthropic, effort high). De Nederlandse uitgaven in de literatuurlijst zijn opgezocht door Claude Opus 5.6 (Anthropic, effort high).
+-- In overeenstemming gebracht met de huidige Engelse tekst (revisie `38dc3088`), indeling, zetwerk en controle: Claude Opus 5.6 (Anthropic, effort max).
++- In overeenstemming gebracht met de huidige Engelse tekst (revisie `d156c9f9`), indeling, zetwerk en controle: Claude Opus 5.6 (Anthropic, effort max).
+ - De verbeteringen die Richard Zach op 25 december 2026 in het Engels aanbracht, vertaald: Claude Opus 5.6 (Anthropic, effort high); naast het Engels nagelezen: Claude Opus 5.6 (Anthropic, effort medium).
+ - De wijzigingen in de Engelse tekst van 28 en 29 december 2026, vertaald: GPT-6.2 Sol (OpenAI, reasoning effort max); ingevoegd en nagekeken: GPT-6.3 Astra (OpenAI, reasoning effort max); naast het Engels nagelezen: Claude Opus 5.6 (Anthropic, effort max).
+ - De wijzigingen in de Engelse tekst van 31 december 2026, vertaald en een tweede keer nagelezen: Gemini 4 Carbon (Google, effort high); ingevoegd, nagekeken en naast het Engels gelezen: Claude Opus 5.6 (Anthropic, effort max).
++- De wijzigingen in de Engelse tekst van 1 januari 2027, vertaald: Claude Opus 5.6 (Anthropic, effort max).
+ - Coördinatie: Floris Alderliefste.
+ 
+ De eerdere uitgaven staan onder [Releases](https://github.com/KokunoYumeto/OpenLogic-nl/releases); de bestanden van november 2026 staan in de tak [archive/edition-2026-11](https://github.com/KokunoYumeto/OpenLogic-nl/tree/archive/edition-2026-11).
+diff --git a/content/first-order-logic/models-theories/theories.tex b/content/first-order-logic/models-theories/theories.tex
+index 684c13e..d3707a4 100644
+--- a/content/first-order-logic/models-theories/theories.tex
++++ b/content/first-order-logic/models-theories/theories.tex
+@@ -10,6 +10,17 @@
+ 
+ \olsection{Voorbeelden van eerste-ordetheorieën}
+ 
++Er zijn honderden eerste-ordetheorieën die interessant zijn voor logici,
++wiskundigen, filosofen en informatici, en die door logici zijn
++geaxiomatiseerd en bestudeerd. We kunnen ze onmogelijk allemaal
++bespreken; een kleine selectie moet volstaan. Elk daarvan beschrijft met
++een kleine eerste-ordetaal de relaties en functies van een structuur of
++klasse van structuren die op zichzelf interessant is. Daarvoor worden
++verzamelingen axioma's gebruikt die eindig zijn of beknopt kunnen worden
++beschreven. Het zijn dus allemaal voorbeelden van theorieën waarvan de
++axioma's eindig in aantal of berekenbaar beslisbaar zijn; er zijn
++natuurlijk ook theorieën waarvoor dat niet geldt.
++
+ \begin{ex}
+ De theorie van strikte lineaire ordeningen in de taal~$\Lang L_<$
+ wordt geaxiomatiseerd door de verzameling
+diff --git a/content/history/biographies/bertrand-russell.tex b/content/history/biographies/bertrand-russell.tex
+index d5a4a33..0d0c7c1 100644
+--- a/content/history/biographies/bertrand-russell.tex
++++ b/content/history/biographies/bertrand-russell.tex
+@@ -50,7 +50,7 @@ leeftijd, in Penrhyndeudraeth in Wales.
+ 
+ \begin{reading}
+ Russell schreef een autobiografie in drie delen, die zijn leven van 1872 tot
+-1967 beslaat \citep{Russell1967,Russell1968,Russell1969}. Het Bertrand Russell
++1967 beslaat \citep{Russell1967}. Het Bertrand Russell
+ Research Centre van McMaster University beheert de Bertrand Russell-archieven.
+ Zie hun website, \citet{Duncan2015}, voor informatie over de delen van zijn
+ verzamelde werken (met doorzoekbare registers) en over archiefprojecten.
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index d26020a..cb0a734 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -11,8 +11,8 @@
+ \olsection{$\beta$-reductie}
+ 
+ Om aan te tonen dat (niet-parallelle) $\beta$-reductie de
+-Church--Rosser-eigenschap heeft, laten we zien dat $M \bred M'$ dan en slechts
+-dan als $M \bredpar M'$.
++Church--Rosser-eigenschap heeft, laten we zien dat $\bred$ de kleinste
++transitieve relatie is die~$\bredpar$ bevat.
+ 
+ \begin{lem}\ollabel{lem:one-par}
+   Als $M \bredone M'$, dan $M \bredpar M'$.
+diff --git a/content/methods/proofs/resources.tex b/content/methods/proofs/resources.tex
+index b3aa2ee..512fc64 100644
+--- a/content/methods/proofs/resources.tex
++++ b/content/methods/proofs/resources.tex
+@@ -12,13 +12,13 @@
+ 
+ Er zijn veel boeken over het bewijzen in de wiskunde waar u iets aan kunt hebben. Kijkt u vooral eens naar \emph{How to Read and do Proofs: An Introduction to Mathematical Thought Processes}
+ \citep{Solow2013} en \emph{How to Prove It: A Structured Approach} \citep{Velleman2019}. De boeken
+-\href{http://www.people.vcu.edu/~rhammack/BookOfProof/BookOfProof.pdf}{\emph{Book of Proof}} \citep{Hammack2013} en
++\href{https://richardhammack.github.io/BookOfProof/}{\emph{Book of Proof}} \citep{Hammack2013} en
+ \href{https://scholarworks.gvsu.edu/books/7/}{\emph{Mathematical Reasoning}} \citep{Sandstrum2019} gaan over bewijzen en zijn online gratis beschikbaar. Voor filosofen is \emph{More
+-Precisely: The Math you need to do Philosophy} \citep{Steinhart2018} misschien een goede eerste kennismaking met wiskundig redeneren.
++Precisely: The Math You Need to Do Philosophy} \citep{Steinhart2018} misschien een goede eerste kennismaking met wiskundig redeneren.
+ 
+ Op internet zijn ook verschillende kortere handleidingen voor bewijzen te vinden, bijvoorbeeld
+ \href{https://math.berkeley.edu/~hutching/teach/proofs.pdf}{``Introduction to Mathematical Arguments''} \citep{Hutchings2003} en
+-\href{https://eugeniacheng.com/wp-content/uploads/2017/02/cheng-proofguide.pdf}{``How to write proofs''} \citep{Cheng2004}.
++\href{https://eugeniacheng.com/wp-content/uploads/2017/02/cheng-proofguide.pdf}{``How to Write Proofs''} \citep{Cheng2004}.
+ 
+ \subsection{Motiverende video's}
+ 
+diff --git a/content/set-theory/z/milestone.tex b/content/set-theory/z/milestone.tex
+index 7292952..d470f25 100644
+--- a/content/set-theory/z/milestone.tex
++++ b/content/set-theory/z/milestone.tex
+@@ -17,7 +17,7 @@ De theorie $\Zminus$ heeft deze axioma's: Extensionaliteit, Vereniging, Paren, M
+ De naam staat voor de verzamelingenleer van \emph{Zermelo} (\emph{min}
+ iets waar we later aan toekomen). Die eer komt Zermelo toe, want in
+ wezen formuleerde hij deze theorie in zijn artikel uit
+-\citeyear{Zermelo1908Untersuchungen}.\footnote{Voor interessante
++\citeyear{Zermelo1908}.\footnote{Voor interessante
+ opmerkingen over de geschiedenis en de technische kanten, zie
+ \citet[Appendix A]{Potter2004}.}
+ 
+diff --git a/content/set-theory/z/nat.tex b/content/set-theory/z/nat.tex
+index 75c11f2..4d34b2c 100644
+--- a/content/set-theory/z/nat.tex
++++ b/content/set-theory/z/nat.tex
+@@ -21,7 +21,7 @@ ander axioma, dat we in plaats daarvan hadden kunnen aannemen:
+ 
+ \begin{defish}
+ \emph{Zermelo's oneindigheidsaxioma uit
+-\citeyear{Zermelo1908Untersuchungen}.} Er is een verzameling $A$ waarvoor
++\citeyear{Zermelo1908}.} Er is een verzameling $A$ waarvoor
+ geldt dat $\emptyset \in A$ en $(\forall x \in A)\{x\} \in A$.
+ \end{defish}
+ 
+diff --git a/open-logic-locale.sty b/open-logic-locale.sty
+index a98dd3e..17ef165 100644
+--- a/open-logic-locale.sty
++++ b/open-logic-locale.sty
+@@ -156,6 +156,9 @@
+ % Werken die ook in het Nederlands zijn verschenen: de vertaling staat bij het oorspronkelijke werk
+ % (bib/open-logic-nl.bib)
+ \DeclareSourcemap{\maps[datatype=bibtex]{%
++  \map{% one entry for the three volumes in English since 1 January 2027
++    \step[fieldsource=entrykey, match=\regexp{\ARussell1967\Z}, final]
++    \step[fieldset=related, fieldvalue={Russell1967-nl,Russell1968-nl,Russell1969-nl}]}
+   \map{
+     \step[fieldsource=entrykey, match=\regexp{\A(Frege1884|Hodges2014|Hume1740|Russell1967|Russell1968|Russell1969)\Z}, final]
+     \step[fieldset=related, fieldvalue={$1-nl}]

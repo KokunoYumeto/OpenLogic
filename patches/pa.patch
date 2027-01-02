@@ -1,0 +1,116 @@
+diff --git a/README.md b/README.md
+index 0a68d17..b44d91a 100644
+--- a/README.md
++++ b/README.md
+@@ -70,9 +70,10 @@ latexmk -r ../../../latexmkrc completeness
+ - ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਵਿੱਚ Richard Zach ਦੀਆਂ 25 ਦਸੰਬਰ 2026 ਦੀਆਂ ਸੋਧਾਂ ਦਾ ਅਨੁਵਾਦ: Claude Opus 5.6 (Anthropic, effort high); ਅੰਗਰੇਜ਼ੀ ਨਾਲ ਮਿਲਾ ਕੇ ਪੜ੍ਹਿਆ: Claude Opus 5.6 (Anthropic, effort medium)।
+ - ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਵਿੱਚ 28 ਅਤੇ 29 ਦਸੰਬਰ 2026 ਦੀਆਂ ਸੋਧਾਂ ਦਾ ਅਨੁਵਾਦ: GPT-6.2 Sol (OpenAI, reasoning effort max); ਕਿਤਾਬ ਵਿੱਚ ਪਾਉਣਾ ਅਤੇ ਜਾਂਚਣਾ: GPT-6.3 Astra (OpenAI, reasoning effort max); ਅੰਗਰੇਜ਼ੀ ਨਾਲ ਮਿਲਾ ਕੇ ਪੜ੍ਹਿਆ: Claude Opus 5.6 (Anthropic, effort max)।
+ - ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਵਿੱਚ 31 ਦਸੰਬਰ 2026 ਦੀਆਂ ਸੋਧਾਂ ਦਾ ਅਨੁਵਾਦ ਅਤੇ ਦੂਜੀ ਵਾਰ ਪੜ੍ਹਨਾ: Gemini 4 Carbon (Google, effort high); ਕਿਤਾਬ ਵਿੱਚ ਪਾਉਣਾ, ਜਾਂਚਣਾ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਨਾਲ ਮਿਲਾ ਕੇ ਪੜ੍ਹਨਾ: Claude Opus 5.6 (Anthropic, effort max)।
++- ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਵਿੱਚ 1 ਜਨਵਰੀ 2027 ਦੀਆਂ ਸੋਧਾਂ ਦਾ ਅਨੁਵਾਦ: Claude Opus 5.6 (Anthropic, effort max)।
+ - ਤਾਲਮੇਲ: Floris Alderliefste।
+ 
+-ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਦਾ ਜੋ ਰੂਪ ਇੱਥੇ ਹੈ, ਉਹ revision `38dc3088` ਹੈ।
++ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਦਾ ਜੋ ਰੂਪ ਇੱਥੇ ਹੈ, ਉਹ revision `d156c9f9` ਹੈ।
+ 
+ ਲਾਇਸੰਸ: [ਕ੍ਰੀਏਟਿਵ ਕਾਮਨਜ਼ ਐਟਰੀਬਿਊਸ਼ਨ 4.0 ਇੰਟਰਨੈਸ਼ਨਲ](https://creativecommons.org/licenses/by/4.0/)। [ਤਸਵੀਰਾਂ](https://github.com/OpenLogicProject/photos) ਦੀਆਂ ਆਪਣੀਆਂ ਸ਼ਰਤਾਂ ਹਨ; ਉਹ ਕਿਤਾਬ ਦੇ ਅਖੀਰ ਵਿੱਚ ਲਿਖੀਆਂ ਹਨ। ਫੌਂਟ SIL Open Font License ਹੇਠ ਹਨ (`fonts/OFL.txt`)।
+ 
+diff --git a/content/first-order-logic/models-theories/theories.tex b/content/first-order-logic/models-theories/theories.tex
+index 2e3a87d..ce94dbc 100644
+--- a/content/first-order-logic/models-theories/theories.tex
++++ b/content/first-order-logic/models-theories/theories.tex
+@@ -10,6 +10,16 @@
+ 
+ \olsection{ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਸਿਧਾਂਤਾਂ ਦੀਆਂ ਉਦਾਹਰਣਾਂ}
+ 
++ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਸੈਂਕੜੇ ਸਿਧਾਂਤ ਅਜਿਹੇ ਹਨ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਤਰਕ ਦੇ ਸ਼ਾਸਤਰੀਆਂ, ਗਣਿਤ ਵਿਗਿਆਨੀਆਂ,
++ਫ਼ਿਲਾਸਫ਼ਰਾਂ ਅਤੇ ਕੰਪਿਊਟਰ ਵਿਗਿਆਨੀਆਂ ਦੀ ਦਿਲਚਸਪੀ ਹੈ, ਅਤੇ ਜਿਨ੍ਹਾਂ ਨੂੰ ਤਰਕ ਦੇ ਸ਼ਾਸਤਰੀਆਂ ਨੇ
++ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਬਣਾਇਆ ਅਤੇ ਪਰਖਿਆ ਹੈ। ਇਹਨਾਂ ਸਾਰਿਆਂ ਨੂੰ ਦੇਖਣ ਦੀ ਆਸ ਅਸੀਂ ਨਹੀਂ ਕਰ ਸਕਦੇ; ਥੋੜ੍ਹੇ ਜਿਹੇ
++ਚੁਣੇ ਹੋਏ ਸਿਧਾਂਤਾਂ ਨਾਲ ਹੀ ਕੰਮ ਚਲਾਉਣਾ ਪਵੇਗਾ। ਇਹਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਸਿਧਾਂਤ ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਇੱਕ ਛੋਟੀ
++ਭਾਸ਼ਾ ਵਿੱਚ ਕਿਸੇ ਅਜਿਹੀ ਬਣਤਰ ਦੇ, ਜਾਂ ਬਣਤਰਾਂ ਦੀ ਕਿਸੇ ਅਜਿਹੀ ਸ਼੍ਰੇਣੀ ਦੇ, ਸੰਬੰਧ ਅਤੇ ਫਲਨ ਬਿਆਨ ਕਰਦਾ ਹੈ ਜੋ
++ਆਪਣੇ ਆਪ ਵਿੱਚ ਦਿਲਚਸਪ ਹੈ। ਇਸ ਲਈ ਸਵੈ-ਸਿੱਧਾਂ ਦੇ ਅਜਿਹੇ ਸਮੂਹ ਵਰਤੇ ਜਾਂਦੇ ਹਨ ਜੋ ਸੀਮਿਤ ਹਨ, ਜਾਂ ਜਿਨ੍ਹਾਂ ਨੂੰ
++ਥੋੜ੍ਹੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਬਿਆਨ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਸੋ ਇਹ ਸਾਰੀਆਂ ਅਜਿਹੇ ਸਿਧਾਂਤਾਂ ਦੀਆਂ ਉਦਾਹਰਣਾਂ ਹਨ ਜਿਨ੍ਹਾਂ ਦੇ
++ਸਵੈ-ਸਿੱਧ ਗਿਣਤੀ ਵਿੱਚ ਸੀਮਿਤ ਹਨ ਜਾਂ ਕੰਪਿਊਟੇਬਲ ਢੰਗ ਨਾਲ ਫ਼ੈਸਲਾਯੋਗ ਹਨ; ਬੇਸ਼ੱਕ ਅਜਿਹੇ ਸਿਧਾਂਤ ਵੀ ਹਨ ਜਿਨ੍ਹਾਂ
++ਵਿੱਚ ਇਹ ਗੱਲ ਨਹੀਂ।
++
+ \begin{ex}
+ ਭਾਸ਼ਾ~$\Lang L_<$ ਵਿੱਚ ਸਖ਼ਤ ਰੇਖੀ ਕ੍ਰਮਾਂ ਦਾ ਸਿਧਾਂਤ ਹੇਠਲੇ ਸਮੂਹ ਦੇ
+ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਬਣਿਆ ਹੈ:
+diff --git a/content/history/biographies/bertrand-russell.tex b/content/history/biographies/bertrand-russell.tex
+index d648ac8..ba055e1 100644
+--- a/content/history/biographies/bertrand-russell.tex
++++ b/content/history/biographies/bertrand-russell.tex
+@@ -21,7 +21,7 @@
+ ਰਸਲ ਸਿਆਸਤ ਅਤੇ ਸਮਾਜਕ ਸਰਗਰਮੀਆਂ ਵਿੱਚ ਡੂੰਘਾ ਜੁੜਿਆ ਹੋਇਆ ਸੀ। ਪਹਿਲੀ ਵਿਸ਼ਵ ਜੰਗ ਦੌਰਾਨ ਅਮਨ ਦੇ ਹੱਕ ਵਿੱਚ ਕੀਤੀਆਂ ਸਰਗਰਮੀਆਂ ਅਤੇ ਰੋਸ ਕਰਕੇ ਉਸਨੂੰ ਗ੍ਰਿਫ਼ਤਾਰ ਕਰ ਕੇ ਛੇ ਮਹੀਨਿਆਂ ਲਈ ਜੇਲ੍ਹ ਭੇਜ ਦਿੱਤਾ ਗਿਆ। ਜੇਲ੍ਹ ਵਿੱਚ ਉਹ ਲਿਖ-ਪੜ੍ਹ ਸਕਦਾ ਸੀ ਅਤੇ ਉਸਦਾ ਦਾਅਵਾ ਹੈ ਕਿ ਉਸਨੂੰ ਇਹ ਤਜਰਬਾ ``ਕਾਫ਼ੀ ਸੁਖਾਵਾਂ'' ਲੱਗਿਆ। ਉਹ ਅਮਨ ਲਈ ਕੰਮ ਕਰਦਾ ਰਿਹਾ ਅਤੇ 1961 ਵਿੱਚ ਪਰਮਾਣੂ ਹਥਿਆਰਾਂ ਦੇ ਖ਼ਾਤਮੇ ਦੀ ਇੱਕ ਰੈਲੀ ਵਿੱਚ ਹਿੱਸਾ ਲੈਣ ਕਰਕੇ ਉਸਨੂੰ ਫਿਰ ਜੇਲ੍ਹ ਪਾ ਦਿੱਤਾ ਗਿਆ। ਉਹ 1948 ਦੇ ਇੱਕ ਹਵਾਈ ਹਾਦਸੇ ਵਿੱਚ ਵੀ ਬਚ ਗਿਆ, ਜਿਸ ਵਿੱਚ ਸਿਰਫ਼ ਸਿਗਰਟ ਪੀਣ ਵਾਲੇ ਹਿੱਸੇ ਵਿੱਚ ਬੈਠੇ ਲੋਕ ਬਚੇ ਸਨ। ਇਸ ਲਈ ਰਸਲ ਦਾ ਦਾਅਵਾ ਸੀ ਕਿ ਉਸਦੀ ਜਾਨ ਸਿਗਰਟ ਪੀਣ ਕਰਕੇ ਹੀ ਬਚੀ। ਰਸਲ ਦੇ ਚਾਰ ਵਿਆਹ ਹੋਏ, ਪਰ ਵਿਆਹ ਤੋਂ ਬਾਹਰ ਪ੍ਰੇਮ-ਸੰਬੰਧ ਰੱਖਣ ਕਰਕੇ ਵੀ ਉਹ ਮਸ਼ਹੂਰ ਸੀ। 2 ਫ਼ਰਵਰੀ 1970 ਨੂੰ ਵੇਲਜ਼ ਦੇ ਪੈਨਰਿਨਡਾਇਡਰਾਇਥ ਵਿੱਚ 97 ਸਾਲ ਦੀ ਉਮਰ ਵਿੱਚ ਉਸਦੀ ਮੌਤ ਹੋ ਗਈ।
+ 
+ \begin{reading}
+-ਰਸਲ ਨੇ ਤਿੰਨ ਭਾਗਾਂ ਵਿੱਚ ਸਵੈ-ਜੀਵਨੀ ਲਿਖੀ, ਜਿਸ ਵਿੱਚ 1872--1967 ਤੱਕ ਦੀ ਉਸਦੀ ਜ਼ਿੰਦਗੀ ਆਉਂਦੀ ਹੈ \citep{Russell1967,Russell1968,Russell1969}। ਮੈਕਮਾਸਟਰ ਯੂਨੀਵਰਸਿਟੀ ਦੇ ਬਰਟਰੈਂਡ ਰਸਲ ਖੋਜ ਕੇਂਦਰ ਵਿੱਚ ਬਰਟਰੈਂਡ ਰਸਲ ਦੇ ਦਸਤਾਵੇਜ਼ ਸੰਭਾਲੇ ਹੋਏ ਹਨ। ਰਸਲ ਦੀਆਂ ਇਕੱਠੀਆਂ ਕੀਤੀਆਂ ਲਿਖਤਾਂ ਦੀਆਂ ਜਿਲਦਾਂ (ਖੋਜ ਕਰਨ ਜੋਗੇ ਇੰਡੈਕਸਾਂ ਸਮੇਤ) ਅਤੇ ਦਸਤਾਵੇਜ਼ ਸੰਭਾਲਣ ਦੇ ਕੰਮਾਂ ਬਾਰੇ ਜਾਣਨ ਲਈ ਕੇਂਦਰ ਦੀ ਵੈੱਬਸਾਈਟ \citet{Duncan2015} ਦੇਖੋ। ਰਸਲ ਦਾ ਲੇਖ \emph{On Denoting} \citep{Russell1905} 20ਵੀਂ ਸਦੀ ਦੇ ਐਨਾਲਿਟਿਕ ਫ਼ਲਸਫ਼ੇ ਦੀ ਇੱਕ ਸ਼ਾਹਕਾਰ ਲਿਖਤ ਹੈ।
++ਰਸਲ ਨੇ ਤਿੰਨ ਭਾਗਾਂ ਵਿੱਚ ਸਵੈ-ਜੀਵਨੀ ਲਿਖੀ, ਜਿਸ ਵਿੱਚ 1872--1967 ਤੱਕ ਦੀ ਉਸਦੀ ਜ਼ਿੰਦਗੀ ਆਉਂਦੀ ਹੈ \citep{Russell1967}। ਮੈਕਮਾਸਟਰ ਯੂਨੀਵਰਸਿਟੀ ਦੇ ਬਰਟਰੈਂਡ ਰਸਲ ਖੋਜ ਕੇਂਦਰ ਵਿੱਚ ਬਰਟਰੈਂਡ ਰਸਲ ਦੇ ਦਸਤਾਵੇਜ਼ ਸੰਭਾਲੇ ਹੋਏ ਹਨ। ਰਸਲ ਦੀਆਂ ਇਕੱਠੀਆਂ ਕੀਤੀਆਂ ਲਿਖਤਾਂ ਦੀਆਂ ਜਿਲਦਾਂ (ਖੋਜ ਕਰਨ ਜੋਗੇ ਇੰਡੈਕਸਾਂ ਸਮੇਤ) ਅਤੇ ਦਸਤਾਵੇਜ਼ ਸੰਭਾਲਣ ਦੇ ਕੰਮਾਂ ਬਾਰੇ ਜਾਣਨ ਲਈ ਕੇਂਦਰ ਦੀ ਵੈੱਬਸਾਈਟ \citet{Duncan2015} ਦੇਖੋ। ਰਸਲ ਦਾ ਲੇਖ \emph{On Denoting} \citep{Russell1905} 20ਵੀਂ ਸਦੀ ਦੇ ਐਨਾਲਿਟਿਕ ਫ਼ਲਸਫ਼ੇ ਦੀ ਇੱਕ ਸ਼ਾਹਕਾਰ ਲਿਖਤ ਹੈ।
+ 
+ ਸਟੈਨਫ਼ਰਡ ਇਨਸਾਈਕਲੋਪੀਡੀਆ ਆਫ਼ ਫ਼ਿਲਾਸਫ਼ੀ ਵਿੱਚ ਰਸਲ ਬਾਰੇ ਲੇਖ \citep{Irvine2015} ਵਿੱਚ ਉਸਦੀ ਆਵਾਜ਼ ਦੀਆਂ ਕੁਝ ਰਿਕਾਰਡਿੰਗਾਂ ਹਨ, ਜਿਹਨਾਂ ਵਿੱਚ ਉਹ ਇੱਛਾ ਅਤੇ ਸਿਆਸੀ ਸਿਧਾਂਤ ਬਾਰੇ ਗੱਲ ਕਰਦਾ ਹੈ। ਰਸਲ ਨਾਲ ਹੋਈਆਂ ਕਈ ਵੀਡੀਓ ਮੁਲਾਕਾਤਾਂ ਆਨਲਾਈਨ ਦੇਖੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ। ਮਿਸਾਲ ਵਜੋਂ, ਜੇ ਤੁਸੀਂ ਉਸਨੂੰ ਸਿਗਰਟ ਪੀਣ ਅਤੇ ਹਵਾਈ ਹਾਦਸੇ ਵਿੱਚ ਫਸਣ ਬਾਰੇ ਗੱਲ ਕਰਦਾ ਦੇਖਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ \citet{RussellND} ਦੇਖੋ। ਰਸਲ ਦੀਆਂ ਕੁਝ ਰਚਨਾਵਾਂ, ਜਿਹਨਾਂ ਵਿੱਚ ਉਸਦੀ \emph{Introduction to Mathematical Philosophy} ਵੀ ਹੈ, \citet{LibriVoxND} 'ਤੇ ਮੁਫ਼ਤ ਸੁਣਨ ਵਾਲੀਆਂ ਕਿਤਾਬਾਂ ਵਜੋਂ ਮਿਲਦੀਆਂ ਹਨ।
+ \end{reading}
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index 3fefc4f..354ef13 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -10,8 +10,8 @@
+ 
+ \olsection{$\beta$-ਰਿਡਕਸ਼ਨ}
+ 
+-ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ (ਗ਼ੈਰ-ਇਕੱਠੀ) $\beta$-ਰਿਡਕਸ਼ਨ ਵਿੱਚ ਚਰਚ–ਰੌਸਰ ਗੁਣ ਹੈ, ਅਸੀਂ
+-ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ $M \bred M'$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $M \bredpar M'$ ਹੈ।
++ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ (ਗ਼ੈਰ-ਇਕੱਠੀ) $\beta$-ਰਿਡਕਸ਼ਨ ਵਿੱਚ ਚਰਚ–ਰੌਸਰ ਗੁਣ ਹੈ, ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ $\bred$
++ਸਭ ਤੋਂ ਛੋਟਾ ਸਕਰਮਕ ਸੰਬੰਧ ਹੈ ਜਿਸ ਵਿੱਚ $\bredpar$ ਸ਼ਾਮਲ ਹੈ।
+ 
+ \begin{lem}\ollabel{lem:one-par}
+   ਜੇਕਰ $M \bredone M'$ ਹੈ, ਤਾਂ $M \bredpar M'$ ਹੈ।
+diff --git a/content/methods/proofs/resources.tex b/content/methods/proofs/resources.tex
+index e4eb88d..d38b152 100644
+--- a/content/methods/proofs/resources.tex
++++ b/content/methods/proofs/resources.tex
+@@ -13,17 +13,17 @@
+ ਗਣਿਤ ਵਿੱਚ ਸਬੂਤ ਕਿਵੇਂ ਦੇਈਏ, ਇਸ ਬਾਰੇ ਕਈ ਕਿਤਾਬਾਂ ਹਨ ਜੋ ਤੁਹਾਡੇ ਕੰਮ ਆ ਸਕਦੀਆਂ ਹਨ। ਖ਼ਾਸ ਕਰਕੇ \emph{How to Read and do Proofs: An Introduction to
+ Mathematical Thought Processes} \citep{Solow2013} ਅਤੇ \emph{How to
+ Prove It: A Structured Approach} \citep{Velleman2019} ਦੇਖੋ।
+-\href{http://www.people.vcu.edu/~rhammack/BookOfProof/BookOfProof.pdf}{\emph{Book
++\href{https://richardhammack.github.io/BookOfProof/}{\emph{Book
+ of Proof}} \citep{Hammack2013} ਅਤੇ
+ \href{https://scholarworks.gvsu.edu/books/7/}{\emph{Mathematical
+ Reasoning}} \citep{Sandstrum2019} ਸਬੂਤਾਂ ਬਾਰੇ ਕਿਤਾਬਾਂ ਹਨ ਜੋ ਇੰਟਰਨੈੱਟ 'ਤੇ ਮੁਫ਼ਤ ਮਿਲਦੀਆਂ ਹਨ। ਫ਼ਿਲਾਸਫ਼ਰਾਂ ਨੂੰ ਗਣਿਤ ਦੀ ਦਲੀਲ ਨਾਲ ਮੁੱਢਲੀ ਜਾਣ-ਪਛਾਣ ਲਈ \emph{More
+-Precisely: The Math you need to do Philosophy} \citep{Steinhart2018} ਚੰਗੀ ਲੱਗ ਸਕਦੀ ਹੈ।
++Precisely: The Math You Need to Do Philosophy} \citep{Steinhart2018} ਚੰਗੀ ਲੱਗ ਸਕਦੀ ਹੈ।
+ 
+ ਸਬੂਤ ਦੇਣ ਬਾਰੇ ਕਈ ਛੋਟੀਆਂ ਲਿਖਤਾਂ ਵੀ ਇੰਟਰਨੈੱਟ 'ਤੇ ਮਿਲਦੀਆਂ ਹਨ, ਜਿਵੇਂ
+ \href{https://math.berkeley.edu/~hutching/teach/proofs.pdf}{``Introduction
+   to Mathematical Arguments''} \citep{Hutchings2003} ਅਤੇ
+ \href{https://eugeniacheng.com/wp-content/uploads/2017/02/cheng-proofguide.pdf}{``How to
+-  write proofs''} \citep{Cheng2004}।
++  Write Proofs''} \citep{Cheng2004}।
+ 
+ \subsection{ਹੌਸਲਾ ਦੇਣ ਵਾਲੀਆਂ ਵੀਡੀਓ}
+ 
+diff --git a/content/set-theory/z/milestone.tex b/content/set-theory/z/milestone.tex
+index 98b4da6..a2b409a 100644
+--- a/content/set-theory/z/milestone.tex
++++ b/content/set-theory/z/milestone.tex
+@@ -13,7 +13,7 @@
+ \end{defn}
+ 
+ ਇਸ ਨਾਂ ਦਾ ਮਤਲਬ \emph{ਜ਼ਰਮੇਲੋ} ਦਾ ਸਮੂਹ ਸਿਧਾਂਤ ਹੈ (\emph{ਘਟਾ ਕੇ} ਇੱਕ ਗੱਲ ਜਿਸ ਵੱਲ ਅਸੀਂ ਬਾਅਦ
+-ਵਿੱਚ ਆਵਾਂਗੇ)। ਜ਼ਰਮੇਲੋ ਇਸ ਮਾਣ ਦਾ ਹੱਕਦਾਰ ਹੈ, ਕਿਉਂਕਿ ਉਸਨੇ \citeyear{Zermelo1908Untersuchungen}
++ਵਿੱਚ ਆਵਾਂਗੇ)। ਜ਼ਰਮੇਲੋ ਇਸ ਮਾਣ ਦਾ ਹੱਕਦਾਰ ਹੈ, ਕਿਉਂਕਿ ਉਸਨੇ \citeyear{Zermelo1908}
+ ਵਿੱਚ ਮੋਟੇ ਤੌਰ 'ਤੇ ਇਹੀ ਸਿਧਾਂਤ ਲਿਖ ਦਿੱਤਾ ਸੀ।\footnote{ਇਸਦੇ ਇਤਿਹਾਸ ਅਤੇ ਬਾਰੀਕੀਆਂ ਬਾਰੇ ਦਿਲਚਸਪ
+ ਟਿੱਪਣੀਆਂ ਲਈ \citet[Appendix
+ A]{Potter2004} ਦੇਖੋ।}
+diff --git a/content/set-theory/z/nat.tex b/content/set-theory/z/nat.tex
+index 2549ac7..ceca903 100644
+--- a/content/set-theory/z/nat.tex
++++ b/content/set-theory/z/nat.tex
+@@ -17,7 +17,7 @@
+ ਜਿਹੜਾ ਅਸੀਂ ਉਸਦੀ ਥਾਂ ਮੰਨ ਸਕਦੇ ਸੀ:
+ 
+ \begin{defish}
+-\emph{ਜ਼ਰਮੇਲੋ ਦਾ \citeyear{Zermelo1908Untersuchungen} ਦਾ ਅਨੰਤ ਦਾ ਸਵੈ-ਸਿੱਧ।}
++\emph{ਜ਼ਰਮੇਲੋ ਦਾ \citeyear{Zermelo1908} ਦਾ ਅਨੰਤ ਦਾ ਸਵੈ-ਸਿੱਧ।}
+ ਅਜਿਹਾ ਸਮੂਹ $A$ ਹੈ ਜਿਸ ਲਈ $\emptyset \in A$ ਅਤੇ $(\forall x \in A)\{x\} \in A$।
+ \end{defish}
+ 

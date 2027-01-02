@@ -1,0 +1,122 @@
+diff --git a/README.md b/README.md
+index 8e802dc..221ff22 100644
+--- a/README.md
++++ b/README.md
+@@ -43,7 +43,7 @@ latexmk -r ../../../latexmkrc completeness
+ 
+ 原书由 [Open Logic Project](https://openlogicproject.org/) 及其贡献者撰写。各部分的来源见 `content/` 中的文件。
+ 
+-翻译、修订与排版均由人工智能完成（KokunoYumeto 译丛），未经人工审校。翻译：OpenAI Codex，GPT-5.6 Sol（Ultra）。依 2026 年 11 月与 12 月的英文原文更新：GPT-6.0 Astra 与 GPT-6 Astra（ChatGPT Pro 模式）。目前的目录结构：Claude Opus 5.5（Anthropic，effort max）。此前的各版本及其说明和记录保存在 [archive/edition-2026-12](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/tree/archive/edition-2026-12) 分支和[发布页](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases)。 2026 年 12 月 21 日，Gemini 4 Neon（Google，effort extra high）将译文与英文原文（修订号 `0c87d6b9`）对照，移除了我们为英文原文提出的修正，使译文重新依照英文原文；Claude Opus 5.5（Anthropic，effort max）核查并合并了这些修改。教科书的前言、各章小结与术语表由 Gemini 4 Neon（Google，effort extra high）翻译。2026 年 12 月 22 日，Claude Opus 5.5（Anthropic，effort xhigh）将每个文件与 Richard Zach 的英文原文（修订号 `e96cf52b`）逐句、逐式对照通读，由此所作的修改记录在 [records](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/tree/main/records) 中。2026 年 12 月 23 日，Claude Opus 5.5（Anthropic，effort max）将 Richard Zach 刚并入其原文的第 478 号、第 471 号、第 500 号与第 474 号修正（修订号 `1e06e297`）移入译文；第 474 号修正中改动的公式由程序从他的文本中照搬，改动的句子由 Claude Opus 5.5（Anthropic，effort xhigh）翻译。2026 年 12 月 27 日，Claude Opus 5.6（Anthropic，effort high）将 Richard Zach 新近在其原文中所作的修正（修订号 `b7816c38`）移入译文；Claude Opus 5.6（Anthropic，effort medium）逐处与英文对照通读。2026 年 12 月 30 日，GPT-6.2 Sol（OpenAI，reasoning effort max）翻译了英文原文此后直至修订号 `f7981a64` 的改动；GPT-6.3 Astra（OpenAI，reasoning effort max）将其移入译文并加以核查；Claude Opus 5.6（Anthropic，effort max）与英文对照通读。2026 年 12 月 31 日，Gemini 4 Carbon（Google，effort high）翻译了英文原文当日直至修订号 `38dc3088` 的改动，另一个 Gemini 4 Carbon 与英文对照核读；Claude Opus 5.6（Anthropic，effort max）将其移入译文、加以核查，并与英文对照通读。
++翻译、修订与排版均由人工智能完成（KokunoYumeto 译丛），未经人工审校。翻译：OpenAI Codex，GPT-5.6 Sol（Ultra）。依 2026 年 11 月与 12 月的英文原文更新：GPT-6.0 Astra 与 GPT-6 Astra（ChatGPT Pro 模式）。目前的目录结构：Claude Opus 5.5（Anthropic，effort max）。此前的各版本及其说明和记录保存在 [archive/edition-2026-12](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/tree/archive/edition-2026-12) 分支和[发布页](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases)。 2026 年 12 月 21 日，Gemini 4 Neon（Google，effort extra high）将译文与英文原文（修订号 `0c87d6b9`）对照，移除了我们为英文原文提出的修正，使译文重新依照英文原文；Claude Opus 5.5（Anthropic，effort max）核查并合并了这些修改。教科书的前言、各章小结与术语表由 Gemini 4 Neon（Google，effort extra high）翻译。2026 年 12 月 22 日，Claude Opus 5.5（Anthropic，effort xhigh）将每个文件与 Richard Zach 的英文原文（修订号 `e96cf52b`）逐句、逐式对照通读，由此所作的修改记录在 [records](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/tree/main/records) 中。2026 年 12 月 23 日，Claude Opus 5.5（Anthropic，effort max）将 Richard Zach 刚并入其原文的第 478 号、第 471 号、第 500 号与第 474 号修正（修订号 `1e06e297`）移入译文；第 474 号修正中改动的公式由程序从他的文本中照搬，改动的句子由 Claude Opus 5.5（Anthropic，effort xhigh）翻译。2026 年 12 月 27 日，Claude Opus 5.6（Anthropic，effort high）将 Richard Zach 新近在其原文中所作的修正（修订号 `b7816c38`）移入译文；Claude Opus 5.6（Anthropic，effort medium）逐处与英文对照通读。2026 年 12 月 30 日，GPT-6.2 Sol（OpenAI，reasoning effort max）翻译了英文原文此后直至修订号 `f7981a64` 的改动；GPT-6.3 Astra（OpenAI，reasoning effort max）将其移入译文并加以核查；Claude Opus 5.6（Anthropic，effort max）与英文对照通读。2026 年 12 月 31 日，Gemini 4 Carbon（Google，effort high）翻译了英文原文当日直至修订号 `38dc3088` 的改动，另一个 Gemini 4 Carbon 与英文对照核读；Claude Opus 5.6（Anthropic，effort max）将其移入译文、加以核查，并与英文对照通读。2027 年 1 月 2 日，Claude Opus 5.6（Anthropic，effort max）翻译了 1 月 1 日直至修订号 `d156c9f9` 的改动。
+ 
+ 本书依[知识共享署名 4.0 国际许可协议](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)发布。[照片](https://github.com/OpenLogicProject/photos)另有各自的使用条件，见书末的图片来源。
+ 
+diff --git a/content/first-order-logic/models-theories/theories.tex b/content/first-order-logic/models-theories/theories.tex
+index 46bdc00..cb55cbb 100644
+--- a/content/first-order-logic/models-theories/theories.tex
++++ b/content/first-order-logic/models-theories/theories.tex
+@@ -10,6 +10,11 @@
+ 
+ \olsection{一阶理论举例}
+ 
++逻辑学家、数学家、哲学家和计算机科学家感兴趣的一阶理论有数百种，逻辑学家已将它们公理化并加以研究。
++我们不可能逐一考察，只能选取其中一小部分。它们都用一种较小的一阶!!{language}来描述某个本身就令人感兴趣的结构或结构类中的关系与函数，
++所用的公理集或者有限，或者可以简洁地描述。因此，它们都是公理有限或可计算地可判定的理论的例子；
++当然，也有不是这样的理论。
++
+ \begin{ex}
+ 语言~$\Lang L_<$ 中的严格线性序（strict linear order）理论由下列集合公理化：
+ \begin{align*}
+diff --git a/content/history/biographies/bertrand-russell.tex b/content/history/biographies/bertrand-russell.tex
+index c6a0b6f..9f04943 100644
+--- a/content/history/biographies/bertrand-russell.tex
++++ b/content/history/biographies/bertrand-russell.tex
+@@ -36,7 +36,7 @@
+ 
+ \begin{reading}
+ 罗素写有三卷本自传，记述了1872至1967年间的人生
+-\citep{Russell1967,Russell1968,Russell1969}。麦克马斯特大学的伯特兰·
++\citep{Russell1967}。麦克马斯特大学的伯特兰·
+ 罗素研究中心收藏伯特兰·罗素档案。该中心网站 \citet{Duncan2015} 介绍了
+ 罗素著作全集各卷（包括可检索的索引）以及相关档案项目。罗素的论文
+ \emph{On Denoting} \citep{Russell1905} 是20世纪分析哲学的经典。
+diff --git a/content/lambda-calculus/church-rosser/beta-reduction.tex b/content/lambda-calculus/church-rosser/beta-reduction.tex
+index 70d3148..56de9d3 100644
+--- a/content/lambda-calculus/church-rosser/beta-reduction.tex
++++ b/content/lambda-calculus/church-rosser/beta-reduction.tex
+@@ -10,7 +10,7 @@
+ 
+ \olsection{$\beta$-归约}
+ 
+-为证明（非并行）$\beta$-归约具有 Church--Rosser 性质，我们证明：$M \bred M'$ 当且仅当~$M \bredpar M'$。
++为证明（非并行）$\beta$-归约具有 Church--Rosser 性质，我们证明：$\bred$ 是包含~$\bredpar$ 的最小传递关系。
+ 
+ \begin{lem}\ollabel{lem:one-par}
+   若~$M \bredone M'$，则~$M \bredpar M'$。
+diff --git a/content/methods/proofs/resources.tex b/content/methods/proofs/resources.tex
+index 402695b..102cc65 100644
+--- a/content/methods/proofs/resources.tex
++++ b/content/methods/proofs/resources.tex
+@@ -14,11 +14,11 @@
+ \emph{How to Read and do Proofs: An Introduction to Mathematical Thought
+ Processes}（《怎样阅读并作证明：数学思维过程导论》）\citep{Solow2013} 和
+ \emph{How to Prove It: A Structured Approach}（《怎样证明：一种结构化方法》）
+-\citep{Velleman2019}。\href{http://www.people.vcu.edu/~rhammack/BookOfProof/BookOfProof.pdf}{
++\citep{Velleman2019}。\href{https://richardhammack.github.io/BookOfProof/}{
+ \emph{Book of Proof}}（《证明之书》）\citep{Hammack2013} 与
+ \href{https://scholarworks.gvsu.edu/books/7/}{\emph{Mathematical Reasoning}}
+ （《数学推理》）\citep{Sandstrum2019} 都是可以免费在线获取的证明教材。
+-哲学家也许会发现 \emph{More Precisely: The Math you need to do
++哲学家也许会发现 \emph{More Precisely: The Math You Need to Do
+ Philosophy}（《更精确地说：从事哲学所需的数学》）\citep{Steinhart2018}
+ 是很好的数学推理入门书。
+ 
+@@ -26,7 +26,7 @@ Philosophy}（《更精确地说：从事哲学所需的数学》）\citep{Stein
+ \href{https://math.berkeley.edu/~hutching/teach/proofs.pdf}{“Introduction
+   to Mathematical Arguments”（《数学论证导论》）}\citep{Hutchings2003} 和
+ \href{https://eugeniacheng.com/wp-content/uploads/2017/02/cheng-proofguide.pdf}{“How to
+-  write proofs”（《怎样写证明》）}\citep{Cheng2004}。
++  Write Proofs”（《怎样写证明》）}\citep{Cheng2004}。
+ 
+ \subsection{激励视频}
+ 
+diff --git a/content/set-theory/z/milestone.tex b/content/set-theory/z/milestone.tex
+index 81f0edf..d938c0e 100644
+--- a/content/set-theory/z/milestone.tex
++++ b/content/set-theory/z/milestone.tex
+@@ -14,7 +14,7 @@
+ \end{defn}
+ 
+ 这个名称表示 \emph{Zermelo} 集合论（\emph{减去}稍后将会谈到的某些东西）。
+-Zermelo 当之无愧，因为他在 \citeyear{Zermelo1908Untersuchungen} 年已经
++Zermelo 当之无愧，因为他在 \citeyear{Zermelo1908} 年已经
+ 实质上表述了这一理论。\footnote{关于其历史和技术细节的一些有趣评论，见
+ \citet[Appendix A]{Potter2004}。}
+ 
+diff --git a/content/set-theory/z/nat.tex b/content/set-theory/z/nat.tex
+index e7eee33..4080981 100644
+--- a/content/set-theory/z/nat.tex
++++ b/content/set-theory/z/nat.tex
+@@ -19,7 +19,7 @@
+ 下面这条公理：
+ 
+ \begin{defish}
+-\emph{Zermelo 的 \citeyear{Zermelo1908Untersuchungen} 年无穷公理。}
++\emph{Zermelo 的 \citeyear{Zermelo1908} 年无穷公理。}
+ 存在集合 $A$，使得 $\emptyset\in A$ 且
+ $(\forall x\in A)\{x\}\in A$。
+ \end{defish}
+diff --git a/open-logic-locale.sty b/open-logic-locale.sty
+index 716f952..3228b0c 100644
+--- a/open-logic-locale.sty
++++ b/open-logic-locale.sty
+@@ -303,6 +303,9 @@
+ % Works that have been translated into this language: the translation is printed
+ % together with the original (bib/open-logic-zh.bib)
+ \DeclareSourcemap{\maps[datatype=bibtex]{%
++  \map{% one entry for the three volumes in English since 1 January 2027
++    \step[fieldsource=entrykey, match=\regexp{\ARussell1967\Z}, final]
++    \step[fieldset=related, fieldvalue={Russell1967-zh,Russell1968-zh,Russell1969-zh}]}
+   \map{
+     \step[fieldsource=entrykey, match=\regexp{\A(Benacerraf1965|Berkeley1734|Boolos1971|Cantor1883|Cohen1963|Conway2006|Dauben1990|Dawson1997|Dedekind1888|Frege1884|Godel1931|Hodges2014|Hume1740|Peter1951|Peter2010|Potter2004|Russell1905|Russell1919|Russell1967|Russell1968|Russell1969|Solow2013|Turing1937|Wang1990)\Z}, final]
+     \step[fieldset=related, fieldvalue={$1-zh}]
