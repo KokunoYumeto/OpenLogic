@@ -1,0 +1,55 @@
+name: One textbook, run by run
+# Builds one textbook of one translation and keeps the auxiliary files of every run, to see what changes from run to run
+on:
+  push:
+    branches: [test-one-textbook]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    timeout-minutes: 200
+    env:
+      ID: fa
+      BOOK: sets-logic-computation
+      TARGET: slc-screen
+      PATCH: https://raw.githubusercontent.com/KokunoYumeto/OpenLogic/57b0ceb731824820bd76f196010d59c84f1285d7/patches/fa.patch
+      max_print_line: '10000'
+    steps:
+      - name: Get Open Logic and the translation
+        shell: bash
+        run: |
+          apt-get update -qq && apt-get install -y -qq git make pandoc imagemagick ghostscript poppler-utils perl > /dev/null
+          git clone -q --depth 1 https://github.com/OpenLogicProject/OpenLogic ol
+          git clone -q --depth 1 https://github.com/OpenLogicProject/photos ol/assets/photos
+          git clone -q --depth 1 https://github.com/OpenLogicProject/portraits ol/assets/portraits
+          cd ol; git log -1 --format='Open Logic %h'; bash misc/locales get $ID; git -C locale/$ID log -1 --format="$ID %h %ci"
+          curl -sfL "$PATCH" -o /tmp/p.patch; git -C locale/$ID apply --whitespace=nowarn /tmp/p.patch; git -C locale/$ID status --short | wc -l
+          cd locale/$ID; H=$(git rev-parse HEAD); D=$(git log -1 --format=%cs); B=$(git branch --show-current)
+          printf '\\usepackage[%%%%\n    shash={%s},\n    lhash={%s},\n    authname={KokunoYumeto},\n    authemail={noreply},\n    authsdate={%s},\n    authidate={%s},\n    commname={KokunoYumeto},\n    commemail={noreply},\n    commsdate={%s},\n    commidate={%s},\n    refnames={ (HEAD -> %s)},\n    firsttagdescribe={},\n    reltag={}\n]{gitexinfo}\n' "${H:0:9}" "$H" "$D" "$D" "$D" "$D" "$B" > .git/gitHeadInfo.gin
+      - name: Build it, and keep the files of every run
+        shell: bash
+        run: |
+          cat > /tmp/run.sh <<'SH'
+          #!/bin/bash
+          lualatex "$@"; e=$?
+          n=$(( $(cat /tmp/n 2>/dev/null || echo 0) + 1 )); echo $n > /tmp/n; mkdir -p /tmp/runs/$n
+          for f in *-"$ID".*; do case $f in *.pdf|*.png|*.synctex*) ;; *) cp "$f" /tmp/runs/$n/;; esac; done
+          echo "RUN $n ended with $e: $(grep -a 'Output written' $TARGET-$ID.log | cut -c1-120)"
+          exit $e
+          SH
+          cd ol/locale/$ID/textbooks/$BOOK; s=$(date +%s)
+          latexmk -r ../../latexmkrc -e '$max_repeat=14;' -e '$lualatex="bash /tmp/run.sh %O %S";' $TARGET.tex > /tmp/build.txt 2>&1; echo "latexmk ended with $? after $(( ($(date +%s)-s)/60 )) min"
+          grep -a -n -i 'RUN [0-9]* ended\|^Latexmk\|^Rule\|Changed files\|^ *.*\.\(aux\|toc\|out\|bbl\|gls\|ind\|idx\|prb\|lof\|thm\|luc\|bcf\|run\.xml\).*$' /tmp/build.txt | grep -v '^[0-9]*:(' | cut -c1-220 | tail -150
+      - name: What changes from run to run
+        if: always()
+        shell: bash
+        run: |
+          cd /tmp/runs; N=$(cat /tmp/n); for n in $(seq 2 $N); do m=$((n-1)); echo "=== run $m against run $n"; for f in $(ls $n); do case $f in *.log|*.fls|*.fdb_latexmk) continue;; esac; cmp -s $m/$f $n/$f || { echo "--- $f: $(diff $m/$f $n/$f | grep -c '^[<>]') lines"; [ $n -ge 4 ] && diff $m/$f $n/$f | head -14 | cut -c1-260; }; done; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runs
+          path: |
+            /tmp/runs
+            /tmp/build.txt
+          retention-days: 7
